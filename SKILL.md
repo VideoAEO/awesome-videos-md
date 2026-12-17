@@ -1,0 +1,10 @@
+---
+name: create-a-video
+description: Make a YouTube video in a chosen editing style. Asks what the video is about, makes a storyboard, waits for a yes, then builds the final video with sound effects.
+---
+
+# Create a video
+
+1. Read [`styles/index.md`](styles/index.md) and ask which style to build in. If the person already named one, use it.
+2. Read that style's `VIDEO.md` and follow it from "Start here". It is the only source of rules for the video. Never carry rules from one style into another.
+3. Every style runs the four stages in [`playbook.md`](playbook.md): ask what video, storyboard, wait for a yes, build.

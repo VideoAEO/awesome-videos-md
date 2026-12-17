@@ -1,3 +1,3 @@
 # Styles
 
-One folder per style. Start a new one by copying [`_template/`](_template/). See [CONTRIBUTING.md](../CONTRIBUTING.md).
+Start with [`index.md`](index.md). To add a style, copy [`_template/`](_template/) and see [CONTRIBUTING.md](../CONTRIBUTING.md).
