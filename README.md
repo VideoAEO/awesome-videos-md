@@ -20,6 +20,16 @@ A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding a
 
 > **Status:** early. One style is in, more are on the way.
 
+## Watch an example
+
+This video was made with the [Glass 3D](styles/glass-3d/) prompt: the pictures, the on-screen words, the sound effects and the music.
+
+<div align="center">
+  <a href="styles/glass-3d/examples/preview.mp4"><img src="styles/glass-3d/examples/preview.gif" width="720" alt="Watch the Glass 3D example video"></a>
+  <br>
+  <a href="styles/glass-3d/examples/preview.mp4"><b>▶ Watch the full video with sound (82 seconds)</b></a>
+</div>
+
 ## What is VIDEO.md?
 
 `VIDEO.md` is a plain markdown file that describes one video editing style: how it looks, how it moves, how it sounds and how to build it.
@@ -82,6 +92,7 @@ Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`]
 | `VIDEO.md` | The prompt. What the agent reads and what you copy. |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up. |
 | `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
+| `sounds/` | The style's sound effects and music, public domain, ready to use. No sound tool needed. |
 | `kit/` | The code that draws and renders the style. |
 | `examples/` | A real video made in the style, a 3 second GIF of it, a still and a storyboard sheet. |
 

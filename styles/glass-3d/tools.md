@@ -6,7 +6,7 @@ Claude, an image tool and the free tools are required. The other paid tools give
 |------|-------------------|--------------|------------|
 | [Claude Code](https://claude.com/claude-code) | The agent. Reads the prompt, writes the script and shot list, runs every step | Paid | Required |
 | [OpenArt](https://openart.ai) (or a similar image tool) | Makes the 3D glass stills and animates each one into a short clip | Paid, required | No fallback. OpenArt or a similar image generator must be connected before starting. If it can't animate stills, Claude moves them in code |
-| [ElevenLabs](https://elevenlabs.io) | Custom sound effects, the voice-over with word timings and a music bed | Paid, optional | Your own recorded voice or another text-to-speech. No sound effects or music |
+| [ElevenLabs](https://elevenlabs.io) | Custom sound effects, the voice-over with word timings and a music bed | Paid, optional | Your own recorded voice or another text-to-speech. Sound effects and music are already in `sounds/` |
 | [ffmpeg](https://ffmpeg.org) | Encodes the video, mixes the sound | Free | Required. `brew install ffmpeg` on a Mac |
 | Python 3 with Pillow and NumPy | Draws the headlines, chips, counters and transitions on every frame | Free | Required. `pip install pillow numpy` |
 | [Inter](https://rsms.me/inter/) font | The headline and label type | Free | Required |

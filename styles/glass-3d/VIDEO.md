@@ -30,8 +30,8 @@ Every video goes through four stages. Do not skip one.
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
 | Images | **OpenArt**, with the reference stills attached | **Required.** OpenArt or a similar image generator must be connected to Claude before starting. There is no fallback: this style is its 3D glass images |
 | Moving clips | **OpenArt** image-to-video | If your image tool can't animate, Claude moves each still in code: a slow push or drift, with particles |
-| Sound effects | **ElevenLabs** sound effects, made for your video from the prompts under "Sound" | Leave them out. The video works with voice alone |
-| Music | **ElevenLabs** music | No music, or a track I give you that I have the right to use |
+| Sound effects | The set in `sounds/`: click, tap, shimmer, hit. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
+| Music | `sounds/music.ogg`. Included, free to use | Already included. With **ElevenLabs** connected you can ask for a new track |
 | Voice | **ElevenLabs**, with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
 | Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
 
@@ -48,7 +48,7 @@ Everything in `reference/` comes from a real video made in this style. Look at a
 | `reference/stills/` | Seven raw stills, before any words were added | The target for every image you generate: the materials, the light, the empty stage, the framing. Give two or three of them to the image tool as a style reference |
 | `reference/frames/` | Six frames from the finished video, with words on | The target for type and layout: headline size and position, chips, the counting number, the source chip |
 | `reference/avoid/` | Three stills that were made for the same video and are off-style | What to reject: scenery, rocks, heavy machinery, realistic buildings |
-| `examples/preview.mp4` | 40 seconds of the finished video | Pull a frame every second or so across two transitions to see the motion, and listen to the sound level |
+| `examples/preview.mp4` | The finished example video, 82 seconds, with the sounds from `sounds/` | Pull a frame every second or so across two transitions to see the motion, and listen to the sound level |
 | `examples/storyboard.jpg` | The storyboard sheet | The layout of the sheet you show me in stage 2 |
 
 Copy the look, not the content. Do not reuse these objects, words or numbers unless my script calls for them, and never use the reference images themselves in my video.
@@ -86,8 +86,8 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 ## Sound
 
 - **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
-- **Music:** one quiet electronic bed with no vocals (from ElevenLabs if connected; otherwise a track I give you, or none), about 13 dB under the voice, ducked further whenever the voice speaks. Let it lift at the turning point of the script.
-- **Sound effects:** few and quiet, and made for this video. If ElevenLabs is connected, generate each one from these prompts, then reuse the same files all the way through. If it is not, leave sound effects out rather than use poor ones:
+- **Music:** one quiet electronic bed with no vocals. Use `sounds/music.ogg` unless I ask for a new one. Keep it about 17 LU under the voice, ducked further whenever the voice speaks, with a fade in and out.
+- **Sound effects:** few and quiet. Use the set in `sounds/` (`click.ogg`, `tap.ogg`, `shimmer.ogg`, `hit.ogg`), the same ones as the example video. Only if I ask for custom sounds and ElevenLabs is connected, generate them from these prompts and reuse the same files all the way through:
 
   | Sound | Use it for | Prompt |
   |-------|-----------|--------|
@@ -123,7 +123,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to 1920x1080.
 9. **Overlays.** Write a script that builds every frame at 30 fps: the clip, the push transition, the headlines, chips and counters timed to the word timings, then the vignette and grain. `kit/comp.py` is a working example; adapt it, do not copy its words or timings.
 10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them next to `reference/frames/`. Fix any text that is cut off, overlaps the object, is hard to read, or is a different size, weight or position from the reference.
-11. **Sound.** If ElevenLabs is connected, generate the sound effects and the music. If not, use only the voice and any music I gave you. Then mix. `kit/mix.py` is a working example.
+11. **Sound.** Use the effects and music in `sounds/` (or custom ones if I asked and ElevenLabs is connected). Then mix. `kit/mix.py` is a working example, and `sounds/README.md` gives the level for each sound.
 12. **Deliver.** One MP4, 1920x1080, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
 ## Do's and don'ts
