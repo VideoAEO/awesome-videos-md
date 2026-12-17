@@ -1,0 +1,27 @@
+# Contributing
+
+Thanks for adding to the collection.
+
+## Add a style
+
+1. Copy `styles/_template/` to `styles/your-style-name/` (lower case, hyphens).
+2. Write the prompt in `VIDEO.md`. Keep every section heading from the template.
+3. List every tool in `tools.md`, and mark each one free or paid.
+4. Make a real video with your prompt, starting from a fresh agent session. Save it as `preview.mp4` (under 20 MB, 1080p) with a still as `preview.jpg`.
+5. Add one line for your style to the right group in `README.md`.
+6. Open a pull request.
+
+## What we check
+
+- The prompt works when pasted on its own, with only the blanks filled in.
+- The preview was made with this prompt, not edited by hand afterwards.
+- No other company's brand, logo or footage is in the prompt or the preview.
+- No API keys or account details.
+
+## Improve a style
+
+Fixes to existing prompts are welcome. Say what went wrong with the old version and attach a clip showing the difference.
+
+## Request a style
+
+Open an issue with the "Request a style" template and link a video that shows the look you want.
