@@ -30,11 +30,43 @@ This video was made with the [Glass 3D](styles/glass-3d/) prompt: the pictures, 
   <a href="styles/glass-3d/examples/preview.mp4"><b>▶ Watch the full video with sound (82 seconds)</b></a>
 </div>
 
+## How to use
+
+Paste one line into Claude Code (or Codex, or Cursor):
+
+```
+Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md
+```
+
+That is the whole prompt. The agent downloads that style's folder from this repo and follows it. Swap "Glass 3D" for any style in the [collection](#collection).
+
+Then every style runs the same way:
+
+1. **It asks what video you want.** Drop in a URL, paste text, or just describe it.
+2. **It makes a storyboard** and tells you what the video will cost.
+3. **You confirm,** or ask for changes.
+4. **It builds the final video,** with voice, on-screen words, sound effects and music.
+
+Each style's `tools.md` lists what to connect first. Sound effects and music come with the style.
+
+## For AI agents
+
+If someone asked you to make a video with this repo, do this and nothing else:
+
+1. Find the style they named in [`styles/index.md`](styles/index.md). If they named none, show them the list and ask.
+2. Download only that style's folder:
+
+   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
+   cd awesome-videos-md
+   git sparse-checkout set styles/<style-folder>
+   ```
+
+3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here". It is the only source of rules for the video. Do not build from this README or from memory of the style.
+
 ## What is VIDEO.md?
 
-`VIDEO.md` is a plain markdown file that describes one video editing style: how it looks, how it moves, how it sounds and how to build it.
-
-Paste it into Claude Code (or Codex, or Cursor) with your blog post, and the agent builds the video and hands you an MP4. No editing software and no timeline.
+`VIDEO.md` is a plain markdown file that describes one video editing style: how it looks, how it moves, how it sounds and how to build it. The one-line prompt points the agent at it.
 
 | File | Who reads it | What it defines |
 |------|--------------|-----------------|
@@ -42,30 +74,19 @@ Paste it into Claude Code (or Codex, or Cursor) with your blog post, and the age
 | `DESIGN.md` | Design agents | How a page should look |
 | `VIDEO.md` | Video agents | How a video should look, move and sound |
 
-## How to use
-
-1. Pick a style from the [collection](#collection).
-2. Set up the tools in that style's `tools.md`. Each style recommends what to use for the agent, the images and the sound.
-3. Copy the style's `VIDEO.md` into Claude Code.
-
-Then every style runs the same way:
-
-1. **It asks what video you want.** Drop in a URL, paste text, or just describe it.
-2. **It makes a storyboard** and tells you what the video will cost.
-3. **You confirm,** or ask for changes.
-4. **It builds the final video,** with voice, sound effects and music.
-
-You can also install the whole repo as a skill: copy it into `~/.claude/skills/create-a-video/` and ask Claude to create a video.
-
 ## Collection
 
 Styles are grouped by the kind of video they make.
 
 ### Explainer
 
-- [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Tools: Claude, OpenArt, ElevenLabs, ffmpeg.
+- [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
   <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.gif" width="420" alt="Glass 3D style"></a>
+
+  ```
+  Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md
+  ```
 
 ### Presenter
 
@@ -80,7 +101,8 @@ _Coming soon._
 _Coming soon._
 
 <!-- Entry format:
-- [**Style name**](styles/style-name/) - One line on the look. Tools: Claude Code, HyperFrames, ffmpeg.
+- [**Style name**](styles/style-name/) - One line on the look. Needs: the tools it cannot work without.
+  (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
 -->
 
 ## What's inside each style

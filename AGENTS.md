@@ -1,0 +1,16 @@
+# For AI agents
+
+If someone asked you to make a video with this repo:
+
+1. Find the style they named in [`styles/index.md`](styles/index.md). If they named none, show them the list and ask.
+2. Download only that style's folder:
+
+   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
+   cd awesome-videos-md
+   git sparse-checkout set styles/<style-folder>
+   ```
+
+3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here". It is the only source of rules for the video. Do not build from the README or from memory of the style.
+
+Every style runs the same four stages: ask what video, storyboard, wait for a yes, build. See [`playbook.md`](playbook.md).

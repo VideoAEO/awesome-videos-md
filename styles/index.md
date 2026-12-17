@@ -4,15 +4,15 @@ One folder per video style. This file is the index: read it first, and update it
 
 Styles produce completely different videos, so never carry rules from one style into another.
 
-| Style | Folder | Use for | Images | Sound | Status |
-| --- | --- | --- | --- | --- | --- |
-| Glass 3D | [glass-3d/](glass-3d/VIDEO.md) | Stories and arguments told in simple visual metaphors. One glowing glass object per shot on a near-black stage, one accent colour | OpenArt | ElevenLabs | Ready |
+| Style | Folder | Use for | Images | Sound | Status | One-line prompt |
+| --- | --- | --- | --- | --- | --- | --- |
+| Glass 3D | [glass-3d/](glass-3d/VIDEO.md) | Stories and arguments told in simple visual metaphors. One glowing glass object per shot on a near-black stage, one accent colour | OpenArt | Included (public domain) | Ready | `Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md` |
 
 ## What every style folder holds
 
 | Path | What it is |
 | --- | --- |
-| `VIDEO.md` | The one file to read, and the prompt people copy. In order: Start here (get the references, then the four stages), Recommended tools, Reference images, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
+| `VIDEO.md` | The one file the agent reads. People don't copy it: they paste the style's one-line prompt and the agent fetches this file. In order: Start here (get the references, then the four stages), Recommended tools, Reference images, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up |
 | `reference/` | Images the agent must look at before planning: `stills/` (raw pictures, also given to the image tool as a style reference), `frames/` (finished frames with words on), and optionally `avoid/` (off-style results) |
 | `sounds/` | The style's sound effects and music as audio files, public domain (CC0) only, with a README giving each one's source and mix level. The same sounds as the example video |

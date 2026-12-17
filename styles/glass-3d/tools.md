@@ -26,4 +26,8 @@ To spend less, use fewer shots and hold longer on each, or animate only the key 
 3. Install ffmpeg, then run `pip install pillow numpy`.
 4. Install the Inter font.
 5. Make an empty folder for the video and open Claude Code in it.
-6. Paste `VIDEO.md`. Claude asks what video you want and takes it from there.
+6. Paste this line. Claude asks what video you want and takes it from there:
+
+   ```
+   Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md
+   ```
