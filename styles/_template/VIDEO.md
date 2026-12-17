@@ -16,12 +16,14 @@ git sparse-checkout set styles/[style-folder]
 
 Then open and look at every image in `styles/[style-folder]/reference/` and pull a few frames from `styles/[style-folder]/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
-Every video goes through four stages. Do not skip one.
+Every video goes through six stages, in this order. Do not skip one or merge two.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. Only Claude and the free tools are required. If a paid tool is missing, do not stop: tell me which free fallback you will use in its place, and carry on.
-2. **Make the storyboard.** Write the spoken script from my content, split it into shots, tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
-3. **Wait for my yes.** Show me the storyboard and the script together and ask what to change. Do not build until I confirm.
-4. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
+2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
+3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
+4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
+5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
+6. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
 
 ## Recommended tools
 
@@ -58,7 +60,7 @@ Every video goes through four stages. Do not skip one.
 
 ## Build steps
 
-<!-- Split in two: the steps for the storyboard, then the steps for the final video after the yes.
+<!-- Split in three: the script (stage 2, text only, then wait for a yes), the storyboard (stage 4, then wait for a yes), the final video (stage 6).
      Say where the agent gives reference images to the image tool, and where it compares its own stills and frames with reference/. -->
 
 ## Do's and don'ts

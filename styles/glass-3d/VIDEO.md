@@ -16,12 +16,14 @@ git sparse-checkout set styles/glass-3d
 
 Then open and look at every image in `styles/glass-3d/reference/` and pull a few frames from `styles/glass-3d/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
-Every video goes through four stages. Do not skip one.
+Every video goes through six stages, in this order. Do not skip one or merge two.
 
 1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. This style needs an image tool: if OpenArt or a similar image generator is not connected, stop here, tell me how to connect one, and do not go on until it works. For any other missing paid tool, do not stop: tell me which free fallback you will use, and carry on.
-2. **Make the storyboard.** Write the spoken script from my content, split it into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
-3. **Wait for my yes.** Show me the storyboard and the script together and ask what to change. Do not build until I confirm.
-4. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
+2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
+3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
+4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
+5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
+6. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
 
 ## Recommended tools
 
@@ -49,7 +51,7 @@ Everything in `reference/` comes from a real video made in this style. Look at a
 | `reference/frames/` | Six frames from the finished video, with words on | The target for type and layout: headline size and position, chips, the counting number, the source chip |
 | `reference/avoid/` | Three stills that were made for the same video and are off-style | What to reject: scenery, rocks, heavy machinery, realistic buildings |
 | `examples/preview.mp4` | The finished example video, 82 seconds, with the sounds from `sounds/` | Pull a frame every second or so across two transitions to see the motion, and listen to the sound level |
-| `examples/storyboard.jpg` | The storyboard sheet | The layout of the sheet you show me in stage 2 |
+| `examples/storyboard.jpg` | The storyboard sheet | The layout of the sheet you show me in stage 4 |
 
 Copy the look, not the content. Do not reuse these objects, words or numbers unless my script calls for them, and never use the reference images themselves in my video.
 
@@ -101,9 +103,12 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 ## Build steps
 
-**For the storyboard (stage 2):**
+**For the script (stage 2):**
 
-1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source.
+1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source. Show me the script as plain text and wait for my yes before step 2. If I ask for changes, make them and show it again.
+
+**For the storyboard (stage 4, after my yes on the script):**
+
 2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image and one image-to-video clip: look up the current credit cost of both, tell me the total for stills and for the full video, and offer the free route (stills moved in code, no generated sound) if it is high.
 4. **Stills.** Generate one 16:9 image per shot. Upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
@@ -111,9 +116,9 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
    > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
 
    Look at every still side by side with `reference/stills/`. It should look like a frame from the same video: same glass, same light, same empty stage. Regenerate any that does not, and any that has text, a busy background, a realistic building, a second colour, or that looks like the images in `reference/avoid/`.
-5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. `examples/storyboard.jpg` shows the layout. Show it to me with the script and wait.
+5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. `examples/storyboard.jpg` shows the layout. Show it to me and wait for my yes.
 
-**For the final video (stage 4, after my yes):**
+**For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings by transcribing it with Whisper. Work out from the timings when each shot starts and ends.
 7. **Clips.** If no image-to-video tool is connected, skip to step 8 and move each still in code instead: a slow eased push or sideways drift of 4 to 8 percent over the shot, with a few drifting particles drawn on top, so no shot is a frozen frame. Otherwise animate each still with an image-to-video model, using the still as the first frame. Pick a clip length close to the time the voice spends on that shot. Use this prompt, changing only the first sentence:

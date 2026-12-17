@@ -13,4 +13,4 @@ If someone asked you to make a video with this repo:
 
 3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here". It is the only source of rules for the video. Do not build from the README or from memory of the style.
 
-Every style runs the same four stages: ask what video, storyboard, wait for a yes, build. See [`playbook.md`](playbook.md).
+Every style runs the same six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build. Never make the storyboard before the script is approved. See [`playbook.md`](playbook.md).
