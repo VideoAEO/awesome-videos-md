@@ -34,7 +34,7 @@ Every video goes through four stages. Do not skip one.
 | Voice | | The person's own recording or any text-to-speech |
 | Assembly | | |
 
-<!-- Rule: nothing paid is required except the agent. Every paid tool needs a free fallback in this table. -->
+<!-- Rule: say which tools are required. If the style cannot exist without a tool (for example an image generator), mark it Required and have stage 1 stop until it is connected. Every other paid tool needs a free fallback in this table. -->
 
 ## Reference images
 
