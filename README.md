@@ -42,7 +42,7 @@ That is the whole prompt. The agent downloads that style's folder from this repo
 
 Then every style runs the same way:
 
-1. **It asks what video you want.** Drop in a URL, paste text, or just describe it.
+1. **It asks what video you want.** Drop in a link, paste text, or just describe it. If you give a link, it reads that site's brand (colours, fonts, logo) and asks whether the video should use it.
 2. **It writes the script.** You approve it, or ask for changes.
 3. **It makes a storyboard** and tells you what the video will cost. You approve it, or ask for changes.
 4. **It builds the final video,** with voice, on-screen words, sound effects and music.

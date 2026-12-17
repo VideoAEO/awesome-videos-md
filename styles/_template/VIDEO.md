@@ -18,7 +18,7 @@ Then open and look at every image in `styles/[style-folder]/reference/` and pull
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), and the length. If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
 2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
 3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
 4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
@@ -56,6 +56,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 
 ## Sound
 
+<!-- Name one recommended ElevenLabs voice: its name, voice ID, model and settings. It must be a public library voice anyone can use, never a private or cloned voice. -->
 <!-- Voice direction, music, and a table of this style's sound effects: sound, what it is for, the prompt that makes it. -->
 
 ## Build steps

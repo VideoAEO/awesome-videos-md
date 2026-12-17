@@ -18,7 +18,7 @@ Then open and look at every image in `styles/glass-3d/reference/` and pull a few
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. This style needs an image tool: if OpenArt or a similar image generator is not connected, stop here, tell me how to connect one, and do not go on until it works. For any other missing paid tool, do not stop: tell me which free fallback you will use, and carry on.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), and the length. If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. This style needs an image tool: if OpenArt or a similar image generator is not connected, stop here, tell me how to connect one, and do not go on until it works. For any other missing paid tool, do not stop: tell me which free fallback you will use, and carry on.
 2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
 3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
 4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
@@ -34,7 +34,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Moving clips | **OpenArt** image-to-video | If your image tool can't animate, Claude moves each still in code: a slow push or drift, with particles |
 | Sound effects | The set in `sounds/`: click, tap, shimmer, hit. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included. With **ElevenLabs** connected you can ask for a new track |
-| Voice | **ElevenLabs**, with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
+| Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
 | Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
 
 Claude and an image tool are required. The other paid tools make it look and sound better; a missing one of those is never a reason to stop.
@@ -59,7 +59,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 - **Stage.** Near-black, tinted slightly toward the accent colour. A dark, wet, reflective floor. Nothing else in the room: no landscape, no rocks, no buildings, no city.
 - **One hero object per shot, centred.** It is a real-looking 3D render, not a flat icon. Materials are frosted or clear glass with slight thickness and bright edges, lit from inside or below in the accent colour.
-- **One accent colour.** It is the only colour in the video. Use it for glow, light cables and key words. Everything else is black, grey glass and silver.
+- **One accent colour.** It is the only colour in the video. If I said yes to using a site's brand, this is that site's main brand colour (if it is too dark to glow on black, use a brighter shade of it and tell me), the wordmark is that site's name or logo, and its headline font replaces Inter Display if it is free to download. Use it for glow, light cables and key words. Everything else is black, grey glass and silver.
 - **Atmosphere.** Soft bloom, a few drifting particles, shallow depth of field, a light vignette and very faint film grain.
 - **Recurring objects.** Choose four to six objects that stand for the ideas in the script and bring them back, so the video reads as one world. Examples: a tall stack of glass cards for "the pile", a simple faceless glass figure on a glowing pedestal for the person in the story, a neon light cable for a connection, a glowing glass doorway for the goal, a glass orb with a glowing network inside for "the AI".
 - **Never shown.** No real faces, no real logos, no real product screens. People are simple glass figures.
@@ -87,7 +87,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 ## Sound
 
-- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
+- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has (`eleven_v4` when this was written), default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear, relaxed, conversational library voice and tell me which. Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
 - **Music:** one quiet electronic bed with no vocals. Use `sounds/music.ogg` unless I ask for a new one. Keep it about 17 LU under the voice, ducked further whenever the voice speaks, with a fade in and out.
 - **Sound effects:** few and quiet. Use the set in `sounds/` (`click.ogg`, `tap.ogg`, `shimmer.ogg`, `hit.ogg`), the same ones as the example video. Only if I ask for custom sounds and ElevenLabs is connected, generate them from these prompts and reuse the same files all the way through:
 

@@ -11,8 +11,12 @@ Words alone do not carry a look. Each style folder holds reference images (`refe
 Ask, in one message:
 
 1. **What is the video about?** They can drop in a URL (a blog post, guide or page), paste text, or just describe it.
-2. **Brand:** name, one accent colour, and a logo if they have one. If they gave a URL, offer to take these from that site.
+2. **Brand:** if they gave no link, ask for the name, one accent colour, and a logo if they have one. If they gave a link, do not ask for these: see "If they gave a link" below.
 3. **Length:** suggest one that fits the content.
+
+**If they gave a link, confirm the brand before anything else.** Open the link and read that site's brand: the name, the main colours (as hex codes), the fonts and the logo. Show what you found in a few lines and ask one question: "Should the video use this brand?" If they say yes, use it for the whole video and do not ask for brand details again. If they say no, or the link is not their own site (an article they want to talk about, say), ask for the name, accent colour and logo instead. If the site cannot be read, say so and ask. Do not write the script until the brand is settled.
+
+A brand changes only what the style lets it change (usually the accent colour, the wordmark and sometimes the font). The style's look stays the style's look.
 
 Then check the tools. Read the style's "Recommended tools" section and check which ones are connected. The agent, the free tools and anything the table marks Required must work before going on: if a Required tool is not connected, stop and say how to connect it. Every other paid tool has a free fallback in that table (stills moved in code, the person's own voice; sound effects and music ship in the style's `sounds/` folder), so a missing paid tool is never a reason to stop: say which fallback you will use and carry on.
 
