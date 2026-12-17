@@ -12,11 +12,11 @@ Styles produce completely different videos, so never carry rules from one style 
 
 | Path | What it is |
 | --- | --- |
-| `VIDEO.md` | The one file the agent reads. People don't copy it: they paste the style's one-line prompt and the agent fetches this file. In order: Start here (get the references, then the four stages), Recommended tools, Reference images, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
+| `VIDEO.md` | The one file the agent reads. People don't copy it: they paste the style's one-line prompt and the agent fetches this file. In order: Start here (get the references, then the six stages), Recommended tools, Reference images, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up |
 | `reference/` | Images the agent must look at before planning: `stills/` (raw pictures, also given to the image tool as a style reference), `frames/` (finished frames with words on), and optionally `avoid/` (off-style results) |
 | `sounds/` | The style's sound effects and music as audio files, public domain (CC0) only, with a README giving each one's source and mix level. The same sounds as the example video |
 | `kit/` | The code that draws and renders the style. The agent adapts it |
 | `examples/` | A finished video in the style (`preview.mp4`), a 3 second GIF for the README (`preview.gif`), a still (`preview.jpg`) and a storyboard sheet (`storyboard.jpg`) |
 
-Every style runs the same four stages: ask what video, storyboard, wait for a yes, build. See [`playbook.md`](../playbook.md).
+Every style runs the same six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build. See [`playbook.md`](../playbook.md).

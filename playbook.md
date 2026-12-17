@@ -1,6 +1,6 @@
 # How every style runs
 
-Every `VIDEO.md` in this repo follows the same four stages, so a person always knows what happens next. The "Start here" section at the top of each `VIDEO.md` is a copy of this page. If you change one, change them all.
+Every `VIDEO.md` in this repo follows the same six stages, so a person always knows what happens next. The "Start here" section at the top of each `VIDEO.md` is a copy of this page. If you change one, change them all.
 
 ## Before stage 1. Get the references
 
@@ -16,17 +16,24 @@ Ask, in one message:
 
 Then check the tools. Read the style's "Recommended tools" section and check which ones are connected. The agent, the free tools and anything the table marks Required must work before going on: if a Required tool is not connected, stop and say how to connect it. Every other paid tool has a free fallback in that table (stills moved in code, the person's own voice; sound effects and music ship in the style's `sounds/` folder), so a missing paid tool is never a reason to stop: say which fallback you will use and carry on.
 
-## Stage 2. Make the storyboard
+## Stage 2. Write the script
 
-1. If they gave a URL, read it. Write the spoken script from their content: about 150 words a minute, opening on a moment the viewer recognises, every fact taken from the source.
-2. Split the script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion.
-3. Tell them what the full video will cost in paid credits before spending any.
-4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
+If they gave a URL, read it. Write the spoken script from their content: about 150 words a minute, opening on a moment the viewer recognises, every fact taken from the source. Show it as plain text. Make no images and spend no credits at this stage.
 
-## Stage 3. Wait for a yes
+## Stage 3. Wait for a yes on the script
 
-Show the storyboard and the script together. Ask what to change. Do not build until they confirm. Apply changes and show it again if they ask for any.
+Ask what to change. Apply changes and show it again if they ask for any. Do not start the storyboard until they approve the script.
 
-## Stage 4. Build the final video
+## Stage 4. Make the storyboard
+
+1. Split the approved script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion.
+2. Tell them what the full video will cost in paid credits before spending any.
+3. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
+
+## Stage 5. Wait for a yes on the storyboard
+
+Show the storyboard. Ask what to change. Apply changes and show it again if they ask for any. Do not build until they approve it.
+
+## Stage 6. Build the final video
 
 Build it the way the style says: voice, picture, on-screen words, **sound effects** and music, then the mix. Check your own work against the style's checks, deliver one MP4, and say what it cost.

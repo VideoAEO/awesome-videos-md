@@ -43,8 +43,8 @@ That is the whole prompt. The agent downloads that style's folder from this repo
 Then every style runs the same way:
 
 1. **It asks what video you want.** Drop in a URL, paste text, or just describe it.
-2. **It makes a storyboard** and tells you what the video will cost.
-3. **You confirm,** or ask for changes.
+2. **It writes the script.** You approve it, or ask for changes.
+3. **It makes a storyboard** and tells you what the video will cost. You approve it, or ask for changes.
 4. **It builds the final video,** with voice, on-screen words, sound effects and music.
 
 Each style's `tools.md` lists what to connect first. Sound effects and music come with the style.
@@ -122,13 +122,13 @@ Every `VIDEO.md` has the same sections:
 
 | # | Section | What it captures |
 |---|---------|------------------|
-| 1 | Start here | Get the references, then the four stages: ask what video, storyboard, wait for a yes, build |
+| 1 | Start here | Get the references, then the six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build |
 | 2 | Recommended tools | The best tool for each job, and the free fallback if you don't have it |
 | 3 | Reference images | What is in `reference/` and how the agent uses it |
 | 4 | Look | Layouts, colour roles, type rules |
 | 5 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
 | 6 | Sound | Voice, music and the prompts for the style's custom sound effects |
-| 7 | Build steps | What the agent runs for the storyboard, then for the final video |
+| 7 | Build steps | What the agent runs for the script, the storyboard and the final video |
 | 8 | Do's and don'ts | Guardrails for this style |
 | 9 | Checks | What to verify before calling the video done |
 
