@@ -82,7 +82,6 @@ Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`]
 | `VIDEO.md` | The prompt. What the agent reads and what you copy. |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up. |
 | `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
-| `sounds/` | Default sound effects and music as audio files, free to use. No paid sound tool needed. |
 | `kit/` | The code that draws and renders the style. |
 | `examples/` | A real video made in the style, a 3 second GIF of it, a still and a storyboard sheet. |
 

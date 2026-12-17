@@ -30,8 +30,8 @@ Every video goes through four stages. Do not skip one.
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
 | Images | **OpenArt**, with the reference stills attached | Any image tool you already have. Claude writes the prompts, you make the stills there and drop them in a folder |
 | Moving clips | **OpenArt** image-to-video | None needed. Claude moves each still in code: a slow push or drift, with particles |
-| Sound effects | **ElevenLabs** sound effects, made for your video from the prompts under "Sound" | The default set in `sounds/`: click, tap, shimmer, hit. Already in this folder, free to use |
-| Music | **ElevenLabs** music | `sounds/music.mp3`, a quiet looping pad |
+| Sound effects | **ElevenLabs** sound effects, made for your video from the prompts under "Sound" | Leave them out. The video works with voice alone |
+| Music | **ElevenLabs** music | No music, or a track I give you that I have the right to use |
 | Voice | **ElevenLabs**, with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
 | Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
 
@@ -86,8 +86,8 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 ## Sound
 
 - **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
-- **Music:** one quiet electronic bed with no vocals (`sounds/music.mp3` looped, or a new one from ElevenLabs if connected), about 13 dB under the voice, ducked further whenever the voice speaks. Let it lift at the turning point of the script.
-- **Sound effects:** few and quiet. Start from the default set in `sounds/` (`click.wav`, `tap.wav`, `shimmer.wav`, `hit.wav`). If ElevenLabs is connected, generate a custom set for this video from these prompts instead, then reuse the same files all the way through:
+- **Music:** one quiet electronic bed with no vocals (from ElevenLabs if connected; otherwise a track I give you, or none), about 13 dB under the voice, ducked further whenever the voice speaks. Let it lift at the turning point of the script.
+- **Sound effects:** few and quiet, and made for this video. If ElevenLabs is connected, generate each one from these prompts, then reuse the same files all the way through. If it is not, leave sound effects out rather than use poor ones:
 
   | Sound | Use it for | Prompt |
   |-------|-----------|--------|
@@ -105,7 +105,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source.
 2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
-3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image and one image-to-video clip: look up the current credit cost of both, tell me the total for stills and for the full video, and offer the free route (stills moved in code, default sounds) if it is high.
+3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image and one image-to-video clip: look up the current credit cost of both, tell me the total for stills and for the full video, and offer the free route (stills moved in code, no generated sound) if it is high.
 4. **Stills.** Generate one 16:9 image per shot. If no image tool is connected, give me the finished prompts and the reference stills to use in whatever image tool I have, and ask me to put the results in a `stills/` folder. Otherwise upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
 
    > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
@@ -123,7 +123,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to 1920x1080.
 9. **Overlays.** Write a script that builds every frame at 30 fps: the clip, the push transition, the headlines, chips and counters timed to the word timings, then the vignette and grain. `kit/comp.py` is a working example; adapt it, do not copy its words or timings.
 10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them next to `reference/frames/`. Fix any text that is cut off, overlaps the object, is hard to read, or is a different size, weight or position from the reference.
-11. **Sound.** Use the default files in `sounds/`, or generate a custom set and a music bed with ElevenLabs if it is connected. Then mix. `kit/mix.py` is a working example.
+11. **Sound.** If ElevenLabs is connected, generate the sound effects and the music. If not, use only the voice and any music I gave you. Then mix. `kit/mix.py` is a working example.
 12. **Deliver.** One MP4, 1920x1080, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
 ## Do's and don'ts

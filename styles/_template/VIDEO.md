@@ -29,12 +29,12 @@ Every video goes through four stages. Do not skip one.
 |-----|-------------|------------------------------|
 | The agent | **Claude** | Required |
 | Images | [for example OpenArt, or "none, drawn in code"] | [a free route: any image tool the person has, or drawn in code] |
-| Sound effects | **ElevenLabs** sound effects, from the prompts under "Sound" | The default set in `sounds/` |
-| Music | | `sounds/music.mp3` |
+| Sound effects | **ElevenLabs** sound effects, from the prompts under "Sound" | Leave them out |
+| Music | | None, or a track the person supplies |
 | Voice | | The person's own recording or any text-to-speech |
 | Assembly | | |
 
-<!-- Rule: nothing paid is required except the agent. Every paid tool needs a free fallback in this table, and the default sounds ship in sounds/. -->
+<!-- Rule: nothing paid is required except the agent. Every paid tool needs a free fallback in this table. -->
 
 ## Reference images
 
