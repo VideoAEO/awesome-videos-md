@@ -43,7 +43,7 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style has no `reference/` or `examples/` folder yet. They are added after the first real video made in this style. Until then, the words in "Look", "Motion and pacing" and "Sound" are the whole target, so read them closely and check every still and frame against them. When the folders exist:
+So far this style has only `reference/stills/`. The other folders below, and `examples/`, are added after the first real video made in this style. Until then, the words in "Look", "Motion and pacing" and "Sound" are the target for type, motion and sound, so read them closely and check every frame against them.
 
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
