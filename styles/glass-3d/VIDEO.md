@@ -6,6 +6,14 @@ You are building a finished YouTube video in this style. Work through "Start her
 
 ## Start here
 
+**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, download it:
+
+```
+git clone https://github.com/VideoAEO/awesome-videos-md
+```
+
+Then open and look at every image in `styles/glass-3d/reference/` and pull a few frames from `styles/glass-3d/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+
 Every video goes through four stages. Do not skip one.
 
 1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check that the tools under "Recommended tools" are connected, and tell me plainly what is missing.
@@ -24,6 +32,20 @@ Every video goes through four stages. Do not skip one.
 | Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free. Draws the words and transitions, mixes the sound |
 
 Setup and costs are in `tools.md`.
+
+## Reference images
+
+Everything in `reference/` comes from a real video made in this style. Look at all of it before you plan a shot, and again whenever you judge your own work.
+
+| Folder | What is in it | How to use it |
+|--------|---------------|---------------|
+| `reference/stills/` | Seven raw stills, before any words were added | The target for every image you generate: the materials, the light, the empty stage, the framing. Give two or three of them to the image tool as a style reference |
+| `reference/frames/` | Six frames from the finished video, with words on | The target for type and layout: headline size and position, chips, the counting number, the source chip |
+| `reference/avoid/` | Three stills that were made for the same video and are off-style | What to reject: scenery, rocks, heavy machinery, realistic buildings |
+| `examples/preview.mp4` | 40 seconds of the finished video | Pull a frame every second or so across two transitions to see the motion, and listen to the sound level |
+| `examples/storyboard.jpg` | The storyboard sheet | The layout of the sheet you show me in stage 2 |
+
+Copy the look, not the content. Do not reuse these objects, words or numbers unless my script calls for them, and never use the reference images themselves in my video.
 
 ## Look
 
@@ -78,11 +100,11 @@ Setup and costs are in `tools.md`.
 1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source.
 2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
 3. **Cost check.** Each shot needs one image and one image-to-video clip. Look up the current credit cost of both, tell me the total for stills and for the full video, and offer to animate fewer shots if it is high.
-4. **Stills.** Generate one 16:9 image per shot with this prompt, changing only the object line:
+4. **Stills.** Generate one 16:9 image per shot. Upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
 
    > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
 
-   Look at every still. Regenerate any that has text, a busy background, a realistic building or a second colour.
+   Look at every still side by side with `reference/stills/`. It should look like a frame from the same video: same glass, same light, same empty stage. Regenerate any that does not, and any that has text, a busy background, a realistic building, a second colour, or that looks like the images in `reference/avoid/`.
 5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. `examples/storyboard.jpg` shows the layout. Show it to me with the script and wait.
 
 **For the final video (stage 4, after my yes):**
@@ -94,7 +116,7 @@ Setup and costs are in `tools.md`.
 
 8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to 1920x1080.
 9. **Overlays.** Write a script that builds every frame at 30 fps: the clip, the push transition, the headlines, chips and counters timed to the word timings, then the vignette and grain. `kit/comp.py` is a working example; adapt it, do not copy its words or timings.
-10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them. Fix any text that is cut off, overlaps the object or is hard to read.
+10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them next to `reference/frames/`. Fix any text that is cut off, overlaps the object, is hard to read, or is a different size, weight or position from the reference.
 11. **Sound.** Generate the sound effects and the music, then mix. `kit/mix.py` is a working example.
 12. **Deliver.** One MP4, 1920x1080, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -103,6 +125,8 @@ Setup and costs are in `tools.md`.
 - Do keep one object, one idea and one headline per shot.
 - Do reuse the same few objects across the video.
 - Do set every word in code.
+- Do compare your stills and frames with `reference/` before you show me anything.
+- Don't copy the reference content. Copy the look.
 - Don't let the image model write text or draw a face.
 - Don't add a second accent colour.
 - Don't use realistic scenery. If a still has rocks, a skyline or furniture, redo it.
@@ -113,6 +137,7 @@ Setup and costs are in `tools.md`.
 
 Before you call the video done:
 
+- Three frames from your video, put next to three from `reference/frames/`, look like the same series.
 - Every on-screen word is spelled right and matches what the voice says at that moment.
 - No shot holds a still frame; something moves in every shot.
 - No text is cut off at 1920x1080, and all of it reads on a phone.

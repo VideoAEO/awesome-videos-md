@@ -2,6 +2,10 @@
 
 Every `VIDEO.md` in this repo follows the same four stages, so a person always knows what happens next. The "Start here" section at the top of each `VIDEO.md` is a copy of this page. If you change one, change them all.
 
+## Before stage 1. Get the references
+
+Words alone do not carry a look. Each style folder holds reference images (`reference/`), a finished example (`examples/`) and working code (`kit/`). A person who pastes a `VIDEO.md` gives the agent only the words, so the first thing every `VIDEO.md` says is: download this repo if the folder is not already here, then look at the reference images and pull frames from the example video. The agent looks at them again when it judges its own stills and frames.
+
 ## Stage 1. Ask what video they want
 
 Ask, in one message:
@@ -17,7 +21,7 @@ Then check the tools. Read the style's "Recommended tools" section, check which 
 1. If they gave a URL, read it. Write the spoken script from their content: about 150 words a minute, opening on a moment the viewer recognises, every fact taken from the source.
 2. Split the script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion.
 3. Tell them what the full video will cost in paid credits before spending any.
-4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each).
+4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
 
 ## Stage 3. Wait for a yes
 

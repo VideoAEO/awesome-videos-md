@@ -12,8 +12,9 @@ Styles produce completely different videos, so never carry rules from one style 
 
 | Path | What it is |
 | --- | --- |
-| `VIDEO.md` | The one file to read, and the prompt people copy. In order: Start here (the four stages), Recommended tools, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
+| `VIDEO.md` | The one file to read, and the prompt people copy. In order: Start here (get the references, then the four stages), Recommended tools, Reference images, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up |
+| `reference/` | Images the agent must look at before planning: `stills/` (raw pictures, also given to the image tool as a style reference), `frames/` (finished frames with words on), and optionally `avoid/` (off-style results) |
 | `kit/` | The code that draws and renders the style. The agent adapts it |
 | `examples/` | A finished video in the style (`preview.mp4`), a still (`preview.jpg`) and a storyboard sheet (`storyboard.jpg`) |
 
