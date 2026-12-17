@@ -9,7 +9,7 @@ Thanks for adding to the collection.
 3. Fill in "Recommended tools": what to use for the agent, the images and the sound. Give the prompts for the style's custom sound effects under "Sound".
 4. List every tool in `tools.md`, and mark each one free or paid.
 5. Make a real video with your prompt, starting from a fresh agent session. Save it in `examples/` as `preview.mp4` (under 20 MB) with a 3 second GIF as `preview.gif` (480 px wide, under 2 MB), a still as `preview.jpg` and the storyboard as `storyboard.jpg`. Put the code that built it in `kit/`. Put five to ten raw stills from it in `reference/stills/` and five or so finished frames in `reference/frames/` (JPG, 1600 px wide, under 400 KB each). Put the style's sound effects and music in `sounds/` with a README listing each file's source. Public domain (CC0) audio only: no sounds from ElevenLabs or other generators whose terms forbid sharing the files, and nothing from a paid library. Give every paid tool in the tools table a free fallback. Only add images you made and have the right to share: no client work, real faces or other people's footage.
-6. Add your style to `styles/index.md` and to the right group in `README.md`.
+6. Add your style to `styles/index.md` and to the right group in `README.md`, each with its one-line prompt: `Make a [Style name] video with https://github.com/VideoAEO/awesome-videos-md`. Test that line in a fresh agent session.
 7. Open a pull request.
 
 ## What we check

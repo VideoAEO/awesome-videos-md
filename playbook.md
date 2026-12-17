@@ -4,7 +4,7 @@ Every `VIDEO.md` in this repo follows the same four stages, so a person always k
 
 ## Before stage 1. Get the references
 
-Words alone do not carry a look. Each style folder holds reference images (`reference/`), a finished example (`examples/`) and working code (`kit/`). A person who pastes a `VIDEO.md` gives the agent only the words, so the first thing every `VIDEO.md` says is: download this style's folder if it is not already here (only that folder, with a sparse checkout, so the download stays small as the repo grows), then look at the reference images and pull frames from the example video. The agent looks at them again when it judges its own stills and frames.
+Words alone do not carry a look. Each style folder holds reference images (`reference/`), a finished example (`examples/`) and working code (`kit/`). A person pastes only a one-line prompt ("Make a [style] video with" and this repo's address), so the README, `AGENTS.md` and the first lines of every `VIDEO.md` all say the same thing: download this style's folder if it is not already here (only that folder, with a sparse checkout, so the download stays small as the repo grows), then look at the reference images and pull frames from the example video. The agent looks at them again when it judges its own stills and frames.
 
 ## Stage 1. Ask what video they want
 
