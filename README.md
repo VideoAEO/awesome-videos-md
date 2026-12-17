@@ -55,7 +55,7 @@ Styles are grouped by the kind of video they make.
 
 - [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Tools: Claude, OpenArt, ElevenLabs, ffmpeg.
 
-  <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.jpg" width="420" alt="Glass 3D style"></a>
+  <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.gif" width="420" alt="Glass 3D style"></a>
 
 ### Presenter
 
@@ -82,15 +82,16 @@ Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`]
 | `VIDEO.md` | The prompt. What the agent reads and what you copy. |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up. |
 | `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
+| `sounds/` | Default sound effects and music as audio files, free to use. No paid sound tool needed. |
 | `kit/` | The code that draws and renders the style. |
-| `examples/` | A real video made in the style, a still and a storyboard sheet. |
+| `examples/` | A real video made in the style, a 3 second GIF of it, a still and a storyboard sheet. |
 
 Every `VIDEO.md` has the same sections:
 
 | # | Section | What it captures |
 |---|---------|------------------|
 | 1 | Start here | Get the references, then the four stages: ask what video, storyboard, wait for a yes, build |
-| 2 | Recommended tools | What to use for the agent, the images and the sound |
+| 2 | Recommended tools | The best tool for each job, and the free fallback if you don't have it |
 | 3 | Reference images | What is in `reference/` and how the agent uses it |
 | 4 | Look | Layouts, colour roles, type rules |
 | 5 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |

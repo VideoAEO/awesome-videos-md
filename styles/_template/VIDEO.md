@@ -6,30 +6,35 @@ You are building a finished YouTube video in this style. Work through "Start her
 
 ## Start here
 
-**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, download it:
+**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, get it. Download only this style's folder, not the whole repo:
 
 ```
-git clone https://github.com/VideoAEO/awesome-videos-md
+git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
+cd awesome-videos-md
+git sparse-checkout set styles/[style-folder]
 ```
 
 Then open and look at every image in `styles/[style-folder]/reference/` and pull a few frames from `styles/[style-folder]/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through four stages. Do not skip one.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check that the tools under "Recommended tools" are connected, and tell me plainly what is missing.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. Only Claude and the free tools are required. If a paid tool is missing, do not stop: tell me which free fallback you will use in its place, and carry on.
 2. **Make the storyboard.** Write the spoken script from my content, split it into shots, tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
 3. **Wait for my yes.** Show me the storyboard and the script together and ask what to change. Do not build until I confirm.
 4. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
 
 ## Recommended tools
 
-| Job | Use | Why |
-|-----|-----|-----|
-| The agent | **Claude** | |
-| Images | [for example OpenArt, or "none, drawn in code"] | |
-| Sound effects | **ElevenLabs** sound effects | Custom sounds from the prompts under "Sound" |
-| Voice and music | | |
+| Job | Best result | If you don't have it (free) |
+|-----|-------------|------------------------------|
+| The agent | **Claude** | Required |
+| Images | [for example OpenArt, or "none, drawn in code"] | [a free route: any image tool the person has, or drawn in code] |
+| Sound effects | **ElevenLabs** sound effects, from the prompts under "Sound" | The default set in `sounds/` |
+| Music | | `sounds/music.mp3` |
+| Voice | | The person's own recording or any text-to-speech |
 | Assembly | | |
+
+<!-- Rule: nothing paid is required except the agent. Every paid tool needs a free fallback in this table, and the default sounds ship in sounds/. -->
 
 ## Reference images
 

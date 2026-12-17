@@ -6,30 +6,36 @@ You are building a finished YouTube video in this style. Work through "Start her
 
 ## Start here
 
-**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, download it:
+**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, get it. Download only this style's folder, not the whole repo:
 
 ```
-git clone https://github.com/VideoAEO/awesome-videos-md
+git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
+cd awesome-videos-md
+git sparse-checkout set styles/glass-3d
 ```
 
 Then open and look at every image in `styles/glass-3d/reference/` and pull a few frames from `styles/glass-3d/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through four stages. Do not skip one.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check that the tools under "Recommended tools" are connected, and tell me plainly what is missing.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. Only Claude and the free tools are required. If a paid tool is missing, do not stop: tell me which free fallback you will use in its place, and carry on.
 2. **Make the storyboard.** Write the spoken script from my content, split it into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
 3. **Wait for my yes.** Show me the storyboard and the script together and ask what to change. Do not build until I confirm.
 4. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
 
 ## Recommended tools
 
-| Job | Use | Why |
-|-----|-----|-----|
-| The agent | **Claude** (Claude Code, on the strongest model you have) | Writes the script, plans the shots, writes and runs the build code |
-| Images and clips | **OpenArt** | Makes the 3D glass stills and animates each one. Any tool with a strong image model and image-to-video works |
-| Sound effects | **ElevenLabs** sound effects | Custom sounds made for this style, from the prompts under "Sound" |
-| Voice and music | **ElevenLabs** | One-take voice-over with word timings, and a music bed with no vocals |
-| Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free. Draws the words and transitions, mixes the sound |
+| Job | Best result | If you don't have it (free) |
+|-----|-------------|------------------------------|
+| The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
+| Images | **OpenArt**, with the reference stills attached | Any image tool you already have. Claude writes the prompts, you make the stills there and drop them in a folder |
+| Moving clips | **OpenArt** image-to-video | None needed. Claude moves each still in code: a slow push or drift, with particles |
+| Sound effects | **ElevenLabs** sound effects, made for your video from the prompts under "Sound" | The default set in `sounds/`: click, tap, shimmer, hit. Already in this folder, free to use |
+| Music | **ElevenLabs** music | `sounds/music.mp3`, a quiet looping pad |
+| Voice | **ElevenLabs**, with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
+| Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
+
+Nothing paid is required except Claude. Paid tools make it look and sound better; a missing one is never a reason to stop.
 
 Setup and costs are in `tools.md`.
 
@@ -79,9 +85,9 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 ## Sound
 
-- **Voice:** one ElevenLabs take for the whole script, so the pacing flows. Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
-- **Music:** one quiet electronic bed with no vocals, about 13 dB under the voice, ducked further whenever the voice speaks. Let it lift at the turning point of the script.
-- **Sound effects:** few and quiet, and made for this video. Generate each one with ElevenLabs sound effects from these prompts, then reuse the same files all the way through:
+- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
+- **Music:** one quiet electronic bed with no vocals (`sounds/music.mp3` looped, or a new one from ElevenLabs if connected), about 13 dB under the voice, ducked further whenever the voice speaks. Let it lift at the turning point of the script.
+- **Sound effects:** few and quiet. Start from the default set in `sounds/` (`click.wav`, `tap.wav`, `shimmer.wav`, `hit.wav`). If ElevenLabs is connected, generate a custom set for this video from these prompts instead, then reuse the same files all the way through:
 
   | Sound | Use it for | Prompt |
   |-------|-----------|--------|
@@ -99,8 +105,8 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source.
 2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
-3. **Cost check.** Each shot needs one image and one image-to-video clip. Look up the current credit cost of both, tell me the total for stills and for the full video, and offer to animate fewer shots if it is high.
-4. **Stills.** Generate one 16:9 image per shot. Upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
+3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image and one image-to-video clip: look up the current credit cost of both, tell me the total for stills and for the full video, and offer the free route (stills moved in code, default sounds) if it is high.
+4. **Stills.** Generate one 16:9 image per shot. If no image tool is connected, give me the finished prompts and the reference stills to use in whatever image tool I have, and ask me to put the results in a `stills/` folder. Otherwise upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
 
    > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
 
@@ -109,15 +115,15 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 **For the final video (stage 4, after my yes):**
 
-6. **Voice.** Generate the voice-over in one take with word timings. Work out from the timings when each shot starts and ends.
-7. **Clips.** Animate each still with an image-to-video model, using the still as the first frame. Pick a clip length close to the time the voice spends on that shot. Use this prompt, changing only the first sentence:
+6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings by transcribing it with Whisper. Work out from the timings when each shot starts and ends.
+7. **Clips.** If no image-to-video tool is connected, skip to step 8 and move each still in code instead: a slow eased push or sideways drift of 4 to 8 percent over the shot, with a few drifting particles drawn on top, so no shot is a frozen frame. Otherwise animate each still with an image-to-video model, using the still as the first frame. Pick a clip length close to the time the voice spends on that shot. Use this prompt, changing only the first sentence:
 
    > [ONE SENTENCE ON WHAT MOVES, for example "The cards keep flowing through the orb while the camera orbits slowly to the left."] Slow, eased camera moves only. Keep every object and colour exactly as in the image. No new objects, no text, no morphing, no cuts.
 
 8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to 1920x1080.
 9. **Overlays.** Write a script that builds every frame at 30 fps: the clip, the push transition, the headlines, chips and counters timed to the word timings, then the vignette and grain. `kit/comp.py` is a working example; adapt it, do not copy its words or timings.
 10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them next to `reference/frames/`. Fix any text that is cut off, overlaps the object, is hard to read, or is a different size, weight or position from the reference.
-11. **Sound.** Generate the sound effects and the music, then mix. `kit/mix.py` is a working example.
+11. **Sound.** Use the default files in `sounds/`, or generate a custom set and a music bed with ElevenLabs if it is connected. Then mix. `kit/mix.py` is a working example.
 12. **Deliver.** One MP4, 1920x1080, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
 ## Do's and don'ts
