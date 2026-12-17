@@ -77,6 +77,7 @@ Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`]
 |------|---------|
 | `VIDEO.md` | The prompt. What the agent reads and what you copy. |
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up. |
+| `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
 | `kit/` | The code that draws and renders the style. |
 | `examples/` | A real video made in the style, a still and a storyboard sheet. |
 
@@ -84,14 +85,15 @@ Every `VIDEO.md` has the same sections:
 
 | # | Section | What it captures |
 |---|---------|------------------|
-| 1 | Start here | The four stages: ask what video, storyboard, wait for a yes, build |
+| 1 | Start here | Get the references, then the four stages: ask what video, storyboard, wait for a yes, build |
 | 2 | Recommended tools | What to use for the agent, the images and the sound |
-| 3 | Look | Layouts, colour roles, type rules |
-| 4 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
-| 5 | Sound | Voice, music and the prompts for the style's custom sound effects |
-| 6 | Build steps | What the agent runs for the storyboard, then for the final video |
-| 7 | Do's and don'ts | Guardrails for this style |
-| 8 | Checks | What to verify before calling the video done |
+| 3 | Reference images | What is in `reference/` and how the agent uses it |
+| 4 | Look | Layouts, colour roles, type rules |
+| 5 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
+| 6 | Sound | Voice, music and the prompts for the style's custom sound effects |
+| 7 | Build steps | What the agent runs for the storyboard, then for the final video |
+| 8 | Do's and don'ts | Guardrails for this style |
+| 9 | Checks | What to verify before calling the video done |
 
 ## What the prompts don't do
 

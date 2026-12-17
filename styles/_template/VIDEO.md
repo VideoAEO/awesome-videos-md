@@ -6,6 +6,14 @@ You are building a finished YouTube video in this style. Work through "Start her
 
 ## Start here
 
+**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, download it:
+
+```
+git clone https://github.com/VideoAEO/awesome-videos-md
+```
+
+Then open and look at every image in `styles/[style-folder]/reference/` and pull a few frames from `styles/[style-folder]/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+
 Every video goes through four stages. Do not skip one.
 
 1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check that the tools under "Recommended tools" are connected, and tell me plainly what is missing.
@@ -23,6 +31,14 @@ Every video goes through four stages. Do not skip one.
 | Voice and music | | |
 | Assembly | | |
 
+## Reference images
+
+<!-- A table of what is in reference/ and examples/, and how the agent uses each folder:
+     reference/stills/  raw pictures before words (the target for generated images; also given to the image tool as a style reference)
+     reference/frames/  frames from the finished video (the target for type and layout)
+     reference/avoid/   optional: off-style results, so the agent knows what to reject
+     End with: copy the look, not the content. -->
+
 ## Look
 
 <!-- Layouts, colour roles, type rules. -->
@@ -37,7 +53,8 @@ Every video goes through four stages. Do not skip one.
 
 ## Build steps
 
-<!-- Split in two: the steps for the storyboard, then the steps for the final video after the yes. -->
+<!-- Split in two: the steps for the storyboard, then the steps for the final video after the yes.
+     Say where the agent gives reference images to the image tool, and where it compares its own stills and frames with reference/. -->
 
 ## Do's and don'ts
 
