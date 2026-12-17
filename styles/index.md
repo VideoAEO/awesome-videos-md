@@ -16,6 +16,6 @@ Styles produce completely different videos, so never carry rules from one style 
 | `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up |
 | `reference/` | Images the agent must look at before planning: `stills/` (raw pictures, also given to the image tool as a style reference), `frames/` (finished frames with words on), and optionally `avoid/` (off-style results) |
 | `kit/` | The code that draws and renders the style. The agent adapts it |
-| `examples/` | A finished video in the style (`preview.mp4`), a still (`preview.jpg`) and a storyboard sheet (`storyboard.jpg`) |
+| `examples/` | A finished video in the style (`preview.mp4`), a 3 second GIF for the README (`preview.gif`), a still (`preview.jpg`) and a storyboard sheet (`storyboard.jpg`) |
 
 Every style runs the same four stages: ask what video, storyboard, wait for a yes, build. See [`playbook.md`](../playbook.md).
