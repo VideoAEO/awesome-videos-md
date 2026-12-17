@@ -1,3 +1,7 @@
+<a href="https://videoaeo.com">
+  <img src="assets/banner.gif" width="100%" alt="awesome-videos-md by VideoAEO: copy a prompt, get a video in that style">
+</a>
+
 <div align="center">
 
 # Awesome VIDEO.md
