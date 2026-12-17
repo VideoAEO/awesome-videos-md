@@ -5,11 +5,12 @@ Thanks for adding to the collection.
 ## Add a style
 
 1. Copy `styles/_template/` to `styles/your-style-name/` (lower case, hyphens).
-2. Write the prompt in `VIDEO.md`. Keep every section heading from the template.
-3. List every tool in `tools.md`, and mark each one free or paid.
-4. Make a real video with your prompt, starting from a fresh agent session. Save it as `preview.mp4` (under 20 MB, 1080p) with a still as `preview.jpg`.
-5. Add one line for your style to the right group in `README.md`.
-6. Open a pull request.
+2. Write the prompt in `VIDEO.md`. Keep every section heading from the template, and keep "Start here" as it is so every style runs the same four stages (see `playbook.md`).
+3. Fill in "Recommended tools": what to use for the agent, the images and the sound. Give the prompts for the style's custom sound effects under "Sound".
+4. List every tool in `tools.md`, and mark each one free or paid.
+5. Make a real video with your prompt, starting from a fresh agent session. Save it in `examples/` as `preview.mp4` (under 20 MB) with a still as `preview.jpg` and the storyboard as `storyboard.jpg`. Put the code that built it in `kit/`.
+6. Add your style to `styles/index.md` and to the right group in `README.md`.
+7. Open a pull request.
 
 ## What we check
 

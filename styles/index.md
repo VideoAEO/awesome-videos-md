@@ -1,0 +1,20 @@
+# Styles
+
+One folder per video style. This file is the index: read it first, and update it whenever a style is added, changed or removed.
+
+Styles produce completely different videos, so never carry rules from one style into another.
+
+| Style | Folder | Use for | Images | Sound | Status |
+| --- | --- | --- | --- | --- | --- |
+| Glass 3D | [glass-3d/](glass-3d/VIDEO.md) | Stories and arguments told in simple visual metaphors. One glowing glass object per shot on a near-black stage, one accent colour | OpenArt | ElevenLabs | Ready |
+
+## What every style folder holds
+
+| Path | What it is |
+| --- | --- |
+| `VIDEO.md` | The one file to read, and the prompt people copy. In order: Start here (the four stages), Recommended tools, Look, Motion and pacing, Sound, Build steps, Do's and don'ts, Checks |
+| `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up |
+| `kit/` | The code that draws and renders the style. The agent adapts it |
+| `examples/` | A finished video in the style (`preview.mp4`), a still (`preview.jpg`) and a storyboard sheet (`storyboard.jpg`) |
+
+Every style runs the same four stages: ask what video, storyboard, wait for a yes, build. See [`playbook.md`](../playbook.md).

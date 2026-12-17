@@ -1,0 +1,121 @@
+# Glass 3D video style
+
+A dark, cinematic explainer. Every shot has one glowing 3D glass object in the centre of a near-black stage, with one short headline on top. It suits a story or an argument told in simple visual metaphors: a pile, a door, a figure on a pedestal.
+
+You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
+
+## Start here
+
+Every video goes through four stages. Do not skip one.
+
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check that the tools under "Recommended tools" are connected, and tell me plainly what is missing.
+2. **Make the storyboard.** Write the spoken script from my content, split it into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
+3. **Wait for my yes.** Show me the storyboard and the script together and ask what to change. Do not build until I confirm.
+4. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
+
+## Recommended tools
+
+| Job | Use | Why |
+|-----|-----|-----|
+| The agent | **Claude** (Claude Code, on the strongest model you have) | Writes the script, plans the shots, writes and runs the build code |
+| Images and clips | **OpenArt** | Makes the 3D glass stills and animates each one. Any tool with a strong image model and image-to-video works |
+| Sound effects | **ElevenLabs** sound effects | Custom sounds made for this style, from the prompts under "Sound" |
+| Voice and music | **ElevenLabs** | One-take voice-over with word timings, and a music bed with no vocals |
+| Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free. Draws the words and transitions, mixes the sound |
+
+Setup and costs are in `tools.md`.
+
+## Look
+
+- **Stage.** Near-black, tinted slightly toward the accent colour. A dark, wet, reflective floor. Nothing else in the room: no landscape, no rocks, no buildings, no city.
+- **One hero object per shot, centred.** It is a real-looking 3D render, not a flat icon. Materials are frosted or clear glass with slight thickness and bright edges, lit from inside or below in the accent colour.
+- **One accent colour.** It is the only colour in the video. Use it for glow, light cables and key words. Everything else is black, grey glass and silver.
+- **Atmosphere.** Soft bloom, a few drifting particles, shallow depth of field, a light vignette and very faint film grain.
+- **Recurring objects.** Choose four to six objects that stand for the ideas in the script and bring them back, so the video reads as one world. Examples: a tall stack of glass cards for "the pile", a simple faceless glass figure on a glowing pedestal for the person in the story, a neon light cable for a connection, a glowing glass doorway for the goal, a glass orb with a glowing network inside for "the AI".
+- **Never shown.** No real faces, no real logos, no real product screens. People are simple glass figures.
+- **Words are never drawn by the image model.** Every word on screen is set in code on top of the footage. Image prompts must ask for no text.
+
+### On-screen type (set in code)
+
+- **Headline:** a display sans (Inter Display SemiBold or similar), 70 to 110 px at 1080p. Silver, running from white at the top to a soft grey-green at the bottom. The one or two key words are in the accent colour with a soft glow.
+- **One headline per shot at most**, and it is a short version of the spoken line. Seven words or fewer. No paragraphs.
+- **Chips:** small frosted-glass pills for labels. They blur whatever is behind them and have a bright thin edge. Text is a UI sans (Inter Medium), 24 to 40 px, with an optional accent dot.
+- **Numbers:** a statistic counts up from zero in the accent colour. Put the source name in a small dim chip near the bottom. Do not say the source name aloud.
+- **Backing:** put a soft, blurred dark patch behind any text that crosses a bright object, so it always reads.
+- **Wordmark:** the brand name or logo, small, top left, throughout.
+
+## Motion and pacing
+
+- **A new picture about every 6 to 11 seconds.**
+- **Something is always moving, and nothing is frantic.** Eased curves only. No linear motion.
+- **Camera:** every shot has a slow drift, push or orbit, so the object shows real depth.
+- **Text:** each word glides up about 30 px out of a blur as it is spoken, staggered by about 0.07 seconds per word. It leaves by fading up into a blur.
+- **Chips:** pop in with a damped spring overshoot (start at about 82 percent size), then float gently by a few pixels.
+- **Transitions push forward:** the outgoing shot zooms in by about 16 percent and blurs while the next shot comes into focus from a blur. About 0.55 seconds in total. No hard cuts, no wipes, no whooshes.
+- **Callbacks:** bring an earlier shot back later, changed, to show progress. For example, a closed door that is open by the end.
+- **Open and close:** fade in from black over 0.6 seconds and out over 0.9 seconds.
+
+## Sound
+
+- **Voice:** one ElevenLabs take for the whole script, so the pacing flows. Direct it as a relaxed person talking to one friend, not a documentary narrator. Get word-level timings with it.
+- **Music:** one quiet electronic bed with no vocals, about 13 dB under the voice, ducked further whenever the voice speaks. Let it lift at the turning point of the script.
+- **Sound effects:** few and quiet, and made for this video. Generate each one with ElevenLabs sound effects from these prompts, then reuse the same files all the way through:
+
+  | Sound | Use it for | Prompt |
+  |-------|-----------|--------|
+  | Click | A button press | "A single soft, muted interface click, short and dry, no reverb" |
+  | Glass shimmer | Things dissolving or fading | "A gentle airy glass shimmer, soft and unpitched, about one second, fading out" |
+  | Low hit | The two or three most important lines | "A soft deep cinematic thud, low and round, no metallic ring, short tail" |
+  | Glass tap | A label landing | "A light tap on thick glass, short, soft and unpitched" |
+
+  For an 80 second video, about seven effects in total. No whooshes, no risers, no dings. Listen for anything bright or pitched and regenerate it.
+- **Mix:** voice normalised to about -15 LUFS, then the full mix to -15 LUFS with a true peak of -1.5 dB.
+
+## Build steps
+
+**For the storyboard (stage 2):**
+
+1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source.
+2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
+3. **Cost check.** Each shot needs one image and one image-to-video clip. Look up the current credit cost of both, tell me the total for stills and for the full video, and offer to animate fewer shots if it is high.
+4. **Stills.** Generate one 16:9 image per shot with this prompt, changing only the object line:
+
+   > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
+
+   Look at every still. Regenerate any that has text, a busy background, a realistic building or a second colour.
+5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. `examples/storyboard.jpg` shows the layout. Show it to me with the script and wait.
+
+**For the final video (stage 4, after my yes):**
+
+6. **Voice.** Generate the voice-over in one take with word timings. Work out from the timings when each shot starts and ends.
+7. **Clips.** Animate each still with an image-to-video model, using the still as the first frame. Pick a clip length close to the time the voice spends on that shot. Use this prompt, changing only the first sentence:
+
+   > [ONE SENTENCE ON WHAT MOVES, for example "The cards keep flowing through the orb while the camera orbits slowly to the left."] Slow, eased camera moves only. Keep every object and colour exactly as in the image. No new objects, no text, no morphing, no cuts.
+
+8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to 1920x1080.
+9. **Overlays.** Write a script that builds every frame at 30 fps: the clip, the push transition, the headlines, chips and counters timed to the word timings, then the vignette and grain. `kit/comp.py` is a working example; adapt it, do not copy its words or timings.
+10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them. Fix any text that is cut off, overlaps the object or is hard to read.
+11. **Sound.** Generate the sound effects and the music, then mix. `kit/mix.py` is a working example.
+12. **Deliver.** One MP4, 1920x1080, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
+
+## Do's and don'ts
+
+- Do keep one object, one idea and one headline per shot.
+- Do reuse the same few objects across the video.
+- Do set every word in code.
+- Don't let the image model write text or draw a face.
+- Don't add a second accent colour.
+- Don't use realistic scenery. If a still has rocks, a skyline or furniture, redo it.
+- Don't put a headline over the brightest part of the object without a dark backing.
+- Don't use hard cuts, whooshes or fast camera moves.
+
+## Checks
+
+Before you call the video done:
+
+- Every on-screen word is spelled right and matches what the voice says at that moment.
+- No shot holds a still frame; something moves in every shot.
+- No text is cut off at 1920x1080, and all of it reads on a phone.
+- The voice is clear over the music for the whole video.
+- No real logo, face or product screen appears.
+- The final file plays from start to end with sound.

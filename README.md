@@ -7,14 +7,14 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-0-0b5cff)
+![Styles](https://img.shields.io/badge/styles-1-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [Browse the styles](https://videoaeo.com/video-prompts/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
 
 </div>
 
-> **Status:** this repo is being set up. The structure is in place. The first styles are on the way.
+> **Status:** early. One style is in, more are on the way.
 
 ## What is VIDEO.md?
 
@@ -31,8 +31,17 @@ Paste it into Claude Code (or Codex, or Cursor) with your blog post, and the age
 ## How to use
 
 1. Pick a style from the [collection](#collection).
-2. Install the tools listed in that style's `tools.md`.
-3. Copy the style's `VIDEO.md` into your agent, fill in the blanks at the top (your post, colours, fonts, logo), and run it.
+2. Set up the tools in that style's `tools.md`. Each style recommends what to use for the agent, the images and the sound.
+3. Copy the style's `VIDEO.md` into Claude Code.
+
+Then every style runs the same way:
+
+1. **It asks what video you want.** Drop in a URL, paste text, or just describe it.
+2. **It makes a storyboard** and tells you what the video will cost.
+3. **You confirm,** or ask for changes.
+4. **It builds the final video,** with voice, sound effects and music.
+
+You can also install the whole repo as a skill: copy it into `~/.claude/skills/create-a-video/` and ask Claude to create a video.
 
 ## Collection
 
@@ -40,7 +49,9 @@ Styles are grouped by the kind of video they make.
 
 ### Explainer
 
-_Coming soon._
+- [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Tools: Claude, OpenArt, ElevenLabs, ffmpeg.
+
+  <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.jpg" width="420" alt="Glass 3D style"></a>
 
 ### Presenter
 
@@ -60,26 +71,27 @@ _Coming soon._
 
 ## What's inside each style
 
-Every style is one folder in [`styles/`](styles/):
+Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`](styles/index.md):
 
-| File | Purpose |
+| Path | Purpose |
 |------|---------|
-| `VIDEO.md` | The prompt. What the agent reads. |
-| `tools.md` | Every tool the style needs, what it is for, whether it is free, and how to set it up. |
-| `preview.mp4` | A real video made with this prompt. |
-| `preview.jpg` | A still for the README and the website. |
+| `VIDEO.md` | The prompt. What the agent reads and what you copy. |
+| `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up. |
+| `kit/` | The code that draws and renders the style. |
+| `examples/` | A real video made in the style, a still and a storyboard sheet. |
 
 Every `VIDEO.md` has the same sections:
 
 | # | Section | What it captures |
 |---|---------|------------------|
-| 1 | Your inputs | The blanks to fill in: source post, brand colours, fonts, logo |
-| 2 | Look | Layouts, colour roles, type rules |
-| 3 | Motion and pacing | How things enter and leave, how long scenes hold, when to cut |
-| 4 | Sound | Voice, music and sound effect rules |
-| 5 | Build steps | What the agent runs, in order, to get an MP4 |
-| 6 | Do's and don'ts | Guardrails for this style |
-| 7 | Checks | What to verify before calling the video done |
+| 1 | Start here | The four stages: ask what video, storyboard, wait for a yes, build |
+| 2 | Recommended tools | What to use for the agent, the images and the sound |
+| 3 | Look | Layouts, colour roles, type rules |
+| 4 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
+| 5 | Sound | Voice, music and the prompts for the style's custom sound effects |
+| 6 | Build steps | What the agent runs for the storyboard, then for the final video |
+| 7 | Do's and don'ts | Guardrails for this style |
+| 8 | Checks | What to verify before calling the video done |
 
 ## What the prompts don't do
 
@@ -87,7 +99,7 @@ A prompt handles the edit. It doesn't choose the topic, research what people sea
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). In short: copy [`styles/_template/`](styles/_template/), write your prompt, make a real video with it, and open a pull request.
+See [CONTRIBUTING.md](CONTRIBUTING.md). In short: copy [`styles/_template/`](styles/_template/), write your prompt, make a real video with it, add it to `styles/index.md`, and open a pull request.
 
 ## License
 
