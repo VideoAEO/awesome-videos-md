@@ -14,7 +14,7 @@ Ask, in one message:
 2. **Brand:** name, one accent colour, and a logo if they have one. If they gave a URL, offer to take these from that site.
 3. **Length:** suggest one that fits the content.
 
-Then check the tools. Read the style's "Recommended tools" section and check which ones are connected. Only the agent and the free tools are required. Every paid tool has a free fallback in that table (stills moved in code, the person's own voice, no sound effects), so a missing paid tool is never a reason to stop: say which fallback you will use and carry on.
+Then check the tools. Read the style's "Recommended tools" section and check which ones are connected. The agent, the free tools and anything the table marks Required must work before going on: if a Required tool is not connected, stop and say how to connect it. Every other paid tool has a free fallback in that table (stills moved in code, the person's own voice, no sound effects), so a missing paid tool is never a reason to stop: say which fallback you will use and carry on.
 
 ## Stage 2. Make the storyboard
 

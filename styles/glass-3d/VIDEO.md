@@ -18,7 +18,7 @@ Then open and look at every image in `styles/glass-3d/reference/` and pull a few
 
 Every video goes through four stages. Do not skip one.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. Only Claude and the free tools are required. If a paid tool is missing, do not stop: tell me which free fallback you will use in its place, and carry on.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), my brand name, one accent colour and a logo if I have one (offer to take these from my site if I gave a URL), and the length. Then check which tools under "Recommended tools" are connected. This style needs an image tool: if OpenArt or a similar image generator is not connected, stop here, tell me how to connect one, and do not go on until it works. For any other missing paid tool, do not stop: tell me which free fallback you will use, and carry on.
 2. **Make the storyboard.** Write the spoken script from my content, split it into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
 3. **Wait for my yes.** Show me the storyboard and the script together and ask what to change. Do not build until I confirm.
 4. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
@@ -28,14 +28,14 @@ Every video goes through four stages. Do not skip one.
 | Job | Best result | If you don't have it (free) |
 |-----|-------------|------------------------------|
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
-| Images | **OpenArt**, with the reference stills attached | Any image tool you already have. Claude writes the prompts, you make the stills there and drop them in a folder |
-| Moving clips | **OpenArt** image-to-video | None needed. Claude moves each still in code: a slow push or drift, with particles |
+| Images | **OpenArt**, with the reference stills attached | **Required.** OpenArt or a similar image generator must be connected to Claude before starting. There is no fallback: this style is its 3D glass images |
+| Moving clips | **OpenArt** image-to-video | If your image tool can't animate, Claude moves each still in code: a slow push or drift, with particles |
 | Sound effects | **ElevenLabs** sound effects, made for your video from the prompts under "Sound" | Leave them out. The video works with voice alone |
 | Music | **ElevenLabs** music | No music, or a track I give you that I have the right to use |
 | Voice | **ElevenLabs**, with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
 | Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
 
-Nothing paid is required except Claude. Paid tools make it look and sound better; a missing one is never a reason to stop.
+Claude and an image tool are required. The other paid tools make it look and sound better; a missing one of those is never a reason to stop.
 
 Setup and costs are in `tools.md`.
 
@@ -106,7 +106,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 1. **Script.** Write the spoken script for the target length, at about 150 words a minute. Open on a moment the viewer recognises. Keep every fact in the source.
 2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image and one image-to-video clip: look up the current credit cost of both, tell me the total for stills and for the full video, and offer the free route (stills moved in code, no generated sound) if it is high.
-4. **Stills.** Generate one 16:9 image per shot. If no image tool is connected, give me the finished prompts and the reference stills to use in whatever image tool I have, and ask me to put the results in a `stills/` folder. Otherwise upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
+4. **Stills.** Generate one 16:9 image per shot. Upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
 
    > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
 
