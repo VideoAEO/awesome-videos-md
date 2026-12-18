@@ -7,4 +7,4 @@
 | `preview.jpg` | A still from the same moment |
 | `keyframes/` | One frame per moment of the reel, at 2, 12, 23, 29, 35 and 41 s |
 
-No video has been made with this prompt yet. When one is, it goes here beside the reel.
+No video has been made with this prompt yet. `../kit/demo.mp4` is a 14 second code-only demo of the moves. When a real video is made, it goes here beside the reel.

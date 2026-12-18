@@ -348,7 +348,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Constellation Studio video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Callout Walkthrough**](styles/callout-walkthrough/) - A clear, friendly software tutorial: a presenter in a warm home office, then your screen recordings with a yellow-orange callout box, a line to a white caption, example pills in the corner and dark chapter cards in small mono capitals, opened by a split screen of menu words getting ticks and crosses, 16:9. Types: product demo, explainer, promo. Assets you send: demo, a screen recording of every step; promo, 2 to 4 feature recordings and a logo; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter. Sound effects and music included.
+- [**Callout Walkthrough**](styles/callout-walkthrough/) - A long, presenter-led software tutorial: your HeyGen face in a warm home office, your screen recordings on a dark stage where everything but the target dims and a yellow box traces round it with a line to a typing caption, example pills, a face card at the edge, wedge-wipe chapter openers and dark mono title cards, opened by a split screen of options getting ticks and crosses, 16:9. Types: product demo, explainer, promo. Assets you send: demo, a screen recording of every step; promo, 2 to 4 feature recordings and a logo; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter (you pick Light, Medium or Heavy face). Kit code, sound effects and music included.
 
   Good for: Tutorials, product demos and how-to walkthroughs of software with chapters, 5 to 25 minutes. Not good for: Short punchy promos, brand films, thought leadership with nothing on screen, social shorts.
 
