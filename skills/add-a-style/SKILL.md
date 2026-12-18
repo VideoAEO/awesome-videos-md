@@ -1,13 +1,13 @@
 ---
 name: add-a-style
-description: Turn an inspiration video into a new style folder for this repo, end to end with no stops. Breaks the video down, works out every video type it suits, picks the tools that give the highest-quality result, finds public-domain sounds, writes the style files, makes an original 10 second example clip with make-a-preview, and files it with no trace of the inspiration.
+description: Turn an inspiration video into a new style folder for this repo, end to end with no stops. Breaks the video down, works out every video type it suits, picks the tools that give the highest-quality result, finds public-domain sounds, writes the style files, makes an original 10 second example clip with it, and files it with no trace of the inspiration.
 ---
 
 # Add a style from an inspiration video
 
 Use this when someone gives you one or more videos and says "I want a style like this". The result is one new folder in `styles/` per video, usable with the one-line prompt.
 
-**It runs automatically, with one stop.** Pick the name, types, tools, sounds and wording yourself. The one stop is the example clip's storyboard (stage 6, using [`make-a-preview`](../make-a-preview/SKILL.md)): show it and wait for a yes before making the clip. That clip is the only preview the style ever has. Say what it cost in credits in the report. Report once at the end.
+**It runs automatically, with one stop.** Pick the name, types, tools, sounds and wording yourself. The one stop is the example clip's storyboard (stage 6): show it and wait for a yes before making the clip. That clip is the only preview the style ever has. Say what it cost in credits in the report. Report once at the end.
 
 ## Rules that never change
 
@@ -87,11 +87,11 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 
 ## Stage 6. Make the example clip
 
-Test the style the way a user would, and make the preview, by following [`make-a-preview`](../make-a-preview/SKILL.md) steps 1 to 4: about 10 seconds, no voice, the style's signature move, only scenes the style does well, real hero graphics in the storyboard, and the storyboard shown for a yes before the clip. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first. If the clip misses the style, fix `VIDEO.md` first, then rebuild from it.
+Test the style the way a user would, and make the preview: about 10 seconds, no voice (words, music and the style's own quiet sound effects only), a new topic and a made-up brand, the style's signature move, only scenes the style does well, real hero graphics from the image tool in the storyboard, and the storyboard shown for a yes before the clip. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first. If the clip misses the style, fix `VIDEO.md` first, then rebuild from it.
 
 ## Stage 7. File it
 
-1. `examples/`, `reference/` and `kit/`: file the clip, stills, frames, off-style images and code as [`make-a-preview`](../make-a-preview/SKILL.md) step 5 says. All made by us.
+1. `examples/`: the clip as `preview.mp4`, a 3 second `preview.gif` (480 px wide, under 2 MB), `preview.jpg`, the sheet as `storyboard.jpg`, and one key frame per scene in `examples/keyframes/`, with a `README.md`. `reference/`: the hero graphics in `stills/`, four or five finished frames in `frames/`, off-style images in `avoid/`, with a `README.md`. `kit/`: the code that built the clip. All made by us.
 2. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`. In the Status column: "Ready. Example made with the prompt".
 3. Search the style folder for any frame, file name or wording from the inspiration and remove it. Run the crossover check, then send it as `CONTRIBUTING.md` says.
 4. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, the sounds picked (say you couldn't hear them), the clip, and what it cost.
