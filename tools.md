@@ -31,7 +31,7 @@ Find the job, then the line that matches the shot. The details for each tool are
 | Motion graphics | Kinetic type, UI built from scratch, charts that count up, cards, transitions | **Code**: HTML/CSS/JS rendered frame by frame in headless Chrome (our default), or Python with Pillow and NumPy | After Effects-style templates. Code is exact and repeatable |
 | Real product or website | Any shot that shows a real site or app | **Real screen recordings** of the page, or the person's own screenshots | A drawn or generated copy of the screen |
 | Voice | Any narration | **ElevenLabs**, the style's named voice, with word timings | Any other text-to-speech unless the person asks |
-| Presenter face | A person talking to camera | **HeyGen**, the person's own digital twin, newest avatar model only | Generated people from a video model |
+| Presenter face | A person talking to camera | **HeyGen** Avatar 6 at 1080p, the person's own digital twin, for the face share they pick (about 20% recommended) | Generated people from a video model |
 | Sound effects | Clicks, whooshes, hits, risers | The style's **`sounds/`** set (public domain). **ElevenLabs** for custom ones on request | Sounds synthesised in code (they sound cheap) |
 | Music | The bed under the voice | The style's **`sounds/music.ogg`**. **ElevenLabs** music on request | Music from a generator whose terms you haven't checked |
 | Cut-outs | Taking a subject off its background | **rembg**, or OpenArt's Seedream 5.5 (makes transparent PNGs directly) | Hand masking |
@@ -201,7 +201,9 @@ Tips that worked:
 
 **Job:** a presenter talking to camera, from the person's own digital twin and the video's voice track.
 
-**Cost:** a paid plan; credits per minute rendered.
+**Model:** Avatar 6 (Pro) at 1080p. This is what our videos use; older avatar models looked clearly worse.
+
+**Cost:** high. HeyGen charges per minute of face rendered, and Avatar 6 at 1080p is the most expensive part of any video. Check the current price (HeyGen's `get_video_model_costs`) and tell the person before rendering. The cost scales with the face share, which is why presenter styles ask for it: about 20% of the video (short spots at the start, middle and end) is the recommended, cheaper choice; 10%, 30% or the whole video are the others.
 
 **Pros:** builds trust when the face is the person's own; lip-syncs to the ElevenLabs voice track.
 
@@ -213,7 +215,7 @@ Tips that worked:
 - Excited lines make the avatar grin. Calm the line in the script rather than switching to an older model.
 - Put the first face spot in the first 15 seconds.
 
-**Choose it when** the video is the person's own channel or brand and they have a twin. Never generate a fake presenter.
+**Choose it when** the video is the person's own channel or brand and they have a twin. Never generate a fake presenter. Render only the lines for the face share the person picked, in one render, and cut the spots from it.
 
 ### ffmpeg
 

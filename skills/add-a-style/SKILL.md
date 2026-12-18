@@ -50,6 +50,8 @@ Go through every type in [`playbook.md`](../../playbook.md#video-types) (promo, 
 
 For each type, write what the person must send for it (for example, product screenshots for a promo: how many, what size). Promo, product demo and testimonial always need the real assets. Explainer (including tutorials), thought leadership and social short never require product screenshots: if the style shows screens, write the "General vibe" line saying what replaces them (generic, unbranded UI built in code, or the style's own visuals), as [`playbook.md`](../../playbook.md#real-product-or-general-vibe) says. A screen-based style can often take explainer or tutorial videos this way. A type that needs assets the look can't show well (a product demo in a style with no screens) is not a fit.
 
+If the style has a presenter on screen, write its "Presenter" section from the template: the face share choices (about 10%, about 20% recommended at the start, middle and end, about 30%, or all of it; HeyGen Avatar 6 at 1080p is the costliest part), where the face spots go, and, if the inspiration cuts mostly between the face and screens, that it performs best with the person's screen recordings or screenshots.
+
 Then set the **Professional** tag: Yes if the inspiration video was made by or for a well-known company (a launch or promo video from a brand most people in its market know), otherwise No. Never write the company's name in the repo; the tag is enough.
 
 The types go in the style's "Video type and assets" section, the Types column of `styles/index.md`, the style's entry and every matching row of the type table in `README.md`, and the site's filters.

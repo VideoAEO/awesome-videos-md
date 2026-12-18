@@ -24,6 +24,9 @@ Ask, in one message:
    - If it lists required assets for that type, ask for them: what, how many and what size. Then check them as "Checking the assets" below says. Do not write the script until the required assets are in.
    - Whether screenshots are needed depends on the type. See "Real product or general vibe" below.
 
+6. **Presenter styles only: how much of the video should show the face?** Offer the choices from the style's "Presenter" section: about 10%, about 20% (recommended: short spots at the start, middle and end), about 30%, or the whole video. Say why it matters: every second of face is rendered with HeyGen (Avatar 6 at 1080p), which costs a lot of credits, so the cost goes up with the share. Give the rough cost of each choice for their length (see [`tools.md`](tools.md#heygen)).
+7. **Screen-heavy styles only:** if the style's "Presenter" or "Video type and assets" section says it works best with screen recordings or screenshots, tell them so up front and ask whether they have them. It is their choice unless their video type requires them.
+
 **If they gave a link, confirm the brand before anything else.** Open the link and read that site's brand: the name, the main colours (as hex codes), the fonts and the logo. Show what you found in a few lines and ask one question: "Should the video use this brand?" If they say yes, use it for the whole video and do not ask for brand details again. If they say no, or the link is not their own site (an article they want to talk about, say), ask for the name, accent colour and logo instead. If the site cannot be read, say so and ask. Do not write the script until the brand is settled.
 
 A brand changes only what the style lets it change (usually the accent colour, the wordmark and sometimes the font). The style's look stays the style's look.
@@ -80,6 +83,15 @@ Some styles are built around product screens. Whether the person must send scree
   - **General vibe:** ask for no screenshots. Every shot that would show a product screen shows a generic screen instead: an unbranded interface built in code (blocks, bars, plain labels such as "Dashboard" or "Step 1") in the style's look, or the style's own non-screen visuals. It must not look like any real product, theirs or anyone else's, and never carries a real company's name or logo.
 
 Each style's "Video type and assets" section has a "General vibe" line saying which of its types allow it and what replaces the screens.
+
+## Presenter (face) styles
+
+Some styles put a presenter on screen: the person's own HeyGen digital twin talking to camera. Two extra rules apply to them:
+
+- **The face share is the person's choice.** Ask it in stage 1 (question 6). The default recommendation is about 20%, in short spots at the start, middle and end, because the face is the most expensive part of the video. Never render more face than they picked. Put the first spot in the first 15 seconds and leave the face the moment speech ends.
+- **Say when a style needs screens.** Many presenter styles cut between the face and screen recordings. If a style is screen-share heavy, its "Presenter" section says so, and stage 1 tells the person that it performs best with their screen recordings or screenshots.
+
+The style's `VIDEO.md` has a "Presenter" section with the face share choices, where the spots go, and whether it is screen-share heavy.
 
 ## Checking the assets
 
