@@ -1,16 +1,16 @@
 # Dusk Lounge video style
 
-A cinematic, documentary-feel explainer. The presenter is filmed like an interview, sitting cross-legged in a warm living room with violet and blue light on the wall behind, framed off-centre, from two camera angles. Graphics are frosted-glass cards and pills floating over a violet-to-cyan gradient, with glowing teal icons, a frosted 3D stack of cards, and captions that build word by word at the bottom of the frame. Short stock clips of people at work cut in between. It suits thought leadership and big-picture explainers that should feel premium.
+A long, face-led explainer with a documentary feel. A presenter sits cross-legged on a chair in a warm living room at dusk, violet and blue light washing the wall behind, filmed like an interview from two angles. About half of the video is the face. The other half cuts away to frosted-glass graphics floating on violet, cyan and teal gradients (giant letter tiles, glowing teal icons, a prompt box that types, a ring of letters), a frosted 3D chapter stack on white, and short warm stock clips with frosted speech bubbles. Key lines arrive as a word-by-word caption, one word boxed in bright blue. It suits 8 to 20 minute thought leadership and big-picture explainers that should feel calm, premium and personal.
 
 ## At a glance
 
 | | |
 |---|---|
-| **Good for** | Thought leadership, big-picture explainers (what a trend means, how to think about a new tool), keynote-style talks and brand films, 8 to 20 minutes, and testimonials filmed as interviews. |
-| **Not good for** | Step-by-step software tutorials (the screens are stylised, not real), cheap fast shorts. |
-| **Best audience** | Professionals and leaders: executives, managers, consultants, educators. Premium, documentary taste. |
-| **Pros** | Looks like a high-end documentary. Frosted graphics feel modern and calm. Word-by-word captions keep viewers watching. |
-| **Cons** | Most expensive look: two face angles, stock footage and many graphic builds. Needs a warm, well-lit set behind the face. |
+| **Good for** | Long thought leadership and big-picture explainers (what a trend means, how to think about a new tool, a framework in three to five parts), 8 to 20 minutes, a course lesson, and testimonials filmed as interviews. |
+| **Not good for** | Step-by-step software tutorials (screens are stylised, not real), product demos, fast social shorts, anyone who does not want their face in the video. |
+| **Best audience** | Professionals and leaders: executives, managers, consultants, educators, founders who write. Documentary taste. |
+| **Pros** | Feels like a high-end documentary. The face builds trust over a long video. Frosted graphics are calm and modern and are all drawn in code (`kit/`), so they cost nothing. The chapter stack keeps a long video easy to follow. |
+| **Cons** | The face is the expensive part and this style uses a lot of it: pick the face amount with care. Needs many graphic beats (one every 20 to 30 seconds) and some stock footage. |
 
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
@@ -40,106 +40,149 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Job | Best result | If you don't have it (free) |
 |---|---|---|
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
-| Frosted cards, pills, icons, captions and every word | **Code: HTML and CSS in headless Chrome** (Playwright), with `backdrop-filter: blur` for the frosted glass over a gradient | Required, free |
-| The frosted 3D card stack | **Blender**, for a stack of thick translucent slabs on a tray seen at an angle (an exact, repeatable 3D object) | CSS 3D transforms in the browser. Flatter glass, still reads |
-| Teal icons | **OpenArt** (or a similar image tool) for soft glossy 3D icons, or free line icons in a teal circle | Line icons in code |
-| Stock clips (people at work, offices) | Free stock video from Pexels or Pixabay | Skip them; use more graphic beats |
-| Presenter face | **HeyGen** Avatar 6 at 1080p: my own digital twin, for the face share I picked in stage 1 | Leave the face out and run the overlays full screen over a still of the set, or film yourself. The video loses the talking-to-camera trust the style is built on |
-| Sound effects | The set in `sounds/`: tap, whoosh, word, rise. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
+| Every graphic beat, caption and word on screen | **Code: `kit/dusk.html` rendered in headless Chrome by `kit/dusk.py`** (Playwright). Frosted glass is a real CSS `backdrop-filter` blur over the gradient | Required, free |
+| Presenter face | **HeyGen**: my own digital twin (Avatar 6, 1080p, 4K if the plan has it), only for the face amount I picked in stage 1 | No free route gives the same thing. Without HeyGen, film yourself on a phone in a warm room with a violet lamp behind, or pick a graphics-led style from `styles/index.md` instead. Never fake the face with a still photo |
+| Soft 3D illustrations (a robot, a glowing head, a stack of gears), at most one per chapter | **OpenArt** (or a similar image tool): "soft glossy 3D illustration, pastel pink and white, rounded, on a plain cyan background, studio light, no text" | Leave them out and use teal icon tiles from `kit/` |
+| The 3D chapter stack | Code (`stack` beat in `kit/dusk.html`, CSS 3D) | Already free. **Blender** only if you want real thick glass with refraction |
+| Stock clips (people at work, offices, cities, nature, archive film) | Free stock video from Pexels or Pixabay, with the licence noted | Skip them and use more graphic beats |
+| Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed, with word timings. The same audio drives the HeyGen face so the lips match | Record the script yourself, or any text-to-speech. Get word timings with Whisper |
+| Sound effects | The set in `sounds/`: whoosh, tap, word, rise. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
-| Voice | **ElevenLabs**, ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed, with word timings. If HeyGen renders the face, give it this same audio so the lips match | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
-| Assembly | ffmpeg, Manrope (free, Google Fonts) | Free |
+| Mix | `kit/mix.py` (voice, music, effects, loudness) | Free |
+| Assembly | ffmpeg, Manrope (in `kit/fonts/`, SIL Open Font License) | Free |
 
-Only Claude and the free tools are required. HeyGen is the one paid tool that matters most here, because the face is the point of the style; everything else has a free route.
+Only Claude and the free tools are required. HeyGen is the one paid tool that matters, because the face carries this style; everything else has a free route.
 
 Setup and costs are in `tools.md`.
 
 ## Video type and assets
 
-**Types:** thought leadership, explainer (including tutorials), promo (brand film), testimonial.
+**Types:** thought leadership, explainer (including tutorials that explain ideas rather than click paths), promo as a brand film, testimonial.
 
 | Type | Required assets (how many, what size) | Optional assets |
 |---|---|---|
-| Thought leadership | None | Logo; any figures, with sources |
-| Explainer | None. Screens are frosted, simplified cards drawn in code | My own screenshots, which are redrawn as frosted cards |
-| Promo (brand film) | A logo, and two to four product screenshots (1600 px wide+) to redraw as frosted cards | Footage of the team or office |
-| Testimonial | Real filmed interview footage of the customer, seated, 1920x1080+, at least 2 minutes; their name and role | B-roll of their workplace |
+| Thought leadership | A HeyGen digital twin of me, or my own filmed footage (1920x1080 or larger, seated, warm room) | Logo; figures with their sources; a photo of my real room to match the set |
+| Explainer | The same face source | My own screenshots (1600 px wide or larger), shown inside a rounded frosted frame on a gradient |
+| Promo (brand film) | The face source, a logo, and two to four product screenshots (1600 px wide or larger) | Footage of the team or office |
+| Testimonial | Real filmed interview footage of the customer, seated, 1920x1080 or larger, at least 2 minutes, their name and role. The customer is never a HeyGen avatar | B-roll of their workplace |
 
-**General vibe (no screenshots):** Explainer and thought leadership need no screenshots: product screens are always redrawn as frosted, simplified cards (a prompt box, a menu with a cursor). A promo needs my real screenshots to redraw; a testimonial needs real interview footage.
+**General vibe (no screenshots):** thought leadership and explainers need no screenshots. Product screens are redrawn as simple frosted cards in code: a prompt box that types, a short list, a pair of labels. A promo needs my real screenshots; a testimonial needs real interview footage.
 
-**Presenter:** Face share choices: about 10%, about 20% (recommended: start, middle and end), about 30%, or the whole video. Rendered with HeyGen Avatar 6 at 1080p, the most expensive part of the video: check the current per-minute price with HeyGen before rendering and give the rough cost of each choice (the face share times the video length). This style is built around the presenter: a seated interview framing, off-centre, with a second tighter angle to cut to. HeyGen renders one angle per spot; make the second angle by cropping a 4K render. About 30 percent face or more suits it. This style is not screen-share heavy.
+**Does not make:** product demo (the screens are stylised, never real step-by-step) and social short (a calm, long-form interview rhythm). Suggest a style from `styles/index.md` that does.
 
-**Does not make:** Product demo (the screens are stylised, not real step-by-step) and social short (the slow interview pacing is too calm for a feed). Suggest a style from `styles/index.md` that does.
+## Presenter
+
+This is a **face-led** style. In the source the presenter is on screen about **53 percent** of a 13 minute video, in long stretches of 5 to 20 seconds, and the face share grows toward the end (about half in the first two minutes, over 80 percent in the last two). Graphics, captions and stock clips sit between and on top of the face. Because every second of face is a HeyGen render, the face amount is the biggest cost of the video, so it is always my choice. When "Start here" asks how much of the video should show the face, offer these four instead of the general list there, with the rough cost of each for my length (face minutes times HeyGen's current price per minute; check it with HeyGen, do not guess):
+
+| Face amount | Share | How the video is built | Notes |
+|---|---|---|---|
+| **Light** | about 20% | 4 to 6 face spots of 8 to 15 s: the open, each chapter start and the close. Everything else is graphic beats and stock clips with the voice over them | Cheapest. Reads more like a graphic explainer with a host |
+| **Medium** (recommended) | about 35% | A face spot of 10 to 20 s at every chapter start and every big claim, captions and corner labels on top | Keeps the interview feel at about two thirds of the source's cost |
+| **Heavy** | about 55% | As the source: the face is home base, graphics are short cutaways (3 to 6 s) | Closest to the source. Most expensive |
+| **Whole video** | 100% | The face never leaves; every graphic is an overlay on the face (captions, side labels, icon tiles, big words) | Only for short videos (under 3 minutes) or if I insist |
+
+Rules for every amount:
+
+- **The first face spot is in the first 5 seconds** and lasts at least 5 seconds: the video opens on the presenter with the caption of the opening line.
+- **Two angles from one render.** Render each spot once in 4K if the plan allows (or 1080p) with the presenter framed wide and off-centre; cut the *close angle* as a 1.5 times crop toward the face. Switch angle on sentence breaks, never mid-sentence, and at most every 6 to 10 seconds.
+- **Framing.** Wide: knees to just above the head, presenter in the right or middle third, room visible on both sides. Close: chest up, three-quarter profile feel, room soft behind. Leave the empty third free for overlays.
+- **The face leaves when the speech ends.** Measure the end of speech on the audio, then cut on the next sentence break.
+- **Never more face than I picked.** Count the face seconds in the storyboard and in the final cut, and tell me both.
+- **Set.** If HeyGen offers a background, use a warm living room at dusk with a violet light on the wall; if my twin has its own background, keep it and grade it toward "Look" (warm skin, violet-blue wall). Never put the twin on a flat colour.
+- This style is **not screen-share heavy**: screens are rare and always framed on a gradient.
 
 ## Reference images
 
-This style was added from a long YouTube explainer. Nothing in this folder was made with the prompt yet: the example is a 44 second reel cut from the inspiration video (its first 20 seconds, then one moment per editing move).
+This style was added from a 13 minute YouTube explainer (13:09, 16:9, 720p). Nothing in this folder was made with the prompt yet: the example is a 44 second reel cut from it (its first 20 seconds, then one moment per editing move), and the reference frames are taken across the whole video, because a long face-led video shows its key moves spread out, not in the opening.
 
 | Folder | What is in it | How to use it |
 |---|---|---|
-| `examples/preview.mp4` | A 44 second reel of the inspiration video, 16:9, 720p, with its own voice and sound: word-by-word captions over the seated presenter, a chat box typing on white, flip-calendar stock shots, a frosted menu with a big cursor on violet, two teal icon cards with "vs", meeting stock shots with a big caption, tokens turning into binary on a frosted card, a network of teal worker icons, a frosted 3D card stack, and the presenter from a second angle | Watch it first, start to end. It is the source of truth for the look, the layouts and the pacing. Copy how it is edited, never what it says |
-| `examples/keyframes/` | Six frames from the reel, one per moment (`01` to `06` at 2, 12, 23, 29, 35 and 41 s) | Check every still and shot you make against them |
-| `reference/frames/` | Four more finished frames with words on screen (at 6, 17, 26 and 38 s of the reel) | The target for type size, colours, where words sit and how little text there is |
+| `examples/preview.mp4` | The 44 second reel, with its own voice and sound | Watch it first, start to end, for the pacing and how the face and graphics take turns. Copy how it is edited, never what it says |
+| `examples/keyframes/` | Six frames from the reel (`01` to `06` at 2, 12, 23, 29, 35 and 41 s of the reel) | Quick check of the opening look |
+| `reference/frames/` | Seventeen frames from across the full video, named by move (see the table in `reference/README.md`): the wide and close face angles, a caption, corner labels, a big word and an icon tile on the face; giant letter tiles, a versus pair with a 3D illustration, prompt boxes, the worker network, the 3D chapter stack, a letter ring, the icon list, a pill joined to a card, a strike-through, and stock clips with speech bubbles and a quote | The target for every beat: type size, colours, glass, where words sit, how little text there is |
+| `examples/kit-beats.jpg` | One still of every beat drawn by `kit/` (overlay beats shown on a dark stand-in for the presenter) | What the free code gives you before you adapt it |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth for motion; `reference/frames/` is the source of truth for each beat's look. Where they differ, go by the frames for layout and the video for timing.
 
-**Copy the look, not the content.** Every frame here comes from another creator's video. Never put them, their words, their logo, their face or their set in a video: build your own graphics in this style and use my own face.
+**Copy the look, not the content.** Every frame here comes from another creator's video. Never put them, their words, their face, their set or their logo in a video. Build the graphics with `kit/` and use my own face.
 
 ## Look
 
-- **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080, the presenter in the right or left third. For 9:16, centre the presenter and stack captions low; graphics scale to 90 percent width. For 4:5, crop to the middle.
-- **Presenter shots.** A warm living room at dusk: a sofa, plants, lamps, wall art, a deep violet-blue light `#382888` washing the wall behind and warm skin light in front. The person sits cross-legged on a chair, casual jacket, looking slightly off-lens like an interview. Two angles: a wide (knees up) and a close (chest up).
-- **Gradient stage.** A smooth gradient from deep violet `#65348B` through lavender `#A98EBA` to a soft cyan `#7BCEE5`, sometimes with faint circuit lines. Never flat.
-- **Frosted cards.** White at about 20 to 30 percent opacity with a strong background blur, 24 px rounded corners, a 1 px white edge and a soft glow. Menus, prompt boxes, labels and comparison pairs live on them.
-- **Teal icons.** Rounded square tiles in frosted glass holding bright teal icons `#3FD6C6` (people, hard hats, gears), linked by dotted lines with a small "vs" or label between.
-- **3D stack.** A few thick translucent slabs stacked on a grey tray, each with a line icon and a short title, seen at an angle on white. Used for chapter lists.
-- **Captions.** A line at the lower third in white with a soft shadow, building word by word; the newest word is larger or slightly blurred as it lands. Big moments use huge white capitals across the middle ("BOARDROOMS").
-- **Stock clips.** Warm, real people at work: meetings, laptops, phone calls. Graded warm to match the room.
+- **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080. For 9:16 (1080x1920): presenter centred and cropped to chest up, captions in the lower quarter at 80 percent of the 16:9 size, graphic beats keep their 1920x1080 layout scaled to the width and centred, with the gradient filling above and below (`kit/dusk.py --size 1080x1920` does this). For 4:5 (1080x1350): crop the face shots to the middle; graphic beats scale to the width the same way. Stills and finished frames at the video's size: 1920x1080, 1080x1920 or 1080x1350.
+- **The room (face shots).** A warm living room at dusk: a low cream sofa with mustard cushions, a tall plant on one side, framed art on the wall, a lamp. The back wall is washed in deep violet-blue light (`#3A2C8C` to `#5B3FB8`), with a cooler blue spill (`#2D4BD8`) at one edge; the presenter's face and hands are lit warm and soft from the front. Shallow depth of field: the room is soft, the face is sharp. Casual clothes (a dark zip jacket over a plain tee). The presenter sits cross-legged on a wooden chair or the sofa, hands moving while talking, eyes just off the lens like an interview.
+- **Gradient stages.** Every graphic beat sits on a smooth, never-flat gradient, from four families (`kit/dusk.html`): *violet* (radial, lavender `#A98EBA` top-left to deep violet `#5E2E86` and `#4A2470`), *cyan* (`#4FC3E8` to `#7BCEE5` to lilac `#B58CD8`), *dusk* (`#7D6FB0` to `#5A3C8C`) and *teal* (`#3FA7A8` through slate `#5E7F98` to orchid `#C56FD6`). Faint circuit traces (`rgba(220,200,255,.22)`) only behind networks of icons. Violet is home; use the others for variety, one per beat.
+- **Frosted glass.** White at about 18 percent over the gradient with a real 22 px background blur, a 1.5 px white edge at 55 percent, a soft white outer glow and a faint top highlight. Corners about 28 px on cards, 22 percent of the size on square tiles, fully round on letter circles. Glass never sits on a flat colour, because the blur needs something behind it.
+- **Teal glow.** The one bright accent: teal-cyan `#3FD6C6` to `#5EE6F0`, used for icons inside tiles, the worker circles, glowing end dots and highlighted chapters. Things that are "active" glow teal; everything else is white glass.
+- **Blue key box.** In a caption or quote, one or two key words sit in a solid sky-blue box `#2FB6E0` with white text. The only coloured text in the style.
+- **Magenta pill.** At most once a chapter: a solid magenta pill (`#E0309A` to `#C0207F`) for the one subject of a diagram ("An agent", "One video"), joined by a dotted line to a frosted card.
+- **Red strike.** When the voice corrects a belief, a red `#E5484D` bar strikes through the wrong words and the right words follow.
+- **3D chapter stack.** On a white-to-light-grey stage: thick translucent slabs (one per chapter) stacked on a grey tray, seen from above at an angle, each with a small grey line icon, the chapter title and an arrow. The current chapter lifts and turns teal. It returns at every chapter start.
+- **3D illustrations.** Rare, soft and glossy: a pink-and-white robot, a glowing anatomical head, gears. On cyan or violet, with a two-line caption under each.
+- **Stock clips.** Warm, real people at work (meetings, laptops, phone calls), cities, nature, and black-and-white archive film for history. Graded warm to match the room, or left black and white for archive. Frosted speech bubbles or pills can float over them.
+- **Screens.** Rare. A real screenshot sits in a rounded white frame with a soft shadow on a cyan-to-lilac gradient; never full screen.
 
 ### On-screen type (set in code)
 
-- **Font:** Manrope (a free, rounded geometric sans) for everything.
-- **Sizes (1920x1080):** captions about 44 px SemiBold; big capitals about 110 px Bold; card text about 30 px; labels on teal pills about 24 px white on `#3FB8C8`.
-- Captions carry the spoken words, four to eight at a time; key words can be struck through in red `#E5484D` when the voice corrects them.
+- **Font:** Manrope (free, in `kit/fonts/`) for everything. SemiBold for captions and labels, Bold for letter tiles.
+- **Sizes (1920x1080):** caption 58 px; big word beside the face 76 px; quote 56 px; corner label chips 36 px with list lines 30 px; letter tiles 260 px with the word under at 64 px; card and pill text 44 to 46 px; small tile labels 22 to 26 px.
+- **Captions** are not subtitles. They appear for the opening line and for the key line of each idea (about one in four sentences), four to eight words, bottom left (96 px from the left, 118 px up), white with a soft dark shadow. Words arrive one at a time on the voice; upcoming words wait dim, not hidden.
+- **On the face,** words only go in the empty third: a big word or two at mid-height, corner label chips at the top with two or three short lines under each, or one small frosted icon tile with a label.
+- Sentence case everywhere. No more than eight words on screen at once, except a quote (two lines) or a prompt box.
 
 ## Motion and pacing
 
-- **Fast for an interview.** A new shot about every 3.5 seconds: face (two angles), gradient graphics, stock clips and white screens alternate briskly.
-- **Captions** build word by word on the voice.
-- **Graphics** float in with a gentle scale and blur-in; cards drift slowly; the camera pushes through the gradient. A big cursor glides to a menu item and clicks with a small bounce.
-- **Two-angle edit.** Cut between the wide and close angle on sentence breaks.
-- **Transitions.** Hard cuts, with a soft blur dissolve into graphic stages.
+- **Shot length.** Scene detection on the full source: 228 cuts in 13:09, so a new shot every **3.45 s on average** (median 2.7 s). Face stretches run 5 to 20 s; graphic beats 2.5 to 6 s; stock clips 1.5 to 3 s, often in runs of two to four. The pace is quicker in the opening (a cut every 2.9 s in the first two minutes) and in the "how to" stretches, and slowest in the closing two minutes (a cut every 6.7 s, mostly the face).
+- **Speaking pace.** About 150 to 160 words a minute, by ear and from the cut rhythm (not transcribed). Calm, with short pauses before big lines.
+- **Arrive.** Everything enters the same way: fades in, rises about 24 px, scales from 92 to 100 percent and sharpens out of a 10 px blur, in 0.45 to 0.55 s with an ease-out. Items in a group follow each other 0.15 to 0.35 s apart. Nothing bounces except the glowing end dots (a small overshoot).
+- **Drift.** Every graphic stage pushes in slowly, 2 to 3 percent over the beat, so nothing is ever still. Face shots do not move (the angle cut does the work).
+- **Lines draw.** Dotted connector lines grow from one end to the other in 0.4 to 0.5 s, after the first item lands and before the second.
+- **Letter tiles slide.** Giant tiles slide sideways one tile per 1.2 to 1.5 s with an ease in-out and a short hold; the word under the centre tile fades in as it arrives and out as it leaves.
+- **Typing.** Prompt boxes type at about 38 letters a second with a caret.
+- **Highlight in turn.** In a network or ring, one node at a time glows brighter, about every 0.6 to 0.7 s, in time with the voice naming it.
+- **Stack.** Slabs rise into place from below one after another (0.12 s apart), then the current chapter lifts and turns teal; the whole stack turns a few degrees over the beat.
+- **Cuts.** Hard cuts between face, graphics and stock. Into a gradient stage, a soft 6 to 8 frame blur dissolve is allowed. No wipes, no spins, no zoom transitions.
 
-**What the reel in `examples/preview.mp4` shows** (the first 20 seconds of the source, then one moment per editing move):
+**What the reel in `examples/preview.mp4` shows** (the source's first 20 seconds, then one moment per editing move):
 
 | Reel time | Move |
 |---|---|
-| 0 to 2.5 s | The seated presenter; a caption builds word by word at the bottom |
+| 0 to 2.5 s | The seated presenter; the opening caption builds word by word at the bottom |
 | 2.5 to 6 s | A chat box typing on white, an answer appearing |
-| 6 to 7.5 s | Flip-calendar stock shots |
-| 7.5 to 11 s | Presenter, then a frosted menu on violet with a big cursor clicking the last item |
-| 11 to 15 s | Two teal icon cards on violet with a dotted line and "vs" |
+| 6 to 7.5 s | Stock shots |
+| 7.5 to 11 s | Presenter, then a frosted menu on violet with a cursor clicking |
+| 11 to 15 s | Two teal icon tiles on violet with a dotted line and "vs" |
 | 15 to 20 s | Presenter with a caption; meeting stock shots with huge white capitals |
-| 20 to 25 s | Teal word pills over a frosted card turning into tokens and binary |
-| 25 to 30 s | A network of teal worker icons around a glowing chip on a circuit gradient |
+| 20 to 25 s | Teal word pills over a frosted card |
+| 25 to 30 s | The worker network around a glowing chip on a circuit gradient |
 | 30 to 35 s | The presenter talking |
-| 35 to 40 s | A frosted 3D stack of chapter cards on white, then the presenter |
-| 40 to 44 s | The presenter from the other angle with an end caption |
+| 35 to 40 s | The frosted 3D chapter stack on white, then the presenter |
+| 40 to 44 s | The presenter from the close angle with a caption |
 
-The full inspiration video is 13 minutes with a cut about every 3.5 seconds. Speaking pace was not measured (no transcript in the cloud); aim for a measured, thoughtful 140 to 160 words a minute.
+**How a 10 minute video is laid out** (Medium face amount; a pacing model drawn from the source):
+
+| Time | What happens |
+|---|---|
+| 0:00 to 0:20 | Face (wide) with the opening caption; two or three stock clips that show the problem; one big word |
+| 0:20 to 0:40 | Back to the face; the chapter stack lists every chapter once |
+| 0:40 to 2:30 | Chapter 1: face spot, then three or four graphic beats (versus pair, letter tiles, prompt box), a corner-label beat on the face, a stock run |
+| 2:30 to 2:40 | The chapter stack again, chapter 2 lit |
+| 2:40 to 8:30 | Chapters 2 to 4, the same pattern: each opens on the face and the stack, has one diagram (network, ring, icon list or pill and card) and one strike-through or quote |
+| 8:30 to 10:00 | The close: mostly face, close angle for the last line, one quote over a slow stock clip, end on the face |
 
 ## Sound
 
-- **Voice:** ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed. Thoughtful and warm, like a professor in conversation. Leave short pauses before big lines.
-- **Music:** `sounds/music.ogg`. A soft, emotional ambient bed ("Another August"), about 22 LU under the voice, lifting on stock-clip montages.
-- **Sound effects:** small and sparse. A presenter style lives on the voice; effects only mark a graphic arriving or a scene change, never every word.
+- **Voice:** one take for the whole script with ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed (never slowed). Tell me which voice you are using when you show the script, and use another if I name one. Direct it as a thoughtful professor in conversation, not an announcer. Get word timings with it; they drive the captions and every cue. The same file goes to HeyGen for the face.
+- **Music:** `sounds/music.ogg`, a soft, emotional ambient bed ("Another August"). In the source the bed sits 15 to 20 dB under the speech between words, so: **-34 LUFS, about 18 LU under the voice**, coming up 6 dB (with 0.8 s ramps) under stock montages and the closing quote, and fading out over the last 1.5 s. Loop it if the video is longer.
+- **Sound effects:** small and sparse, because a face-led style lives on the voice. In the source, effects are rare and soft: a breath of air on cuts into graphics, a glassy tick as tiles land. About **one to three effects per graphic beat and none on face shots** (except a caption's first word when it opens a chapter). Never one per word.
 
-| File | What it is for | Level | Prompt for a custom ElevenLabs version |
+| File | Use it for, and exactly where it lands | Level (peak under the voice's peak) | Prompt for a custom ElevenLabs version |
 |---|---|---|---|
-| `tap.ogg` | A frosted card or icon tile landing, the big cursor clicking | about 22 dB under the voice | "soft glassy tap, airy" |
-| `whoosh.ogg` | Cut into a gradient stage, a big word arriving | about 18 dB under | "short soft air whoosh" |
-| `word.ogg` | Teal pills or a big caption word popping in (once per group, not per word) | about 24 dB under | "tiny soft pop" |
-| `rise.ogg` | The 3D stack rising, a network lighting up | about 20 dB under | "soft rising UI swell, 0.3 s" |
+| `whoosh.ogg` | The cut into a gradient stage, a letter tile sliding, the stack turning. Peak on the first frame of the new beat | 18 dB under | "short soft air whoosh, under half a second" |
+| `tap.ogg` | A frosted card, tile or letter circle landing; a prompt box arriving. Peak on the frame the item finishes its arrive | 22 dB under | "soft glassy tap, airy, close" |
+| `word.ogg` | A big word, a blue key box or a magenta pill appearing; a glowing end dot popping. Once per group | 24 dB under | "tiny soft pop" |
+| `rise.ogg` | The chapter stack rising, a network lighting up, the strike bar drawing. Starts with the move, peaks as it settles | 20 dB under | "soft rising UI swell, 0.3 seconds" |
+
+- **Mix** (`kit/mix.py` does all of this from the voice file and a cue list): voice normalised to **-16 LUFS**; music at -34 LUFS with the lifts; each effect's loudest point placed exactly on its cue at the level above; then the whole mix to **-14 LUFS integrated with a true peak of -1.5 dB**. The voice must stay clear over everything.
 
 The sources and licences are in `sounds/README.md`. All are public domain (CC0) and none is shared with another style.
 
@@ -147,40 +190,59 @@ The sources and licences are in `sounds/README.md`. All are public domain (CC0) 
 
 ### Stage 2: the script (text only)
 
-1. Write it as one person talking to camera: short spoken sentences, "you" and "I", one idea per paragraph. Mark each line as FACE (the presenter on camera) or a graphic beat (say which beat from "Look"), keeping the FACE share I picked in stage 1.
-2. Open with a bold, slightly surprising claim in a caption, then show the stakes with stock clips and a big word.
-3. Build the argument in three to five chapters, listed once as the frosted 3D stack. In each chapter, one graphic beat (frosted cards, teal icons, a "vs" pair) per idea, with a stock clip where a real-world scene helps.
+1. Write it as one person talking to camera: short spoken sentences, "you" and "I", one idea per paragraph, about 150 to 160 words a minute for the length I asked for.
+2. Shape: a bold, slightly surprising opening claim (it becomes the first caption), the stakes, a promise of what the video gives, then three to five chapters, then a short close that lands one memorable line.
+3. Mark every line as **FACE** or a graphic beat, by name from `kit/` (caption, bigword, sidelabels, icontile, acronym, versus, prompt, iconlist, ring, pillcard, network, stack, strike, quote) or **STOCK** (say what the clip shows). Keep the FACE share I picked in stage 1 and say the total face seconds at the top.
+4. Each chapter opens on FACE plus the `stack` beat, and holds one diagram beat and one strike or quote. Captions go on the opening line and the key line of each idea only.
 
 Then stop and wait for my yes.
 
 ### Stage 4: the storyboard
 
-1. List every shot: line, type (FACE wide, FACE close, gradient graphic, white screen, stock clip, 3D stack), length.
-2. Draw one still per graphic beat at full size in HTML (and Blender for the stack), and pick the stock clips (source links).
-3. Compare every still with `examples/keyframes/` and `reference/frames/`: frosted glass with real blur, teal icons, violet-to-cyan gradients, warm room behind the face.
-4. Lay them out as a numbered sheet with the HeyGen and stock costs.
+1. List every shot: time, line, type (FACE wide, FACE close, graphic beat by name, STOCK), length, the words on screen, and which sound lands where. Add up the face seconds and check them against my pick.
+2. Draw one still per graphic beat at the video's size with `kit/dusk.py`, filling each beat's params with the script's words (`python3 kit/dusk.py demo out/` shows the params for every beat). Overlay beats are drawn with `--alpha` and placed over a frame of my face (a HeyGen test frame, or a photo of me if no render exists yet).
+3. Pick the stock clips (Pexels or Pixabay links and licences) and, if I have OpenArt, make the soft 3D illustrations.
+4. Compare every still with `reference/frames/`: glass with real blur, the right gradient family, teal only on what is active, words in the empty third, few words.
+5. Lay the stills out as a numbered sheet with the line, the move and the sound under each, and the cost: HeyGen face minutes and credits, OpenArt credits, ElevenLabs characters.
 
 Then stop and wait for my yes.
 
 ### Stage 6: the final video
 
-1. Make the voice-over with Bill and get word timings.
-2. Render the face spots with HeyGen in 4K if you can, and cut a wide and a close angle from them.
-3. Render every graphic beat in headless Chrome (and the stack in Blender), timed to the words, and the word-by-word captions as transparent overlays.
-4. Grade stock clips warm, cut everything together, add the sounds and music, and encode.
-5. Watch it through once at full size.
+1. **Voice.** Generate the whole voice-over with Bill and word timings.
+2. **Face.** Cut the voice into the FACE spots (on sentence breaks, with 0.2 s of room either side) and render each spot with HeyGen from my twin, 4K if possible. Cut the close angle as a 1.5 times crop toward the face. Grade warm skin and a violet wall if needed.
+3. **Graphics.** Render every graphic beat with `kit/dusk.py` at 30 fps for its exact length, with the caption word times taken from the voice's word timings. Overlay beats (caption, bigword, sidelabels, icontile, quote) render with `--alpha` and go over the face or stock clip in ffmpeg.
+4. **Stock.** Trim stock clips to 1.5 to 3 s, grade them warm (or black and white for archive), and add any speech bubbles as overlays.
+5. **Cut.** Assemble on the voice: hard cuts on sentence breaks, the angle switch on face stretches, a short blur dissolve into gradient stages where it helps.
+6. **Sound.** Write the cue list (each effect's time from the beat timings) and run `kit/mix.py voice.wav cues.json mix.wav`.
+7. **Deliver.** One MP4 at the size I chose, 30 fps, H.264, AAC 192 kbps. Watch it through once at full size, run the checks below, and tell me the cost and the final face share.
 
 ## Do's and don'ts
 
-- Do keep glass frosted (real blur), never flat white boxes.
-- Do cut between two face angles on sentence breaks.
-- Don't show real people's faces in stock clips without a licence that allows it.
-- Don't copy the inspiration's set, face, words or logos.
+- Do open on the face within the first 5 seconds, with the opening line as a caption.
+- Do let the face be home base and return to it between graphic beats; switch between the wide and close angle on sentence breaks.
+- Do give every chapter the 3D stack, with the current chapter lit teal.
+- Do keep glass frosted with a real blur over a gradient, never a flat white box or a flat stage.
+- Do keep teal for what is active and blue key boxes for one or two words; everything else is white.
+- Do keep effects rare and soft, landing on the frame the item arrives, and never on face shots.
+- Don't render more face than I picked, and don't use a still photo as the face.
+- Don't put words over the presenter's face or body: only in the empty third.
+- Don't caption every sentence; captions are for the key lines.
+- Don't show real screens full frame, or step-by-step clicks: screens are framed and rare.
+- Don't copy the source's set, face, words, chapter names or logos.
 
 ## Checks
 
-- Captions match the voice word for word.
-- Every frosted card shows real blur over a gradient.
-- Stock clips have licences recorded.
-- Face share matches what I picked.
+Before you call the video done:
+
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
+- Three frames from your video look like the same series as `reference/frames/` (violet-lit room, frosted glass on gradients, teal glow), without the source's face, set, words or logos.
+- The face share in the final cut matches my pick within 3 percent, and the first face spot starts in the first 5 seconds.
+- Every face cut lands on a sentence break and the face leaves when its speech ends.
+- Every frosted card shows real blur over a gradient; teal appears only on active items.
+- Captions match the voice word for word and land on it; no caption over eight words; no words over the face.
+- Every chapter starts with the stack, and the lit chapter is the right one.
+- Every on-screen word is spelled right and nothing is cut off or too small to read on a phone at the video's size.
+- Mix: voice -16 LUFS, music about 18 LU under it, effects on their cue frames, final -14 LUFS, true peak -1.5 dB; the voice is clear for the whole video.
+- Stock clips have their licences recorded; no real person appears without a licence that allows it.
+- The final file plays from start to end with sound.

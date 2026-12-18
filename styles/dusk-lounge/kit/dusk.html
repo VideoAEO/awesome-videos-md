@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!--
+Dusk Lounge: every graphic beat of the style, drawn in HTML and CSS.
+dusk.py opens this page in headless Chrome, calls  window.setup(beat, params, W, H)
+once, then  window.frame(t)  for every frame (t = seconds into the beat) and takes
+a screenshot. Nothing here uses CSS animations or timers: each frame is computed
+from t, so a render is exact and repeatable.
+
+Beats (params in brackets, see dusk.py for examples):
+  caption      word-by-word caption at the lower third, one key word in a teal box   [words, key, bg]
+  bigword      one or two big words beside the presenter                              [text, side, bg]
+  sidelabels   two frosted chips in the top corners with short lists under them       [left, right, bg]
+  icontile     one small frosted icon tile pinned top-left over the presenter        [icon, label, bg]
+  acronym      giant frosted letter tiles sliding sideways, a word under the centre  [letters, words]
+  versus       two frosted icon tiles joined by a dotted line, a caption under each  [left, right]
+  prompt       a frosted chat box that types a request, a small title above          [title, text]
+  iconlist     three icon tiles in a column, dotted lines out to glowing teal dots   [items]
+  ring         four letter circles on a ring around a centre word                    [letters, centre]
+  pillcard     a magenta pill joined by a dotted line to a frosted card              [pill, card]
+  network      teal worker tiles around a glowing chip on a circuit gradient         [nodes, title]
+  stack        the 3D chapter stack: frosted slabs on a grey tray on white           [chapters, active]
+  strike       a line where a red bar strikes through the wrong words, the right ones follow [wrong, right]
+  quote        a two-line quote over a stock clip, key words in teal boxes           [lines, keys, bg]
+bg: a path to a presenter or stock frame (jpg/png) drawn full frame, or "" for a
+transparent page (render with alpha and lay it over video in ffmpeg).
+-->
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Manrope; src: url("fonts/manrope.woff2") format("woff2"); font-weight: 200 800; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: transparent; overflow: hidden; }
+body { font-family: Manrope, sans-serif; color: #fff; }
+#stage { position: absolute; left: 0; top: 0; overflow: hidden; }
+#bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+#world { position: absolute; inset: 0; transform-origin: 50% 50%; }
+.abs { position: absolute; }
+/* the gradient stages: never flat */
+.g-violet { background: radial-gradient(120% 90% at 20% 15%, #A98EBA 0%, #8457A6 38%, #5E2E86 75%, #4A2470 100%); }
+.g-cyan   { background: linear-gradient(115deg, #4FC3E8 0%, #7BCEE5 35%, #A9A2DE 75%, #B58CD8 100%); }
+.g-dusk   { background: linear-gradient(160deg, #7D6FB0 0%, #6F4E9E 45%, #5A3C8C 100%); }
+.g-teal   { background: linear-gradient(100deg, #3FA7A8 0%, #5E7F98 45%, #8E6BB0 80%, #C56FD6 100%); }
+.g-white  { background: radial-gradient(90% 80% at 50% 40%, #FFFFFF 0%, #F3F4F6 70%, #E8E9EC 100%); }
+.glass {
+  background: rgba(255,255,255,.18);
+  backdrop-filter: blur(22px) saturate(140%); -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1.5px solid rgba(255,255,255,.55);
+  box-shadow: 0 0 40px rgba(255,255,255,.18), inset 0 1px 0 rgba(255,255,255,.6), 0 18px 50px rgba(40,10,80,.25);
+  border-radius: 28px;
+}
+.teal { color: #3FD6C6; }
+.dot { position: absolute; border-radius: 50%; background: #5EE6F0;
+  box-shadow: 0 0 18px 6px rgba(94,230,240,.65); }
+.dash { position: absolute; height: 0; border-top: 3px dashed rgba(255,255,255,.75); }
+.cap { font-weight: 600; text-shadow: 0 2px 12px rgba(0,0,0,.45); white-space: nowrap; }
+.key { background: #2FB6E0; padding: 0 .18em; border-radius: 4px; }
+svg { overflow: visible; }
+</style></head>
+<body><div id="stage"><div id="bg"></div><div id="world"></div></div>
+<script>
+let W = 1920, H = 1080, S = 1, BEAT = null, P = {}, EL = {}, ZOOM = 1;
+// how big each beat sits in the frame: the style fills the frame with few, large things
+const ZOOMS = {versus: 1.45, iconlist: 1.35, prompt: 1.5, pillcard: 1.5, ring: 1.25, network: 1.12, stack: 1.4};
+const world = () => document.getElementById('world');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = t => { t = clamp(t); return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; };
+const eout = t => { t = clamp(t); return 1 - Math.pow(1 - t, 3); };
+// overshoot for tiles and the cursor-style bounce (lands at 1, peaks ~1.06)
+const back = t => { t = clamp(t); const c = 1.6; return 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2); };
+const px = v => (v * S) + 'px';
+function el(tag, cls, css, html) {
+  const e = document.createElement(tag); if (cls) e.className = cls;
+  if (css) Object.assign(e.style, css); if (html !== undefined) e.innerHTML = html; return e;
+}
+// "arrive": the style's one entrance. Fades in, rises a little, scales 92 -> 100 %
+// and sharpens from a soft blur, over `dur` seconds starting at `start`.
+function arrive(e, t, start, dur = .55, rise = 24, extra = '') {
+  const k = clamp((t - start) / dur), e1 = eout(k);
+  e.style.opacity = k <= 0 ? 0 : Math.min(1, k * 1.6);
+  e.style.filter = `blur(${((1 - e1) * 10 * S).toFixed(2)}px)`;
+  e.style.transform = `translateY(${((1 - e1) * rise * S).toFixed(2)}px) scale(${(.92 + .08 * e1).toFixed(4)}) ${extra}`;
+}
+// slow camera drift: every graphic stage pushes in 3 % over the beat
+function drift(t, len = 4, amount = .03) {
+  world().style.transform = `scale(${(ZOOM * (1 + amount * clamp(t / len))).toFixed(5)})`;
+}
+const ICONS = {
+  people: '<path d="M30 30a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm20 0a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM14 52c0-9 7-16 16-16s16 7 16 16zm32 0c0-6-2-11-5-14 2-1 5-2 9-2 8 0 14 6 14 16z"/>',
+  worker: '<path d="M20 30c0-11 9-19 20-19s20 8 20 19h4v6H16v-6zm8 10h24a12 12 0 0 1-24 0zM18 72c0-11 10-18 22-18s22 7 22 18z"/>',
+  target: '<circle cx="40" cy="40" r="26" fill="none" stroke-width="6"/><circle cx="40" cy="40" r="14" fill="none" stroke-width="6"/><circle cx="40" cy="40" r="5"/>',
+  doc: '<rect x="20" y="12" width="40" height="56" rx="6" fill="none" stroke-width="6"/><path d="M30 30h20M30 42h20M30 54h12" stroke-width="6"/>',
+  steps: '<path d="M18 22h26a12 12 0 0 1 0 24H36a12 12 0 0 0 0 24h26" fill="none" stroke-width="6"/><circle cx="18" cy="22" r="6"/><circle cx="62" cy="70" r="6"/>',
+  clock: '<circle cx="40" cy="40" r="26" fill="none" stroke-width="6"/><path d="M40 26v16l10 8" fill="none" stroke-width="6"/>',
+  gear: '<circle cx="40" cy="40" r="11" fill="none" stroke-width="7"/><path d="M40 12v10M40 58v10M12 40h10M58 40h10M20 20l7 7M53 53l7 7M20 60l7-7M53 27l7-7" stroke-width="7"/>',
+  chip: '<rect x="20" y="20" width="40" height="40" rx="8" fill="none" stroke-width="6"/><path d="M30 12v8M40 12v8M50 12v8M30 60v8M40 60v8M50 60v8M12 30h8M12 50h8M60 30h8M60 50h8" stroke-width="5"/>',
+  spark: '<path d="M40 10l7 23 23 7-23 7-7 23-7-23-23-7 23-7z"/>'
+};
+function icon(name, size, color = '#fff') {
+  return `<svg width="${size*S}" height="${size*S}" viewBox="0 0 80 80" fill="${color}" stroke="${color}" stroke-linecap="round">${ICONS[name] || ICONS.spark}</svg>`;
+}
+function tile(name, size, x, y, color = '#3FD6C6') {   // frosted square holding a glowing icon
+  const t = el('div', 'glass abs', {left: px(x - size/2), top: px(y - size/2), width: px(size), height: px(size),
+    borderRadius: px(size * .22), display: 'flex', alignItems: 'center', justifyContent: 'center'},
+    `<div style="filter: drop-shadow(0 0 ${10*S}px ${color}aa)">${icon(name, size * .58, color)}</div>`);
+  world().appendChild(t); return t;
+}
+function setBg(bg, cls) {
+  const b = document.getElementById('bg');
+  b.className = cls || ''; b.style.backgroundImage = bg ? `url("${bg}")` : '';
+}
+
+/* ---------------- beats ---------------- */
+const BEATS = {
+caption: {   // lower third, left aligned, words arriving one at a time on the voice
+  setup(p) {
+    setBg(p.bg);
+    const box = el('div', 'abs cap', {left: px(96), bottom: px(118), fontSize: px(p.size || 58)}); world().appendChild(box);
+    EL.words = p.words.split(' ').map((w, i) => {
+      const s = el('span', i === p.key ? 'key' : '', {display: 'inline-block', marginRight: '.28em'}, w);
+      box.appendChild(s); return s;
+    });
+  },
+  frame(t, p) {   // p.at = list of word start times (from the voice's word timings)
+    EL.words.forEach((s, i) => {
+      const k = clamp((t - (p.at ? p.at[i] : i * .28)) / .22);
+      s.style.opacity = .25 + .75 * k;                  // upcoming words wait dim, not hidden
+      s.style.filter = `blur(${((1 - k) * 3 * S).toFixed(2)}px)`;
+      if (k <= 0) s.style.opacity = 0;
+    });
+  }
+},
+bigword: {
+  setup(p) {
+    setBg(p.bg);
+    EL.w = el('div', 'abs cap', {top: '40%', fontSize: px(p.size || 76), fontWeight: 600,
+      [p.side === 'left' ? 'left' : 'right']: px(120)}, p.text); world().appendChild(EL.w);
+  },
+  frame(t) { arrive(EL.w, t, .05, .5, 0); }
+},
+sidelabels: {
+  setup(p) {
+    setBg(p.bg); EL.items = [];
+    [['left', p.left], ['right', p.right]].forEach(([side, d], n) => {
+      const chip = el('div', 'abs', {top: px(64), [side]: px(60), padding: `${12*S}px ${34*S}px`, fontSize: px(36),
+        fontWeight: 600, borderRadius: px(12), background: 'rgba(150,120,230,.55)', border: '1.5px solid rgba(255,255,255,.6)',
+        backdropFilter: `blur(${14*S}px)`, boxShadow: '0 0 24px rgba(190,160,255,.5)'}, d.title);
+      world().appendChild(chip); EL.items.push([chip, .1 + n * .35]);
+      d.lines.forEach((l, i) => {
+        const r = el('div', 'abs cap', {top: px(150 + i * 52), [side]: px(76), fontSize: px(30), fontWeight: 500}, l);
+        world().appendChild(r); EL.items.push([r, .5 + n * .35 + i * .3]);
+      });
+    });
+  },
+  frame(t) { EL.items.forEach(([e, s]) => arrive(e, t, s, .45, 10)); }
+},
+icontile: {
+  setup(p) {
+    // sits in the empty third beside the presenter, about a quarter in from the side, a third down
+    setBg(p.bg); EL.t = tile(p.icon || 'clock', 150, 440, 300, '#E8E0FF');
+    EL.l = el('div', 'abs', {left: px(350), top: px(388), width: px(180), textAlign: 'center', fontSize: px(22), fontWeight: 600}, p.label || '');
+    world().appendChild(EL.l);
+  },
+  frame(t) { arrive(EL.t, t, 0, .5, 0); arrive(EL.l, t, .15, .4, 0); }
+},
+acronym: {   // tiles slide left as the voice spells the idea out
+  setup(p) {
+    setBg('', 'g-violet'); EL.tiles = [];
+    p.letters.forEach((L, i) => {
+      const x = 960 + i * 520;
+      const tl = el('div', 'glass abs', {left: px(x - 210), top: px(200), width: px(420), height: px(420), borderRadius: px(70),
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: px(260), fontWeight: 700}, L);
+      const w = el('div', 'abs', {left: px(x - 300), top: px(700), width: px(600), textAlign: 'center', fontSize: px(64), fontWeight: 500}, p.words[i]);
+      world().appendChild(tl); world().appendChild(w); EL.tiles.push([tl, w]);
+    });
+  },
+  frame(t, p) {
+    const step = p.step || 1.4, n = EL.tiles.length;
+    const pos = Math.min(n - 1, t / step), base = Math.floor(pos), f = ease((pos - base) * 1.25);
+    const off = (base + f) * 520;                       // eased slide between letters, a hold on each
+    EL.tiles.forEach(([tl, w], i) => {
+      const dx = -off; tl.style.transform = `translateX(${dx*S}px)`;
+      const d = Math.abs(i - (base + f)); w.style.transform = `translateX(${dx*S}px)`;
+      w.style.opacity = clamp(1 - d * 1.3); tl.style.opacity = clamp(1.15 - d * .35);
+    });
+    drift(t, n * step);
+  }
+},
+versus: {
+  setup(p) {
+    setBg('', 'g-violet');
+    EL.a = tile(p.left.icon, 170, 640, 430); EL.b = tile(p.right.icon, 170, 1280, 430);
+    EL.d = el('div', 'dash', {left: px(745), top: px(430), width: 0}); world().appendChild(EL.d);
+    EL.vs = el('div', 'abs', {left: px(930), top: px(398), width: px(60), textAlign: 'center', fontSize: px(40), fontWeight: 700}, 'vs');
+    EL.la = el('div', 'abs cap', {left: px(440), width: px(400), top: px(560), textAlign: 'center', fontSize: px(36), whiteSpace: 'normal'}, p.left.label);
+    EL.lb = el('div', 'abs cap', {left: px(1080), width: px(400), top: px(560), textAlign: 'center', fontSize: px(36), whiteSpace: 'normal'}, p.right.label);
+    [EL.vs, EL.la, EL.lb].forEach(e => world().appendChild(e));
+  },
+  frame(t) {
+    arrive(EL.a, t, 0); arrive(EL.la, t, .25, .45, 10);
+    EL.d.style.width = px(430 * ease((t - .5) / .5));
+    arrive(EL.vs, t, .8, .35, 0); arrive(EL.b, t, 1.0); arrive(EL.lb, t, 1.25, .45, 10);
+    drift(t, 4);
+  }
+},
+prompt: {   // a frosted chat box: the request types in letter by letter
+  setup(p) {
+    setBg('', p.bgclass || 'g-cyan');
+    EL.title = el('div', 'abs', {left: 0, width: px(1920), top: px(300), textAlign: 'center', fontSize: px(30), fontWeight: 600}, p.title || '');
+    EL.box = el('div', 'glass abs', {left: px(520), top: px(360), width: px(880), height: px(300), borderRadius: px(30)});
+    EL.txt = el('div', 'abs', {left: px(44), top: px(36), right: px(44), fontSize: px(30), lineHeight: 1.5, whiteSpace: 'pre-wrap', fontWeight: 500});
+    EL.bar = el('div', 'abs', {left: px(44), bottom: px(28), right: px(44), height: px(38), display: 'flex', alignItems: 'center',
+      gap: px(18), fontSize: px(18), opacity: .75}, '<span>+</span><span>Image</span><span>Research</span><span style="margin-left:auto">&#9658;</span>');
+    EL.box.appendChild(EL.txt); EL.box.appendChild(EL.bar);
+    world().appendChild(EL.title); world().appendChild(EL.box);
+  },
+  frame(t, p) {
+    arrive(EL.box, t, 0, .5); arrive(EL.title, t, .1, .4, 8);
+    const cps = p.cps || 38, n = Math.floor(clamp((t - .6) * cps, 0, p.text.length));
+    const caret = (Math.floor(t * 2) % 2 === 0 || n < p.text.length) ? '<span style="opacity:.9">|</span>' : '';
+    EL.txt.innerHTML = p.text.slice(0, n).replace(/</g, '&lt;') + caret;
+    drift(t, 5, .025);
+  }
+},
+iconlist: {
+  setup(p) {
+    setBg('', 'g-dusk'); EL.rows = [];
+    p.items.forEach((it, i) => {
+      const y = 330 + i * 210;
+      const tl = tile(it.icon, 120, 760, y, '#FFFFFF');
+      const lab = el('div', 'abs cap', {left: px(850), top: px(y - 20), fontSize: px(32)}, it.label);
+      const d = el('div', 'dash', {left: px(990), top: px(y), width: 0});
+      const dt = el('div', 'dot', {left: px(1150), top: px(y - 18), width: px(36), height: px(36)});
+      [lab, d, dt].forEach(e => world().appendChild(e)); EL.rows.push([tl, lab, d, dt]);
+    });
+  },
+  frame(t, p) {
+    EL.rows.forEach(([tl, lab, d, dt], i) => {
+      const s = i * (p.gap || .6);
+      arrive(tl, t, s); arrive(lab, t, s + .15, .4, 8);
+      d.style.width = px(140 * ease((t - s - .35) / .4));
+      const k = eout((t - s - .7) / .3); dt.style.opacity = k; dt.style.transform = `scale(${(.4 + .6 * back((t - s - .7) / .35)).toFixed(4)})`;
+    });
+    drift(t, 4);
+  }
+},
+ring: {
+  setup(p) {
+    setBg('', 'g-violet');
+    EL.c = el('div', 'abs', {left: px(760), top: px(500), width: px(400), textAlign: 'center', fontSize: px(52), fontWeight: 700}, p.centre || '');
+    world().appendChild(EL.c);
+    EL.circle = el('div', 'abs', {left: px(710), top: px(290), width: px(500), height: px(500), borderRadius: '50%',
+      border: `${3*S}px solid rgba(255,255,255,.45)`}); world().prepend(EL.circle);
+    EL.n = p.letters.map((L, i) => {
+      const a = -Math.PI / 2 + i * 2 * Math.PI / p.letters.length;
+      const x = 960 + 250 * Math.cos(a), y = 540 + 250 * Math.sin(a);
+      const c = el('div', 'glass abs', {left: px(x - 85), top: px(y - 85), width: px(170), height: px(170), borderRadius: '50%',
+        display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: px(90), fontWeight: 700}, L);
+      world().appendChild(c); return c;
+    });
+  },
+  frame(t, p) {
+    arrive(EL.circle, t, 0, .6, 0); arrive(EL.c, t, .2, .4, 0);
+    const lit = Math.floor(clamp((t - .3) / (p.step || .7), 0, EL.n.length));
+    EL.n.forEach((c, i) => {
+      arrive(c, t, .3 + i * .15, .45, 0);
+      c.style.boxShadow = i === (lit % EL.n.length) && t > .9 ? `0 0 ${50*S}px rgba(255,255,255,.75)` : '';
+    });
+    drift(t, 4);
+  }
+},
+pillcard: {
+  setup(p) {
+    setBg('', 'g-dusk');
+    EL.p = el('div', 'abs', {left: px(480), top: px(440), width: px(340), height: px(140), borderRadius: px(26), display: 'flex',
+      alignItems: 'center', justifyContent: 'center', fontSize: px(44), fontWeight: 600,
+      background: 'linear-gradient(135deg,#E0309A,#C0207F)', boxShadow: '0 0 40px rgba(224,48,154,.55)'}, p.pill);
+    EL.d = el('div', 'dash', {left: px(840), top: px(510), width: 0});
+    EL.c = el('div', 'glass abs', {left: px(1100), top: px(330), width: px(360), height: px(360), display: 'flex',
+      alignItems: 'center', justifyContent: 'center', textAlign: 'center', fontSize: px(46), fontWeight: 600, padding: px(30)}, p.card);
+    [EL.p, EL.d, EL.c].forEach(e => world().appendChild(e));
+  },
+  frame(t) {
+    arrive(EL.p, t, 0); EL.d.style.width = px(240 * ease((t - .45) / .45)); arrive(EL.c, t, .85); drift(t, 4);
+  }
+},
+network: {   // worker tiles around a glowing chip; lines draw in, then each node lights in turn
+  setup(p) {
+    setBg('', 'g-violet');
+    const svg = el('div', 'abs', {inset: 0});
+    let lines = '';
+    for (let i = 0; i < 14; i++) {      // faint circuit traces, fixed so frames repeat exactly
+      const y = 80 + i * 70, x = (i * 397) % 1600;
+      lines += `<path d="M${x} ${y} h${220 + (i*53)%240} l40 40 h${160 + (i*31)%200}" stroke="rgba(220,200,255,.22)" stroke-width="3" fill="none"/>`;
+    }
+    svg.innerHTML = `<svg width="${1920*S}" height="${1080*S}" viewBox="0 0 1920 1080">${lines}<g id="links"></g></svg>`;
+    world().appendChild(svg);
+    EL.chip = tile('chip', 110, 960, 540, '#5EE6F0');
+    EL.nodes = p.nodes.map((n, i) => {
+      const a = -Math.PI * .75 + i * 2 * Math.PI / p.nodes.length;
+      const x = 960 + 400 * Math.cos(a), y = 540 + 300 * Math.sin(a);
+      const t = el('div', 'abs', {left: px(x - 90), top: px(y - 90), width: px(180), height: px(180), borderRadius: '50%',
+        background: 'radial-gradient(circle at 50% 35%, #5FE3D8, #2BB3B0)', display: 'flex', flexDirection: 'column',
+        alignItems: 'center', justifyContent: 'center', boxShadow: '0 0 30px rgba(63,214,198,.5)'},
+        `${icon('worker', 86)}<div style="font-size:${26*S}px;font-weight:600;margin-top:${4*S}px">${n}</div>`);
+      world().appendChild(t);
+      document.getElementById('links').innerHTML +=
+        `<line id="ln${i}" x1="960" y1="540" x2="${x}" y2="${y}" stroke="#5EE6F0" stroke-width="3" stroke-dasharray="8 10" opacity="0"/>`;
+      return t;
+    });
+    if (p.title) { EL.title = el('div', 'abs', {left: 0, width: px(1920), top: px(110), textAlign: 'center', fontSize: px(40), fontWeight: 600}, p.title); world().appendChild(EL.title); }
+  },
+  frame(t, p) {
+    arrive(EL.chip, t, 0, .5, 0); if (EL.title) arrive(EL.title, t, .1, .4, 8);
+    EL.nodes.forEach((n, i) => {
+      arrive(n, t, .35 + i * .18, .45, 0);
+      document.getElementById('ln' + i).setAttribute('opacity', clamp((t - .5 - i * .18) / .3).toFixed(3));
+      const on = Math.floor(clamp((t - 1.6) / (p.step || .6), -1, 99)) % EL.nodes.length === i && t > 1.6;
+      n.style.boxShadow = on ? `0 0 ${70*S}px rgba(94,230,240,.95)` : `0 0 ${30*S}px rgba(63,214,198,.5)`;
+    });
+    drift(t, 5);
+  }
+},
+stack: {   // the chapter menu: thick frosted slabs on a tray, seen from above at an angle
+  setup(p) {
+    setBg('', 'g-white');
+    const sc = el('div', 'abs', {left: px(560), top: px(170), width: px(820), height: px(760), perspective: px(1800)});
+    const rig = el('div', 'abs', {inset: 0, transformStyle: 'preserve-3d', transform: 'rotateX(40deg) rotateZ(-14deg)'});
+    sc.appendChild(rig); world().appendChild(sc); EL.rig = rig; EL.slabs = [];
+    const tray = el('div', 'abs', {left: px(-30), top: px(-30), width: px(880), height: px(110 * p.chapters.length + 80), borderRadius: px(30),
+      background: 'linear-gradient(135deg,#BFC3CA,#8E939C)', transform: `translateZ(${-60*S}px)`, boxShadow: '0 40px 80px rgba(0,0,0,.25)'});
+    rig.appendChild(tray);
+    p.chapters.forEach((c, i) => {
+      const s = el('div', 'abs', {left: 0, top: px(i * 110), width: px(820), height: px(96), borderRadius: px(18),
+        background: 'rgba(255,255,255,.55)', border: '1.5px solid rgba(255,255,255,.95)',
+        boxShadow: `0 ${10*S}px 0 rgba(200,215,225,.9), 0 ${16*S}px 30px rgba(0,0,0,.12)`,
+        display: 'flex', alignItems: 'center', gap: px(28), padding: `0 ${36*S}px`, color: '#40464F', fontSize: px(30), fontWeight: 600},
+        `${icon(c.icon || 'spark', 44, '#7C8794')}<span>${c.title}</span><span style="margin-left:auto;opacity:.6">&rarr;</span>`);
+      rig.appendChild(s); EL.slabs.push(s);
+    });
+  },
+  frame(t, p) {
+    EL.slabs.forEach((s, i) => {
+      const k = eout((t - i * .12) / .5);
+      const lift = i === p.active ? 46 * eout((t - .9) / .45) : 0;   // the current chapter rises and turns teal
+      s.style.opacity = k;
+      s.style.transform = `translateZ(${((1 - k) * -120 + lift) * S}px)`;
+      s.style.background = i === p.active && t > .9 ? 'rgba(190,245,240,.75)' : 'rgba(255,255,255,.55)';
+      s.style.color = i === p.active && t > .9 ? '#0E6F72' : '#40464F';
+    });
+    EL.rig.style.transform = `rotateX(${40 - 4 * ease(t / 5)}deg) rotateZ(${-14 + 3 * ease(t / 5)}deg)`;
+  }
+},
+strike: {   // the voice corrects a common belief: a red line draws through the wrong words
+  setup(p) {
+    setBg('', 'g-teal');
+    EL.line = el('div', 'abs cap', {left: 0, width: px(1920), top: px(500), textAlign: 'center', fontSize: px(60), fontWeight: 600});
+    EL.wrong = el('span', '', {position: 'relative'}, p.wrong);
+    EL.bar = el('span', '', {position: 'absolute', left: 0, top: '52%', height: px(6), width: 0, background: '#E5484D', borderRadius: px(3)});
+    EL.wrong.appendChild(EL.bar);
+    EL.right = el('span', '', {}, ' ' + p.right);
+    EL.line.appendChild(EL.wrong); EL.line.appendChild(EL.right); world().appendChild(EL.line);
+  },
+  frame(t, p) {
+    arrive(EL.line, t, 0, .45, 0);
+    EL.bar.style.width = (100 * ease((t - (p.strikeAt || .9)) / .35)) + '%';
+    EL.wrong.style.opacity = 1 - .35 * clamp((t - (p.strikeAt || .9) - .35) / .3);
+    EL.right.style.opacity = clamp((t - (p.strikeAt || .9) - .45) / .25);
+    drift(t, 3, .02);
+  }
+},
+quote: {
+  setup(p) {
+    setBg(p.bg);
+    EL.lines = p.lines.map((l, i) => {
+      const words = l.split(' ').map(w => (p.keys || []).includes(w.replace(/[.,]/g, '')) ? `<span class="key">${w}</span>` : w);
+      const e = el('div', 'abs cap', {left: 0, width: px(1920), top: px(420 + i * 76), textAlign: 'center', fontSize: px(56)}, words.join(' '));
+      world().appendChild(e); return e;
+    });
+  },
+  frame(t) { EL.lines.forEach((e, i) => arrive(e, t, .1 + i * .7, .5, 6)); }
+}
+};
+
+window.setup = (beat, params, w, h) => {
+  W = w; H = h; S = Math.min(w / 1920, h / 1080); BEAT = BEATS[beat]; P = params || {}; EL = {}; ZOOM = P.zoom || ZOOMS[beat] || 1;
+  const st = document.getElementById('stage'); st.style.width = w + 'px'; st.style.height = h + 'px';
+  const wd = world(); wd.innerHTML = '';
+  // 1920x1080 layouts are centred in other shapes; 9:16 and 4:5 get the same beat, scaled to the short side
+  wd.style.left = ((w - 1920 * S) / 2) + 'px'; wd.style.top = ((h - 1080 * S) / 2) + 'px';
+  wd.style.width = (1920 * S) + 'px'; wd.style.height = (1080 * S) + 'px'; wd.style.inset = '';
+  wd.style.transform = `scale(${ZOOM})`;
+  BEAT.setup(P);
+  return document.fonts.ready.then(() => true);
+};
+window.frame = t => { BEAT.frame(t, P); return true; };
+</script></body></html>

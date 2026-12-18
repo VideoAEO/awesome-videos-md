@@ -6,5 +6,6 @@
 | `preview.gif` | Three seconds of it (a frosted menu on a violet gradient with a big cursor clicking the last item), 480 px wide, for the README |
 | `preview.jpg` | A still from the same moment |
 | `keyframes/` | One frame per moment of the reel, at 2, 12, 23, 29, 35 and 41 s |
+| `kit-beats.jpg` | One still of every beat drawn by `../kit/` (overlay beats on a dark stand-in for the presenter). Made by us, not from the source |
 
-No video has been made with this prompt yet. When one is, it goes here beside the reel.
+No video has been made with this prompt yet. When one is, it goes here beside the reel. For frames from across the whole source video, see `../reference/frames/`.
