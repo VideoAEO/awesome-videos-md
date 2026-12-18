@@ -6,7 +6,7 @@
 | `preview.gif` | 3 seconds of it, for previews |
 | `preview.jpg` | One frame of it |
 | `storyboard.jpg` | Its storyboard sheet: the layout to show in stage 4 |
-| `keyframes/` | Six key frames from it, one per scene, full size (1920x1080) |
+| `keyframes/` | Six key frames from it, one per scene, at the video's own size (1280x720) |
 
 Key frames (the video is the source of truth; these are context):
 

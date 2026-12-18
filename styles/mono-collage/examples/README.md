@@ -5,7 +5,7 @@
 | `preview.mp4` | The inspiration video this style was drawn from (35 s, 9:16). It is not a video made with this prompt, and it belongs to another brand: copy its look, never its logo, name, words, footage, music or sounds |
 | `preview.gif` | 3 seconds of it, 480 px wide, for previews |
 | `preview.jpg` | One frame of it |
-| `keyframes/` | Six key frames from it, one per scene, full size (1080x1920) |
+| `keyframes/` | Six key frames from it, one per scene, at the video's own size (640x1136) |
 
 Key frames (the video is the source of truth; these are context):
 
