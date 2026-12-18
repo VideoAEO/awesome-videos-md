@@ -1,13 +1,13 @@
 ---
 name: add-a-style
-description: Turn an inspiration video into a new style folder for this repo, end to end with no stops. Breaks the video down, works out every video type it suits, picks the tools that give the highest-quality result, finds public-domain sounds, writes the style files, makes a 15 second example clip with them, and files it with no trace of the inspiration.
+description: Turn an inspiration video into a new style folder for this repo, end to end with no stops. Breaks the video down, works out every video type it suits, picks the tools that give the highest-quality result, finds public-domain sounds, writes the style files, makes an original 10 second example clip with make-a-preview, and files it with no trace of the inspiration.
 ---
 
 # Add a style from an inspiration video
 
 Use this when someone gives you one or more videos and says "I want a style like this". The result is one new folder in `styles/` per video, usable with the one-line prompt.
 
-**It runs automatically, start to finish.** Don't stop for a yes at any stage: pick the name, types, tools, sounds and wording yourself. Before anything goes in the repo, make a 15 second example clip with the new style (stage 6): a storyboard first, then the clip. That clip is the only preview the style ever has. Say what the clip will cost in credits in the report. Report once at the end.
+**It runs automatically, with one stop.** Pick the name, types, tools, sounds and wording yourself. The one stop is the example clip's storyboard (stage 6, using [`make-a-preview`](../make-a-preview/SKILL.md)): show it and wait for a yes before making the clip. That clip is the only preview the style ever has. Say what it cost in credits in the report. Report once at the end.
 
 ## Rules that never change
 
@@ -18,7 +18,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 - **Name the style after its look** ("Glass 3D", "Paper cut-out"), never after the creator or brand.
 - **No trace of the inspiration in the repo or on the site.** Not the video, not frames, not stills, not a reel, not a mention of where the style came from. The breakdown, frames, contact sheet and any reel stay private (in a working folder outside the repo). Everything in `examples/` and `reference/` is made by us with the style's own `VIDEO.md`. No client work, ever.
 - **Sounds are public domain (CC0) only**, real recordings or packs with a source link. No sounds made in code. No output from ElevenLabs or any generator whose terms forbid sharing the files.
-- **The voice is always the same:** ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
+- **The voice for videos made with the style is always the same** (the example clip has no voice): ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
 - **You pick the sounds.** You cannot hear audio, so pick by description and how they sit in the mix, and say so in the report.
 - **Motion must be real.** A slow zoom on a still does not count as animation.
 
@@ -85,19 +85,13 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 8. Write the kit code the style needs in `kit/`.
 9. Keep this draft outside the repo until stage 7.
 
-## Stage 6. Make the 15 second example clip
+## Stage 6. Make the example clip
 
-Test the style the way a user would, and make the preview. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first.
-
-1. **Script:** about 35 to 40 words (15 seconds) on a neutral subject that suits the style's main type, in your own words. Nothing from the inspiration's script or brand. Use a made-up brand, never a real company (ours included).
-2. **Storyboard:** split it into 4 to 6 shots (voice line, what is on screen, on-screen words, motion, sound). Make one still per shot as the style's "Build steps" say, with the tools from stage 3. Put them on one sheet with the words and voice line under each. Check every still against "Look" in `VIDEO.md`; regenerate any that drift and keep the off-style ones for `reference/avoid/`.
-3. **Clip:** voice it with the Bill voice and get word timings. Build the shots, words and motion as `VIDEO.md` says, add the style's sounds at the planned moments and mix (voice about -16 LUFS, music about 25 LU under the voice, effects 16 to 24 dB down). Check the frames yourself against "Look", "Motion and pacing" and "Checks". If it misses the style, fix `VIDEO.md` first, then rebuild from it.
+Test the style the way a user would, and make the preview, by following [`make-a-preview`](../make-a-preview/SKILL.md) steps 1 to 4: about 10 seconds, no voice, the style's signature move, only scenes the style does well, real hero graphics in the storyboard, and the storyboard shown for a yes before the clip. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first. If the clip misses the style, fix `VIDEO.md` first, then rebuild from it.
 
 ## Stage 7. File it
 
-1. `examples/`: the clip as `preview.mp4`, a 3 second `preview.gif` (480 px wide, under 2 MB), `preview.jpg`, the sheet as `storyboard.jpg`, and one key frame per shot in `examples/keyframes/`, with a `README.md`.
-2. `reference/`: the clip's raw stills in `reference/stills/`, four or five finished frames in `reference/frames/`, off-style stills in `reference/avoid/`, with a `README.md`. All made by us.
-3. `kit/`: the code that built the clip, with a short README.
-4. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`. In the Status column: "Ready. Example made with the prompt".
-5. Search the style folder for any frame, file name or wording from the inspiration and remove it. Run the crossover check, then send it as `CONTRIBUTING.md` says.
-6. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, the sounds picked (say you couldn't hear them), the clip, and what it cost.
+1. `examples/`, `reference/` and `kit/`: file the clip, stills, frames, off-style images and code as [`make-a-preview`](../make-a-preview/SKILL.md) step 5 says. All made by us.
+2. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`. In the Status column: "Ready. Example made with the prompt".
+3. Search the style folder for any frame, file name or wording from the inspiration and remove it. Run the crossover check, then send it as `CONTRIBUTING.md` says.
+4. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, the sounds picked (say you couldn't hear them), the clip, and what it cost.
