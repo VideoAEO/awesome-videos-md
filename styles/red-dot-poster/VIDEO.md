@@ -62,6 +62,8 @@ This style was drawn from an inspiration video, which is kept here so you can se
 | `examples/preview.mp4` | The inspiration video this style was drawn from (15 seconds, 9:16, with its own voice, music and sounds) | Watch it first. Pull a frame every 0.05 seconds across the three moving transitions (about 2.7 to 3.05 s, 4.15 to 4.5 s and 6.8 to 7.2 s) to see the scroll-up, the zoom through the words and the side slide |
 | `reference/inspiration/` | A frame every half second of the inspiration video (`t00.0s.jpg` to `t13.5s.jpg`), and three strips at 20 frames a second, one per moving transition (`transition-*.jpg`) | The target for every frame you build: the grey poster and the black page, the red shape behind the subject, the word stack with its dim and lit words, the tiny labels, the huge blurred word, and how each transition moves |
 
+The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+
 Copy the look, not the content. The inspiration video belongs to another brand and shows real actors and film characters: never use its logo, brand name, words, footage, music, sounds, people or characters in my video, and never use the reference frames themselves as images.
 
 ## Look

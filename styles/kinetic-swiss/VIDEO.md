@@ -68,6 +68,8 @@ This style was drawn from an inspiration video, which is kept here so you can se
 | `examples/storyboard.jpg` | A four-shot sample storyboard drawn with the kit | The target for your storyboard sheet |
 | `kit/` | The drawing and render code, and the inspiration video again | Start from this code. Adapt it; do not start from scratch |
 
+The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+
 Copy the look, not the content. The inspiration video belongs to another brand: never use its logo, brand name, words, footage, music or sounds in my video. Do not reuse its words ("move", "shape", "bend", "break", "form", "systems", "fluid", "motion") unless my script says them.
 
 ## Look

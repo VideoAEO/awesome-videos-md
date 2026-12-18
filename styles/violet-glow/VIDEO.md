@@ -63,6 +63,8 @@ This style was drawn from an inspiration video, which is kept here so you can se
 | `reference/inspiration/` | Ten frames from the inspiration video | The target for type, glow, colour and layout: the selected word, the italic violet verb, the stacked lockup beside the watch, the post card, the calendar badges, the final stack |
 | `kit/inspiration.mp4` | The same video, beside the code | Compare your frames with it side by side |
 
+The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+
 Copy the look, not the content. The inspiration video belongs to another creator: never use its handle, brand name, words, footage, music or sounds in my video, and never use its frames as images in my video.
 
 ## Look
