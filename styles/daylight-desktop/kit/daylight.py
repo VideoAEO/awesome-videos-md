@@ -148,14 +148,31 @@ def camera(img, zoom=1.0, focus=(.5, .5)):
 
 
 # ---------- extras ----------
+ARROW = [(0, 0), (0, 16.2), (3.9, 12.4), (6.6, 18.6), (9.2, 17.5), (6.6, 11.5), (12, 11.5)]
+
+
 def cursor(img, pos, size=34, pressed=False):
-    """Black macOS-style arrow with a white edge. pressed=True draws it 10% smaller (optional)."""
-    s = size * (.9 if pressed else 1)
-    x, y = pos
-    pts = [(0, 0), (0, 1.0), (.27, .76), (.45, 1.15), (.58, 1.09), (.41, .71), (.75, .71)]
-    poly = [(x + px * s, y + py * s) for px, py in pts]
-    d = ImageDraw.Draw(img)
-    d.polygon(poly, fill=(10, 10, 10), outline=WHITE, width=max(2, int(s / 14)))
+    """Black macOS-style arrow with a white rim, tip at pos. Drawn 8x and scaled
+    down; the rim is the arrow's shape grown outwards (not a stroked outline,
+    which leaves spikes and stray lines at the corners). pressed=True draws it
+    8% smaller."""
+    size = size * (.92 if pressed else 1)
+    k = 8
+    s = size * k / 18.6
+    pad = int(size * k * .15) + 8
+    wpx, hpx = int(12 * s) + pad * 2, int(18.6 * s) + pad * 2
+    m = Image.new("L", (wpx, hpx), 0)
+    ImageDraw.Draw(m).polygon([(pad + x * s, pad + y * s) for x, y in ARROW], fill=255)
+    rim, outer = max(2, int(round(size * k * .065))), m
+    while rim > 0:
+        step = min(rim, 4)
+        outer = outer.filter(ImageFilter.MaxFilter(step * 2 + 1))
+        rim -= step
+    spr = Image.new("RGBA", (wpx, hpx), (255, 255, 255, 0))
+    spr.putalpha(outer)
+    spr.paste(Image.new("RGBA", (wpx, hpx), (12, 12, 12, 255)), (0, 0), m)
+    spr = spr.resize((max(1, wpx // k), max(1, hpx // k)), Image.LANCZOS)
+    img.paste(spr, (int(round(pos[0] - pad / k)), int(round(pos[1] - pad / k))), spr)
     return img
 
 

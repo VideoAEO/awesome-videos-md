@@ -69,12 +69,12 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-The folder holds an example made with this prompt (10.8 s, 16:9, general vibe: a made-up project app, no voice), its storyboard, the wallpapers and the code that drew it.
+The folder holds an example made with this prompt (15.8 s, 16:9, general vibe: a made-up project app, no voice), its storyboard, the wallpapers and the code that drew it.
 
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
-| `examples/preview.mp4` | The example video | Watch it first. Pull a frame every fifth of a second around each move: the words landing on a type card, the page sliding away, the cursor heading for a task, the push in to white, the tick, the status pill, the card dragged across the board, the end card |
-| `examples/keyframes/` | Six frames from it, one per scene | Check every still and shot against them |
+| `examples/preview.mp4` | The example video | Watch it first. Pull a frame every fifth of a second around each move: the words landing on a type card, the page sliding away, the title typing in, a new task typing in, the push in to white, the tick, the status pill, the card dragged across the board, the end card |
+| `examples/keyframes/` | Eight frames from it, one per scene | Check every still and shot against them |
 | `examples/storyboard.jpg` | The storyboard sheet it was built from | The layout a storyboard in this style should have |
 | `reference/stills/` | The two wallpapers, one per family, before blur and grain | The target for wallpaper colour and softness; give one or two to the image tool as a style reference |
 | `reference/frames/` | Five finished frames: type card, window on wallpaper, push in to white, status pill, board | The quickest check of a frame you made |
@@ -94,7 +94,7 @@ Copy the look, not the content: the example's app, its name and its words are ma
   - *Nature:* a pale sky blue `#9AC0E5` or a sage green `#6E9A86` with a blossom branch or a few leaves at one edge, blurred.
   - *Warm abstract:* big soft blobs of orange `#E86D2A`, amber `#F2B43C`, sage `#6FA58E` and sand `#D9C7AE`, like light through frosted glass.
   The wallpaper never carries words, and never has a hard edge or a person.
-- **Push in to white (the signature move).** Every video has at least one. Often the camera pushes into the window until only part of the screen fills the frame: a checklist, a button row, a chat box, a page title. The screen's own white `#FFFFFF` then *is* the frame. These close-ups are where the product's words are read, so they must be crisp (from a big screenshot or recording, or rebuilt in code at full size). In the general vibe, draw the screen as vectors through the camera, as `kit/preview.py` does, so it is redrawn at the zoomed size instead of enlarged.
+- **Push in to white (the signature move).** Every video has at least one. Often the camera pushes into the window until only part of the screen fills the frame: a checklist, a button row, a chat box, a page title. The screen's own white `#FFFFFF` then *is* the frame. These close-ups are where the product's words are read, so they must be crisp (from a big screenshot or recording, or rebuilt in code at full size). In the general vibe, draw the screen once at 3x for each state and crop it per frame with sub-pixel precision, as `kit/preview.py` does. Never redraw text at a new size every frame: it shimmers and hops between pixels as the camera moves.
 - **Status pill.** At most two per video: a big white pill with a light grey outline `#D6D6D2` alone on the off-white page, grey words `#787878` such as "Working..." with a spinning swirl, then "Done" with a tick.
 - **Dock.** Once per video at most: a frosted tray with a row of rounded app tiles on the warm wallpaper; the cursor lifts one or two tiles out and the tray closes up, leaving the product. Use my own icons or plain coloured tiles; never another company's logo unless I sent it and have the right to show it.
 - **Cursor.** A black arrow with a thin white edge, about 34 px at 1920x1080, always visible in desktop shots, moving to what matters next.
@@ -111,7 +111,7 @@ Copy the look, not the content: the example's app, its name and its words are ma
 ## Motion and pacing
 
 - **Rhythm.** A new shot about every 2 to 2.5 seconds on average; type cards hold 1.5 to 2.5 seconds, desktop shots 3 to 7 seconds while something happens in them. In a 74 second promo expect about 34 shot changes, most of them quick moves, not plain cuts.
-- **How a 60 to 75 second promo is timed** (a pacing model; the 10.8 s example in `examples/` is a short cut of the same pattern):
+- **How a 60 to 75 second promo is timed** (a pacing model; the 15.8 s example in `examples/` is a short cut of the same pattern):
 
   | Time | What happens |
   |------|--------------|
@@ -147,7 +147,7 @@ Copy the look, not the content: the example's app, its name and its words are ma
   | Whoosh | A whip pan across the screen, a type card sliding away | "A short soft airy whoosh, under half a second" |
 
   Put each effect's loudest point exactly on the frame where the letter, press or move lands. About three to five sound moments every 10 seconds; type cards themselves get no sound, the music carries them.
-- **No-voice mix** (as in the example): music peaking about 6 dB under full scale, each effect peaking about 25 to 27 dB under the music's peak, about one effect per scene change (eight in 10.8 seconds), then the full mix to -14 LUFS with a true peak of -1.5 dB. `kit/mix.py` does this.
+- **No-voice mix** (as in the example): music peaking about 6 dB under full scale, each effect peaking about 25 to 27 dB under the music's peak, about one effect per scene change (nine in 15.8 seconds, plus two typing runs), then the full mix to -14 LUFS with a true peak of -1.5 dB. `kit/mix.py` does this.
 - **Mix:** voice normalised to about -16 LUFS. Typing about 22 dB under the voice, click about 20 dB under, pop about 20 dB under, whoosh about 22 dB under. Then the full mix to -14 LUFS with a true peak of -1.5 dB.
 
 ## Build steps
@@ -168,7 +168,7 @@ Copy the look, not the content: the example's app, its name and its words are ma
 
 7. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and each word lands, and nudge shot starts onto the nearest beat of the music.
 8. **Frames.** Write a script that draws every frame at 30 fps from the same functions, animating them over time: type-card words appearing in time with the voice, the cursor path and presses, the screen changing (play my recording, or step between screenshots), camera pushes and whips with `camera()`, pills and dock. Add motion blur on whips and fast pushes (average 3 to 5 sub-frames). Recordings play at their real speed or up to 1.5 times faster, never slowed.
-9. **Check frames.** Before the full render, render single frames at the busiest moments and at the deepest push-ins, and check them against "Look" and `reference/frames/`. Fix any blurry screen text (use a bigger source or rebuild that area in code), any type card over eight words, and any screen that sits still.
+9. **Check frames.** Before the full render, check that text stays still during camera moves (no shimmer or hopping) and that the cursor has a clean rim, then render single frames at the busiest moments and at the deepest push-ins, and check them against "Look" and `reference/frames/`. Fix any blurry screen text (use a bigger source or rebuild that area in code), any type card over eight words, and any screen that sits still.
 10. **Sound.** Place the effects from `sounds/` on the typing, press and move times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 11. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
