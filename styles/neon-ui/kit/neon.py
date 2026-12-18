@@ -91,19 +91,31 @@ def place(img, layer, xy, glow_layer=None, pal=None, glow=1.4):
     base = img.convert("RGBA"); base.alpha_composite(full)
     return base.convert("RGB")
 
-def perspective(layer, tilt_y=0.0):
-    """Tilt a flat layer in 3D around its vertical axis.
-    tilt_y > 0: the right edge turns away (shorter); tilt_y < 0: the left edge does."""
-    w, h = layer.size
-    dy = h * abs(tilt_y) * .5
-    if tilt_y >= 0: dst = [(0, 0), (w, dy), (w, h - dy), (0, h)]
-    else:           dst = [(0, dy), (w, 0), (w, h), (0, h - dy)]
-    src = [(0, 0), (w, 0), (w, h), (0, h)]
-    A = []; B = []
-    for (X, Y), (x, y) in zip(dst, src):
-        A += [[X, Y, 1, 0, 0, 0, -x*X, -x*Y], [0, 0, 0, X, Y, 1, -y*X, -y*Y]]; B += [x, y]
-    coef = np.linalg.solve(np.array(A, float), np.array(B, float))
-    return layer.transform((w, h), Image.PERSPECTIVE, coef, Image.BICUBIC)
+def pixel_reveal(layer, t, pal, block=40, seed=1):
+    """Build a layer in from glowing accent squares. t 0..1: at 0 all hidden,
+    squares flicker on over the area, then clear in random order to show the layer."""
+    w, h = layer.size; rng = np.random.default_rng(seed)
+    cols, rows = (w + block - 1) // block, (h + block - 1) // block
+    order = rng.random((rows, cols))
+    out = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(out)
+    shown = Image.new("L", (w, h), 0); ds = ImageDraw.Draw(shown)
+    for r in range(rows):
+        for c in range(cols):
+            o = order[r, c]; box = [c*block, r*block, (c+1)*block - 1, (r+1)*block - 1]
+            if t > .35 + o * .65: ds.rectangle(box, fill=255)            # cleared: layer shows
+            elif t > o * .5: d.rectangle(box, fill=pal.accent + (235,))   # lit square
+    res = Image.new("RGBA", (w, h), (0, 0, 0, 0)); res.paste(layer, (0, 0), shown)
+    return Image.alpha_composite(res, out)
+
+def light_band(img, pal, box, amount=1.8):
+    """The band of light along a screen frame's top edge that spills down its sides."""
+    x0, y0, x1, y1 = box
+    L = Image.new("RGBA", img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(L)
+    d.line([(x0 + 30, y0), (x1 - 30, y0)], fill=pal.white + (255,), width=4)
+    d.line([(x0, y0 + 30), (x0, y1)], fill=pal.accent + (200,), width=4)
+    d.line([(x1, y0 + 30), (x1, y1)], fill=pal.accent + (200,), width=4)
+    img = add_glow(img, L, 50, amount, pal.accent); img = add_glow(img, L, 10, 1.0, pal.glow)
+    base = img.convert("RGBA"); base.alpha_composite(L); return base.convert("RGB")
 
 # ---------- pill button ----------
 def pill_button(text, pal, size=90, pad=(64, 30), filled=True):

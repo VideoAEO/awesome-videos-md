@@ -98,12 +98,20 @@ Styles are grouped by the kind of video they make.
 
 ### Promo
 
-- [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, tilting in 3D as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short. Assets you send: 3 to 6 product screenshots and a logo. Needs: Claude only. Sound effects and music included.
+- [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, screens building out of glowing pixel blocks as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short. Assets you send: 3 to 6 product screenshots and a logo. Needs: Claude only. Sound effects and music included.
 
   <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (inspiration video)"></a>
 
   ```
   Make a Neon UI video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Orb Showcase**](styles/orb-showcase/) - A deep stage tinted with your brand colour and a giant glowing orb: app-icon bubbles inside it beside a list of the jobs your product handles, then a dome of light over your dashboard, light-mode screens tilting past in 3D, big closing words and your web address typing into a pill, 16:9. Types: promo, product demo. Assets you send: 5 to 10 product screenshots, a logo and the list of jobs. Needs: Claude only. Sound effects and music included.
+
+  <a href="styles/orb-showcase/"><img src="styles/orb-showcase/examples/preview.gif" width="420" alt="Orb Showcase style (inspiration video)"></a>
+
+  ```
+  Make an Orb Showcase video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
 ### Presenter

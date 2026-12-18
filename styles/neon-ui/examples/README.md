@@ -2,8 +2,7 @@
 
 | File | What it is |
 |------|------------|
-| `preview.mp4` | Inspiration video 1 (24 s, 16:9, blue), the main source of this style. It is not a video made with this prompt, and it belongs to another creator: copy its look, never its brand, screens, words, footage, music or sounds |
-| `inspiration-2.mp4` | Inspiration video 2 (66 s, 16:9, green). Same rules |
+| `preview.mp4` | The inspiration video this style was drawn from (24 s, 16:9, blue). It is not a video made with this prompt, and it belongs to another creator: copy its look, never its brand, screens, words, footage, music or sounds |
 | `preview.gif` | 3 seconds of `preview.mp4` (the pill buttons), 480 px wide, for previews |
 | `preview.jpg` | One frame of `preview.mp4` |
 | `keyframes/` | One frame per scene of `preview.mp4`, in order (see below) |

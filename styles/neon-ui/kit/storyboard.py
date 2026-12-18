@@ -45,15 +45,20 @@ def shot2():  # the glowing button, cursor clicks it
     base = img.convert("RGBA"); base.alpha_composite(c, (x + b.size[0] - 120, y + b.size[1] - 40)); img = base.convert("RGB")
     return vignette(img)
 
-def shot3():  # the screen in a glowing frame, tilted in 3D, caption beside
-    img = stage(W, H, pal, cx=.66, cy=.6, radius=.75, strength=1.2)
-    scr = fake_screen()
-    card, rim = glow_card((1120, 700), pal, r=34, rim=5, content=scr)
-    card = perspective(card, tilt_y=-.14); rim = perspective(rim, tilt_y=-.14)
-    img = place(img, card, (720, 190), rim, pal, glow=1.8)
-    img = words(img, [("Everything", 0), ("your", 0)], pal, 64, (380, 420), glow=.6)
-    img = words(img, [("team", 0), ("writes,", 0)], pal, 64, (380, 500), glow=.6)
-    img = words(img, [("in", 1), ("one", 1), ("place", 1)], pal, 88, (380, 610))
+def shot3():  # the screen square on in a glowing frame, building in from pixel blocks, caption beside
+    img = stage(W, H, pal, cx=.66, cy=.45, radius=.75, strength=1.1)
+    scr = fake_screen(1600, 1300)
+    card, rim = glow_card((1150, 935), pal, r=30, rim=4, content=scr)
+    card = pixel_reveal(card, .9, pal, block=46)
+    x, y = 700, 200
+    img = place(img, card, (x, y), rim, pal, glow=1.2)
+    img = light_band(img, pal, (x, y, x + 1150, H + 40))
+    bar = Image.new("RGBA", (1150, 44), (0, 0, 0, 0)); ImageDraw.Draw(bar).rounded_rectangle([0, 0, 1149, 43], 22, fill=(8, 10, 16, 255), outline=pal.accent + (255,), width=2)
+    ImageDraw.Draw(bar).text((26, 8), "Desktop   1280", font=font(22, "Medium"), fill=pal.grey)
+    img = place(img, bar, (x, y - 80), bar, pal, glow=.8)
+    img = words(img, [("Everything", 0), ("your", 0)], pal, 64, (360, 420), glow=.6)
+    img = words(img, [("team", 0), ("writes,", 0)], pal, 64, (360, 500), glow=.6)
+    img = words(img, [("in", 1), ("one", 1), ("place", 1)], pal, 88, (360, 610))
     return vignette(img)
 
 def shot4():  # logo end card, light from below, URL pill
@@ -62,10 +67,6 @@ def shot4():  # logo end card, light from below, URL pill
     d.rounded_rectangle([W//2 - 250, 400, W//2 - 150, 500], 24, fill=pal.accent + (255,))
     d.text((W//2 - 120, 388), "Tidy", font=font(120, "Bold"), fill=pal.white + (255,))
     img = add_glow(img, L, 50, 1.6, pal.accent); base = img.convert("RGBA"); base.alpha_composite(L); img = base.convert("RGB")
-    img = words(img, [("Notes", 0), ("that", 0), ("stay", 0), ("organised.", 1)], pal, 58, (W//2, 600), glow=.5, weight="Medium")
-    url = pill_button("tidy.example", pal, size=40, pad=(44, 18), filled=False)
-    _, rim = glow_card(url.size, pal, r=url.size[1]//3, rim=3)
-    img = place(img, url, ((W - url.size[0])//2, 700), rim, pal, glow=1.2)
     return vignette(img)
 
 for i, f in enumerate([shot1, shot2, shot3, shot4], 1):

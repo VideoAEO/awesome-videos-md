@@ -8,7 +8,7 @@ Only Claude and the free tools are required. ElevenLabs gives the best voice, an
 | [ElevenLabs](https://elevenlabs.io) | The voice-over with word timings (recommended voice: "Bill - Warm, Trusted, Authoritative", ID `qPESHlSSuE2QWQXMt6DT`, a public library voice), and custom sound effects on request | Paid, optional | Your own recorded voice or another text-to-speech. Sound effects and music are already in `sounds/` |
 | [Whisper](https://github.com/openai/whisper) | Word timings when the voice did not come from ElevenLabs | Free | Only needed for your own recording. `pip install openai-whisper` |
 | [ffmpeg](https://ffmpeg.org) | Encodes the video, mixes the sound | Free | Required. `brew install ffmpeg` on a Mac |
-| Python 3 with Pillow and NumPy | Draws the stage, glow, glow cards, 3D tilt, buttons, cursor and words on every frame (`kit/neon.py`) | Free | Required. `pip install pillow numpy` |
+| Python 3 with Pillow and NumPy | Draws the stage, glow, glow cards, pixel-block reveal, buttons, cursor and words on every frame (`kit/neon.py`) | Free | Required. `pip install pillow numpy` |
 | [Inter](https://fonts.google.com/specimen/Inter) font | Every word on screen | Free | Required |
 
 No image or video generator is used: the pictures are your own screenshots.
