@@ -100,6 +100,8 @@ _Coming soon._
 
 - [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
+  <a href="styles/mono-collage/"><img src="styles/mono-collage/examples/preview.gif" width="240" alt="Mono Collage style (inspiration video)"></a>
+
   ```
   Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md
   ```

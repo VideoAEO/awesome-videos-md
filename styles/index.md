@@ -7,7 +7,7 @@ Styles produce completely different videos, so never carry rules from one style 
 | Style | Folder | Use for | Images | Sound | Status | One-line prompt |
 | --- | --- | --- | --- | --- | --- | --- |
 | Glass 3D | [glass-3d/](glass-3d/VIDEO.md) | Stories and arguments told in simple visual metaphors. One glowing glass object per shot on a near-black stage, one accent colour | OpenArt | Included (public domain) | Ready | `Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md` |
-| Mono Collage | [mono-collage/](mono-collage/VIDEO.md) | Vertical shorts that make a point with surreal black and white photo cut-outs on warm paper, one big word at a time, one accent colour | OpenArt | Included (public domain) | Ready, reference stills only, no example video yet | `Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md` |
+| Mono Collage | [mono-collage/](mono-collage/VIDEO.md) | Vertical shorts that make a point with surreal black and white photo cut-outs on warm paper, one big word at a time, one accent colour | OpenArt | Included (public domain) | Ready. Example is the inspiration video; no video made with the prompt yet | `Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md` |
 
 ## What every style folder holds
 

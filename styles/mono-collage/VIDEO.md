@@ -43,17 +43,15 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-So far this style has only `reference/stills/`. The other folders below, and `examples/`, are added after the first real video made in this style. Until then, the words in "Look", "Motion and pacing" and "Sound" are the target for type, motion and sound, so read them closely and check every frame against them.
+This style was drawn from an inspiration video, which is kept here so you can see the look, type, motion and pace for yourself. `reference/frames/` and `reference/avoid/` come with the first real video made with this prompt.
 
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
-| `reference/stills/` | Raw cut-out stills on the paper stage, before any words | The target for every image you make: the black and white photo look, the soft shadow, the empty paper. Give two or three of them to the image tool as a style reference |
-| `reference/frames/` | Frames from the finished video, with words on | The target for type and layout: the small line, the big word, the grid, the bullets |
-| `reference/avoid/` | Stills made for the same video that are off-style | What to reject |
-| `examples/preview.mp4` | The finished example video, with the sounds from `sounds/` | Pull a frame every half second across two transitions to see the word reveals and the pace |
-| `examples/storyboard.jpg` | The storyboard sheet | The layout of the sheet you show me in stage 4 |
+| `examples/preview.mp4` | The inspiration video this style was drawn from (35 seconds, with its own voice, music and sounds) | Watch it first. Pull a frame every half second across two transitions to see the word reveals and the pace |
+| `reference/inspiration/` | Eight frames from the inspiration video | The target for type, layout and the paper stage: the small line, the big word, the grid, the bullets, the accent pin |
+| `reference/stills/` | Raw cut-out stills made with this file's image prompt, before any words | The target for every image you make: the black and white photo look, the soft shadow, the empty paper. Give two or three of them to the image tool as a style reference |
 
-Copy the look, not the content. Do not reuse these subjects or words unless my script calls for them, and never use the reference images themselves in my video.
+Copy the look, not the content. The inspiration video belongs to another brand: never use its logo, brand name, words, footage, music or sounds in my video, and never use the reference images themselves. Do not reuse these subjects unless my script calls for them.
 
 ## Look
 
@@ -113,11 +111,11 @@ Copy the look, not the content. Do not reuse these subjects or words unless my s
 
 2. **Shot list.** Split the script into shots of 2.5 to 4 seconds. For each one write: the voice line, the subject and its surreal twist, the on-screen stack (small line, big word, third line), the motion, and which sound lands where. Choose one accent object for the whole video. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image, and only the two or three shots with a moving figure need an image-to-video clip. Look up the current credit cost, tell me the total, and offer the free route if it is high.
-4. **Stills.** Generate one 9:16 image per shot. If `reference/stills/` exists, attach two or three of its images to every generation as a style reference. Use this prompt, changing only the subject line:
+4. **Stills.** Generate one 9:16 image per shot. Attach two or three images from `reference/stills/` to every generation as a style reference. Use this prompt, changing only the subject line:
 
    > Black and white photograph, high contrast, deep blacks, vertical 9:16. [THE SUBJECT AND ITS SURREAL TWIST], cut out and placed on plain warm off-white paper, with a soft low contact shadow. The subject fills the lower two thirds; the top third is empty paper. Surreal editorial photo collage, clean edges, studio light. No colour, no text, no letters, no logos, no visible faces.
 
-   Check every still against "Look" (and `reference/stills/` when it exists). Regenerate any that has colour (except the one accent object), a busy background, a clear face, text, or a painted or 3D-rendered look.
+   Check every still against "Look" (and `reference/stills/`). Regenerate any that has colour (except the one accent object), a busy background, a clear face, text, or a painted or 3D-rendered look.
 5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
@@ -125,7 +123,7 @@ Copy the look, not the content. Do not reuse these subjects or words unless my s
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out from the timings when each shot starts and each word lands.
 7. **Cut-outs.** Cut each subject off its background (keep the alpha channel) so the code can draw the shadow, the slide and the spin-blur. If a clip was made for a moving figure, cut that out frame by frame or keep it on its own paper background.
 8. **Frames.** Write a script that builds every frame at 30 fps: paper, vignette, grain, the corner stars, the grid behind the words, the subject with its shadow and motion, the word reveals timed to the word timings, the wordmark, and the end card.
-9. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" (and `reference/frames/` when it exists). Fix any text that is cut off, overlaps the subject, or is a different size, weight or position from what this file says.
+9. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" (and `reference/inspiration/`). Fix any text that is cut off, overlaps the subject, or is a different size, weight or position from what this file says.
 10. **Sound.** Place the effects from `sounds/` on the word and cut times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 11. **Deliver.** One MP4, 1080x1920, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -135,7 +133,7 @@ Copy the look, not the content. Do not reuse these subjects or words unless my s
 - Do give every subject one surreal twist that carries the line.
 - Do land a whoosh on every new big word, and keep the music low.
 - Do set every word in code, and keep everything greyscale except the one accent object.
-- Do check your stills and frames against "Look" (and `reference/` when it exists) before you show me anything.
+- Do check your stills and frames against "Look" (and `reference/`) before you show me anything.
 - Don't copy the reference content. Copy the look.
 - Don't show a clear real face, a real logo or a real product screen.
 - Don't use colour photos, 3D renders, illustrations or busy backgrounds.
@@ -146,7 +144,7 @@ Copy the look, not the content. Do not reuse these subjects or words unless my s
 
 Before you call the video done:
 
-- Three frames from your video match every point in "Look" and "On-screen type" (and look like the same series as `reference/frames/` when it exists).
+- Three frames from your video match every point in "Look" and "On-screen type" (and look like the same series as `reference/inspiration/`, without its brand).
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.
 - The only colour in the video is the one accent object (and the end card is the only dark frame).
 - No shot holds a still frame; something moves in every shot.
