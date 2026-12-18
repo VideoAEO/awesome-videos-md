@@ -141,11 +141,11 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Violet Glow**](styles/violet-glow/) - Bold white words that glow on a near-black violet stage, a key word selected with a violet bar, chrome objects drifting in and out of focus, and everyday screens (a post, a calendar) built in code, vertical 9:16. Types: social short, thought leadership, promo. Assets you send: none, or 2 to 4 product screenshots for a promo (logo optional). Needs: Claude only. Sound effects and music included.
+- [**Violet Glow**](styles/violet-glow/) - Bold white words that glow on a near-black violet stage, a key word selected with a violet bar, dark chrome icon badges drifting in and out of focus, and the frame zooming out into a post card on a social feed, vertical 9:16. No interface screens. Types: social short, thought leadership, promo teaser. Assets you send: none (logo optional). Needs: Claude; an image tool (OpenArt) for the badges is strongly recommended. Sound effects and music included.
 
   Good for: Very short, punchy vertical videos (under about 30 seconds): one idea, a hook, a quick promo with a few screenshots. Not good for: Product demos, longer explainers and testimonials. It flashes screens for only 2 to 3 seconds and can't teach at length.
 
-  <a href="styles/violet-glow/"><img src="styles/violet-glow/examples/preview.gif" width="240" alt="Violet Glow style (inspiration video)"></a>
+  <a href="styles/violet-glow/"><img src="styles/violet-glow/examples/preview.gif" width="240" alt="Violet Glow style example video"></a>
 
   ```
   Make a Violet Glow video with https://github.com/VideoAEO/awesome-videos-md
