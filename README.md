@@ -88,6 +88,14 @@ Styles are grouped by the kind of video they make.
   Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
+- [**Grid Noir**](styles/grid-noir/) - A moody vertical explainer that swaps between grey graph-paper pages and black pages: one black and white cut-out object per shot, a handwritten script line over a bold sans line, one key phrase in red (a highlighter, or glowing on black) and a red and teal split on every edge, vertical 9:16. Types: explainer, social short, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+
+  <a href="styles/grid-noir/"><img src="styles/grid-noir/examples/preview.gif" width="240" alt="Grid Noir style (inspiration video)"></a>
+
+  ```
+  Make a Grid Noir video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
 ### Promo
 
 - [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, tilting in 3D as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short. Assets you send: 3 to 6 product screenshots and a logo. Needs: Claude only. Sound effects and music included.
