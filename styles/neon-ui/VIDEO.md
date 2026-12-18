@@ -2,6 +2,16 @@
 
 A product promo where the product's own screens, buttons and logo glow on a near-black stage lit by one brand colour; screens build out of glowing pixel blocks as the camera pushes and scrolls through them. Made for promos and product demos of software, in 16:9 first. Everything is drawn in code from the person's screenshots, so no image tool is needed.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Software promos, launch videos and product demos that show the product's real screens. Social shorts and tutorials in the general vibe. |
+| **Not good for** | Thought leadership and testimonials. Anything without a product or screens to show. Non-software products. |
+| **Best audience** | SaaS and app buyers: founders, product and marketing teams, tech-savvy users. Launch-day and landing-page audiences. |
+| **Pros** | Makes a real product look premium. No image tool: everything is drawn in code around your screenshots. Smooth, flowing moves instead of hard cuts. |
+| **Cons** | A promo or demo needs good screenshots (3 to 6, high resolution). Dark glowing look may clash with a light, playful brand. Ideas without screens are hard to show. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

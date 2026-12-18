@@ -2,6 +2,16 @@
 
 A dark, cinematic explainer. Every shot has one glowing 3D glass object in the centre of a near-black stage, with one short headline on top. It suits a story or an argument told in simple visual metaphors: a pile, a door, a figure on a pedestal.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Explainers and thought-leadership videos that tell a story through simple metaphors (a pile, a door, a figure on a pedestal). YouTube videos of 1 to 5 minutes. |
+| **Not good for** | Promos, product demos and testimonials: it never shows real screens, products or faces. Fast-cut shorts. |
+| **Best audience** | B2B and professional audiences who watch to learn: founders, marketers, job seekers, career and business topics. Viewers who like calm, premium, cinematic videos. |
+| **Pros** | Looks premium and cinematic. Recurring objects make the video feel like one world. Works for abstract ideas that are hard to film. |
+| **Cons** | The most expensive style: every shot needs a generated still, and moving clips cost far more. Needs an image tool. Can feel slow for short attention spans. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

@@ -2,6 +2,16 @@
 
 A fast, moody vertical explainer. Shots swap between grey graph-paper pages and black pages: one black and white cut-out object per shot (an eye, an ear, a brain, a hook), a handwritten script line paired with a bold sans line, one key phrase in red (a red highlighter on grey pages, glowing red on black), and a thin red and teal split on every edge. It suits explainers that break one idea into "why it works" steps, for Shorts, Reels and TikTok.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Short vertical explainers that break one idea into steps or reasons ("why your hook fails", "three signs..."). Thought-leadership shorts. |
+| **Not good for** | Promos, product demos and testimonials (no screens or real people). Long, calm videos: it is built to be fast. |
+| **Best audience** | Social viewers on Shorts, Reels and TikTok: creators, marketers, self-improvement and psychology topics. People who like moody, editorial design. |
+| **Pros** | Striking and recognisable: the red and teal edge split and graph-paper pages stand out in a feed. Stills only, no moving clips, so it is cheaper than 3D styles. |
+| **Cons** | Needs an image tool. Fast cuts need a tight script. Greyscale with one red can feel heavy for upbeat or playful topics. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

@@ -2,6 +2,16 @@
 
 A fast, vertical short in the dark. Bold white words glow on a near-black violet stage, one key word at a time, with a violet highlight bar swiped across it as if selected with a mouse. Between the type shots, the camera drifts over everyday screens built in code: a social post, a calendar with red reminder badges, a green "now". A few blurred chrome objects (a pocket watch, a brain with a lightning bolt) float in and out of focus. It suits one sharp idea told in under 30 seconds: a quote, a turn of thought, a launch teaser, a "stop waiting" push for Shorts, Reels and TikTok.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Very short, punchy vertical videos (under about 30 seconds): one idea, a hook, a quick promo with a few screenshots. |
+| **Not good for** | Product demos, longer explainers and testimonials. It flashes screens for only 2 to 3 seconds and can't teach at length. |
+| **Best audience** | Social viewers on Shorts, Reels and TikTok: productivity, creator, tech and self-improvement content. Younger, mobile-first audiences. |
+| **Pros** | Bold and glowing: stands out in a dark feed. Mostly drawn in code, so it is quick and cheap. Works with no assets at all for a short. |
+| **Cons** | Only for short videos. Needs an image tool for the chrome objects. The dark violet look is strong and may not fit every brand. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

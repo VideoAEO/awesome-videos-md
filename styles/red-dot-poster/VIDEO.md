@@ -2,6 +2,16 @@
 
 A fast, vertical editorial reel where every shot is a designed poster. A black and white cut-out subject stands in front of one big red circle or red block, on a soft grey poster or a pure black page, with tiny print-style labels, thin guide lines, a huge blurred word behind it and two lines of words on top. It suits punchy one-idea shorts for Shorts, Reels and TikTok: a claim, a reframe, a short list, a call to act.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Punchy vertical shorts with one idea: a claim, a reframe, a quick list. Promos for physical products or personal brands with real photos. |
+| **Not good for** | Product demos (cuts are too fast to show steps) and testimonials. Long or calm videos. |
+| **Best audience** | Social viewers who scroll fast: creators, personal brands, fashion, culture and opinion content. People who like bold editorial poster design. |
+| **Pros** | Very eye-catching in a feed: one red shape, bold posters, fast cuts. Can use your own photos instead of an image tool. |
+| **Cons** | The fastest style here; the script must be tight and the voice clear. Lots of small design details to get right. Greyscale and red may not suit every brand. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

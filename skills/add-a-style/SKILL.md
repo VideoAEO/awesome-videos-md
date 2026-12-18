@@ -77,12 +77,13 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 
 1. Copy `styles/_template/` to `styles/<style-name>/` (lower case, hyphens).
 2. Write `VIDEO.md` from the breakdown. Keep every heading from the template and keep "Start here" word for word, so the style runs the same six stages as every other style.
-3. Say how the style lays out a shot in each shape (16:9, 9:16, 4:5) and give the still and final sizes for each.
-4. Fill in "Recommended tools" from stage 3 and name the Bill voice. Fill in "Video type and assets" from stage 2.
-5. Fill in the style's `tools.md` from the template: every tool, why it was picked (pointing to the top-level `tools.md`), free or paid, and the fallback.
-6. Put the sounds in `sounds/` as OGG files named by role (`click.ogg`, `hit.ogg`, `music.ogg`), with a `README.md` table: file, what it is for, level in the mix, source and licence.
-7. Write the kit code the style needs in `kit/`.
-8. Keep this draft outside the repo until stage 7.
+3. Fill in "At a glance" at the top of `VIDEO.md`: good for, not good for, best audience, pros and cons, one or two short sentences each, so a person can tell in seconds whether the style fits. Put the best audience in `styles/index.md` and the good for / not good for line in the style's README entry.
+4. Say how the style lays out a shot in each shape (16:9, 9:16, 4:5) and give the still and final sizes for each.
+5. Fill in "Recommended tools" from stage 3 and name the Bill voice. Fill in "Video type and assets" from stage 2.
+6. Fill in the style's `tools.md` from the template: every tool, why it was picked (pointing to the top-level `tools.md`), free or paid, and the fallback.
+7. Put the sounds in `sounds/` as OGG files named by role (`click.ogg`, `hit.ogg`, `music.ogg`), with a `README.md` table: file, what it is for, level in the mix, source and licence.
+8. Write the kit code the style needs in `kit/`.
+9. Keep this draft outside the repo until stage 7.
 
 ## Stage 6. Make the 15 second example clip
 

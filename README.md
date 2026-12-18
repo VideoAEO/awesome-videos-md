@@ -97,6 +97,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 - [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
+  Good for: Explainers and thought-leadership videos that tell a story through simple metaphors (a pile, a door, a figure on a pedestal). YouTube videos of 1 to 5 minutes. Not good for: Promos, product demos and testimonials: it never shows real screens, products or faces. Fast-cut shorts.
+
   <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.gif" width="420" alt="Glass 3D style"></a>
 
   ```
@@ -104,6 +106,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   ```
 
 - [**Grid Noir**](styles/grid-noir/) - A moody vertical explainer that swaps between grey graph-paper pages and black pages: one black and white cut-out object per shot, a handwritten script line over a bold sans line, one key phrase in red (a highlighter, or glowing on black) and a red and teal split on every edge, vertical 9:16. Types: explainer, social short, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+
+  Good for: Short vertical explainers that break one idea into steps or reasons ("why your hook fails", "three signs..."). Thought-leadership shorts. Not good for: Promos, product demos and testimonials (no screens or real people). Long, calm videos: it is built to be fast.
 
   <a href="styles/grid-noir/"><img src="styles/grid-noir/examples/preview.gif" width="240" alt="Grid Noir style (inspiration video)"></a>
 
@@ -113,6 +117,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 - [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, screens building out of glowing pixel blocks as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short, explainer. Assets you send: 3 to 6 product screenshots and a logo for a promo or demo; none for a short or explainer in the general vibe. Needs: Claude only. Sound effects and music included.
 
+  Good for: Software promos, launch videos and product demos that show the product's real screens. Social shorts and tutorials in the general vibe. Not good for: Thought leadership and testimonials. Anything without a product or screens to show. Non-software products.
+
   <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (inspiration video)"></a>
 
   ```
@@ -120,6 +126,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   ```
 
 - [**Orb Showcase**](styles/orb-showcase/) - A deep stage tinted with your brand colour and a giant glowing orb: app-icon bubbles inside it beside a list of the jobs your product handles, then a dome of light over your dashboard, light-mode screens tilting past in 3D, big closing words and your web address typing into a pill, 16:9. Types: promo, product demo, explainer. Assets you send: 5 to 10 product screenshots, a logo and the list of jobs for a promo or demo; just the list of steps for an explainer in the general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: Promos for software that replaces a pile of tools ("one place for X, Y and Z"), product overviews, and tutorials in the general vibe. Not good for: Thought leadership, social shorts and testimonials. Single-feature products with few screens. Videos under about 45 seconds.
 
   <a href="styles/orb-showcase/"><img src="styles/orb-showcase/examples/preview.gif" width="420" alt="Orb Showcase style (inspiration video)"></a>
 
@@ -129,6 +137,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 - [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Types: social short, explainer, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
+  Good for: Short vertical arguments and explainers: a claim, a contrast, a list of three, a turn. Thought-leadership shorts from a blog post. Not good for: Promos, product demos and testimonials (no screens, products or clear faces). Long videos.
+
   <a href="styles/mono-collage/"><img src="styles/mono-collage/examples/preview.gif" width="240" alt="Mono Collage style (inspiration video)"></a>
 
   ```
@@ -136,6 +146,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   ```
 
 - [**Violet Glow**](styles/violet-glow/) - Bold white words that glow on a near-black violet stage, a key word selected with a violet bar, chrome objects drifting in and out of focus, and everyday screens (a post, a calendar) built in code, vertical 9:16. Types: social short, thought leadership, promo. Assets you send: none, or 2 to 4 product screenshots for a promo (logo optional). Needs: Claude only. Sound effects and music included.
+
+  Good for: Very short, punchy vertical videos (under about 30 seconds): one idea, a hook, a quick promo with a few screenshots. Not good for: Product demos, longer explainers and testimonials. It flashes screens for only 2 to 3 seconds and can't teach at length.
 
   <a href="styles/violet-glow/"><img src="styles/violet-glow/examples/preview.gif" width="240" alt="Violet Glow style (inspiration video)"></a>
 
@@ -145,6 +157,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 - [**Red Dot Poster**](styles/red-dot-poster/) - Fast editorial poster reel: black and white cut-outs in front of one big red circle, on grey posters and black pages, with tiny print labels and a huge blurred word, cutting about every 1.4 seconds, vertical 9:16. Types: social short, explainer, thought leadership, promo. Assets you send: none (for a promo: product shots or screenshots and a logo). Needs: Claude. An image tool such as OpenArt is optional. Sound effects and music included.
 
+  Good for: Punchy vertical shorts with one idea: a claim, a reframe, a quick list. Promos for physical products or personal brands with real photos. Not good for: Product demos (cuts are too fast to show steps) and testimonials. Long or calm videos.
+
   <a href="styles/red-dot-poster/"><img src="styles/red-dot-poster/examples/preview.gif" width="240" alt="Red Dot Poster style (inspiration video)"></a>
 
   ```
@@ -152,6 +166,8 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   ```
 
 - [**Kinetic Swiss**](styles/kinetic-swiss/) - A beat-cut motion reel in near-black, signal red and off-white: one flat graphic idea per shot (a huge word, geometric shapes, a dashboard that counts up, red blobs, rows of sliding type) under a technical HUD with a running timecode, vertical 9:16 or any size. Types: promo, social short, explainer, thought leadership. Assets you send: none (for a promo: 2 to 4 product screenshots and your real figures). Needs: Claude only. Sound effects and music included.
+
+  Good for: Beat-cut promos and launch reels, social shorts with one bold message, and short explainers driven by numbers. Not good for: Product demos and tutorials (no time to walk through steps), testimonials, and long talking explainers.
 
   <a href="styles/kinetic-swiss/"><img src="styles/kinetic-swiss/examples/preview.gif" width="240" alt="Kinetic Swiss style (inspiration video)"></a>
 
@@ -183,6 +199,7 @@ Every `VIDEO.md` has the same sections:
 |---|---------|------------------|
 | 1 | Start here | Get the references, then the six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build |
 | 2 | Recommended tools | The best tool for each job, and the free fallback if you don't have it |
+| 2b | At a glance | Good for, not good for, best audience, pros and cons |
 | 3 | Video type and assets | Which video types the style makes, and the assets the person must send for each (how many, what size) |
 | 4 | Reference images | What is in `reference/` and how the agent uses it |
 | 5 | Look | Layouts, colour roles, type rules |

@@ -2,6 +2,16 @@
 
 A fast, beat-cut motion reel in three colours: near-black, signal red and warm off-white. Each shot is one flat graphic idea (a single huge word, a set of geometric shapes, a dashboard of counting numbers, red blobs that merge, rows of sliding type) framed by a thin technical HUD with a timecode, a chapter counter and a progress ruler. Everything is flat shapes and type, so it is all drawn in code. It suits launches, brand intros, product promos and short punchy points for Shorts, Reels, TikTok and LinkedIn.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Beat-cut promos and launch reels, social shorts with one bold message, and short explainers driven by numbers. |
+| **Not good for** | Product demos and tutorials (no time to walk through steps), testimonials, and long talking explainers. |
+| **Best audience** | Design-aware and tech audiences: startups, agencies, product launches, brand announcements. People who respond to bold graphic design. |
+| **Pros** | Everything is drawn in code: no image tool, no generated pictures, nothing to go wrong between shots. Sharp, on-beat and very on-brand. |
+| **Cons** | Abstract shapes and type only, so there is little to show the product itself. Needs real figures for any number on screen. Very fast; it suits music-led videos more than long voice-overs. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

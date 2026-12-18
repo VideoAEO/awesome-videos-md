@@ -2,6 +2,16 @@
 
 A fast, vertical explainer in black and white. Every shot is one surreal photo cut-out (a person with a monitor for a head, a marble bust, a giant chess piece) on warm off-white paper, with a short bold line of words above it. It suits short punchy arguments for Shorts, Reels and TikTok: a claim, a contrast, a list of three, a turn.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Short vertical arguments and explainers: a claim, a contrast, a list of three, a turn. Thought-leadership shorts from a blog post. |
+| **Not good for** | Promos, product demos and testimonials (no screens, products or clear faces). Long videos. |
+| **Best audience** | Social viewers on Shorts, Reels and TikTok, especially business, productivity, careers and opinion content. People who like clean, editorial, magazine-style design. |
+| **Pros** | Clean, witty and easy to read on a phone. The surreal photo twists make an idea memorable. Stills only, so cheaper than moving-clip styles. |
+| **Cons** | Needs an image tool, and the surreal subjects take careful prompting. Black and white can feel cold for warm or playful brands. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

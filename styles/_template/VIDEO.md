@@ -2,6 +2,18 @@
 
 <!-- One or two lines: what this style looks like and what kind of video it suits. -->
 
+## At a glance
+
+<!-- Five rows, one or two short sentences each, so a person can tell in seconds whether this style fits their video. Good for: the video types and topics it does best. Not good for: the types and topics it can't do well, and why. Best audience: who the finished video suits (platform, industry, age, taste). Pros: what this look does better than other styles. Cons: cost, required tools or assets, and where it struggles. -->
+
+| | |
+|---|---|
+| **Good for** | |
+| **Not good for** | |
+| **Best audience** | |
+| **Pros** | |
+| **Cons** | |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here

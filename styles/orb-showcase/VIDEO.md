@@ -2,6 +2,16 @@
 
 A software promo on a deep stage tinted with one brand colour, built around a giant glowing orb: it holds a cluster of app-icon bubbles beside a list of jobs, then becomes a dome of light over the product, and bright light-mode screens tilt and fly past in 3D before big closing words and a web address typing into a pill. Made for promos of software that replaces a pile of tools, in 16:9 first. Everything is drawn in code from the person's screenshots, so no image tool is needed.
 
+## At a glance
+
+| | |
+|---|---|
+| **Good for** | Promos for software that replaces a pile of tools ("one place for X, Y and Z"), product overviews, and tutorials in the general vibe. |
+| **Not good for** | Thought leadership, social shorts and testimonials. Single-feature products with few screens. Videos under about 45 seconds. |
+| **Best audience** | Small-business and SaaS buyers comparing tools: owners, operations and marketing teams. Product launch and homepage hero audiences. |
+| **Pros** | Feels like a big-brand launch video. Shows many screens and features in one minute. No image tool: drawn in code. |
+| **Cons** | Needs 5 to 10 good screenshots and a clear list of jobs for a promo. Busy and fast, so a viewer can miss details. Longer than most social formats. |
+
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here
