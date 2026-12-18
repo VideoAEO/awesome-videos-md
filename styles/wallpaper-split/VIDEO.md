@@ -1,16 +1,18 @@
 # Wallpaper Split video style
 
-A bright, modern creator tutorial that looks like a desktop. Everything sits on a vivid gradient wallpaper (orange, pink, blue and purple, like a new laptop's background): a big white rounded card on the left holds a minimal black-and-white slide (a few icons, a title, a comparison table, thin line sketches) and the presenter sits in a tall rounded frame on the right; for hands-on parts the screen recording fills the frame and the presenter shrinks to a small rounded card in the corner. It suits a tutorial or review that mixes talking, simple slides and screen work.
+A bright, modern creator tutorial that looks like a laptop desktop. Everything sits on a vivid gradient wallpaper (amber and coral across the top, cyan and cobalt down the left, navy and violet along the bottom). It opens with a big white rounded card on the left, where minimal black line icons pop in, fly into a stack and become a title, and the presenter stands in a tall rounded frame on the right. Then the white slide takes the whole frame, or a screen recording fills the frame inside a thin wallpaper border, and the presenter shrinks to a small rounded card in the lower right, talking the whole way through. It suits a long tutorial or review that mixes talking, simple slides and a lot of screen work.
+
+This is a **face-led** style: in the source the presenter is on screen for almost the whole video. Here the face is a HeyGen digital twin, and because that is the most expensive part of the video, **you choose how much face to use** (see "Presenter: how much face" below). The slides and screens carry the video at every face amount.
 
 ## At a glance
 
 | | |
 |---|---|
-| **Good for** | Tutorials and reviews of apps and AI tools, product walkthroughs, explainers that compare plans or options, 8 to 20 minutes. |
-| **Not good for** | Calm, serious or cinematic topics; brand films; vertical-first shorts (the side-by-side layout is wide). |
-| **Best audience** | Tech-curious creators, founders and solo builders on YouTube. Bright, modern, Apple-ish taste. |
-| **Pros** | Instantly recognisable and colourful. Slides are minimal and quick to build. One layout handles talking, slides and screens. |
-| **Cons** | The wallpaper must be colourful but not fight the content. Screen recordings carry most of the middle. A wide, side-by-side layout is awkward in 9:16. |
+| **Good for** | Tutorials and reviews of apps and AI tools, building something live on screen, comparing plans or options, explainers of 8 to 20 minutes. |
+| **Not good for** | Short promos and ads; calm, serious or cinematic topics; brand films; vertical-first shorts (the side-by-side layout is wide). |
+| **Best audience** | Tech-curious creators, founders, solo builders and marketers on YouTube. Bright, modern, Apple-ish taste. |
+| **Pros** | Instantly recognisable and colourful. Slides are minimal and fast to build in code. Three layouts cover talking, slides and screens. Works at any face amount. |
+| **Cons** | Long videos: a lot of HeyGen time at the heavy face amount. The screen recordings carry most of the middle, so the quality of my recordings is the quality of the video. The side-by-side layout is awkward in 9:16. |
 
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
@@ -40,16 +42,16 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Job | Best result | If you don't have it (free) |
 |---|---|---|
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
-| Wallpaper, white card, slides, icons and every word | **Code: HTML, CSS and SVG in headless Chrome** (Playwright) | Required, free |
-| The gradient wallpaper | **OpenArt** (or a similar image tool) for a soft, glossy abstract gradient like a laptop wallpaper | A CSS mesh gradient in code. Flatter, still works |
-| Screen recordings | **My own screen recordings** (1920x1080+, cursor visible) | Generic screens built in code for an explainer |
-| Presenter face | **HeyGen** Avatar 6 at 1080p: my own digital twin, for the face share I picked in stage 1 | Leave the face out and run the overlays full screen over a still of the set, or film yourself. The video loses the talking-to-camera trust the style is built on |
+| Wallpaper, white card, slides, icons, tables, lines, sketches, layout moves and every word | **Code**: `kit/wallsplit.py` (Pillow and NumPy), or HTML, CSS and SVG in headless Chrome (Playwright) if you prefer | Required, free |
+| The gradient wallpaper | **Code** (`wallpaper()` in the kit), which matches the reference colours. **OpenArt** (or a similar image tool) only if I want a glossier, more painterly wallpaper | Already free |
+| Screen recordings | **My own screen recordings** (1920x1080 or larger, cursor visible, dark or light mode) | Generic, unbranded screens built in code for an explainer |
+| Presenter face | **HeyGen** Avatar 6 at 1080p: my own digital twin, only for the seconds the face is on screen at the face amount I picked | Leave the face out (the "noface" layouts in the kit), or film yourself in a home office. The video loses the talking-to-camera trust the style is built on |
 | Sound effects | The set in `sounds/`: pop, click, fly, slide. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
-| Music | `sounds/music.ogg`. Included, free to use | Already included |
-| Voice | **ElevenLabs**, ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed, with word timings. If HeyGen renders the face, give it this same audio so the lips match | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
-| Assembly | ffmpeg, Inter (free, Google Fonts) | Free |
+| Music | `sounds/music.ogg`, only if I ask for music (the style runs on the voice alone by default) | Already included |
+| Voice | **ElevenLabs**, ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed, with word timings. HeyGen gets this same audio so the lips match | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
+| Assembly | ffmpeg, Inter (free, Google Fonts), `kit/mix.py` for the sound | Free |
 
-Only Claude and the free tools are required. HeyGen is the one paid tool that matters most here, because the face is the point of the style; everything else has a free route.
+Only Claude and the free tools are required. HeyGen is the one paid tool that matters, because the face is the point of the style; everything else has a free route.
 
 Setup and costs are in `tools.md`.
 
@@ -59,51 +61,107 @@ Setup and costs are in `tools.md`.
 
 | Type | Required assets (how many, what size) | Optional assets |
 |---|---|---|
-| Explainer | Screen recordings if I want to show my own product; otherwise none | Logo; icons for the tools compared |
-| Product demo | A screen recording of every step shown, 1920x1080+, cursor visible | Logo |
+| Explainer | Screen recordings if I want to show my own product; otherwise none | Logo; my own icons for the tools compared |
+| Product demo | A screen recording of every step shown, 1920x1080 or larger, cursor visible, no notifications | Logo; a phone recording if the product has an app |
 | Thought leadership | None | Logo; figures, with sources |
 
-**General vibe (no screenshots):** Explainer and thought leadership need no screenshots: slides use plain black line icons and thin sketches, and any screen is a generic, unbranded window built in code. A product demo always needs my real recordings.
+**General vibe (no screenshots):** Explainer and thought leadership need no screenshots: slides use plain black line icons, thin lines and thin wireframe sketches, and any screen is a generic, unbranded window built in code. A product demo always needs my real recordings.
 
-**Presenter:** Face share choices: about 10%, about 20% (recommended: start, middle and end), about 30%, or the whole video. Rendered with HeyGen Avatar 6 at 1080p, the most expensive part of the video: check the current per-minute price with HeyGen before rendering and give the rough cost of each choice (the face share times the video length). The presenter is in almost every shot: in a tall rounded frame on the right beside the white slide card, or in a small rounded card in the lower right over full screen recordings, plus a few full-frame shots at the start and end. Pick about 30 percent or more; with less face, the right-hand frame shows a still photo between spoken spots. This style is screen-share heavy in its middle: tell me in stage 1 it works best with my screen recordings or screenshots.
+**Presenter:** see "Presenter: how much face" below. Rendered with HeyGen Avatar 6 at 1080p, the most expensive part of the video: check the current per-minute price with HeyGen before rendering and give the rough cost of each choice (the face minutes times the price). This style is screen-share heavy in its middle: tell me in stage 1 it works best with my screen recordings or screenshots.
 
-**Does not make:** Promo, testimonial and social short (the side-by-side desktop layout is built for long, wide tutorials). Suggest a style from `styles/index.md` that does.
+**Does not make:** Promo, testimonial and social short (the desktop layout is built for long, wide tutorials). Suggest a style from `styles/index.md` that does.
+
+### Presenter: how much face
+
+These videos are long (8 to 20 minutes) and in the source the face is on screen almost all the time: about 7 percent of the time in the tall split frame, about 4 percent full frame, and about 89 percent as the small corner card. Rendering all of that with HeyGen is costly, so the face amount is my choice. Offer these four, with the rough HeyGen cost of each for my length, and recommend Light or Medium:
+
+| Choice | What shows the face | Face minutes in a 15 min video |
+|---|---|---|
+| **Light, about 10%** | The opening split and full-frame face (first 20 to 40 s), one full-frame check-in in the middle, and the closing full-frame verdict. Everywhere else the corner card is off (layout "noface"): white slides fill the frame and screens sit in the wallpaper border alone | about 1.5 |
+| **Medium, about 20% (recommended)** | Light, plus the corner card on the talk-led stretches: every white slide (tables, icons, lines, sketches) and the first 10 to 20 s of each screen section, then the card slides out while the screen work runs | about 3 |
+| **Heavy, about 30%** | Medium, plus the corner card over every screen section where I am explaining rather than clicking | about 4.5 |
+| **Full, like the source** | The corner card on screen the whole time | about 15 |
+
+Rules for every face amount:
+
+- The voice never stops when the face goes; only the picture changes. Bill speaks the whole script.
+- The face enters and leaves with the layout move (0.4 s): the corner card slides in from the right edge or shrinks out toward it, never a fade or a pop.
+- Render only the face minutes. Cut the Bill voice-over into the face stretches, render each with HeyGen in one go, and reuse the same render for the tall split frame, the full frame and the corner card (crop it, never re-render a stretch for a different size).
+- Show the face early: the first shot of the video is the presenter, full frame or in the split.
+- Keep the face card the same size and in the same place every time it shows.
 
 ## Reference images
 
-This style was added from a creator's long YouTube tutorial. Nothing in this folder was made with the prompt yet: the example is a 40 second reel cut from the inspiration video (its first 20 seconds, then one moment per editing move).
+This style was added from a creator's 17 minute YouTube tutorial. Nothing in this folder was made with the prompt yet: the example is a 40 second reel cut from the inspiration video (its first 20 seconds, then one moment per editing move). Because the source is long and the face is everywhere, the reference frames are taken from key moments across the whole video, not just the start.
 
 | Folder | What is in it | How to use it |
 |---|---|---|
-| `examples/preview.mp4` | A 40 second reel of the inspiration video, 16:9, 720p, with its own voice and sound: the presenter framed on the gradient wallpaper, icons popping into a white card and flying into a stack, the title, a comparison table filling with ticks, icons with branching lines, a dark screen recording with the face card, and thin wireframe sketches | Watch it first, start to end. It is the source of truth for the look, the layouts and the pacing. Copy how it is edited, never what it says |
-| `examples/keyframes/` | Six frames from the reel, one per moment (`01` to `06` at 2, 12, 23, 29, 35 and 41 s) | Check every still and shot you make against them |
-| `reference/frames/` | Four more finished frames with words on screen (at 6, 17, 26 and 38 s of the reel) | The target for type size, colours, where words sit and how little text there is |
+| `examples/preview.mp4` | A 40 second reel of the inspiration video, 16:9, 720p, with its own voice: the presenter framed on the wallpaper, icons popping into the white card and flying into a stack, the title, a comparison table filling with ticks, icons with branching lines, a dark screen recording with the face card, thin wireframe sketches | Watch it first, start to end. It is the source of truth for the look, the layout moves and the pacing. Copy how it is edited, never what it says |
+| `examples/keyframes/` | One frame per moment of the reel (`01` to `05`) | Check every still and shot you make against them |
+| `reference/frames/` | 15 finished frames from across the whole 17 minutes (see the table below) | The target for layout, type size, colours, the wallpaper border and how little text there is |
+| `reference/stills/wallpaper-code.jpg` | The wallpaper as `kit/wallsplit.py` draws it | Compare your wallpaper with this and with the frames |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
+| Frame | Source time | Layout | What it shows |
+|---|---|---|---|
+| `01` | 0:03 | split | The first icon popping into the empty white card; presenter in the tall frame |
+| `02` | 0:22 | split | Title at the top of the card; icons overlapping in a stack |
+| `03` | 0:45 | split | The title on the left, thin lines branching to four icons, a line-drawn shop on the right |
+| `04` | 1:06 | white | Full-bleed white slide: four icon tiles in a faint box; corner card |
+| `05` | 1:26 | white | The comparison table filling with blue ticks, column by column |
+| `06` | 1:56 | split | A phone recording in a rounded frame beside the presenter (the split used for a phone app) |
+| `07` | 2:08 | screen | A code diff recording in the wallpaper border, corner card |
+| `08` | 3:18 | white | Four icon tiles alone on white, corner card |
+| `09` | 4:12 | screen | A dark chat app recording, the prompt typed in, corner card |
+| `10` | 5:45 | face | The presenter full frame inside the wallpaper border (a mid-video check-in) |
+| `11` | 6:45 | screen | A long answer in a dark app, the next prompt being typed |
+| `12` | 8:42 | screen | A dark image tool, the sidebar and results grid |
+| `13` | 10:04 | white | Icons with dashed lines down into an empty box (a plan being built) |
+| `14` | 11:30 | screen | A light web app in a browser window inside the wallpaper border |
+| `15` | 16:25 | face | The closing full-frame verdict |
 
-**Copy the look, not the content.** Every frame here comes from another creator's video. Never put them, their words, their logo, their face or their set in a video: build your own graphics in this style and use my own face.
+The video in `examples/preview.mp4` is the source of truth. The frames are supporting context: look at them whenever you make or judge a still or a shot. Where a frame and the video differ, go by the video.
+
+**Copy the look, not the content.** Every frame here comes from another creator's video. Never put them, their words, their logo, their face, their set or the brands they review in a video: build your own graphics in this style and use my own face.
 
 ## Look
 
-- **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080. For 9:16, stack the white card on top and the presenter frame under it, on the same wallpaper. For 4:5, keep the side-by-side layout with a narrower card.
-- **Wallpaper.** A vivid, smooth gradient: warm orange `#F86858` and pink `#E83878` across the top, cobalt `#1858A8` down the left, deep purple `#562261` along the bottom, softly blended like a glossy laptop wallpaper. It shows as a 20 to 30 px border around everything.
-- **Split layout.** A big white card `#FFFFFF` with 16 px corners and a soft shadow on the left (about 62 percent of the width), and the presenter in a tall rounded frame on the right (about 32 percent).
-- **Slides.** Minimal black on white: two to five square icon tiles (thin grey outline, black glyph), a short title in plain black text, or a clean comparison table (plan names down the left, icons across the top, blue ticks `#1D9BF0` and red crosses), or thin grey wireframe sketches of a browser, a phone and a laptop. Lots of empty space.
-- **Full screen.** Screen recordings fill the frame edge to edge (often dark-mode apps), with the presenter in a small rounded card (about 14 percent of the width) in the lower right.
-- **Presenter shots.** A home office with a green-lit plant shelf, a framed print and a warm window; the person centred behind a microphone, chest up, wearing a bright colour.
+- **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080; all numbers below are for that size and scale with the frame height. For 9:16 (1080x1920): the split stacks the white card on top (full width minus the border, 4:3) and the presenter frame under it on the same wallpaper; white slides stay full-bleed with the corner card larger (about 30 percent of the width); screens sit in the middle band with wallpaper above and below. For 4:5 (1080x1350): keep the side-by-side split with a narrower card (about 58 percent of the width) and a taller presenter frame.
+- **Wallpaper.** A vivid, smooth, glossy gradient like a new laptop's desktop: warm amber `#EAAC6B` in the top left, coral `#F25A52` and pink `#E0407A` across the top, magenta `#C33586` top right, bright cyan blue `#20A3DA` down the left middle, cobalt `#1153A1` bottom left, deep navy `#13258A` bottom centre, violet `#6123C5` bottom right, plum `#A12FA8` right middle. Soft blends, no shapes, no hard edges, very fine grain. It never carries words. One wallpaper for the whole video.
+- **Three layouts, plus the full face.** Every shot is one of these:
+  - *Split* (the opening, and any time the presenter talks over a simple build): a white card `#FFFFFF`, 16 px corners and a soft shadow, at x 81 to 1271, y 165 to 915 (62 percent of the width, vertically centred), and the presenter in a tall rounded frame on the right, x about 1320 to 1838, y 75 to 1005. Wallpaper all round.
+  - *White* (most slides): the white slide fills the whole frame edge to edge, no wallpaper, and the presenter sits in the corner card.
+  - *Screen* (hands-on parts): the screen recording fills the frame inside a thin wallpaper border (about 33 px at the sides, about 20 px top and bottom), 14 px corners, with the corner card over its lower right.
+  - *Face* (the first seconds, mid-video check-ins, the verdict): the presenter full frame inside the same 33 px wallpaper border, 16 px corners.
+- **Corner card.** A rounded rectangle (16 px corners, soft shadow), 291 x 303 px, 37 px from the right edge and 22 px from the bottom: about 15 percent of the width, a touch taller than wide, the presenter chest up and centred. Same size and place every time.
+- **Slides.** Black on white, lots of empty space. Built from a small kit of parts:
+  - *Icon tiles:* square white tiles, 84 to 110 px, light grey outline `#CDCDCD` about 1.5 px, 6 percent corners, a solid black line glyph in the middle at about half the tile. Two to five in a row, 24 px apart, or stacked in a column.
+  - *Title:* one short line, Inter Medium, black `#111111`, at the top centre of the card or beside an icon stack.
+  - *Comparison table:* plan names down the left (Inter Medium, 30 px), small glyphs across the top with grey labels under them (18 px, `#787878`), dotted grey rules between rows, blue ticks `#1D9BF0` and red crosses `#E8385C` in small filled circles (26 px), and short figures in the last column ("4x", "50x").
+  - *Lines:* thin black curves (2 to 3 px) branching from one icon or title to several, or dashed grey lines down from icons into an empty box.
+  - *Sketches:* thin grey (`#969696`, 2 px) wireframes of a browser window, a phone and a laptop, a pill-shaped black button, never filled.
+  - *Line-drawn objects:* one simple outline drawing at most (a shop front, a box), same 2 px grey or black line.
+- **Screens.** My recordings, square on, never tilted, often dark-mode apps; a phone app goes in a tall rounded frame in the split, beside the presenter. Generic code-built screens in general vibe: a dark window `#161618` with a sidebar, a prompt box and grey text lines.
+- **Presenter.** A home office: a warm practical lamp, shelves, a plant, a window or a framed print, soft blue or cool fill light behind; chest up, centred, a microphone in front, a plain bright T-shirt. With HeyGen, use my own twin in a similar warm, lived-in room; never the source's set or face.
+- **Colour.** Colour lives in the wallpaper and in my screens. Slides are black, white and grey, with blue ticks, red crosses and nothing else. Nothing glows.
 
 ### On-screen type (set in code)
 
-- **Font:** Inter (an SF Pro look-alike) for everything.
-- **Sizes (1920x1080):** slide titles about 36 px Medium, centred; table labels about 26 px; small headers about 18 px grey.
-- One title or one table per slide. No paragraphs.
+- **Font:** Inter (an SF Pro look-alike, free on Google Fonts) for everything: Medium for titles, table names and labels; SemiBold for figures.
+- **Sizes (1920x1080):** slide titles 40 to 54 px; a title in the split card about 36 px; table names 30 px; figures 26 px; small grey labels 18 px. Nothing under 18 px.
+- **Amount:** one title, one row of icons or one table per slide. No paragraphs, no bullet lists, no captions over screens.
+- **Case:** title case for product and plan names, sentence case for everything else.
 
 ## Motion and pacing
 
-- **Builds in the card.** Icons pop in one by one (scale from 80 to 100 percent with a slight overshoot), then fly together into a stack and shrink into a title. Table ticks pop in column by column. Lines branch out from an icon. Sketches draw on.
-- **Long shots.** A hard cut about every 27 seconds; the card changes inside the shot with quick crossfades.
-- **Screens.** Full-frame recordings scroll and zoom gently toward what is clicked.
-- **Transitions.** The white card shrinks away and the screen expands to full frame (or the reverse) in about 0.4 s, with the face frame sliding to its corner.
+- **Pace.** The source runs a long take of steady talking (estimated from watching it, no transcript): about 175 to 190 words a minute, fast and continuous, only about five pauses longer than 0.3 s a minute; the voice is on about 80 percent of the time. Bill at normal speed lands near 160 to 170; write tight lines so it never drags.
+- **Cuts are rare; the slide changes inside the shot.** The full video has a hard cut about every 25 to 30 seconds (40 cuts in 16.6 minutes), and most of them cluster in the first 2.5 minutes (the build of the plan table) and the last 3 minutes. In between, a screen section can run for several minutes, with the screen itself scrolling and typing.
+- **Builds in the card** (the signature move, the first 20 seconds): icons pop in one at a time, about 0.28 s apart, each scaling from 80 to 104 to 100 percent over about 0.22 s; then they slide together into an overlapping stack (each tile 10 px up and right of the last), shrink to about 65 percent and move to the left of the card in 0.55 s while the title fades in beside them; the title then slides to the top of the card. Every build lands on a spoken word.
+- **Table build.** The header glyphs are in place first; ticks and crosses pop in column by column, about 0.3 to 0.35 s apart, rows a hair after each other (0.06 s) so a column ripples down; the figures in the last column appear with the last column.
+- **Lines and sketches.** Lines grow from their start in about 0.5 s on an ease in-out, the far icons popping in as each line arrives; sketches draw on segment by segment over about 1 s.
+- **Layout moves.** Every change of layout is a 0.4 s move with an ease in-out, never a cut: the white card grows from the split to full frame while the presenter frame shrinks into the corner card; a screen grows from the centre of the white slide to its bordered place; the corner card slides in from or out toward the right edge. The wallpaper never moves.
+- **Screens.** Recordings play at real speed or up to 1.5 times faster; long waits are cut out with a hard cut inside the screen. Cursor visible. Zoom in on a small detail only when it cannot be read (a gentle push to about 1.4 times over 0.6 s, and back).
+- **Mid-video check-in.** Every 4 to 6 minutes, a few seconds of the face full frame to reset attention (at every face amount, these count toward the face minutes).
+- **End.** The verdict full frame on the face; no end card, no logo sting.
 
 **What the reel in `examples/preview.mp4` shows** (the first 20 seconds of the source, then one moment per editing move):
 
@@ -115,23 +173,23 @@ The video in `examples/preview.mp4` is the source of truth. The key frames are s
 | 9 to 20 s | The title appears and moves to the top of the card |
 | 20 to 25 s | A comparison table: icons across the top, ticks popping in column by column, the face small in the corner |
 | 25 to 30 s | Icons with thin lines branching down to a play icon and a chat bubble |
-| 30 to 35 s | A dark screen recording: a model menu opens under the cursor, the face card in the corner, the wallpaper returning |
+| 30 to 35 s | A dark screen recording: a menu opens under the cursor, the face card in the corner, the wallpaper returning |
 | 35 to 40 s | Icons above an empty box, then thin wireframe sketches drawing on |
-
-The full inspiration video is 17 minutes with a hard cut about every 27 seconds; most change happens inside the white card. Speaking pace was not measured (no transcript in the cloud); aim for an energetic 165 to 180 words a minute.
 
 ## Sound
 
-- **Voice:** ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed. Energetic, friendly, a little playful, like a creator showing a friend something cool.
-- **Music:** `sounds/music.ogg`. A bright, upbeat bed ("Feel good island"), about 24 LU under the voice, louder only on the title and end.
-- **Sound effects:** small and sparse. A presenter style lives on the voice; effects only mark a graphic arriving or a scene change, never every word.
+- **Voice:** ElevenLabs voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), newest model, default settings, normal speed (never slowed). Tell me which voice you are using when you show the script, and use a different one if I name it. Energetic, friendly, a little playful, like a creator showing a friend something cool. One take per section so the pace flows; HeyGen gets the same audio.
+- **Music:** none by default. The source runs on the voice alone (its pauses sit near silence, about 52 dB down). If I ask for music, use `sounds/music.ogg` very low, about 26 LU under the voice, lifted 6 dB on the opening split and the verdict only.
+- **Sound effects:** small and sparse. A presenter style lives on the voice; effects only mark a graphic landing or a layout move, never every word, and none during screen sections except real clicks I ask for. About two to four effects in a 10 second build, then none for long stretches.
 
-| File | What it is for | Level | Prompt for a custom ElevenLabs version |
+| File | Where it lands | Level | Prompt for a custom ElevenLabs version |
 |---|---|---|---|
-| `pop.ogg` | An icon or tick popping into the card | about 22 dB under the voice | "bright small pop" |
-| `click.ogg` | A click in a recording, a menu opening | about 24 dB under | "short clean UI click" |
-| `fly.ogg` | Icons flying into a stack, the card expanding to full screen | about 20 dB under | "quick soft UI swoop" |
-| `slide.ogg` | A title or table sliding into place | about 22 dB under | "short slide then pop" |
+| `pop.ogg` | The frame each icon tile or tick reaches full size (one pop per icon; in a table, one pop per column, not per tick) | about 22 dB under the voice peak | "bright small pop" |
+| `fly.ogg` | The first frame of a layout move (split to white, white to screen) and the icons flying into a stack | about 20 dB under | "quick soft UI swoop" |
+| `slide.ogg` | A title sliding into place, the corner card sliding in | about 22 dB under | "short slide then pop" |
+| `click.ogg` | A real click in a recording, only where it matters (a menu opening, a send button) | about 24 dB under | "short clean UI click" |
+
+- **Mix:** voice normalised to -16 LUFS; effects at the levels above (peak against the voice peak); effects of the same kind at least 0.12 s apart; then the whole mix to -14 LUFS with a true peak of -1.5 dB. `kit/mix.py` does all of this from a cue list.
 
 The sources and licences are in `sounds/README.md`. All are public domain (CC0) and none is shared with another style.
 
@@ -139,40 +197,56 @@ The sources and licences are in `sounds/README.md`. All are public domain (CC0) 
 
 ### Stage 2: the script (text only)
 
-1. Write it as one person talking to camera: short spoken sentences, "you" and "I", one idea per paragraph. Mark each line as FACE (the presenter on camera) or a graphic beat (say which beat from "Look"), keeping the FACE share I picked in stage 1.
-2. Open on the face with the news or the promise, then a split shot where the tools or options pop in as icons and become the title.
-3. Compare options in one clean table, then do the hands-on part as full screen recordings with the face card, and end on the face with the verdict. Mark which slide or recording goes with each line.
+1. Write it as one person talking to camera: short spoken sentences, "you" and "I", one idea per paragraph, at about 165 words a minute for the length I asked for. Every claim comes from my content.
+2. Mark every line with its layout and beat: FACE (full frame), SPLIT (and the build in the card), WHITE (title, icons, table, lines or sketches) or SCREEN (which recording, from what second). Mark which lines show the face under the face amount I picked (see "Presenter: how much face"), and add up the face minutes.
+3. Shape: open on the face with the news or the promise (5 to 10 s); a split where the options pop in as icons and become the title; one clean comparison table on white; the hands-on part as screen sections with a face check-in every 4 to 6 minutes; end on the face with the verdict.
 
 Then stop and wait for my yes.
 
 ### Stage 4: the storyboard
 
-1. Check every screen step has a recording (or decide on generic screens for an explainer); list any missing and wait.
-2. List every shot: line, layout (FACE full, split with slide, full screen with face card), the slide or recording, length.
-3. Make the wallpaper once, then one still per shot at full size in HTML.
-4. Compare with `examples/keyframes/` and `reference/frames/`: thin black icons, lots of white, the wallpaper border always visible.
-5. Lay them out as a numbered sheet with the HeyGen cost for the face share.
+1. Check every SCREEN line has a recording (or decide on generic screens for an explainer); list any missing and wait.
+2. List every shot: time, line, layout, the build or recording, the face on or off, the layout move into it, and the sound cue.
+3. Cost: the face minutes times HeyGen's current price, plus the ElevenLabs characters. Tell me the total.
+4. Draw one still per shot at full size with `kit/wallsplit.py` (`compose`, `layout_boxes`, `icon_row_card`, `table`, `branches`, `sketch`), using `presenter_placeholder` for the face until HeyGen renders it, and my recordings' frames for screens.
+5. Compare every still with `reference/frames/`: the same wallpaper border, the white card in the same place, thin black icons, lots of white, the corner card the same size.
+6. Lay them out as a numbered sheet with the voice line, the face on or off, and the sound under each.
 
 Then stop and wait for my yes.
 
 ### Stage 6: the final video
 
-1. Make the voice-over with Bill and get word timings.
-2. Render the face with HeyGen from the same audio (one render, reused in the tall frame and the corner card).
-3. Render the slides as frames in headless Chrome, timing each icon, tick and line to its word, and cut the recordings to their lines.
-4. Composite everything on the wallpaper, add the layout transitions, the sounds and the music, and encode.
-5. Watch it at full size: the wallpaper border must be even all round.
+1. Make the voice-over with Bill, one take per section, with word timings.
+2. Cut the voice into the face stretches and render each with HeyGen (Avatar 6, 1080p, my twin, a warm home-office background). One render per stretch, reused for every size it appears at.
+3. Write a timeline like `kit/demo.py`: for each frame, the layout (or the move between two, 0.4 s), the slide state (which icons have popped, how far the lines have grown, which ticks are in) timed to the words, the screen frame, the face frame. Render at 30 fps (`python3 demo.py frames DIR` shows the pattern; split the frame range across processes for speed).
+4. Read recordings frame by frame with ffmpeg; cut long waits; speed up to 1.5 times at most.
+5. Write the cue list (`[seconds, "pop"]` ...) from the same timeline and run `kit/mix.py voice.wav cues.json mix.wav` (add `--music` only if I asked for music).
+6. Encode: `ffmpeg -framerate 30 -i frames/%05d.png -i mix.wav -c:v libx264 -pix_fmt yuv420p -crf 18 -c:a aac -b:a 192k -shortest video.mp4`.
+7. Run the checks below, then hand me one MP4 and tell me what it cost.
 
 ## Do's and don'ts
 
-- Do keep slides black and white on the white card; the colour lives in the wallpaper.
-- Do keep the presenter's frame the same size and place in every split shot.
-- Don't put more than one title or table on a slide.
-- Don't copy the inspiration's set, face, logos or the brands it reviews.
+- Do open on the face, then the split build: icons popping into the white card one by one and turning into the title.
+- Do keep slides black and white on white; the colour lives in the wallpaper and the screens.
+- Do keep the corner card and the split's presenter frame the same size and place in every shot.
+- Do change layouts with a 0.4 s move, and change slides inside the shot; save hard cuts for a new section.
+- Do keep the wallpaper border even on every screen and face shot.
+- Do follow the face amount I picked, and render only those minutes.
+- Don't put more than one title, icon row or table on a slide, or write paragraphs or captions over screens.
+- Don't use real company logos as icons unless they are mine; use plain glyphs.
+- Don't add music or effects under screen work by default; the voice carries it.
+- Don't copy the inspiration's set, face, words, logos or the brands it reviews.
 
 ## Checks
 
-- The wallpaper border is visible and even in every shot.
-- Every icon in a slide is a plain glyph, never a real company's logo unless it is mine.
-- Face share matches what I picked.
+Before you call the video done:
+
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
+- Three frames from your video (a split, a white slide, a screen) look like the same series as `reference/frames/`, without any of the source's face, set, words or brands.
+- The wallpaper border is visible and even on every split, screen and face shot; white slides are full-bleed.
+- Every icon is a plain glyph, never a real company's logo unless it is mine.
+- The face shows only where the face amount I picked says, enters and leaves with a layout move, and its lips match the voice.
+- Every icon, tick and line lands on its spoken word; every layout move is 0.4 s.
+- Every on-screen word is spelled right, and nothing is cut off or too small to read on a phone (nothing under 18 px at 1920x1080).
+- The voice is clear for the whole video; effects sit under it at the mix levels and none falls during screen work unless I asked.
+- The mix measures -14 LUFS, true peak -1.5 dB, and the final file plays from start to end with sound.

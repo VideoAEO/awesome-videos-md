@@ -398,7 +398,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Sage Flowchart video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Wallpaper Split**](styles/wallpaper-split/) - A bright, modern creator tutorial: everything sits on a vivid orange, pink, blue and purple gradient wallpaper, with a white card of minimal black-and-white slides (icons popping in, a title, a comparison table, thin line sketches) beside the presenter in a tall rounded frame, and full screen recordings with the presenter in a small corner card, 16:9. Types: explainer, product demo, thought leadership. Assets you send: demo, a screen recording of every step; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter (OpenArt optional). Sound effects and music included.
+- [**Wallpaper Split**](styles/wallpaper-split/) - A bright, modern creator tutorial: everything sits on a vivid amber, pink, cyan and violet gradient wallpaper; black line icons pop into a white card and fly into a title beside the presenter in a tall rounded frame, then white slides (comparison tables with ticks, branching lines, wireframe sketches) and screen recordings take the frame with the presenter in a small corner card, 16:9. Face-led: you pick how much HeyGen face to use (Light, Medium, Heavy or Full). Types: explainer, product demo, thought leadership. Assets you send: demo, a screen recording of every step; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter. Drawing kit, sound effects and optional music included.
 
   Good for: Tutorials and reviews of apps and AI tools, plan comparisons, product walkthroughs, 8 to 20 minutes. Not good for: Calm or cinematic topics, brand films, vertical-first shorts.
 
