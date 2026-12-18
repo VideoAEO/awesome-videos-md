@@ -89,7 +89,7 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 
 Test the style the way a user would, and make the preview. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first.
 
-1. **Script:** about 35 to 40 words (15 seconds) on a neutral subject that suits the style's main type, in your own words. Nothing from the inspiration's script or brand. Use a made-up brand or VideoAEO.
+1. **Script:** about 35 to 40 words (15 seconds) on a neutral subject that suits the style's main type, in your own words. Nothing from the inspiration's script or brand. Use a made-up brand, never a real company (ours included).
 2. **Storyboard:** split it into 4 to 6 shots (voice line, what is on screen, on-screen words, motion, sound). Make one still per shot as the style's "Build steps" say, with the tools from stage 3. Put them on one sheet with the words and voice line under each. Check every still against "Look" in `VIDEO.md`; regenerate any that drift and keep the off-style ones for `reference/avoid/`.
 3. **Clip:** voice it with the Bill voice and get word timings. Build the shots, words and motion as `VIDEO.md` says, add the style's sounds at the planned moments and mix (voice about -16 LUFS, music about 25 LU under the voice, effects 16 to 24 dB down). Check the frames yourself against "Look", "Motion and pacing" and "Checks". If it misses the style, fix `VIDEO.md` first, then rebuild from it.
 

@@ -1,7 +1,3 @@
-<a href="https://videoaeo.com">
-  <img src="assets/banner.gif" width="100%" alt="awesome-videos-md by VideoAEO: copy a prompt, get a video in that style">
-</a>
-
 <div align="center">
 
 # Awesome VIDEO.md
@@ -208,10 +204,6 @@ Every `VIDEO.md` has the same sections:
 | 8 | Build steps | What the agent runs for the script, the storyboard and the final video |
 | 9 | Do's and don'ts | Guardrails for this style |
 | 10 | Checks | What to verify before calling the video done |
-
-## What the prompts don't do
-
-A prompt handles the edit. It doesn't choose the topic, research what people search for, write a script people finish, review the cut or publish it. [VideoAEO](https://videoaeo.com) does those parts as a service.
 
 ## Contributing
 
