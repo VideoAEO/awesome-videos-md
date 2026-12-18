@@ -328,7 +328,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Quiet Mono video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Spectrum Edge**](styles/spectrum-edge/) - A short, sleek teaser on near-black: a band of spectrum light (blue, green, yellow, red) runs round the edge of one rounded search or prompt field, the feature name glows as neon outline type, the camera swoops past a tilted button, a dark answer page streams in at an angle and light streaks sweep across, 16:9. Types: promo (teaser), social short. Assets you send: promo teaser, a logo, the feature name, one question and a screenshot of its answer; social short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+- [**Spectrum Edge**](styles/spectrum-edge/) - A short, sleek teaser on near-black: a band of prism light (teal, lime, amber and coral, or the brand's own colours) runs round the edge of one rounded search or prompt field, the feature name glows as neon outline type, the camera swoops past a tilted button, a dark answer page streams in at an angle and light streaks sweep across, 16:9. Types: promo (teaser), social short. Assets you send: promo teaser, a logo, the feature name, one question and a screenshot of its answer; social short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
 
   Good for: Teasers and short promos (10 to 20 seconds) for AI, search or assistant features; social shorts. Not good for: Long videos, product demos with many steps, thought leadership, testimonials, light-mode products.
 

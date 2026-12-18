@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Spectrum Edge answer page. A dark page tilted in 3D, a glowing palette line on its top edge, the
+     question, status lines that tick through, then the answer streaming in a few words at a time with
+     one phrase lit in the palette gradient. render_answer.py calls setT(t) for each frame (t in seconds)
+     and screenshots it with a transparent background. Edit DATA below for each video. -->
+<html><head><meta charset="utf-8">
+<style>
+  :root { --p1:#19E3C2; --p2:#B6F24A; --p3:#FFB238; --p4:#FF5C6C;
+          --page:#101116; --ink:#EDEDF0; --muted:#8A8C96; --rule:#24262D; }
+  html, body { margin:0; background:transparent; width:1920px; height:1080px; overflow:hidden;
+               font-family:"Inter", system-ui, sans-serif; }
+  #cam { position:absolute; inset:0; perspective:1600px; }
+  #page { position:absolute; left:210px; top:120px; width:1500px; height:900px; background:var(--page);
+          border-radius:22px; transform-origin:50% 0%; overflow:hidden;
+          box-shadow:0 40px 120px rgba(0,0,0,.6); }
+  #page::before { content:""; position:absolute; left:0; right:0; top:0; height:3px;
+          background:linear-gradient(90deg,var(--p1),var(--p2),var(--p3),var(--p4));
+          box-shadow:0 0 18px 2px rgba(25,227,194,.55), 0 0 60px 6px rgba(255,178,56,.25); }
+  #tabs { position:absolute; left:80px; top:40px; color:var(--muted); font-size:20px; display:flex; gap:34px; }
+  #tabs b { color:var(--ink); font-weight:500; }
+  #q { position:absolute; left:80px; top:110px; width:1100px; color:var(--ink); font-size:44px; line-height:1.28; letter-spacing:-.01em; }
+  #status { position:absolute; left:80px; top:300px; color:var(--muted); font-size:22px; line-height:1.9; }
+  #status div { opacity:0; transition:none; }
+  #answer { position:absolute; left:80px; top:440px; width:1060px; color:var(--ink); font-size:26px; line-height:1.6; }
+  #answer span { opacity:0; }
+  #answer .lit { background:linear-gradient(90deg,var(--p2),var(--p3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  #side { position:absolute; right:60px; top:110px; width:260px; }
+  #side .card { height:120px; border-radius:14px; background:#181A21; margin-bottom:18px; opacity:0; }
+  .hr { position:absolute; left:80px; right:380px; top:420px; height:1px; background:var(--rule); }
+</style></head>
+<body>
+<div id="cam"><div id="page">
+  <div id="tabs"><b>Answer</b><span>All</span><span>Images</span><span>Videos</span><span>News</span></div>
+  <div id="q"></div>
+  <div id="status"></div>
+  <div class="hr"></div>
+  <div id="answer"></div>
+  <div id="side"><div class="card"></div><div class="card"></div><div class="card"></div></div>
+</div></div>
+<script>
+// ---- edit per video ----------------------------------------------------------------
+const DATA = {
+  question: "plan a calm weekend away with good food and no long drives",
+  status: ["Starting 3 searches", "Reading 9 sources", "Putting it together"],
+  answer: "Here is a calm weekend, never more than two hours on the road. Stay by the lake on Friday, " +
+          "[[eat at the harbour market]] on Saturday, and take the coast road home on Sunday.",
+  wordsPerSecond: 12,          // answer streaming speed
+  colours: null                // e.g. ["#hex1","#hex2","#hex3","#hex4"] to use the brand's colours
+};
+// ------------------------------------------------------------------------------------
+if (DATA.colours) DATA.colours.forEach((c, i) => document.documentElement.style.setProperty('--p' + (i + 1), c));
+const qEl = document.getElementById('q'), st = document.getElementById('status'), an = document.getElementById('answer');
+qEl.textContent = DATA.question;
+DATA.status.forEach(s => { const d = document.createElement('div'); d.textContent = s; st.appendChild(d); });
+// split the answer into word spans; [[ ]] marks the lit phrase
+DATA.answer.split(/(\[\[.*?\]\])/).forEach(part => {
+  const lit = part.startsWith('[['); const txt = lit ? part.slice(2, -2) : part;
+  txt.split(/(\s+)/).forEach(w => { if (!w) return; const s = document.createElement('span'); s.textContent = w; if (lit) s.className = 'lit'; an.appendChild(s); });
+});
+const words = [...an.querySelectorAll('span')], cards = [...document.querySelectorAll('.card')], page = document.getElementById('page');
+const ease = x => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+// t = seconds since the page started arriving
+window.setT = function (t) {
+  const a = ease(t / 0.6);                                     // arrival: tilt settles, slides up
+  page.style.transform = `translateY(${(1 - a) * 160}px) rotateX(${14 - 6 * a}deg) rotateY(${-10 + 2 * a}deg) rotateZ(${-1.5 * (1 - a)}deg)`;
+  page.style.opacity = Math.min(1, t / 0.25);
+  [...st.children].forEach((d, i) => d.style.opacity = Math.min(1, Math.max(0, (t - 0.35 - i * 0.35) / 0.15)));
+  const t0 = 0.35 + DATA.status.length * 0.35;                 // the answer starts after the status lines
+  let shown = (t - t0) * DATA.wordsPerSecond * 2;              // *2: spaces are spans too
+  words.forEach((w, i) => w.style.opacity = Math.min(1, Math.max(0, shown - i) / 3));
+  cards.forEach((c, i) => c.style.opacity = Math.min(1, Math.max(0, (t - t0 - 0.3 - i * 0.2) / 0.2)));
+};
+setT(0);
+</script>
+</body></html>

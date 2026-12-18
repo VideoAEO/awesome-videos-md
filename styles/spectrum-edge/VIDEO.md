@@ -1,6 +1,6 @@
 # Spectrum Edge video style
 
-A short, sleek teaser on a near-black stage. A band of spectrum light (blue, green, yellow, red) runs round the edge of one rounded search or prompt field and spills a soft glow, a feature name glows as neon outline type, the camera swoops past a tilted, out-of-focus close-up of a button, a dark answer page streams in at an angle, and light streaks sweep across before a glowing pill carries the last line. It suits a 10 to 20 second teaser for an AI or search feature.
+A short, sleek teaser made only of light on a near-black stage. A band of prism light (teal, lime, amber, coral, or the brand's own colours) runs round the edge of one rounded search or prompt field and spills a soft halo onto the black; the feature name lights up as neon outline type; the camera swoops past a tilted, out-of-focus close-up of a button; a dark answer page tilts in and streams its answer; a burst of light streaks sweeps across; and a glowing pill carries the last line before shrinking to a dot that opens into the logo. Every change lands on the music's pulse. It suits a 10 to 20 second teaser for an AI, search or assistant feature.
 
 ## At a glance
 
@@ -10,7 +10,7 @@ A short, sleek teaser on a near-black stage. A band of spectrum light (blue, gre
 | **Not good for** | Long videos, product demos with many steps, thought leadership, testimonials, light-mode products. |
 | **Best audience** | Tech audiences and product users on social feeds: developers, marketers, early adopters. |
 | **Pros** | Instantly reads as "new AI feature". The light band is drawn in code, so it is cheap and exact. Very short, so it is quick to make. |
-| **Cons** | Too short for detail: one idea only. The glow must be tuned so it does not band or bloom into mush after compression. Easy to look generic without a clear brand colour order. |
+| **Cons** | Too short for detail: one idea only. The glow must be tuned so it does not band or bloom into mush after compression. Rendering many blurred glow frames in Python is slow (a few minutes for 15 seconds). Easy to look generic without a clear, fixed colour order. |
 
 You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
 
@@ -40,12 +40,12 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Job | Best result | If you don't have it (free) |
 |---|---|---|
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
-| Stage, light band, neon type, streaks, every word | **Code: Python with Pillow and NumPy** from `kit/spectrum.py` | Required, free |
-| Answer page and tilted close-ups | **Code: HTML and CSS in headless Chrome** (Playwright), with CSS 3D tilt and blur | Required, free |
+| Stage, light band, neon type, swoops, streaks, every word | **Code: Python with Pillow and NumPy** from `kit/spectrum.py` | Required, free |
+| Answer page | **Code: HTML and CSS in headless Chrome** (Playwright) from `kit/answer.html` and `kit/render_answer.py`, with its own 3D tilt and streaming | `answer_page_py()` in `kit/spectrum.py`: a plainer page drawn in Python |
 | Sound effects | The set in `sounds/`: shimmer, whoosh, rise, click. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
 | Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), with word timings | Record the script yourself, or any text-to-speech. Claude gets word timings with Whisper |
-| Assembly | ffmpeg, the Inter font | Free |
+| Mix and assembly | ffmpeg and `kit/mix.py`, the Inter font | Free |
 
 Only Claude and the free tools are required. The paid tools make it look better; a missing one is never a reason to stop.
 
@@ -57,7 +57,7 @@ Setup and costs are in `tools.md`.
 
 | Type | Required assets (how many, what size) | Optional assets |
 |---|---|---|
-| Promo (teaser) | A logo (SVG or transparent PNG); the feature name; one example question and a screenshot of its answer (1600 px wide+), dark mode if the product has one | Brand colours for the light band (up to four, in order) |
+| Promo (teaser) | A logo (SVG or transparent PNG); the feature name; one example question and a screenshot of its answer (1600 px wide+), dark mode if the product has one | Brand colours for the light band (two to four, in order); without them the Prism palette is used |
 | Social short | None in the general vibe: the question and a short answer as text | Logo |
 
 **General vibe (no screenshots):** a social short can use a generic, unbranded dark answer page drawn in code. A promo always needs my real answer screen, redrawn dark.
@@ -66,116 +66,138 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself.
+This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. Its colours belong to another brand; this style's own colours are the Prism palette under "Look", shown in `reference/frames/`.
 
 | Folder | What is in it | How to use it |
 |---|---|---|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (15 seconds, 16:9, 720p, with its own music and sound) | Watch it first, start to end. It is the source of truth for the look, the motion, the pace and the sound |
-| `examples/keyframes/` | Six key frames, one per scene: `01` a white word on black (0.5 s), `02` the feature name as neon outline type (1.5 s), `03` a tilted close-up of a glowing button (3 s), `04` the field with spectrum light round its edge (5 s), `05` the tilted dark answer page (8 s), `06` light streaks sweeping across (11 s) | Check every frame you make against them |
-| `reference/inspiration/` | A frame every four seconds across the whole video, named by its time | The target for colours, type, spacing and how full a frame is |
-| `kit/` | Working drawing code for the signature move (see `kit/README.md`) | Start your frames from it |
+| `examples/preview.mp4` | The inspiration video (15 seconds, 16:9, 720p, music only) | Watch it first, start to end. It is the source of truth for the motion, the pace and how the light behaves. Do not copy its colours |
+| `examples/keyframes/` | Eight key frames, one per beat: `01` the white word (0.5 s), `02` the neon name (1.5 s), `03` the tilted button close-up (3 s), `04` the field with light round its edge (5 s), `05` the tilted answer page (8 s), `06` streaks (11 s), `07` the closing pill (11.8 s), `08` the pill shrunk to a dot (12.6 s) | Check every frame you make against them for layout, scale and how full the frame is |
+| `reference/inspiration/` | Thirteen frames across the whole video, named by their time in seconds, covering every beat | The target for spacing, glow size, tilt angles and type size |
+| `reference/frames/` | Eight frames drawn by the kit in this style's own Prism palette: the word, the neon name, the swoop, the running band, the full ring with the question, the answer page, the streaks, the closing pill | The target for colour. Your frames should look like these, not like the inspiration's colours |
+| `kit/` | Working code for every piece (see `kit/README.md`) | Start every frame from it |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a frame. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth for motion; `reference/frames/` is the source of truth for colour. Where a key frame and the video differ, go by the video.
 
-Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, wording, screens, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, colours, wording, screens, footage, music or sounds in my video, and never use its frames as images in my video.
 
 ## Look
 
-- **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080. For 9:16 (1080x1920) the field is 90 percent of the width in the middle and streaks run diagonally top to bottom; for 4:5 (1080x1350) use the 16:9 layout cropped to the middle. Sizes below are for 1920x1080.
-- **Stage.** Near-black `#0A0A0A`, with the faintest warm or cool tint in glow areas. Nothing else.
-- **The field.** One rounded search or prompt field (40 px corners, about 900 x 150 px), pure black inside, a thin bright edge. A band of spectrum light (blue `#3B82F6`, green `#22C55E`, yellow `#FACC15`, red `#EF4444`) runs round the edge, brightest at its head, with a soft halo of the same colours spilling 30 to 60 px outward.
-- **Neon type.** The feature name in outline letters (Inter Display, 180 px, 3 px stroke) glowing in a blue-to-violet gradient `#3B82F6` to `#7C6CF0`.
-- **Close-ups.** A button or pill shot very close, tilted about 20 degrees, mostly out of focus, with a blue rim light.
-- **Answer page.** A dark page `#101116` with light text `#EDEDF0`, tilted about 8 degrees in 3D, a thin glowing line along its top edge; the question in 30 px, a "searching..." line in grey, the answer streaming in, one phrase lit in a green-to-yellow gradient.
-- **Streaks.** Long thin light streaks in the spectrum colours sweep diagonally across the black.
-- **End.** A glowing pill carries the last line in white; a small orb shrinks to the logo.
+The whole style is light on black: every colour on screen comes from light (a band, a glow, a streak, lit letters), never from filled shapes or pictures. Its signature is the **prism band**: a short run of four colours that travels round the edge of one rounded field and spills a soft halo onto the black around it.
+
+- **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080. For 9:16 (1080x1920): the field is about 90 percent of the width, a little above the middle; the neon name breaks onto two lines; the answer page fills the width with a smaller tilt (about 6 degrees); streaks run more steeply (about 35 degrees). For 4:5 (1080x1350): the 16:9 layouts with the field at about 88 percent of the width and more black above and below. Sizes below are for 1920x1080; scale them with the short side.
+- **Palette ("Prism").** Teal `#19E3C2`, lime `#B6F24A`, amber `#FFB238`, coral `#FF5C6C`, always in that order along a band, a gradient or a streak. If I said yes to a site's brand, use its main colours instead (two to four, in their own order), but keep the rule: colour only as light. Never swap in a set of four flat primaries (blue, red, yellow, green): that reads as one well-known search brand.
+- **Stage.** Near-black `#0A0A0A`, flat, with fine noise (about 1 level) so glows do not band. No vignette, no texture, no pictures. Most of every frame is empty black; the lit thing takes up 15 to 40 percent of it.
+- **The field (the hero).** One rounded search or prompt field, pure black inside, a hairline resting edge `#26282C`, corner radius about 40 px (a full pill when it is one line high). It is about 980 x 150 px when centred and grows taller as text fills it (to about 1500 x 210 px for three lines). A palette icon or send button may sit at its right end, small.
+- **The prism band.** A bright line about 4 px thick round the field's edge: either a *running band* (about 55 percent of the edge lit, brightest at its head, fading behind it) or a *full ring* (all of the edge lit, the colours slowly sliding along it). Its halo spills 30 to 70 px outward and is strongest just outside the edge. Inside the field stays black: the light never washes over the words.
+- **Neon type.** The feature name in outline letters: Inter Display Medium, about 170 px, 3 px stroke, filled black, the stroke coloured by a left-to-right palette gradient with a tight glow and a wider soft one. Letters light up one after another.
+- **Close-ups.** The field's button or a pill seen very close: the plane turned about 25 to 30 degrees, rolled about 14 degrees, two to three times its real size, the near end sharp and the far end soft (depth blur 2 to 8 px), its rim lit by the band. Icons (search, microphone, camera) are white line icons, blurred where they pass the lens.
+- **Answer page.** A dark page `#101116` about 1500 px wide, tilted back about 8 to 14 degrees and turned about 8 degrees so its top edge runs uphill; a 3 px palette line glows along its top edge. On it: a row of small tabs, the question at 44 px in light `#EDEDF0`, grey status lines `#8A8C96` that tick through ("Starting 3 searches", "Reading 9 sources"), then the answer streaming in at 26 px with one phrase lit in a lime-to-amber gradient, and a column of dim cards on the right that fill with picture tiles at the end. The camera starts close on the question (it fills the frame at about 60 px) and pulls back as the page settles.
+- **Streaks.** Four to six long thin lines of light (2 to 4 px, 600 to 1300 px long), each a palette gradient with a bright head and a fading tail, sweeping across the black at about -18 degrees. They come in a burst, all within half a second, and leave nothing behind.
+- **End.** A one-line pill field (about 760 x 90 px) with a full ring of light and the closing line in white Inter Medium 40 px; the pill then shrinks sideways to a dot, the dot glows and changes colour, and opens into my logo mark at about 64 px, alone in the middle of the black.
 - **Words are never drawn by an image model.** Every word is set in code.
 
 ### On-screen type (set in code)
 
-- **Font:** Inter and Inter Display (free). If I said yes to a site's brand and its font is free, use it.
-- **Sizes (1920x1080):** opening word 160 px Medium white; neon name 180 px outline; field text 30 px; answer text 30 px; last line 40 px Medium.
-- **Typing:** about 26 characters a second with a caret.
+- **Font:** Inter and Inter Display (free, Google Fonts). If I said yes to a site's brand and its font is a free sans, use it.
+- **Sizes (1920x1080):** opening word 150 px Medium white; neon name 170 px outline; text in the field 30 px Regular; answer question 44 px, answer text 26 px, status lines 22 px; closing line 40 px Medium.
+- **How words arrive:** words never pop in. They fade in left to right with a soft leading edge tinted in the first palette colour that settles to white behind it (`reveal_text()` in the kit). Text typed into the field arrives fast, a few words at a time (about 30 characters every quarter second), never letter by letter with a caret.
+- **How many words:** one or two words on the opening cards; the question up to 25 words over three lines; the closing line 3 to 6 words.
 
 ## Motion and pacing
 
-- **Fast and fluid,** a new beat every 1 to 2 seconds, joined by swoops and dissolves rather than hard cuts. The camera is always moving.
-- **The light band** travels round the field once every 1.8 seconds, and its colours drift slowly along it.
-- **How the inspiration is timed** (15 seconds; use it as the pacing model):
+- **One continuous move.** No hard cuts. The camera is always travelling: it swoops past close-ups, pulls back from one thing to reveal the next, and hands over between beats with a dissolve to black, a swoop or a burst of streaks. A new beat lands about once a second, on the beat of the music.
+- **Locked to the beat.** The inspiration's music is about 120 beats a minute, a soft accent every half second, and every change on screen lands on one: the neon name lights on a beat, the swoop starts on the next, the field arrives on the next. Plan beats in half seconds.
+- **The light band** runs once round the field every 1.8 seconds while it is a running band; as text fills the field it becomes a full ring and its colours slide slowly along it (one palette cycle about every 8 seconds). It fades out over half a second when the field leaves.
+- **How the inspiration is timed** (15 seconds, no voice; the pacing model for a teaser):
 
   | Time | What happens |
   |---|---|
-  | 0 to 1 s | One white word on black |
-  | 1 to 2 s | The feature name as glowing neon outline type |
-  | 2 to 3 s | A swoop past a tilted, out-of-focus close-up of the feature button |
-  | 3 to 4 s | The field arrives with the light running along its edge; the logo above it, blurred |
-  | 4 to 6 s | The field centred, the spectrum band runs round it, a long question types |
-  | 6 to 10 s | The dark answer page tilts in: the question, "searching...", the answer streaming |
-  | 10 to 12 s | Light streaks sweep across the black |
-  | 12 to 13 s | A glowing pill with the last line |
-  | 13 to 15 s | A small orb shrinks into the logo |
+  | 0 to 0.8 s | One white word ("Meet") fades in left to right on black |
+  | 0.8 to 1.8 s | The feature name as neon outline type, letters lighting one by one in the palette colours |
+  | 1.8 to 2.8 s | A swoop past a tilted, out-of-focus close-up of the feature button, its rim lit by the band |
+  | 2.8 to 3.8 s | The camera pulls back along the field past blurred icons; the logo and the whole field come into view |
+  | 3.8 to 4.7 s | The field centred, a running band laps it; it grows taller with "Ask anything" in grey |
+  | 4.7 to 5.8 s | A long question (about 25 words) fills three lines, a few words at a time; the band becomes a full ring |
+  | 5.8 to 7.6 s | Hold on the full question with the ring of light, then it dims to black |
+  | 7.6 to 10.3 s | The answer page: close on the question, pull back as the page tilts in; status lines tick, the answer streams, picture tiles fill the side |
+  | 10.3 to 10.8 s | Light streaks burst across the black |
+  | 10.8 to 12.3 s | A pill with the closing line, a full ring of light |
+  | 12.3 to 12.8 s | The pill shrinks to a glowing dot |
+  | 12.8 to 15 s | The dot opens into the logo mark and holds |
 
-- **Swoops:** the camera moves past tilted planes with a motion blur of 6 to 10 px on the fast part, easing in and out.
-- **The answer** streams in a few words at a time, about 12 words a second.
+- **Swoops:** ease in and out over about one second; motion blur of 6 to 10 px only on the fastest part; the plane turns 10 to 15 degrees during the move; depth blur eases from soft to sharp as it settles.
+- **The answer** streams at about 12 words a second, after the status lines (one every 0.35 s). The camera keeps drifting during it (about 3 percent).
+- **Length and pace with a voice:** about 1 beat (1 to 2 seconds) per short spoken line, at about 150 to 160 words a minute, so 30 to 40 words for a 15 second teaser. Without a voice (as the inspiration), the on-screen words and the music carry it.
 
 ## Sound
 
-I could not listen to the inspiration's audio (no transcription in the cloud). What is below comes from its loudness peaks matched to the frames; whether it had a voice-over could not be confirmed. Videos made with this style have a voice-over.
+The inspiration has no voice-over: its whole soundtrack is an upbeat sung pop track at about 120 beats a minute, whose accents fall every half second, with the edit cut to them. Its loudness is -15 LUFS with a true peak of -1.5 dB and very little range (2.4 LU), so it sounds full and steady. Videos made with this style can have a voice-over or none; ask in stage 1 if I did not say.
 
-- **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as bright and inviting, quick, one short line per beat.
-- **Music:** one bubbly, airy electronic track with a gentle pulse, no vocals. Use `sounds/music.ogg` (60 seconds; use the first 15 to 20) unless I ask for a new one. About 9 LU under the voice.
-- **Sound effects:** on the light and camera moments (the inspiration has a soft peak every half second). Use the set in `sounds/` (`shimmer.ogg`, `whoosh.ogg`, `rise.ogg`, `click.ogg`):
+- **Voice (when there is one):** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as bright and inviting, quick, one short line per beat.
+- **Music:** one bright, bouncy electronic bed with a steady pulse, no vocals. Use `sounds/music.ogg` unless I ask for a new one, and start every beat of the edit on its pulse. With a voice: about 12 LU under the voice. Without a voice: the music is the lead, peaking about 6 dB under full scale.
+- **Sound effects:** few and small, on the light and camera moments. Use the set in `sounds/` (`shimmer.ogg`, `whoosh.ogg`, `rise.ogg`, `click.ogg`):
 
-  | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
+  | Sound | Where it lands (loudest point on this frame) | Prompt (only for custom sounds with ElevenLabs) |
   |---|---|---|
-  | Shimmer | The light band starting round the field, the neon name lighting up | "A short bright glassy shimmer" |
-  | Whoosh | Swoops past close-ups, streaks sweeping | "A fast smooth whoosh, under half a second" |
-  | Rise | The answer page arriving, the final pill | "A short soft rising synth swell" |
-  | Click | The send button, the logo landing | "A tiny soft click" |
+  | Shimmer | The neon name's first letter lighting; the band starting its first lap | "A short bright glassy shimmer" |
+  | Whoosh | The fastest frame of a swoop; the middle of the streak burst | "A fast smooth whoosh, under half a second" |
+  | Rise | The answer page arriving (ends as it settles); the closing pill's ring lighting | "A short soft rising synth swell" |
+  | Click | The question sent; the dot opening into the logo | "A tiny soft click" |
 
-  Put each effect's loudest point exactly on the frame where its moment happens.
-- **Mix:** voice normalised to about -16 LUFS. Shimmer about 20 dB under the voice, whoosh about 16 dB under, rise about 18 dB under, click about 22 dB under. Then the full mix to -14 LUFS with a true peak of -1.5 dB.
+  About one effect per beat change, never two on the same frame, six to nine in a 15 second teaser. Text arriving gets no sound.
+- **Mix with a voice** (`kit/mix.py` does this): voice normalised to about -16 LUFS; music about 12 LU under it; effect peaks under the voice's peak by: shimmer 20 dB, whoosh 16 dB, rise 18 dB, click 22 dB. Then the full mix to -14 LUFS with a true peak of -1.5 dB.
+- **Mix without a voice:** music peaking at -6 dBFS; effect peaks under the music's peak by: shimmer 12 dB, whoosh 10 dB, rise 12 dB, click 16 dB; then -14 LUFS, true peak -1.5 dB.
 
 ## Build steps
 
 **For the script (stage 2):**
 
-1. **Script.** Write the spoken script at about 140 words a minute and no more than 40 words: "Meet" plus the feature name, one example question, what happens, and one closing line (the call to action). Keep every fact in the source. Under each line, note in a few words what the shot shows. Show me the script as plain text and wait for my yes.
+1. **Script.** For a teaser: an opening word, the feature name, one example question, what happens, one closing line (the call to action). With a voice, about 150 to 160 words a minute, at most 40 words for 15 seconds; without one, at most 12 on-screen words outside the question and the answer. Keep every fact in the source. Under each line, note in a few words which beat shows it (word, neon name, swoop, field, answer page, streaks, pill, logo). Show me the script as plain text and wait for my yes.
 
 **For the storyboard (stage 4, after my yes on the script):**
 
-2. **Shot list.** Split the script into 7 to 9 beats of 1 to 2 seconds and give each one: the voice line, what is on screen, how it joins the next beat (swoop, dissolve, streak), and the sounds. Save it as `storyboard.md`.
-3. **Cost check.** All code. With my own voice it costs nothing beyond Claude. Tell me the total before spending anything, and offer the free route if it is high.
-4. **Screens and pieces.** Build the answer page and close-ups in HTML and CSS from my screenshot (dark, tilted), and the field, band, neon type and streaks from the kit.
-5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+2. **Beat list.** Plan the video in half-second beats on the music's pulse (`sounds/music.ogg`). Give each beat: the voice line (if any), what is on screen, how it hands over to the next (swoop, pull back, dissolve, streaks), and the sound and the exact frame it lands on. Save it as `storyboard.md`.
+3. **Cost check.** All code. With my own voice or no voice it costs nothing beyond Claude; with ElevenLabs, a few hundred characters. Tell me the total before spending anything.
+4. **Palette and pieces.** Set `PRISM` in `kit/spectrum.py` (and `colours` in `kit/answer.html`) to the palette: the Prism default, or my brand's two to four colours. Put my question, status lines and answer into `DATA` in `kit/answer.html`, with the one phrase to light in `[[ ]]`.
+5. **Sheet.** Draw one still per beat at the video's size with the kit (`stage`, `band`, `field`, `neon_text`, `reveal_text`, `tilt`, `streaks`, `orb`, and a frame from `render_answer.py`). Put them on one numbered sheet with the voice line and the sound under each, and two frames from `reference/frames/` beside them for colour. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
-6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Put the band's start and each swoop on a beat.
-7. **Frames.** Render every shot at 30 fps, starting from `kit/spectrum.py`. Draw the field, light band, neon type and streaks from the kit; render the answer page from HTML as a transparent layer with its 3D tilt.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/inspiration/`. Fix any banding in the glow (add a touch of noise), any glow that swamps the text, any hard cut.
-9. **Sound.** Place the effects from `sounds/` on their moments, add the music, and mix. `sounds/README.md` gives the level for each sound.
-10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
+6. **Voice.** Generate the voice-over in one take with word timings (or none, if I chose no voice). If I recorded it myself or used another tool, get the word timings with Whisper. Move each beat to the nearest music pulse to its line.
+7. **Answer page.** `python3 kit/render_answer.py answer_frames/ <seconds> 30` renders the page as transparent PNGs with its own tilt and streaming. Needs Playwright and Chrome (see `tools.md`).
+8. **Frames.** Render every frame at 30 fps from the kit, following `demo()` in `kit/spectrum.py` as the pattern: one block per beat, each driven by its own 0 to 1 progress. Composite the answer frames with `over()`. `python3 kit/spectrum.py demo out/` renders the kit's own 10 second run of every move, if you want to see one first.
+9. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `reference/frames/` (colour) and `examples/keyframes/` (layout and scale). Fix any banding in a glow (more noise in `stage()`), a halo that spills over the words, a swoop that cuts instead of moving, or text that pops instead of fading in.
+10. **Sound.** Write the cue times into a `cues.json` and run `python3 kit/mix.py cues.json mix.wav [voice.wav]`. It lands each effect's loudest point on its cue and sets the levels from "Sound".
+11. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264 (CRF 16 or better, so the glows don't band), AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
 ## Do's and don'ts
 
-- Do keep the stage black and the light only on edges, type and streaks.
-- Do keep the spectrum colours in the same order every time.
-- Do keep it short: one idea.
-- Don't use a light background.
-- Don't let the glow cover the words.
-- Don't add more than one field or answer page.
-- Don't copy the inspiration's logo, wording, screens or product. Copy the look.
+- Do keep the stage black and put colour only in light: the band, the halo, the neon stroke, the streaks, one lit phrase.
+- Do keep the palette in the same order everywhere in one video, and use the Prism palette unless I said yes to my brand's colours.
+- Do keep one field as the hero; it grows, laps and rings, but there is only ever one.
+- Do keep the camera moving and land every change on a music pulse.
+- Do fade words in left to right with the tinted leading edge.
+- Do keep it short and about one idea: a feature, a question, an answer, a closing line.
+- Don't use four flat primaries (blue, red, yellow, green) for the band: that reads as one well-known search brand.
+- Don't use a light background, filled colour shapes, gradients across the stage, photos or illustrations.
+- Don't let a halo spill over words, or light wash over the inside of the field.
+- Don't add a second field, a second answer page, or more than one burst of streaks.
+- Don't cut hard between beats, or hold a still frame with only a slow zoom.
+- Don't type letter by letter with a caret, or pop words in.
+- Don't copy the inspiration's logo, colours, wording, screens or product. Copy the look.
 
 ## Checks
 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names, screens or wording.
-- The glow has no visible banding in the final MP4.
+- Three frames from your video look like the same series as `reference/frames/` (black stage, Prism or my brand colours only as light) and match `examples/keyframes/` for layout and scale, without the inspiration's logo, colours, names, screens or wording.
+- The band never shows four flat primaries, and its colours are in the same order every time.
+- The glow has no visible banding in the final MP4 (look at the darkest part of each halo).
+- No halo covers a word; the inside of every field stays black.
+- Every change on screen lands on a music pulse (check five at random against the waveform), and no two effects land on the same frame.
 - The video is 20 seconds or less unless I asked for longer.
-- Every on-screen word is spelled right, and typed words finish before the shot moves on.
-- No text is cut off at the video's size, and all of it reads on a phone.
-- The voice is clear over the music and the effects for the whole video.
+- Every on-screen word is spelled right, and every line has fully arrived before the shot moves on.
+- No text is cut off at the video's size, and all of it reads on a phone (nothing under 22 px at 1080 p).
+- The voice (if any) is clear over the music and the effects for the whole video; the mix is -14 LUFS with a true peak of -1.5 dB.
 - The final file plays from start to end with sound.
