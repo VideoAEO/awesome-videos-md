@@ -122,6 +122,14 @@ _Coming soon._
   Make a Red Dot Poster video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
+- [**Kinetic Swiss**](styles/kinetic-swiss/) - A beat-cut motion reel in near-black, signal red and off-white: one flat graphic idea per shot (a huge word, geometric shapes, a dashboard that counts up, red blobs, rows of sliding type) under a technical HUD with a running timecode, vertical 9:16 or any size. Types: promo, social short, explainer, thought leadership. Assets you send: none (for a promo: 2 to 4 product screenshots and your real figures). Needs: Claude only. Sound effects and music included.
+
+  <a href="styles/kinetic-swiss/"><img src="styles/kinetic-swiss/examples/preview.gif" width="240" alt="Kinetic Swiss style (inspiration video)"></a>
+
+  ```
+  Make a Kinetic Swiss video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
 <!-- Entry format:
 - [**Style name**](styles/style-name/) - One line on the look. Types: the video types it makes (from playbook.md). Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
   (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
