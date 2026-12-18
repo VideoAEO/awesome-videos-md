@@ -1,0 +1,182 @@
+# Neon UI video style
+
+A product promo where the product's own screens, buttons and logo glow on a near-black stage lit by one brand colour, tilting in 3D as the camera pushes through them. Made for promos and product demos of software, in 16:9 first. Everything is drawn in code from the person's screenshots, so no image tool is needed.
+
+You are building a finished YouTube video in this style. Work through "Start here" first, then follow the rest of this file.
+
+## Start here
+
+**Before anything else, get the references.** This file describes the style in words, and words are not enough to copy a look. The style's folder also holds reference images, a finished example video and working code. If the folder is not already on this machine, get it. Download only this style's folder, not the whole repo:
+
+```
+git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
+cd awesome-videos-md
+git sparse-checkout set styles/neon-ui
+```
+
+Then open and look at every image in `styles/neon-ui/reference/` and pull a few frames from `styles/neon-ui/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+
+Every video goes through six stages, in this order. Do not skip one or merge two.
+
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), the length, and where the video will be used, because that sets its size (YouTube or a website: 1920x1080 (16:9); Shorts, Reels or TikTok: 1080x1920 (9:16); LinkedIn or Instagram feed: 1080x1350 (4:5). If I name somewhere else, ask me for the size), and what type of video it is (promo, product demo, explainer, thought leadership, social short or testimonial; this style's types are under "Video type and assets"). If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. If "Video type and assets" says this style does not make my type, tell me and suggest a style from `styles/index.md` that does. If it lists required assets for my type, ask me for them, saying how many of each and what size, and check what I send against that list. If anything is short (too few, too small, the wrong kind, no logo), tell me exactly what is missing and for which part of the video, ask for it, and wait. Do not write the script until the required assets are in. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
+2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
+3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
+4. **Make the storyboard.** Split the approved script into shots and check that every shot that needs one of my assets has one. If any shot is short, tell me which shot and what it needs, and wait for it. Then tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
+5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
+6. **Build the final video.** Before building, check my assets against the approved storyboard once more, and if anything is short, tell me what and for which shot, and wait. Then build it, with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
+
+## Recommended tools
+
+| Job | Best result | If you don't have it (free) |
+|-----|-------------|------------------------------|
+| The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
+| Images | None needed. The stage, glow, frames, buttons, cursor and words are drawn in code (`kit/neon.py`); the pictures are my own screenshots | Not needed |
+| Moving clips | Not needed. Every move is done in code | Not needed |
+| Sound effects | The set in `sounds/`: click, tick, whoosh, hit. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
+| Music | `sounds/music.ogg`. Included, free to use | Already included |
+| Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
+| Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
+
+Only Claude and the free tools are required. ElevenLabs makes it sound better; a missing paid tool is never a reason to stop.
+
+Setup and costs are in `tools.md`.
+
+## Video type and assets
+
+**Types:** promo, product demo, social short.
+
+| Type | Required assets (how many, what size) | Optional assets |
+|------|---------------------------------------|-----------------|
+| Promo | Product screenshots: one per shot that shows the product, three to six in all, PNG or JPG, at least 1600 px wide (desktop) or 1080 px on the short side (mobile). A logo (SVG, or PNG with a transparent background) | The brand accent colour (otherwise taken from the site); the web address for the end card; the names of three to six tools the product replaces or works with, for an icon cluster |
+| Product demo | A screenshot of every step shown, in order, same sizes as above; or a screen recording I can cut stills from. A logo | Same as promo |
+| Social short | Two to three product screenshots, same sizes, and a logo. Laid out 9:16 as "Look" says | The accent colour |
+
+**Does not make:** explainer, thought leadership or testimonial. This style sells a product by showing its screens; it has no way to picture an idea, an argument or a customer's face. Suggest a style from `styles/index.md` that does (Glass 3D for an explainer or thought leadership).
+
+## Reference images
+
+This style was drawn from two inspiration videos (a blue one, 24 s, and a green one, 66 s). They are kept here so you can see the look, motion and pace for yourself.
+
+| Folder | What is in it | How to use it |
+|--------|---------------|---------------|
+| `examples/preview.mp4` | Inspiration video 1 (24 s, 16:9, blue) | Watch it first. Pull a frame every fifth of a second around each move: the word build, the button click, the push into the prompt box, the screen in its glowing frame, the three pill buttons, the light ring, the icon cluster, the logo |
+| `examples/inspiration-2.mp4` | Inspiration video 2 (66 s, 16:9, green) | The same look in a different colour, longer: the app-icon cluster beside a list of jobs, screens tilting and flying past in 3D, big closing words, a URL typed into a pill |
+| `examples/keyframes/` | Six frames from video 1, one per scene | Check every still and shot against them |
+| `examples/storyboard.jpg` | A four-shot sample storyboard made in code from this file only, beside inspiration frames | What a storyboard sheet for this style looks like |
+| `reference/inspiration/` | Fourteen frames from both videos (`v1-` and `v2-` with the time) | The target for glow, colour, type and layout |
+| `reference/frames/` | The four sample frames from the storyboard, drawn with `kit/neon.py` | A starting point you can match in code |
+| `kit/inspiration-1.mp4`, `kit/inspiration-2.mp4` | The same videos, beside the code | Compare your frames with them side by side |
+
+The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+
+Copy the look, not the content. The inspiration videos belong to other creators and show other companies' products: never use their brand names, logos, screens, words, footage, music or sounds in my video, and never use their frames as images in my video.
+
+## Look
+
+- **Frame.** The size I chose in stage 1. The style is made for 16:9, 1920x1080. For 9:16 (1080x1920), stack instead of placing side by side: words in the top third, the screen below them, tilted less (about half), filling about 85 percent of the width; the button and logo shots stay centred. For 4:5 (1080x1350), keep the 16:9 layouts but put words above the screen rather than beside it. Type sizes below are for 1920x1080; scale them with the short side.
+- **Stage.** Near-black (`#020306`). One soft pool of light in the accent colour sits behind the subject, very dark (the accent mixed about 80 percent toward black), as if a light under the floor were shining up. A thin film grain and a vignette on every frame. Sometimes a big disc or horizon of light (the top edge of a huge sphere) rises from the bottom of the frame behind a screen: bright rim, soft falloff inside.
+- **One colour of light.** Everything bright is the accent colour or white. The default accent is electric blue `#1F6FFF` (glow `#5A93FF`); if I said yes to a site's brand, its main colour replaces it everywhere. Nothing else is coloured, apart from what is inside my screenshots.
+- **Glow on every edge.** Every card, button, ring and word has a wide soft halo (blur about 60 px at 1.5 to 2 times strength) plus a tight bright one (about 14 px). Rims are 4 to 5 px, white on the top edge fading to the accent colour at the bottom, like light catching the top of glass.
+- **Subjects are the product, one at a time.** In each shot one of these, never two side by side:
+  - *Glow card:* a dark rounded card (`#0A0C14`, corner radius about 36 px) with the glowing rim. Inside it: a prompt box with a blinking caret, or a small form.
+  - *Screen:* one of my screenshots inside a glow card, tilted 10 to 16 percent in 3D (one side further away), never full frame and flat. In close-ups it is cropped big, so its top bar runs off the frame.
+  - *Pill button:* a rounded button filled with an accent gradient (lighter at the top), label in a pale tint of the accent, inside one or two faint outline rings. Used for a call to action or a run of three verbs.
+  - *Light ring:* a thin open ring of light around one or two lines of words.
+  - *Icon cluster:* three to six rounded dark tiles with the rim glow, each holding a simple white icon or a logo of a tool I named, floating at slightly different depths.
+  - *Cursor:* a white arrow (or a white hand when pressing) with a thin dark edge, about 64 px.
+  - *End card:* my logo forming from light in the centre, the name beside it, a short line under it, then the web address in an outline pill.
+- **Screens are mine.** Only use the screenshots I sent. Never invent a screen, use a stock interface, or show another company's product. The cards, buttons and icons around them are generic and drawn in code.
+
+### On-screen type (set in code)
+
+- **Font:** Inter (free, Google Fonts), SemiBold for words, Bold for the wordmark, Medium for small lines. If I said yes to a site's brand and its headline font is free, it replaces Inter.
+- **Case:** sentence case. No all-caps.
+- **One accent word.** In each line one key word (or the last two or three) is in the accent glow colour; the rest is white `#F5F7FA`.
+- **Sizes:** a phrase on its own 96 to 112 px; a caption beside a screen 64 px with its accent line at 88 px; a single punch word 160 to 200 px; small labels inside cards 28 to 34 px.
+- **Few words at once.** One to six words on screen, never a full sentence across the frame. Captions sit beside a screen (left third), never on top of it.
+- **Position:** phrases centred; captions left-aligned in the left third when a screen is on the right.
+
+## Motion and pacing
+
+- **Flowing, not cut.** A new idea about every 2 to 2.5 seconds, but most changes are moves, not hard cuts: the camera pushes into a button and the button becomes the next card; a screen flies in from depth; a ring closes around words. In 24 seconds the blue video has two hard cuts. Use hard cuts only on a strong beat, two or three in 30 seconds.
+- **How the blue inspiration is timed** (24 seconds; use it as the pacing model):
+
+  | Time | What happens |
+  |------|--------------|
+  | 0.0 to 2.5 s | Words type in at the top of a black frame, one at a time |
+  | 2.5 to 4.5 s | A small glowing "new" button appears; the cursor slides in, clicks; the camera pushes in until the button fills the top of the frame |
+  | 4.5 to 7.5 s | Push down into a glowing prompt box; a short request types in; the send button pulses and glows brighter |
+  | 7.5 to 12 s | Pull back: a screen builds inside a big glowing frame, its blocks sliding into place; the prompt box floats over it, then away; the camera drifts down the page |
+  | 12 to 15 s | Three pill buttons, one word each, each pushing in from the last; the hand cursor presses the third |
+  | 15 to 17 s | A ring of light closes around two lines of words |
+  | 17 to 19 s | An icon cluster drifts and turns slightly in 3D |
+  | 19 to 22 s | The logo forms out of light and blur, then the name slides out beside it |
+
+- **Words:** each word arrives out of a short blur (about 10 px to 0) with a small glow flash, about 0.15 to 0.25 seconds apart, in time with the voice. In a prompt box or URL pill the letters type in with a caret instead.
+- **Cursor:** glides in on an ease-out curve, stops a beat on the target, presses (shrinks 10 percent for 3 frames) and the button pulses brighter at the same frame.
+- **Screens:** fly in from deep (scale 70 to 100 percent) while turning from about 30 to 12 percent tilt, then keep drifting slowly. Blocks inside may slide into place one after another.
+- **Camera:** always moving. A slow push of 5 to 10 percent across every shot, plus a slight drift. Between shots, push hard into the subject (about 0.4 seconds, with motion blur) to reveal the next.
+- **Pops:** tiles, icons and buttons scale in from 0 to 108 to 100 percent in about 0.25 seconds.
+- **Close:** the end card holds about 2 seconds, then fades to black.
+
+## Sound
+
+- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear, confident, upbeat library voice and tell me which. Direct it as a confident launch announcer talking to one person. Get word-level timings with it.
+- **Music:** one upbeat electronic bed with a steady pulse, about 115 to 125 beats a minute, no vocals. Use `sounds/music.ogg` unless I ask for a new one. A promo leans on its music: keep it about 12 LU under the voice, ducked a little while the voice speaks, and land the big moves on its beat.
+- **Sound effects:** use the set in `sounds/` (`click.ogg`, `tick.ogg`, `whoosh.ogg`, `hit.ogg`):
+
+  | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
+  |-------|-----------|--------|
+  | Click | The cursor pressing a button | "A crisp short computer mouse click, dry, close" |
+  | Tick | A key word landing, the first letter typed into a box, a tile popping in. Not on every word | "A tiny soft digital tick, very short, quiet" |
+  | Whoosh | A camera push into the next shot, a screen flying in | "A short airy whoosh, smooth, half a second" |
+  | Hit | The one or two biggest moments: the first full screen and the logo | "A deep soft cinematic sub hit, short, no crackle" |
+
+  Put each effect's loudest point exactly on the frame where the word, press or move lands. Keep it to about four sound moments every 10 seconds, at least half a second apart; let the music carry the rest.
+- **Mix:** voice normalised to about -16 LUFS. Click about 20 dB under the voice, tick about 24 dB under, whoosh about 18 dB under, hit about 12 dB under. Then the full mix to -14 LUFS with a true peak of -1.5 dB.
+
+## Build steps
+
+**For the script (stage 2):**
+
+1. **Script.** Write the spoken script for the target length at about 150 words a minute, in short lines that each match one shot: the problem in one line, the product doing it (one line per screen), the promise, the name and web address. Every claim comes from my site or what I sent. Mark the accent word of each line in bold. Show me the script as plain text and wait for my yes before step 2.
+
+**For the storyboard (stage 4, after my yes on the script):**
+
+2. **Shot list.** Split the script into shots of 2 to 2.5 seconds. Use the subjects under "Look" (glow card, screen, pill button, light ring, icon cluster, end card); no subject more than twice in a row, and at least half the shots show one of my screens. For each shot write: the voice line, which of my screenshots it uses, the on-screen words, the move into it and the camera move, and which sound lands where. Check every screen shot has a screenshot. Save it as `storyboard.md`.
+3. **Cost check.** Everything is drawn in code, so the only paid step is the ElevenLabs voice (a few hundred characters). Tell me the cost, or that it is free if I am recording the voice.
+4. **Stills.** Draw one frame per shot in code at the video's size with `kit/neon.py` (`stage`, `glow_card`, `perspective`, `place`, `pill_button`, `cursor`, `light_ring`, `words`, `vignette`; `kit/storyboard.py` shows all four kinds of shot). Put my screenshot inside each screen's glow card. Compare each frame with `reference/inspiration/` and `examples/keyframes/`: the stage must stay near-black, the glow must be visible on every edge, and only one colour of light may appear.
+5. **Sheet.** Put the stills on one sheet, numbered, with the voice line, the move and the sound under each, and three or four frames from `reference/inspiration/` beside them, as in `examples/storyboard.jpg`. Show it to me and wait for my yes.
+
+**For the final video (stage 6, after my yes on the storyboard):**
+
+6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and each word lands, and nudge shot starts onto the nearest beat of the music.
+7. **Frames.** Write a script that draws every frame at 30 fps from the same functions, animating the numbers in each function over time: words revealed in time with the voice, cursor position and press, screen scale and tilt, camera push (scale and offset of the whole frame), glow strength pulsing on a press. Add motion blur on the fast pushes (average 3 to 5 sub-frames). Grain changes every frame.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" and `reference/inspiration/`. Fix any text that is cut off, overlaps a screen or a ring, or is too small to read on a phone.
+9. **Sound.** Place the effects from `sounds/` on the press, word and move times, add the music, and mix. `sounds/README.md` gives the level for each sound.
+10. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
+
+## Do's and don'ts
+
+- Do keep the stage near-black and lit by one colour only.
+- Do put a glow and a bright top rim on every card, button, ring and word.
+- Do show my real screens, tilted in 3D inside a glowing frame.
+- Do move from shot to shot with camera pushes and match moves, not a run of hard cuts.
+- Do keep the camera moving in every shot.
+- Don't copy the inspiration content. Copy the look.
+- Don't invent a screen, use a stock interface, or show another company's product or logo.
+- Don't show a screen flat and full frame, or two subjects side by side.
+- Don't use more than one accent colour, or a light background.
+- Don't put a sound on every word.
+
+## Checks
+
+Before you call the video done:
+
+- Three frames from your video look like the same series as `reference/inspiration/` (dark stage, one colour of light, glowing rims), without any of their brands, screens or words.
+- Every screen shown is one of my screenshots, readable, and in a glowing tilted frame.
+- Every on-screen word is spelled right and lands on the same frame as the voice says it.
+- No shot holds a still frame; something moves in every shot.
+- No text is cut off, covered by a screen or ring, or too small to read on a phone at the video's size.
+- The voice is clear over the music and the effects for the whole video.
+- The final file plays from start to end with sound.

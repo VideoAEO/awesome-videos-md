@@ -88,6 +88,16 @@ Styles are grouped by the kind of video they make.
   Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
+### Promo
+
+- [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, tilting in 3D as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short. Assets you send: 3 to 6 product screenshots and a logo. Needs: Claude only. Sound effects and music included.
+
+  <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (inspiration video)"></a>
+
+  ```
+  Make a Neon UI video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
 ### Presenter
 
 _Coming soon._
