@@ -388,7 +388,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Dusk Lounge video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Sage Flowchart**](styles/sage-flowchart/) - A soft, considered technical explainer: a presenter in a warm, sunlit room, cut with off-white pages where a flowchart builds itself in sage green, off-white terminal and code cards stacking on a sage background with faint wavy lines, serif section titles and a terracotta bar chart beside the presenter, 16:9. Types: explainer, product demo, thought leadership, promo. Assets you send: none; demo and promo, the real commands, settings or screens. Needs: Claude and HeyGen for the presenter. Professional: yes. Sound effects and music included.
+- [**Sage Flowchart**](styles/sage-flowchart/) - A soft, considered, face-led technical explainer: a presenter in a warm, sunlit room (you pick a light, medium or heavy face plan), cut with off-white pages where a flowchart builds itself in sage green, off-white terminal and code cards stacking on a sage background with faint wavy lines, serif section titles and a terracotta bar chart beside the presenter, 16:9. Types: explainer, product demo, thought leadership, promo. Assets you send: none; demo and promo, the real commands, settings or screens. Needs: Claude and HeyGen for the presenter. Professional: yes. Sound effects, music and a working drawing kit included.
 
   Good for: Explaining how a feature or system works, developer explainers, feature launches, 3 to 10 minutes. Not good for: Hype promos, emotional brand films, long click-by-click tutorials, social shorts.
 
