@@ -18,7 +18,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 - **Name the style after its look** ("Glass 3D", "Paper cut-out"), never after the creator or brand.
 - **No trace of the inspiration in the repo or on the site.** Not the video, not frames, not stills, not a reel, not a mention of where the style came from. The breakdown, frames, contact sheet and any reel stay private (in a working folder outside the repo). Everything in `examples/` and `reference/` is made by us with the style's own `VIDEO.md`. No client work, ever.
 - **Sounds are public domain (CC0) only**, real recordings or packs with a source link. No sounds made in code. No output from ElevenLabs or any generator whose terms forbid sharing the files.
-- **The voice for videos made with the style is always the same** (the example clip has no voice): ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
+- **The voice for videos made with the style is always the same** (the example clip uses a library voice matched to the inspiration instead): ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
 - **You pick the sounds.** You cannot hear audio, so pick by description and how they sit in the mix, and say so in the report.
 - **Motion must be real.** A slow zoom on a still does not count as animation.
 
@@ -87,7 +87,7 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 
 ## Stage 6. Make the example clip
 
-Test the style the way a user would, and make the preview: about 10 seconds, no voice (words, music and the style's own quiet sound effects only), a new topic and a made-up brand, the style's signature move, only scenes the style does well, real hero graphics from the image tool in the storyboard, and the storyboard shown for a yes before the clip. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first. If the clip misses the style, fix `VIDEO.md` first, then rebuild from it.
+Test the style the way a user would, and make the preview: about 10 seconds, with one short voice-over take in the ElevenLabs library voice that sounds closest to the inspiration's voice (generated once, no second takes), the style's own quiet sound effects and music, a new topic and a made-up brand, the style's signature move, only scenes the style does well, real hero graphics from the image tool in the storyboard, and the storyboard shown for a yes before the clip. Work only from the new `VIDEO.md`, its kit and its sounds, not from the inspiration. If you find yourself using something that is not written in `VIDEO.md`, add it to the file first. If the clip misses the style, fix `VIDEO.md` first, then rebuild from it.
 
 ## Stage 7. File it
 
