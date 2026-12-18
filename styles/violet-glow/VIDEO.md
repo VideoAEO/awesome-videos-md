@@ -59,8 +59,8 @@ This style was drawn from an inspiration video, which is kept here so you can se
 
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (11 seconds, 9:16, with its own music and sounds) | Watch it first. Pull a frame every fifth of a second across each scene change to see the word builds, the glitch line, the zoom out to the post and the calendar pan |
-| `reference/inspiration/` | Eight frames from the inspiration video | The target for type, glow, colour and layout: the selected word, the italic violet verb, the stacked lockup beside the watch, the post card, the calendar badges, the final stack |
+| `examples/preview.mp4` | The inspiration video this style was drawn from (11 seconds, 9:16, with its own music and sounds) | Watch it first. Pull a frame every fifth of a second across each scene change to see the word builds, the light-bar wipe, the zoom out to the post and the calendar pan |
+| `reference/inspiration/` | Ten frames from the inspiration video | The target for type, glow, colour and layout: the selected word, the italic violet verb, the stacked lockup beside the watch, the post card, the calendar badges, the final stack |
 | `kit/inspiration.mp4` | The same video, beside the code | Compare your frames with it side by side |
 
 Copy the look, not the content. The inspiration video belongs to another creator: never use its handle, brand name, words, footage, music or sounds in my video, and never use its frames as images in my video.
@@ -68,13 +68,13 @@ Copy the look, not the content. The inspiration video belongs to another creator
 ## Look
 
 - **Frame.** The size I chose in stage 1. The style is made for vertical 9:16, 1080x1920, with everything important in the middle 60 percent of the height. For 16:9 (1920x1080), keep the lockups centred and a little smaller (the big word about 120 px), put the chrome object to the left of the words instead of above, and let the calendar show all seven columns with the camera panning sideways. For 4:5 (1080x1350), keep the 9:16 layout, move the lockup up to about 40 percent down, and crop the calendar to five columns. Type sizes below are for a short side of 1080 px.
-- **Stage.** Near-black with a violet cast: `#05000B` at the edges rising to `#190036` in a soft radial glow behind the words. Strong vignette. Very faint film grain. In some shots one huge, out-of-focus violet disc (`#2A0A55` to `#3B1470`) fills the lower half like the edge of a planet, cut by the frame.
+- **Stage.** Near-black with a violet cast: `#05000B` at the edges rising to `#190036` in a soft radial glow behind the words. Strong vignette. Very faint film grain. In the opening scenes one huge, dark violet sphere (`#2A0A55` to `#3B1470`, with a darker shadow rim on its right edge) fills the lower half like the edge of a planet, cut by the frame. It drifts slowly down and to the left across the shot, so the stage never sits still, and it stays in place when the words change on top of it.
 - **Glow on everything bright.** White words and bright objects bloom: a wide soft halo in violet-magenta (`#DC43F1` at 25 to 40 percent) around the type, plus a slight red and cyan colour fringe (chromatic aberration, 2 to 3 px) at the edges of white shapes. This fringe and glow are what make it this style.
 - **Colours.** White text `#F5F0FA`. Violet accent `#9E05DD` (the highlight bar, italic verbs). Magenta glow `#DC43F1`. Two signal colours used only on the screen mockups: reminder red `#DD1618`, "now" green `#179C2B`. If I said yes to a site's brand, its main colour replaces the violet accent and tints the glow; the red and green stay.
 - **Chrome objects.** Two to four per video, never more than two on screen. Dark brushed metal and chrome, lit from the top with violet rim light, on pure black so they can be cut out: a pocket watch, a brain with a lightning bolt on it, an hourglass, a key. They float at the frame edges, heavily out of focus, or sit sharp beside a lockup as its picture.
 - **Screen mockups, drawn in code.** Each one a plain, generic interface, never a real app's look or logo:
-  - *Post card:* a square dark image (the previous lockup) on a light grey phone feed (`#BDBBBD` to `#E6E6E6`), with a small handle above, a heart, comment and share row under it with small counts, and a one-line caption. Use my handle or brand, never a real person's.
-  - *Calendar:* dark mode, a month of dates in a seven-column grid, Inter Medium about 64 px in white at 70 percent, with a header line above in Inter SemiBold. Red filled circles pop onto dates one after another; the last date becomes a green filled circle reading "now".
+  - *Post card:* a square dark image with rounded corners (the previous lockup) on a light grey phone feed (`#BDBBBD` to `#E6E6E6`, darker at the corners), with a small handle above and a three-dot menu, a heart, comment and share row under it with small counts, and a one-line caption that types in word by word and wraps onto a second line. The whole scene has faint horizontal scan lines and a slight colour fringe, as if a phone screen were filmed up close. Use my handle or brand, never a real person's.
+  - *Calendar:* dark mode, a month of dates in a seven-column grid, Inter Medium about 64 px in white at 70 percent, with a header line above in Inter SemiBold (about 48 px) under a thin grey rule. Today's date starts as a white filled circle with a dark number. Red filled circles pop onto dates one after another; the last slot after the month's final date becomes a green filled circle reading "now". Only the row the camera is on is sharp; rows above and below fall off into blur.
   - *Promo screens:* for a promo, my screenshots sit in the same way: on a dark rounded card with a soft violet glow behind, tilted a few degrees in 3D, never full screen and flat.
 - **End card.** Near-black stage, wordmark or logo centred in white with the glow, one short line under it.
 - **Words are never drawn by the image model.** Every word on screen is set in code. Image prompts must ask for no text.
@@ -84,22 +84,37 @@ Copy the look, not the content. The inspiration video belongs to another creator
 - **Font:** Inter Tight (free, Google Fonts), the closest free match to the tight bold grotesque in the inspiration. Inter for the words inside screen mockups.
 - **Case:** all lowercase in the lockups, sentence case on the screens.
 - **The key word:** Inter Tight ExtraBold, about 150 to 170 px, tracking -4 percent. The verb or the turn word may be ExtraBold Italic in violet `#9E05DD` with the magenta glow.
-- **The selection.** Once or twice per video, the key word is highlighted with a solid violet bar (`#9E05DD`, the height of the lowercase letters plus 10 percent) that a small white mouse pointer drags across from left to right, as if selecting text. A small line slides in under it ("is made by") in Inter Tight Medium Italic, about 44 px.
+- **The selection.** Once or twice per video, the key word is highlighted with a solid violet bar (`#9E05DD`) that covers the top two thirds of the lowercase letters, so the bottoms of the letters show white below it, the way a text selection sits a little high. A small white mouse pointer drags it from left to right, as if selecting text. A small line slides in under it ("is made by") in Inter Tight Medium Italic, about 44 px, one word at a time.
 - **Lockups.** Short phrases are stacked into a tight block of mixed sizes, lines overlapping slightly: two small lines (Inter Tight Bold, about 52 px) above one big word (ExtraBold, about 140 px, on a violet bar or glowing magenta) and one small word under it, right-aligned to the big word. A chrome object may sit to the left of the block, about as tall as it.
-- **Final stack.** Three short words stacked and centred, each one bigger than the last, the last one violet and slightly out of focus as if it is still arriving.
+- **Final stack.** Three short words stacked and centred, overlapping a little, each one bigger than the last: the first about 90 px, the second about 130 px, both white with a strong colour fringe; the third about 170 px, violet `#5B1E86` to `#9E05DD`, out of focus as if it is still arriving. It builds over the last screen (the green "now"), which blurs out behind it.
 - **Few words at once.** One key word, or one lockup of up to seven words. Never a sentence in the middle of the frame.
 - **Position:** centred horizontally, the middle of the type at about 38 to 45 percent down the frame.
 - **Brand:** if I said yes to a site's brand and its headline font is free, it replaces Inter Tight for the big words only.
 
 ## Motion and pacing
 
-- **Fast.** A new scene every 2 to 3 seconds, cut on the beat of the music. The words change every 0.4 to 0.8 seconds, word by word with the voice.
-- **Word builds:** letters arrive out of order, a few at a time (for example "ac io" then "action"), each from a short blur and glow flash, over about 0.3 seconds. Small lines build word by word. Words leave by blurring out with the scene, never by fading slowly.
-- **The selection:** the pointer moves across the word in about 0.4 seconds while the violet bar grows behind it, then the small line slides up underneath.
+- **Fast, but scenes run longer than the words.** A new scene every 2 to 3 seconds; inside a scene a new word or word group lands every 0.2 to 0.4 seconds, word by word with the voice. Background, objects and camera keep moving through word changes, so a word change is never a cut.
+- **How the inspiration is timed** (11 seconds; use it as the pacing model):
+
+  | Time | What happens |
+  |------|--------------|
+  | 0.0 to 1.0 s | Pointer appears; the key word builds out of a blur; the violet bar grows under the pointer; the small line arrives under it one word at a time |
+  | 1.0 to 2.0 s | Same stage and sphere, new word: the italic violet verb builds letter by letter, out of order, while blurred chrome objects drift past the edges |
+  | 2.0 to 2.6 s | Light-bar wipe to the next scene |
+  | 2.3 to 3.3 s | Lockup builds beside the object, one word every 0.15 to 0.25 s; the big word arrives grey, then snaps to white on its magenta bar |
+  | 3.3 to 4.4 s | Lockup holds, glowing and drifting |
+  | 4.4 to 7.1 s | Zoom out to the post card; the card tilts and drifts up while the caption types in |
+  | 7.17 s | Hard cut to the calendar |
+  | 7.2 to 9.8 s | Header builds word by word, then the camera pans down and right across the dates while red badges pop on |
+  | 9.8 to 11.0 s | Green "now" badge, then the final stack builds over it |
+
+- **Word builds:** each word arrives out of a short blur (about 12 px to 0) with a glow flash, dim grey first and full white about 0.1 seconds later. Key words may build letter by letter, out of order (for example "ac io" then "action"), over about 0.4 seconds. Words leave with the scene, never by fading slowly.
+- **The selection:** the pointer appears a beat before the word, then moves across the word in about 0.4 seconds while the violet bar grows behind it; the small line builds underneath one word at a time.
 - **Camera always moving.** A slow push of 4 to 8 percent across every shot, a gentle drift, and rack focus: chrome objects blur in and out as they pass the camera.
-- **Scene changes:** most are a hard cut on the beat with a one-frame flash. One or two per video are the glitch: a thin bright violet vertical line streaks across the frame for 2 to 3 frames with the colour fringe doubled, and the next scene is underneath.
-- **Zoom out to the post:** the lockup shrinks back into a square post card on the grey feed, the card tilts a few degrees in 3D and drifts up as if scrolled, the caption types in. About 2 seconds.
-- **Calendar pan:** the camera dollies low across the date grid with shallow depth of field (only one row sharp), and a red badge pops onto a date on every beat (scale 0 to 110 to 100 percent in 0.15 seconds). The pan ends on the green "now", then the final stack builds over it.
+- **The light-bar wipe:** the main transition, once or twice per video. A vertical bar of violet light (about one eighth of the frame wide, with a bright thin core and a soft violet haze) sweeps across the frame from left to right in about 0.5 seconds. Left of the bar is the new scene, right of it the old one, and the colour fringe doubles inside the bar.
+- **Zoom out to the post:** the lockup frame flashes a little brighter for two or three frames, then shrinks into a rounded square card as the grey feed appears around it, in about 0.3 seconds. The card then tilts a few degrees in 3D (one side nearer) and drifts up slowly while the handle, counts and caption arrive. About 2.5 seconds in all.
+- **Hard cuts:** into and out of a screen scene, cut on the beat with no flash.
+- **Calendar pan:** the header builds word by word over the first half second. Then the camera pans steadily down and to the right across the grid, keeping the active row sharp, and a red badge pops onto a date about every 0.2 seconds (scale 0 to 110 to 100 percent in 0.1 seconds, with a red glow). The pan ends on the green "now" badge, which pops in bigger, then the final stack builds over it.
 - **Close:** the last word holds for about a second, then the end card, which holds about 2 seconds and cuts to black.
 
 ## Sound
@@ -110,11 +125,11 @@ Copy the look, not the content. The inspiration video belongs to another creator
 
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
   |-------|-----------|--------|
-  | Click | The pointer selecting a word, and letters snapping in | "A tiny crisp computer mouse click, very short, dry" |
-  | Pop | Each red badge landing on the calendar, and the green "now" | "A soft round digital pop, short, like a notification bubble" |
-  | Glitch | The vertical line glitch between scenes | "A very short digital glitch crackle, bright, a tenth of a second" |
-  | Whoosh | The zoom out to the post card and the start of the calendar pan | "A fast airy swish, very short, smooth" |
-  | Hit | Each main scene change on the beat (three or four per video) and the end card | "A deep electronic sub hit, short and tight, no crackle" |
+  | Click | The pointer selecting a word (three quick clicks about 0.3 s apart in the first second of the inspiration), and letters snapping in | "A tiny crisp computer mouse click, very short, dry" |
+  | Pop | Every second or third red badge on the calendar (on the beat, not on every badge), and the green "now" | "A soft round digital pop, short, like a notification bubble" |
+  | Glitch | The light-bar wipe, as the bar enters | "A very short digital glitch crackle, bright, a tenth of a second" |
+  | Whoosh | The zoom out to the post card, and the light-bar wipe as it crosses | "A fast airy swish, very short, smooth" |
+  | Hit | Each main scene change on the beat (in the inspiration at about 2.35, 4.6, 7.17 and 10.25 s: the wipe, the zoom out, the cut to the calendar and the first word of the final stack) and the end card | "A deep electronic sub hit, short and tight, no crackle" |
 
   Put each effect's loudest point exactly on the frame where the word, badge or cut lands.
 - **Mix:** voice normalised to about -15 LUFS. Click about 22 dB under the voice, pop about 20 dB under, glitch about 18 dB under, whoosh about 16 dB under, hit about 10 dB under. Then the full mix to -14 LUFS with a true peak of -1.5 dB.
@@ -140,7 +155,7 @@ Copy the look, not the content. The inspiration video belongs to another creator
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out from the timings when each scene starts and each word lands, and nudge scene starts onto the nearest beat of the music.
 7. **Cut-outs.** Cut each object off its black background (keep the alpha channel) so the code can blur, glow and move it.
-8. **Frames.** Write a script that builds every frame at 30 fps: the violet stage, vignette, grain, the planet disc where used, the objects with depth blur, the screen mockups, the letter builds and the selection bar timed to the word timings, the bloom and colour fringe over the whole frame last, the glitch line, and the end card. Bloom: blur a copy of the bright parts by about 30 px, tint it toward `#DC43F1`, add it back at 35 percent. Fringe: shift the red channel 2 px left and the blue 2 px right.
+8. **Frames.** Write a script that builds every frame at 30 fps: the violet stage, vignette, grain, the planet disc where used, the objects with depth blur, the screen mockups, the letter builds and the selection bar timed to the word timings, the bloom and colour fringe over the whole frame last, the light-bar wipe, and the end card. Bloom: blur a copy of the bright parts by about 30 px, tint it toward `#DC43F1`, add it back at 35 percent. Fringe: shift the red channel 2 px left and the blue 2 px right.
 9. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" and `reference/inspiration/`. Fix any text that is cut off, too thin to read on a phone, or a different size, weight or position from what this file says.
 10. **Sound.** Place the effects from `sounds/` on the word, badge and cut times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 11. **Deliver.** One MP4 at the size I chose in stage 1 (1080x1920, 1920x1080 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
