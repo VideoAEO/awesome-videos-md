@@ -7,14 +7,14 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-9-0b5cff)
+![Styles](https://img.shields.io/badge/styles-10-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [Browse the styles](https://videoaeo.com/awesome-videos-md/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
 
 </div>
 
-> **Status:** early. Nine styles are in, more are on the way.
+> **Status:** early. Ten styles are in, more are on the way.
 
 ## Watch an example
 
@@ -80,11 +80,11 @@ Every style is tagged with each type of video it can make, so most styles sit un
 
 | Type | Styles |
 | --- | --- |
-| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/) |
-| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/) |
-| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/) |
+| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
+| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
+| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
 | Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/) |
-| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/) |
+| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
 | Testimonial | _Coming soon_ |
 
 The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots depend on the type: a promo, product demo or testimonial needs your real product assets; an explainer, tutorial, thought leadership video or social short can use just the general vibe of a style, with no screenshots.
@@ -179,6 +179,16 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   ```
   Make a Daylight Desktop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Marble Flow**](styles/marble-flow/) - A calm, bright software launch film: grain-textured coloured marbles roll along soft white paths across a pale grey world and land in your product as avatars, tasks and timeline bars, black and white photo cut-outs (a pointing hand, a plant), one loud navy collage of "chaos" near the start, and one continuous camera with no hard cuts, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, 4 to 8 product screenshots and a logo; explainer and social short, none in the general vibe. Needs: Claude and free tools (OpenArt optional, for the photo cut-outs; Blender optional, for the closing fly-over). Professional: yes. Sound effects and music included.
+
+  Good for: Software promos and launch films, product demos that tour several views (list, board, calendar, timeline), workflow explainers, 45 to 90 seconds. Not good for: Thought leadership, testimonials, faces, and fast social hooks under about 20 seconds.
+
+  <a href="styles/marble-flow/"><img src="styles/marble-flow/examples/preview.gif" width="420" alt="Marble Flow style (inspiration video)"></a>
+
+  ```
+  Make a Marble Flow video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
 <!-- Entry format:
