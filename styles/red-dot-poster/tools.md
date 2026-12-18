@@ -15,7 +15,7 @@ Only Claude and the free tools are required. The paid tools give the best result
 
 ## What it costs
 
-The style cuts every 1.5 seconds, so a 30 second video has about 18 to 20 shots. With an image tool that is one still per shot and no video clips, because all motion is done in code. Check the current OpenArt and ElevenLabs prices before starting; the prompt tells the agent to say the total and stop if it is over your budget.
+The style cuts about every 1.4 seconds, so a 30 second video has about 20 to 22 shots. With an image tool that is one still per shot and no video clips, because all motion is done in code. Check the current OpenArt and ElevenLabs prices before starting; the prompt tells the agent to say the total and stop if it is over your budget.
 
 With your own photos and your own voice it costs nothing beyond Claude.
 
