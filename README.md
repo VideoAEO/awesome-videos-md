@@ -114,6 +114,14 @@ _Coming soon._
   Make a Violet Glow video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
+- [**Red Dot Poster**](styles/red-dot-poster/) - Fast editorial poster reel: black and white cut-outs in front of one big red circle, on grey posters and black pages, with tiny print labels and a huge blurred word, cutting every 1.5 seconds, vertical 9:16. Types: social short, explainer, thought leadership, promo. Assets you send: none (for a promo: product shots or screenshots and a logo). Needs: Claude. An image tool such as OpenArt is optional. Sound effects and music included.
+
+  <a href="styles/red-dot-poster/"><img src="styles/red-dot-poster/examples/preview.gif" width="240" alt="Red Dot Poster style (inspiration video)"></a>
+
+  ```
+  Make a Red Dot Poster video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
 <!-- Entry format:
 - [**Style name**](styles/style-name/) - One line on the look. Types: the video types it makes (from playbook.md). Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
   (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
