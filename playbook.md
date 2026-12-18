@@ -13,6 +13,12 @@ Ask, in one message:
 1. **What is the video about?** They can drop in a URL (a blog post, guide or page), paste text, or just describe it.
 2. **Brand:** if they gave no link, ask for the name, one accent colour, and a logo if they have one. If they gave a link, do not ask for these: see "If they gave a link" below.
 3. **Length:** suggest one that fits the content.
+4. **Where will this video be used?** The answer sets the size of every still and the final file:
+   - YouTube or a website: 1920x1080 (16:9)
+   - Shorts, Reels or TikTok: 1080x1920 (9:16)
+   - LinkedIn or Instagram feed: 1080x1350 (4:5)
+
+   If they name somewhere else, ask for the size. Each style is written for one shape first; in another shape, keep the look and follow the style's notes on how to lay the frame out.
 
 **If they gave a link, confirm the brand before anything else.** Open the link and read that site's brand: the name, the main colours (as hex codes), the fonts and the logo. Show what you found in a few lines and ask one question: "Should the video use this brand?" If they say yes, use it for the whole video and do not ask for brand details again. If they say no, or the link is not their own site (an article they want to talk about, say), ask for the name, accent colour and logo instead. If the site cannot be read, say so and ask. Do not write the script until the brand is settled.
 
@@ -31,8 +37,9 @@ Ask what to change. Apply changes and show it again if they ask for any. Do not 
 ## Stage 4. Make the storyboard
 
 1. Split the approved script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion.
-2. Tell them what the full video will cost in paid credits before spending any.
-3. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
+2. Make every still in the video's shape from stage 1.
+3. Tell them what the full video will cost in paid credits before spending any.
+4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
 
 ## Stage 5. Wait for a yes on the storyboard
 
@@ -40,4 +47,4 @@ Show the storyboard. Ask what to change. Apply changes and show it again if they
 
 ## Stage 6. Build the final video
 
-Build it the way the style says: voice, picture, on-screen words, **sound effects** and music, then the mix. Check your own work against the style's checks, deliver one MP4, and say what it cost.
+Build it the way the style says: voice, picture, on-screen words, **sound effects** and music, then the mix. Check your own work against the style's checks, deliver one MP4 at the size from stage 1, and say what it cost.

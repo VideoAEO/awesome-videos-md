@@ -18,7 +18,7 @@ Then open and look at every image in `styles/glass-3d/reference/` and pull a few
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), and the length. If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. This style needs an image tool: if OpenArt or a similar image generator is not connected, stop here, tell me how to connect one, and do not go on until it works. For any other missing paid tool, do not stop: tell me which free fallback you will use, and carry on.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), the length, and where the video will be used, because that sets its size (YouTube or a website: 1920x1080 (16:9); Shorts, Reels or TikTok: 1080x1920 (9:16); LinkedIn or Instagram feed: 1080x1350 (4:5). If I name somewhere else, ask me for the size). If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. This style needs an image tool: if OpenArt or a similar image generator is not connected, stop here, tell me how to connect one, and do not go on until it works. For any other missing paid tool, do not stop: tell me which free fallback you will use, and carry on.
 2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
 3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
 4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make one still per shot and put them on a single sheet with the voice line and on-screen words under each.
@@ -57,6 +57,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 ## Look
 
+- **Frame.** The size I chose in stage 1. The style is made for 16:9, 1920x1080. For 9:16 (1080x1920), put the headline in the top third and the object centred below it. For 4:5 (1080x1350), keep the 16:9 layout with less empty space at the sides. Type sizes below are for a short side of 1080 px.
 - **Stage.** Near-black, tinted slightly toward the accent colour. A dark, wet, reflective floor. Nothing else in the room: no landscape, no rocks, no buildings, no city.
 - **One hero object per shot, centred.** It is a real-looking 3D render, not a flat icon. Materials are frosted or clear glass with slight thickness and bright edges, lit from inside or below in the accent colour.
 - **One accent colour.** It is the only colour in the video. If I said yes to using a site's brand, this is that site's main brand colour (if it is too dark to glow on black, use a brighter shade of it and tell me), the wordmark is that site's name or logo, and its headline font replaces Inter Display if it is free to download. Use it for glow, light cables and key words. Everything else is black, grey glass and silver.
@@ -111,9 +112,9 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 2. **Shot list.** Choose the recurring objects first. Then split the script into shots, and for each one write: the voice line, the hero object, the on-screen words and the motion. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image and one image-to-video clip: look up the current credit cost of both, tell me the total for stills and for the full video, and offer the free route (stills moved in code, no generated sound) if it is high.
-4. **Stills.** Generate one 16:9 image per shot. Upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
+4. **Stills.** Generate one image per shot, in the video's shape. Upload two or three images from `reference/stills/` and attach them to every generation as a style reference (in OpenArt, as reference images; in another tool, whatever it calls style or image reference), so the tool copies the glass, light and stage, not the objects. Use this prompt, changing only the object line:
 
-   > Cinematic 3D render, 16:9. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
+   > Cinematic 3D render, [16:9, 9:16 or 4:5]. [THE HERO OBJECT AND WHAT IT IS DOING], centred, made of frosted and clear glass with slight thickness and bright edges, lit from within by [ACCENT COLOUR] light. Near-black studio with a dark wet reflective floor, completely empty background, no landscape, no buildings. Soft bloom, a few drifting particles, shallow depth of field, subtle film grain. Minimal composition with empty space at the top for a headline. No text, no letters, no numbers, no logos, no people, no faces.
 
    Look at every still side by side with `reference/stills/`. It should look like a frame from the same video: same glass, same light, same empty stage. Regenerate any that does not, and any that has text, a busy background, a realistic building, a second colour, or that looks like the images in `reference/avoid/`.
 5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. `examples/storyboard.jpg` shows the layout. Show it to me and wait for my yes.
@@ -125,11 +126,11 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
    > [ONE SENTENCE ON WHAT MOVES, for example "The cards keep flowing through the orb while the camera orbits slowly to the left."] Slow, eased camera moves only. Keep every object and colour exactly as in the image. No new objects, no text, no morphing, no cuts.
 
-8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to 1920x1080.
+8. **Fit clips to the voice.** Where a clip is shorter than its shot, slow it down by up to about 1.5 times with motion interpolation (ffmpeg `minterpolate`), then upscale to the video's size.
 9. **Overlays.** Write a script that builds every frame at 30 fps: the clip, the push transition, the headlines, chips and counters timed to the word timings, then the vignette and grain. `kit/comp.py` is a working example; adapt it, do not copy its words or timings.
 10. **Check stills.** Before the full render, render single frames at the busiest moments and look at them next to `reference/frames/`. Fix any text that is cut off, overlaps the object, is hard to read, or is a different size, weight or position from the reference.
 11. **Sound.** Use the effects and music in `sounds/` (or custom ones if I asked and ElevenLabs is connected). Then mix. `kit/mix.py` is a working example, and `sounds/README.md` gives the level for each sound.
-12. **Deliver.** One MP4, 1920x1080, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
+12. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
 ## Do's and don'ts
 
@@ -151,7 +152,7 @@ Before you call the video done:
 - Three frames from your video, put next to three from `reference/frames/`, look like the same series.
 - Every on-screen word is spelled right and matches what the voice says at that moment.
 - No shot holds a still frame; something moves in every shot.
-- No text is cut off at 1920x1080, and all of it reads on a phone.
+- No text is cut off at the video's size, and all of it reads on a phone.
 - The voice is clear over the music for the whole video.
 - No real logo, face or product screen appears.
 - The final file plays from start to end with sound.

@@ -18,7 +18,7 @@ Then open and look at every image in `styles/mono-collage/reference/` and pull a
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), and the length. If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), the length, and where the video will be used, because that sets its size (YouTube or a website: 1920x1080 (16:9); Shorts, Reels or TikTok: 1080x1920 (9:16); LinkedIn or Instagram feed: 1080x1350 (4:5). If I name somewhere else, ask me for the size). If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
 2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
 3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
 4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
@@ -55,7 +55,7 @@ Copy the look, not the content. The inspiration video belongs to another brand: 
 
 ## Look
 
-- **Frame.** Vertical 9:16, 1080x1920. If I ask for 16:9, keep everything the same and put the words on the left third with the subject on the right.
+- **Frame.** The size I chose in stage 1. The style is made for vertical 9:16, 1080x1920. For 16:9 (1920x1080), keep everything the same and put the words on the left third with the subject on the right. For 4:5 (1080x1350), keep the 9:16 layout with the words in the top third and the subject a little smaller below. Type sizes below are for a short side of 1080 px.
 - **Stage.** Warm off-white paper, `#F9F7F1`, with a soft grey vignette that darkens the corners to about `#76756F`. A very faint dashed grid (1 px, `#000000` at 6 to 8 percent, cells about 90 px) sits behind the words only, not across the whole frame. Very faint paper grain.
 - **One subject per shot.** A black and white photograph, cut out cleanly and placed on the paper with a soft, low contact shadow. High contrast, deep blacks, no colour at all. The subject sits in the lower half to two thirds of the frame, and the words sit above it.
 - **Surreal twist.** Each subject is an everyday photo with one thing wrong that carries the idea: a person in a suit with an old CRT monitor for a head, a marble bust floating on a cloud, one chess queen far bigger than the board, a fleet of paper boats with one big one in front, a meeting table seen from straight above, giant eyeballs peeking in from the edge, a figure falling upside down as a solid black silhouette.
@@ -111,9 +111,9 @@ Copy the look, not the content. The inspiration video belongs to another brand: 
 
 2. **Shot list.** Split the script into shots of 2.5 to 4 seconds. For each one write: the voice line, the subject and its surreal twist, the on-screen stack (small line, big word, third line), the motion, and which sound lands where. Choose one accent object for the whole video. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With paid tools, each shot needs one image, and only the two or three shots with a moving figure need an image-to-video clip. Look up the current credit cost, tell me the total, and offer the free route if it is high.
-4. **Stills.** Generate one 9:16 image per shot. Attach two or three images from `reference/stills/` to every generation as a style reference. Use this prompt, changing only the subject line:
+4. **Stills.** Generate one image per shot, in the video's shape. Attach two or three images from `reference/stills/` to every generation as a style reference. Use this prompt, changing only the subject line:
 
-   > Black and white photograph, high contrast, deep blacks, vertical 9:16. [THE SUBJECT AND ITS SURREAL TWIST], cut out and placed on plain warm off-white paper, with a soft low contact shadow. The subject fills the lower two thirds; the top third is empty paper. Surreal editorial photo collage, clean edges, studio light. No colour, no text, no letters, no logos, no visible faces.
+   > Black and white photograph, high contrast, deep blacks, [9:16, 16:9 or 4:5]. [THE SUBJECT AND ITS SURREAL TWIST], cut out and placed on plain warm off-white paper, with a soft low contact shadow. The subject fills the lower two thirds; the top third is empty paper. Surreal editorial photo collage, clean edges, studio light. No colour, no text, no letters, no logos, no visible faces.
 
    Check every still against "Look" (and `reference/stills/`). Regenerate any that has colour (except the one accent object), a busy background, a clear face, text, or a painted or 3D-rendered look.
 5. **Sheet.** Put the stills on one sheet, numbered, with the on-screen words and the voice line under each. Show it to me and wait for my yes.
@@ -125,7 +125,7 @@ Copy the look, not the content. The inspiration video belongs to another brand: 
 8. **Frames.** Write a script that builds every frame at 30 fps: paper, vignette, grain, the corner stars, the grid behind the words, the subject with its shadow and motion, the word reveals timed to the word timings, the wordmark, and the end card.
 9. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" (and `reference/inspiration/`). Fix any text that is cut off, overlaps the subject, or is a different size, weight or position from what this file says.
 10. **Sound.** Place the effects from `sounds/` on the word and cut times, add the music, and mix. `sounds/README.md` gives the level for each sound.
-11. **Deliver.** One MP4, 1080x1920, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
+11. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
 ## Do's and don'ts
 
@@ -148,7 +148,7 @@ Before you call the video done:
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.
 - The only colour in the video is the one accent object (and the end card is the only dark frame).
 - No shot holds a still frame; something moves in every shot.
-- No text is cut off at 1080x1920, and all of it reads on a phone.
+- No text is cut off at the video's size, and all of it reads on a phone.
 - The voice is clear over the music and the effects for the whole video.
 - No real logo, clear face or product screen appears.
 - The final file plays from start to end with sound.
