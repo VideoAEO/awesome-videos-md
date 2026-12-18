@@ -106,6 +106,14 @@ _Coming soon._
   Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
+- [**Violet Glow**](styles/violet-glow/) - Bold white words that glow on a near-black violet stage, a key word selected with a violet bar, chrome objects drifting in and out of focus, and everyday screens (a post, a calendar) built in code, vertical 9:16. Types: social short, thought leadership, promo. Assets you send: none, or 2 to 4 product screenshots for a promo (logo optional). Needs: Claude only. Sound effects and music included.
+
+  <a href="styles/violet-glow/"><img src="styles/violet-glow/examples/preview.gif" width="240" alt="Violet Glow style (inspiration video)"></a>
+
+  ```
+  Make a Violet Glow video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
 <!-- Entry format:
 - [**Style name**](styles/style-name/) - One line on the look. Types: the video types it makes (from playbook.md). Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
   (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
