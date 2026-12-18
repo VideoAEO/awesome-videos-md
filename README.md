@@ -338,7 +338,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Spectrum Edge video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Constellation Studio**](styles/constellation-studio/) - A moody creator explainer: a presenter in a dark home studio lit by neon strips, cut with a near-black stage where a violet glow rises from one corner, a glowing sphere full of star points stands for "the system", grids of violet squares stand for audiences and short white lines write on, 16:9. Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and HeyGen for the presenter (free fallback: no face). Sound effects and music included.
+- [**Constellation Studio**](styles/constellation-studio/) - A face-led long explainer: a presenter in a dark home studio lit by cyan and amber strips, cut with a near-black stage where a violet glow rises from one corner and a glowing sphere with a star mesh stands for "the system"; ideas build around it as brackets to label chips, grids of violet squares, numbered panels and tip cards, in numbered chapters, 16:9. You choose how much face (Light about 20% to All). Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and HeyGen for the presenter (free fallback: no face). Drawing kit, sound effects and music included.
 
   Good for: Explainers and tutorials that break a system into parts (how an algorithm works, why something spreads), thought-leadership talks, 8 to 20 minutes. Not good for: Product demos and promos that show real screens, bright or playful brands, testimonials.
 

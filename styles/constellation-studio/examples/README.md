@@ -7,4 +7,6 @@
 | `preview.jpg` | A still from the same moment |
 | `keyframes/` | One frame per moment of the reel, at 2, 12, 23, 29, 35 and 41 s |
 
+The reel covers the first 20 seconds and five moves. The rest of the video's moves (chapter cards, branch diagram, question card, mid-video hook word, topic cards, recap menu, screen card, name pill) are frames in `../reference/frames/`, and the kit draws each one (`../kit/stills/`).
+
 No video has been made with this prompt yet. When one is, it goes here beside the reel.
