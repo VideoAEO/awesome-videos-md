@@ -22,6 +22,7 @@ Ask, in one message:
 5. **What type of video is it?** One of the types under "Video types" below. Read the style's "Video type and assets" section:
    - If the style does not make that type, say so and suggest a style from `styles/index.md` that does.
    - If it lists required assets for that type, ask for them: what, how many and what size. Then check them as "Checking the assets" below says. Do not write the script until the required assets are in.
+   - Whether screenshots are needed depends on the type. See "Real product or general vibe" below.
 
 **If they gave a link, confirm the brand before anything else.** Open the link and read that site's brand: the name, the main colours (as hex codes), the fonts and the logo. Show what you found in a few lines and ask one question: "Should the video use this brand?" If they say yes, use it for the whole video and do not ask for brand details again. If they say no, or the link is not their own site (an article they want to talk about, say), ask for the name, accent colour and logo instead. If the site cannot be read, say so and ask. Do not write the script until the brand is settled.
 
@@ -62,12 +63,23 @@ Every style lists which of these types it makes, in its "Video type and assets" 
 | --- | --- | --- |
 | Promo | Sells a product, offer or launch | Product screenshots or product photos, at least one per shot that shows the product; logo |
 | Product demo | Walks through how a product works, step by step | A screenshot or screen recording of every step shown; logo |
-| Explainer | Teaches an idea or how something works | None |
+| Explainer | Teaches an idea or how something works, including tutorials | None. Screenshots only if they choose to show their own product |
 | Thought leadership | Makes an argument or shares a point of view, often from a blog post | None; the source link if there is one |
-| Social short | One quick point for Shorts, Reels or TikTok | None |
+| Social short | One quick point for Shorts, Reels or TikTok | None. Screenshots only if they choose to show their own product |
 | Testimonial | A customer's story and results | The customer's exact quote, their name and company, the result figures, and their permission to use them |
 
 The style's own table decides what is required for that style; this table is only the usual case.
+
+## Real product or general vibe
+
+Some styles are built around product screens. Whether the person must send screenshots depends on the type of video they picked:
+
+- **Promo, product demo and testimonial: real assets are required.** These videos sell or show a real product or customer, so they need the real screenshots, photos, quotes and figures the style's table lists. There is no general-vibe option for them.
+- **Explainer (including tutorials), thought leadership and social short: the person chooses.** If the style shows screens, ask one question in stage 1: "Do you want to show your own product, or just the general vibe of this style?"
+  - **Their own product:** ask for the screenshots the style's table lists as optional for that type, and check them like any other asset.
+  - **General vibe:** ask for no screenshots. Every shot that would show a product screen shows a generic screen instead: an unbranded interface built in code (blocks, bars, plain labels such as "Dashboard" or "Step 1") in the style's look, or the style's own non-screen visuals. It must not look like any real product, theirs or anyone else's, and never carries a real company's name or logo.
+
+Each style's "Video type and assets" section has a "General vibe" line saying which of its types allow it and what replaces the screens.
 
 ## Checking the assets
 
@@ -77,4 +89,4 @@ Asking for assets is not a one-off. Check what you have against what the video n
 2. Open each one. Check it is the kind asked for, readable, and big enough (at least the video's short side, usually 1080 px, unless the style says otherwise).
 3. If anything is short, tell them exactly what is missing and for which shot ("Shot 4 shows the pricing page, and I have no screenshot of it"), ask for it, and wait. Offer to cut or rewrite that shot if they would rather not send more.
 
-Never fill a gap with a made-up screen, a stock photo or another company's product.
+Never fill a gap with a made-up copy of their product's screens, a stock photo or another company's product. In general-vibe mode the generic, unbranded screens are not a gap: they are the plan the person chose.

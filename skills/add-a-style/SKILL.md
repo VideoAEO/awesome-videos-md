@@ -41,7 +41,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 
 Go through every type in [`playbook.md`](../../playbook.md#video-types) (promo, product demo, explainer, thought leadership, social short, testimonial) and ask: could this look carry that kind of video well, with the shots it has? Tag the style with **every** type that fits, not only the one the inspiration happens to be. Most looks fit two to four.
 
-For each type, write what the person must send for it (for example, product screenshots for a promo: how many, what size). A type that needs assets the look can't show well (a product demo in a style with no screens) is not a fit.
+For each type, write what the person must send for it (for example, product screenshots for a promo: how many, what size). Promo, product demo and testimonial always need the real assets. Explainer (including tutorials), thought leadership and social short never require product screenshots: if the style shows screens, write the "General vibe" line saying what replaces them (generic, unbranded UI built in code, or the style's own visuals), as [`playbook.md`](../../playbook.md#real-product-or-general-vibe) says. A screen-based style can often take explainer or tutorial videos this way. A type that needs assets the look can't show well (a product demo in a style with no screens) is not a fit.
 
 Then set the **Professional** tag: Yes if the inspiration video was made by or for a well-known company (a launch or promo video from a brand most people in its market know), otherwise No. Never write the company's name in the repo; the tag is enough.
 
