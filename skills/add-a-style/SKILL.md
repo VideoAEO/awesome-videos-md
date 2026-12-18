@@ -25,17 +25,24 @@ Use this when someone gives you one or more videos and says "I want a style like
 ## Stage 1. Break the video down
 
 1. Get the video file. If it cannot be downloaded, say so in the report and move on to the next video. Do not work around a block.
-2. Pull the evidence with ffmpeg:
+2. **Long video (over about 60 seconds): cut a reel first.** Nobody needs to cut anything by hand; do it with ffmpeg:
+   - Run scene detection over the whole video and sort the shots into the editing moves they show (title card, presenter with overlay, screen inset, pop-up graphic, list beat, transition, chart, and so on).
+   - Make one reel of **30 to 45 seconds**: the **first 20 seconds** (the hook, always the most heavily edited part), then **4 or 5 short moments of 3 to 6 seconds**, one per editing move, each the clearest example of that move. Keep the moments in their original order with hard cuts between them.
+   - Write a `reel.md` beside it: each moment's start time in the original, its length, and the move it shows.
+   - The reel and `reel.md` are **private**: keep them in Drive next to the source video. They never go in the repo.
+   - From here on, work from the reel. Take only the average shot length and words per minute from the full video, so pacing isn't skewed by the cut.
+   A video of 60 seconds or less is used whole, with no reel.
+3. Pull the evidence with ffmpeg:
    - two frames a second, plus a frame at every cut (scene detection);
    - the audio as a WAV file;
    - a transcript with word timings (Whisper), to measure the speaking pace.
-3. Look at every frame. Write the breakdown under the same headings a `VIDEO.md` uses:
+4. Look at every frame. Write the breakdown under the same headings a `VIDEO.md` uses:
    - **Look:** the stage or background, what the subject of a shot is, materials, lighting, colours as hex codes, how many colours.
    - **On-screen words:** fonts (name the closest free font), sizes, where words sit, how many words at once, how they arrive and leave.
    - **Motion and pacing:** average shot length, camera moves, how shots change, words per minute.
    - **Sound:** every sound moment with its time, what happens on screen, and what kind of sound it is (click, whoosh, hit, riser). Find the moments from loudness peaks and check each against the frame. Describe the music: mood, tempo, how loud next to the voice.
    - **How each kind of shot is made:** for every kind of shot, what it is (illustrated 3D, modelled 3D, photo cut-out, flat graphic, kinetic type, UI, real screen, presenter).
-4. Save the breakdown and a contact sheet of the frames. Name the style after its look.
+5. Save the breakdown and a contact sheet of the frames. Name the style after its look.
 
 ## Stage 2. Work out the video types
 
