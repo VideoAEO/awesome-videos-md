@@ -181,11 +181,11 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Daylight Desktop video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Marble Flow**](styles/marble-flow/) - A calm, bright software launch film: grain-textured coloured marbles roll along soft white paths across a pale grey world and land in your product as avatars, tasks and timeline bars, black and white photo cut-outs (a pointing hand, a plant), one loud navy collage of "chaos" near the start, and one continuous camera with no hard cuts, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, 4 to 8 product screenshots and a logo; explainer and social short, none in the general vibe. Needs: Claude and free tools (OpenArt optional, for the photo cut-outs; Blender optional, for the closing fly-over). Professional: yes. Sound effects and music included.
+- [**Marble Flow**](styles/marble-flow/) - A calm, bright software launch film: grain-textured coloured marbles roll along soft white paths across a pale grey world and land in your product as avatars, tasks and timeline bars, black and white photo cut-outs (a pointing hand, a plant), one loud navy collage of "chaos" near the start, and one continuous camera with no hard cuts, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, 4 to 8 product screenshots and a logo; explainer and social short, none in the general vibe. Needs: Claude and free tools (OpenArt optional, for the collage stickers, marbles and photo cut-outs; Blender optional, for the closing fly-over). Professional: yes. Sound effects and music included.
 
   Good for: Software promos and launch films, product demos that tour several views (list, board, calendar, timeline), workflow explainers, 45 to 90 seconds. Not good for: Thought leadership, testimonials, faces, and fast social hooks under about 20 seconds.
 
-  <a href="styles/marble-flow/"><img src="styles/marble-flow/examples/preview.gif" width="420" alt="Marble Flow style (inspiration video)"></a>
+  <a href="styles/marble-flow/"><img src="styles/marble-flow/examples/preview.gif" width="420" alt="Marble Flow style example"></a>
 
   ```
   Make a Marble Flow video with https://github.com/VideoAEO/awesome-videos-md

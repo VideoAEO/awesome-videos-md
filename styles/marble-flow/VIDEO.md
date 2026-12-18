@@ -42,7 +42,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
 | Product screens and every word | **Code: HTML and CSS in headless Chrome** (Playwright or Puppeteer), redrawing my screens as clean, simplified views with sharp text and CSS 3D tilt | Required, free |
 | Marbles, paths, collage and compositing | **Code: Python with Pillow and NumPy**, starting from `kit/marble.py` | Required, free |
-| Photo cut-outs | **OpenArt** (or a similar image generator), for the black and white photo cut-outs: hands that point, pinch or hold a phone, a plant, a vase, a small figure at a desk, the photo bits inside the chaos collage | Drawn in code as flat grey silhouettes. The video loses the tactile photo-collage contrast that makes the style warm |
+| Illustrations and photo cut-outs | **OpenArt** (or a similar image generator; the example used Nano Banana 2), for the illustrated stickers in the chaos collage, the painted marbles, and the black and white photo cut-outs: hands that point, tap or hold a phone, a plant, a vase | Drawn in code as flat grey silhouettes. The video loses the tactile photo-collage contrast that makes the style warm |
 | The closing fly-over | **Blender**, for the low camera flight across a landscape of white UI slabs toward the sun (an exact, long camera path over a model) | A 2.5D perspective move in code: slabs as tilted planes. Less depth, still reads |
 | Sound effects | The set in `sounds/`: pop, check, click, paper, whoosh. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
@@ -70,19 +70,18 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+This style's example was made with this prompt. Nothing from the video that first inspired the style is kept here.
 
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (76 seconds, 16:9, 720p, with its own music and sound) | Watch it first, start to end. It is the source of truth for the continuous camera and how one scene turns into the next |
-| `examples/keyframes/` | Six key frames, one per scene: the lone desk in the grey room, the chaos triangle, marbles on white arcs, marbles as avatars in a list, the hand flattening a workload peak, the wheel of app tiles | Check every still and shot you make against them |
-| `reference/inspiration/` | Nineteen frames across the whole video | The target for colours, marble texture, photo cut-outs, collage and the grey stage |
-| `reference/frames/` | Five frames with words on screen (task rows, a comment, a board, floating cards, a file preview with a comment) | The target for UI type: size, weight, grey placeholder lines, how little text there is |
-| `kit/inspiration.mp4` | The same video, beside the code | Compare your frames with it side by side |
+| `examples/preview.mp4` | The example video (16.4 seconds, 16:9, 1920x1080, with voice, sound effects and music) for a made-up product | Watch it first, start to end. It is the source of truth for the continuous camera and how one scene turns into the next |
+| `examples/keyframes/` | One frame per scene: the sticker collage on the navy bubble, the push in, the marbles on the ledge with the photo hand, the marbles landed in the plan, the week timeline with the hand tapping a bar, the end card | Check every still and shot you make against them |
+| `reference/frames/` | Five finished frames | The target for colours, type size, placeholder lines, how little text there is, and the grey stage |
+| `reference/stills/` | The images made with OpenArt for the example, cut out: sixteen illustrated collage stickers, a black and white photo hand, five painted marbles | Give two of them to the image tool as a style reference for new ones, and compare each new image with them |
+| `examples/storyboard.jpg` | The storyboard sheet the example was built from | The target for what a storyboard sheet looks like |
+| `kit/` | The code that drew and rendered the example (`mf.py`, `render.py`) | Start from it rather than writing the renderer from scratch |
 
 The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
-
-Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, task names, screens, footage, music or sounds in my video, and never use its frames as images in my video.
 
 ## Look
 
@@ -108,29 +107,20 @@ Copy the look, not the content. The inspiration video belongs to another company
 ## Motion and pacing
 
 - **One continuous camera, no hard cuts.** Every scene turns into the next: the camera pans, tilts, pushes or pulls out, or an object becomes the next scene (a card flies in and grows into the screen, a burst flattens into a horizon, a marble's path becomes a task row, cards stack into an app tile). A new scene every 3 to 5 seconds; the camera is never still.
-- **How the inspiration is timed** (76 seconds; use it as the pacing model):
+- **How the example is timed** (16.4 seconds, one camera move from start to end; use it as the pacing model):
 
   | Time | What happens |
   |------|--------------|
-  | 0 to 1.5 s | The logo's dots break away and drift out of frame |
-  | 1 to 4 s | Camera settles on a calm grey room: a small figure at a desk, pendant lamps, the white sun |
-  | 4 to 7 s | Chaos arrives from the right: a spreadsheet, an alert bubble, stickers piling up, the desk tips over |
-  | 7 to 10 s | The pile bursts as a navy starburst, then snaps into an inverted navy triangle of stickers while a counter climbs |
-  | 10 to 12.5 s | The triangle flattens onto a horizon line; the pieces lie flat, the sun hangs above |
-  | 13 to 15 s | Push in: the sun sits on the horizon as a white dome, tiny figures walk in front of it |
-  | 15 to 19 s | Three marbles roll in; arrows and white arcs draw; the marbles ride the arcs and the camera tilts down into task rows |
-  | 19.5 to 25 s | A marble lands on a task; it ticks done; bars grow into a timeline, a date flag appears |
-  | 25.5 to 28 s | Camera drifts onto grid paper: photo cut-out plants, a hand points |
-  | 28 to 32.5 s | Pull out: that page is an attachment in an inbox; a comment and a reply type in |
-  | 33 to 41.5 s | Glides through list, board, calendar and timeline views; marbles move between columns and dates |
-  | 42 to 43 s | Coloured ribbons swoop across the frame |
-  | 43 to 47.5 s | A marble rides a line chart; a photo hand pinches the peak and flattens it |
-  | 48 to 54.5 s | Floating cards stack into an app tile, a hand taps it, tiles fan out into a wheel |
-  | 55 to 58.5 s | A file preview with a comment; the photo turns from grey to colour |
-  | 59 to 61.5 s | A hand holds a phone; a task turns green |
-  | 62 to 68.5 s | Marbles shoot up a fan of white paths; pull back over a wide dashboard landscape (a gauge counts up) |
-  | 69 to 72 s | Low fly-over across white UI slabs toward the sun |
-  | 72.5 to 76 s | The grey stage; the dots regroup into the logo; the call-to-action pill appears |
+  | 0 to 2.7 s | Illustrated stickers slap onto a navy speech bubble one by one, a white "27 drafts waiting" label lands; slow push in |
+  | 2.7 to 5.6 s | Push in further: three stickers spring forward, one on each spoken word |
+  | 5.6 to 6.4 s | The whole collage spins and shrinks into the white sun; the camera pulls back to a calm grey stage |
+  | 6.0 to 6.6 s | Five marbles pop onto a short white ledge; a black and white photo hand slides in and flicks them |
+  | 6.6 to 8.6 s | The marbles roll off the ledge and ride white arcs that draw on just ahead of them; the camera tilts down with them into a plan; each lands as a row's avatar with a squash, and the row ticks done |
+  | 8.9 to 10.3 s | The camera glides right and pulls out as the plan widens into a week: day columns fade in, each marble rolls along its row and pulls a coloured bar behind it |
+  | 10.0 s | A blue "Today" flag drops in with a line down the plan |
+  | 10.4 to 11.3 s | The photo hand slides in and taps the last bar; its row ticks done |
+  | 11.7 to 13.0 s | The plan fades; the marbles hop out in arcs and form the logo ring; the wordmark slides in, then the pill |
+  | 13.0 to 16.4 s | Hold on the end card while the ring turns slowly |
 
 - **Marbles move with weight.** They roll (spinning texture), arc and drop; on landing they squash about 10 percent and settle in 0.2 seconds. A path draws on 0.1 to 0.2 seconds ahead of the marble.
 - **Things arrive with a spring:** cards, tiles and badges scale from 0 to 105 to 100 percent in about 0.3 seconds. Stickers slap on with a slight rotation.
@@ -141,11 +131,9 @@ Copy the look, not the content. The inspiration video belongs to another company
 
 ## Sound
 
-I could not listen to the inspiration's audio. What is below comes from its loudness peaks matched to the frames.
-
-- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a warm, clear library voice and tell me which. Direct it as calm and friendly, unhurried, a little wry about the chaos part. Get word-level timings with it. Leave room: the camera and the sound carry this style, so the script is short and there are gaps between lines.
+- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a warm, clear library voice and tell me which. The example video uses the library voice "Instructional Marina - Warm & clear" (voice ID `W3Rk2MrllOWWYVX9H2B1`), a warm female voice; it suits this style just as well. Direct it as calm and friendly, unhurried, a little wry about the chaos part. Get word-level timings with it. Leave room: the camera and the sound carry this style, so the script is short and there are gaps between lines.
 - **Music:** one bright, optimistic electronic bed with a steady beat, no vocals, about 130 beats a minute. Use `sounds/music.ogg` (74 seconds, loopable) unless I ask for a new one. It sits high in this style: about 10 LU under the voice, ducked a little when the voice speaks, and the scene changes land on its beats.
-- **Sound effects:** many small, soft sounds, about one every 0.5 to 2 seconds in the busy parts (in the inspiration they cluster between about 14 and 23 seconds, where the marbles roll in and land, and between about 47 and 62 seconds, where cards stack, tiles fan out and tasks complete). Use the set in `sounds/` (`pop.ogg`, `check.ogg`, `click.ogg`, `paper.ogg`, `whoosh.ogg`):
+- **Sound effects:** many small, soft sounds, about one every 0.5 to 2 seconds in the busy parts. Use the set in `sounds/` (`pop.ogg`, `check.ogg`, `click.ogg`, `paper.ogg`, `whoosh.ogg`):
 
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
   |-------|-----------|--------|
@@ -168,19 +156,23 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 2. **Shot list.** Split the script into scenes of 3 to 5 seconds and give each one: the voice line, what is on screen, the marbles (which colour is whom), how this scene turns into the next (pan, push, pull out, or which object becomes the next scene), the words inside the screen, and which sound lands where. Every scene must name its transition into the next one; a cut is not allowed. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With an image tool, each photo cut-out is one image (usually four to eight in a video); the closing fly-over in Blender is a render of about 3 seconds. Look up the current credit cost, tell me the total, and offer the free route if it is high.
-4. **Cut-outs.** Generate each photo cut-out on a plain white background, then cut it out (keep the alpha channel). Give two or three frames from `reference/inspiration/` to the image tool as a style reference. Use this prompt, changing only the subject:
+4. **Cut-outs.** Generate each photo cut-out on a plain white background, then cut it out (keep the alpha channel). Give two of the images in `reference/stills/` to the image tool as a style reference. Use this prompt, changing only the subject:
 
    > Black and white studio photograph of [SUBJECT, e.g. a hand pinching between thumb and finger, side view], soft even light, mid-grey tones, gentle contrast, cleanly isolated on a plain white background, editorial collage cut-out look. No text, no letters, no logos, no colour.
 
-   Regenerate any that has colour, a busy background, a cartoon look or text.
+   For the chaos collage, generate the stickers as one or two sheets of eight and cut them apart (`kit/cutout.py`):
+
+   > A sheet of eight separate flat illustrated stickers, spaced far apart in a loose grid on a pure flat white background, none touching or overlapping: [EIGHT OBJECTS THAT STAND FOR THE MESS, e.g. a sticky note with scribbles, an alarm clock, a megaphone]. Flat 2D editorial collage illustration, matte gouache and risograph grain texture, bold saturated colours [THE FIVE MARBLE COLOURS AS HEX], with small dark navy details. Each sticker has a thin white die-cut border. No text, no letters, no numbers, no logos.
+
+   Regenerate any that has colour (photos only), a busy background, a cartoon look or text.
 5. **Screens.** Redraw each of my screenshots as a simplified view in HTML and CSS at the video's size: same layout and colours, only one to three real labels, grey placeholder lines for the rest, marble-coloured avatars and bars. Compare each with `reference/frames/`.
-6. **Sheet.** Build one frame per scene (stage, marbles, paths, cut-outs, screens, words), put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+6. **Sheet.** Build one frame per scene (stage, marbles, paths, cut-outs, screens, words), put them on one sheet, numbered, with the voice line and the transition under each, and two frames from `reference/frames/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 7. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each scene starts and each marble lands, and nudge them onto the nearest beat of the music.
-8. **Frames.** Build the video as one continuous camera move at 30 fps. Start from `kit/marble.py` (stage, marbles, paths, task rows, sun). Render the product views as transparent layers from HTML and composite them in Python with parallax. Animate every transition the storyboard names; never cut. Render the fly-over in Blender if you have it, else as tilted planes in code.
-9. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/`. Fix any text that is cut off or too small to read, any marble that looks glossy or 3D, any stage that went white or dark, and any hard cut.
+8. **Frames.** Build the video as one continuous camera move at 30 fps. Start from `kit/mf.py` (the example) or `kit/marble.py` (stage, marbles, paths, task rows, sun). No shaking: draw every screen, text, path and shape once per frame in world space at a fixed scale (2x is plenty), then move and scale that layer onto the screen with one smooth transform; never redraw text at a new font size as the camera zooms. Place every cut-out and marble at sub-pixel positions with a smooth transform, never rounded to whole pixels (`world_layer` and `put` in `kit/mf.py` do both). Add light motion blur (several sub-frames per frame) for the fast moves. Render the product views as transparent layers from HTML and composite them in Python with parallax. Animate every transition the storyboard names; never cut. Render the fly-over in Blender if you have it, else as tilted planes in code.
+9. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/`. Fix any text that is cut off or too small to read, anything that shakes or shimmers as the camera moves (step through a zoom frame by frame), any marble that looks glossy or 3D, any stage that went white or dark, and any hard cut.
 10. **Sound.** Place the effects from `sounds/` on the landing, tick, tap and glide times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 11. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -194,14 +186,14 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 - Don't use glossy 3D balls, gradients on the stage, dark backgrounds (except the navy chaos) or neon glow.
 - Don't put captions or headline type over the stage.
 - Don't paste real screenshots in flat, full frame.
-- Don't copy the inspiration's logo, task names or screens. Copy the look.
+- Don't let anything shake: text and shapes are drawn once at a fixed scale and moved smoothly.
 
 ## Checks
 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names or screens.
+- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`.
 - There is no hard cut anywhere: step through every scene change.
 - Every marble is matte and textured, and keeps its colour from start to end.
 - Every on-screen word is spelled right, and typed words finish before the camera moves on.

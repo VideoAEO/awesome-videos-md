@@ -1,6 +1,6 @@
 # Sounds for Marble Flow
 
-All public domain (CC0): free to use in any video, no credit needed. These were picked by description and level against the inspiration's loudness peaks, not by ear. None of them is used by another style in this repo.
+All public domain (CC0): free to use in any video, no credit needed. These were picked by description and level, not by ear. None of them is used by another style in this repo.
 
 | File | Use it for | Level in the mix | Source |
 | --- | --- | --- | --- |
