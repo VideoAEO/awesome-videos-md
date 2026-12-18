@@ -6,7 +6,8 @@ with Pillow and NumPy. No image generator is needed.
     from draw import Frame, SCENES
     img = SCENES["word"](Frame(1080, 1920), t=0.5, words=["MOVE"], caption="THE FOUR VERBS")
 
-Shot types: init, word, primitives, stats, blobs, marquee, screen (promo,
+Shot types: init, word, primitives, particles, carousel, stats, blobs,
+marquee, screen (promo,
 with my screenshot), end. Each scene takes `p`, its progress from 0 to 1, so the same call renders a
 still for the storyboard or every frame of the shot for the final video.
 `hud()` draws the frame that stays on top of every shot.
@@ -84,7 +85,7 @@ def fit(d, s, kind, size, max_w):
 # ---------------------------------------------------------------- HUD
 
 def hud(img, fr, *, series="SERIES '26", t=0.0, total=15.0, chapter=0, chapters=7,
-        label="INIT", bpm=120, dark=True):
+        label="INIT", bpm=120, dark=True, since=1.0):
     """The frame on top of every shot: corner brackets, series label, timecode,
     chapter counter, BPM dot and a ruler that fills with red as the video plays."""
     d = ImageDraw.Draw(img)
@@ -109,7 +110,12 @@ def hud(img, fr, *, series="SERIES '26", t=0.0, total=15.0, chapter=0, chapters=
     x = m + 22 * u + text_w(d, num, f)
     d.text((x, by), f"/{chapters:02d} ", font=f, fill=dim)
     x += text_w(d, f"/{chapters:02d} ", f)
-    d.text((x, by), label.upper(), font=f, fill=fg)
+    lab = label.upper()
+    if since < 0.25:  # the label scrambles, then settles letter by letter
+        keep = int(len(lab) * since / 0.25)
+        junk = "+$>=*#/%"
+        lab = lab[:keep] + "".join(junk[(i * 7 + int(since * 60)) % len(junk)] for i in range(len(lab) - keep))
+    d.text((x, by), lab, font=f, fill=fg)
     bt = f"{bpm} BPM"
     bx = fr.w - m - 22 * u - text_w(d, bt, f)
     d.text((bx, by), bt, font=f, fill=fg)
@@ -160,7 +166,12 @@ def scene_init(fr, p=0.5, *, ghost="'26", status="> INITIALIZING", sub="120 BPM 
         d.line([(cx + math.cos(a) * R * 1.12, cy + math.sin(a) * R * 1.12),
                 (cx + math.cos(a) * R * 1.2, cy + math.sin(a) * R * 1.2)], fill=WHITE, width=max(1, int(2 * fr.u)))
     pr = (14 + 8 * abs(math.sin(p * math.pi * 4))) * fr.u
-    d.ellipse([cx - pr, cy - pr * 1.4, cx + pr, cy + pr * 1.4], fill=RED)
+    if p < 0.3:  # drop from above the frame with one small bounce
+        q = p / 0.3
+        dy = -(1 - q) ** 2 * cy * 1.1 if q < 0.75 else -abs(math.sin((q - 0.75) / 0.25 * math.pi)) * 40 * fr.u
+    else:
+        dy = 0
+    d.ellipse([cx - pr, cy + dy - pr * 1.4, cx + pr, cy + dy + pr * 1.4], fill=RED)
     f = font("mono", 30 * fr.u)
     s = status[: max(1, int(len(status) * min(1, p * 1.6)))] + ("█" if p < 0.9 else "")
     d.text((cx - text_w(d, status, f) / 2, cy + R + 110 * fr.u), s, font=f, fill=WHITE)
@@ -194,9 +205,15 @@ def scene_word(fr, p=0.5, *, words=("MOVE",), caption="", kicker="", serif=False
     off = (1 - ease_out(lp * 5)) * 60 * fr.u
     layer = Image.new("RGBA", (int(tw + 40 * fr.u), int(th + b[1] + 60 * fr.u)), (0, 0, 0, 0))
     ImageDraw.Draw(layer).text((10 * fr.u, 10 * fr.u), w, font=f, fill=INK)
-    if lp < 0.08:
-        layer = layer.transform(layer.size, Image.AFFINE, (1, 0.25, -0.12 * layer.size[1], 0, 1, 0))
-    img.paste(layer, (int(x - 10 * fr.u + off), int(y - 10 * fr.u)), layer)
+    px, py = int(x - 10 * fr.u + off), int(y - 10 * fr.u)
+    if lp < 0.12:  # first frames of each word: halves sliced and offset, then snap together
+        k2 = (1 - lp / 0.12)
+        hh = layer.size[1] // 2
+        top, bot = layer.crop((0, 0, layer.size[0], hh)), layer.crop((0, hh, layer.size[0], layer.size[1]))
+        img.paste(top, (px - int(90 * fr.u * k2), py), top)
+        img.paste(bot, (px + int(90 * fr.u * k2), py + hh), bot)
+    else:
+        img.paste(layer, (px, py), layer)
     mf = font("mono", 22 * fr.u)
     if kicker:
         d.text((x, fr.h * 0.27), kicker.upper(), font=mf, fill=INK)
@@ -370,11 +387,22 @@ def scene_end(fr, p=0.5, *, name="BRAND", line="made for you", url="example.com"
     glow = glow.filter(ImageFilter.GaussianBlur(160 * u))
     img.paste(Image.new("RGB", img.size, (120, 30, 18)), (0, 0), glow)
     d = ImageDraw.Draw(img)
-    n = max(1, int(len(name) * min(1, p * 2.2)))
     hf = fit(d, name, "heavy", 150 * u, fr.w * 0.74)
     x, y = fr.w * 0.09, fr.h * 0.40
-    d.text((x, y), name[:n], font=hf, fill=WHITE)
     b = d.textbbox((x, y), name, font=hf)
+    lh = int(b[3] - y + 10 * u)
+    cx0 = x
+    for i, ch in enumerate(name):  # letters rise from below a hidden baseline, 0.05 of the shot apart
+        q = ease_out((p - i * 0.04) / 0.18)
+        if q > 0:
+            cw = int(text_w(d, ch, hf) + 4 * u)
+            lay = Image.new("RGBA", (cw, lh), (0, 0, 0, 0))
+            ImageDraw.Draw(lay).text((0, 0), ch, font=hf, fill=WHITE)
+            lay = lay.crop((0, 0, cw, lh))
+            off = int((1 - q) * lh)
+            img.paste(lay.crop((0, 0, cw, lh - off)), (int(cx0), int(y + off)), lay.crop((0, 0, cw, lh - off)))
+        cx0 += d.textlength(ch, font=hf)
+    d = ImageDraw.Draw(img)
     if p > 0.45:
         r = 12 * u
         d.ellipse([b[2] + 6 * u, b[1] - 4 * u, b[2] + 6 * u + 2 * r, b[1] - 4 * u + 2 * r], fill=RED)
@@ -416,14 +444,149 @@ def scene_screen(fr, p=0.5, *, image=None, caption="FIG. 03 — THE PRODUCT", wo
     return img
 
 
+def scene_particles(fr, p=0.5, *, word="systems.", count=1200, stats=True):
+    """Dark stage: a cloud of dots on a turning sphere with two orbit rings and a red glow.
+    In the last third the sphere flattens to a disc and collapses to one red point."""
+    img, d = fr.new(INK)
+    u = fr.u
+    cx, cy, R = fr.w * 0.5, fr.h * 0.42, 300 * u
+    glow = Image.new("L", (fr.w, fr.h), 0)
+    ImageDraw.Draw(glow).ellipse([cx - R, cy - R, cx + R, cy + R], fill=70)
+    glow = glow.filter(ImageFilter.GaussianBlur(120 * u))
+    img.paste(Image.new("RGB", img.size, (110, 28, 16)), (0, 0), glow)
+    d = ImageDraw.Draw(img)
+    rng = np.random.default_rng(7)
+    v = rng.normal(size=(count, 3))
+    v /= np.linalg.norm(v, axis=1, keepdims=True)
+    a = p * 2.6
+    x = v[:, 0] * math.cos(a) + v[:, 2] * math.sin(a)
+    z = -v[:, 0] * math.sin(a) + v[:, 2] * math.cos(a)
+    yv = v[:, 1]
+    morph = 1.0 if p < 0.6 else max(0.0, 1 - (p - 0.6) / 0.35)   # 1 sphere, 0 point
+    flat = min(1.0, max(0.0, (0.8 - p) / 0.2)) if p > 0.6 else 1.0
+    gather = ease_out(min(1.0, p / 0.25))                         # dots fly in at the start
+    scatter = (1 - gather) * rng.normal(size=(count, 2)) * 2.5
+    sx = cx + (x * morph + scatter[:, 0]) * R
+    sy = cy + (yv * flat * morph * 0.95 + scatter[:, 1]) * R
+    for i in range(count):
+        r = (1.6 + z[i] * 0.9) * u
+        col = RED if i % 9 == 0 else mix(INK, WHITE, 0.45 + 0.4 * (z[i] + 1) / 2)
+        d.ellipse([sx[i] - r, sy[i] - r, sx[i] + r, sy[i] + r], fill=col)
+    if morph < 0.05:
+        d.ellipse([cx - 8 * u, cy - 8 * u, cx + 8 * u, cy + 8 * u], fill=RED)
+    for k, tilt in enumerate((0.35, -0.5)):
+        rx, ry = R * 1.25, R * (0.35 + 0.1 * k)
+        pts = []
+        for j in range(121):
+            t = j / 120 * 2 * math.pi
+            ex, ey = math.cos(t) * rx, math.sin(t) * ry
+            pts.append((cx + ex * math.cos(tilt) - ey * math.sin(tilt), cy + ex * math.sin(tilt) + ey * math.cos(tilt)))
+        d.line(pts, fill=mix(INK, WHITE, 0.4), width=max(1, int(2 * u)))
+    if stats:
+        mf = font("mono", 19 * u)
+        rows = [("PARTICLES", f"{count:,}"), ("ROT.Y", f"{(a * 57.3) % 360:05.1f}°"),
+                ("STATE", "SPHERE" if morph > 0.5 else "POINT"), ("MORPH", f"{morph:.2f}")]
+        for i, (k, val) in enumerate(rows):
+            yy = fr.h * 0.11 + i * 30 * u
+            d.text((fr.w * 0.09, yy), k, font=mf, fill=GREY if i == 3 else mix(INK, WHITE, 0.6))
+            d.text((fr.w * 0.33, yy), val, font=mf, fill=WHITE)
+    sf = fit(d, word, "serif", 200 * u, fr.w * 0.7)
+    n = max(1, int(len(word) * min(1, p * 2.5)))
+    d.text((fr.w * 0.07, fr.h * 0.68), word[:n], font=sf, fill=WHITE)
+    return img
+
+
+ICONS = ["triangle", "arch", "plus", "square", "ring", "bars", "dots", "wave", "circle", "diamond"]
+
+
+def _icon(d, kind, cx, cy, s, col):
+    if kind == "triangle":
+        d.polygon([(cx, cy - s), (cx + s * 0.9, cy + s * 0.8), (cx - s * 0.9, cy + s * 0.8)], fill=col)
+    elif kind == "arch":
+        d.pieslice([cx - s, cy - s * 0.6, cx + s, cy + s * 1.4], 180, 360, fill=col)
+    elif kind == "plus":
+        w = s * 0.32
+        d.rectangle([cx - w, cy - s, cx + w, cy + s], fill=col)
+        d.rectangle([cx - s, cy - w, cx + s, cy + w], fill=col)
+    elif kind == "square":
+        d.rectangle([cx - s * 0.7, cy - s * 0.7, cx + s * 0.7, cy + s * 0.7], fill=col)
+    elif kind == "ring":
+        d.ellipse([cx - s, cy - s, cx + s, cy + s], outline=col, width=max(2, int(s * 0.25)))
+    elif kind == "bars":
+        for k in range(3):
+            d.rectangle([cx - s, cy - s * 0.7 + k * s * 0.6, cx + s, cy - s * 0.4 + k * s * 0.6], fill=col)
+    elif kind == "dots":
+        for i in range(3):
+            for j in range(3):
+                d.ellipse([cx + (i - 1) * s * 0.6 - s * 0.18, cy + (j - 1) * s * 0.6 - s * 0.18,
+                           cx + (i - 1) * s * 0.6 + s * 0.18, cy + (j - 1) * s * 0.6 + s * 0.18], fill=col)
+    elif kind == "wave":
+        d.line([(cx - s + k * s / 10, cy + math.sin(k / 3) * s * 0.4) for k in range(21)], fill=col, width=max(2, int(s * 0.2)))
+    elif kind == "diamond":
+        d.polygon([(cx, cy - s), (cx + s, cy), (cx, cy + s), (cx - s, cy)], fill=col)
+    else:
+        d.ellipse([cx - s * 0.8, cy - s * 0.8, cx + s * 0.8, cy + s * 0.8], fill=col)
+
+
+def scene_carousel(fr, p=0.5, *, word="DEPTH", labels=None, icons=None):
+    """Red stage: a ring of ten cards turning in 3D. It starts small and seen from above,
+    then swings round and in close, front card in off-white. Outlined repeats of one word
+    scroll above and below, with mono stats."""
+    img, d = fr.new(RED)
+    u = fr.u
+    icons = icons or ICONS
+    labels = labels or [k.upper() for k in icons]
+    of = font("heavy", 190 * u)
+    unit = word.upper() + " "
+    uw = text_w(d, unit, of)
+    for row, yy, dirn in ((0, fr.h * 0.10, -1), (1, fr.h * 0.66, 1)):
+        x = (dirn * p * uw * 1.2) % uw - uw
+        while x < fr.w:
+            d.text((x, yy), unit, font=of, fill=RED, stroke_width=max(1, int(2 * u)), stroke_fill=INK)
+            x += uw
+    n = len(icons)
+    near = ease_in_out(min(1.0, p / 0.7))              # far and tilted -> close and level
+    R = (170 + 330 * near) * u
+    tilt = 0.55 * (1 - near) + 0.12
+    cx, cy = fr.w / 2, fr.h * 0.45
+    rot = -p * 2.2
+    cards = []
+    for i in range(n):
+        a = rot + i / n * 2 * math.pi
+        z = math.cos(a)
+        cards.append((z, i, math.sin(a)))
+    cards.sort()
+    for z, i, sx in cards:
+        sc = (0.55 + 0.45 * (z + 1) / 2) * (0.45 + 0.75 * near)
+        w, h = 210 * u * sc * (0.35 + 0.65 * abs(z) if z < 0 else 1), 300 * u * sc
+        x0 = cx + sx * R - w / 2
+        y0 = cy + z * R * tilt - h / 2
+        front = z > 0.93
+        col = PAPER if front else (INK if i % 3 else (150, 150, 146))
+        d.rounded_rectangle([x0, y0, x0 + w, y0 + h], radius=14 * u * sc, fill=col)
+        ic = INK if front or col != INK else PAPER
+        _icon(d, icons[i], x0 + w / 2, y0 + h * 0.5, min(w, h) * 0.26, ic)
+        if sc > 0.6:
+            mf = font("mono", 15 * u * sc / 0.8)
+            d.text((x0 + 16 * u * sc, y0 + 14 * u * sc), f"{i + 1:02d}", font=mf, fill=ic)
+            d.text((x0 + 16 * u * sc, y0 + h - 36 * u * sc), labels[i], font=mf, fill=ic)
+    mf = font("mono", 18 * u)
+    for k, (a, b) in enumerate([("CARDS", str(n)), ("PERSPECTIVE", "1600PX"), ("ROT.Y", f"{int(rot * 57.3) % 360 - 360}°")]):
+        d.text((fr.w * 0.09, fr.h * 0.25 + k * 26 * u), a, font=mf, fill=mix(RED, INK, 0.5))
+        d.text((fr.w * 0.36, fr.h * 0.25 + k * 26 * u), b, font=mf, fill=INK)
+    return img
+
+
 SCENES = {
     "init": scene_init,
     "word": scene_word,
     "primitives": scene_primitives,
     "stats": scene_stats,
     "blobs": scene_blobs,
+    "particles": scene_particles,
+    "carousel": scene_carousel,
     "marquee": scene_marquee,
     "screen": scene_screen,
     "end": scene_end,
 }
-DARK = {"init", "blobs", "end"}
+DARK = {"init", "blobs", "particles", "end"}
