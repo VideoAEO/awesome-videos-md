@@ -1,21 +1,26 @@
 # Examples
 
+A 10.8 second example made with this style's prompt, in the general vibe: a made-up project app called "Taskmoss" (not a real product), no voice, music and four quiet sound effects.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from (74 s, 16:9). It is not a video made with this prompt, and it belongs to another company: copy its look, never its brand, words, screens, footage, music or sounds |
-| `preview.gif` | 3 seconds of it (the checklist close-up), 480 px wide, for previews |
-| `preview.jpg` | One frame of it |
-| `keyframes/` | One frame per kind of scene, in order (see the list below) |
+| `preview.mp4` | The example, 1920x1080, 30 fps, 10.8 s, mixed to -14 LUFS |
+| `preview.gif` | 3 seconds of the signature move (the push in to white on a task row), 480 px wide |
+| `preview.jpg` | One frame of the push-in |
+| `storyboard.jpg` | The storyboard sheet it was built from |
+| `keyframes/` | One frame per scene, in order (below) |
 
 ## Key frames
 
 | File | Time | Scene |
 |------|------|-------|
-| `keyframes/01.jpg` | 1.9 s | The title writing itself on the off-white page |
-| `keyframes/02.jpg` | 7.2 s | Pushed in on a blank page in the window, a word typing in |
-| `keyframes/03.jpg` | 14.6 s | Status pill alone on the page, "working" |
-| `keyframes/04.jpg` | 23.4 s | Deep push-in on a checklist: a box ticked, the line struck through |
-| `keyframes/05.jpg` | 41.5 s | Chat box typing a request |
-| `keyframes/06.jpg` | 65.5 s | The dock on a warm abstract wallpaper, one tile lifting out |
+| `keyframes/01.jpg` | 1.4 s | Type card: "Forty tasks. One launch date." |
+| `keyframes/02.jpg` | 3.3 s | Signature move: pushed in until one task row fills the frame, a box ticked |
+| `keyframes/03.jpg` | 5.9 s | Status pill: "On track" |
+| `keyframes/04.jpg` | 7.3 s | Board view on the warm wallpaper, a card dragged into Done |
+| `keyframes/05.jpg` | 8.8 s | Type card: "Plans that keep up." |
+| `keyframes/06.jpg` | 10.5 s | End card: logo mark and name |
 
-A video made with this style's prompt gets added here after the first real run.
+## How it was made
+
+Script (on-screen words only): "Forty tasks. One launch date." / the task list / "Shifting 3 dates..." then "On track" / the board / "Plans that keep up." / the name. The two wallpapers come from OpenArt (Nano Banana 2, prompts in `../VIDEO.md`); everything else is drawn in code with `../kit/`. Sounds are the style's own set in `../sounds/`.

@@ -175,7 +175,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Feature launches, product promos and click-through demos of light-mode software. Tutorials and social shorts in the general vibe. Not good for: Thought leadership and testimonials, dark-mode products, hardware, loud hype-heavy brands.
 
-  <a href="styles/daylight-desktop/"><img src="styles/daylight-desktop/examples/preview.gif" width="420" alt="Daylight Desktop style (inspiration video)"></a>
+  <a href="styles/daylight-desktop/"><img src="styles/daylight-desktop/examples/preview.gif" width="420" alt="Daylight Desktop style (example video)"></a>
 
   ```
   Make a Daylight Desktop video with https://github.com/VideoAEO/awesome-videos-md
