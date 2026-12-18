@@ -1,5 +1,7 @@
 # Tools for Orb Showcase
 
+How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
+
 Only Claude and the free tools are required. ElevenLabs gives the best voice, and has a free fallback.
 
 | Tool | What it does here | Free or paid | Without it |

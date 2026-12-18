@@ -27,7 +27,7 @@ Ask, in one message:
 
 A brand changes only what the style lets it change (usually the accent colour, the wordmark and sometimes the font). The style's look stays the style's look.
 
-Then check the tools. Read the style's "Recommended tools" section and check which ones are connected. The agent, the free tools and anything the table marks Required must work before going on: if a Required tool is not connected, stop and say how to connect it. Every other paid tool has a free fallback in that table (stills moved in code, the person's own voice; sound effects and music ship in the style's `sounds/` folder), so a missing paid tool is never a reason to stop: say which fallback you will use and carry on.
+Then check the tools. Read the style's "Recommended tools" section and check which ones are connected. The agent, the free tools and anything the table marks Required must work before going on: if a Required tool is not connected, stop and say how to connect it. Every other paid tool has a free fallback in that table (stills moved in code, the person's own voice; sound effects and music ship in the style's `sounds/` folder), so a missing paid tool is never a reason to stop: say which fallback you will use, what the video loses without the better tool, and carry on. If a shot needs a job the style's table does not cover (a 3D product model, a real screen recording), pick the tool from the top-level [`tools.md`](tools.md): always the one that gives the highest-quality result.
 
 ## Stage 2. Write the script
 

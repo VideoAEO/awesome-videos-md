@@ -1,0 +1,84 @@
+---
+name: add-a-style
+description: Turn an inspiration video into a new style folder for this repo, end to end with no stops. Breaks the video down, works out every video type it suits, picks the tools that give the highest-quality result, finds public-domain sounds, writes the style files and files it.
+---
+
+# Add a style from an inspiration video
+
+Use this when someone gives you one or more videos and says "I want a style like this". The result is one new folder in `styles/` per video, usable with the one-line prompt.
+
+**It runs automatically, start to finish.** Don't stop for a yes at any stage: pick the name, types, tools, sounds and wording yourself. Don't make a sample storyboard or a test video, and don't spend image, video or voice credits. Report once at the end.
+
+## Rules that never change
+
+- **One video, one style.** Several videos dropped together are several styles, never merged. If one video changes look partway, use the part that defines it most clearly and say which part in the report.
+- **No crossover between styles.** Each style comes only from its own video: look, motion, wording, reference frames and sounds. Before filing, compare it with every other style in `styles/` and remove anything borrowed. No sound file is shared with another style.
+- **No categories from folders.** Where the video came from says nothing about what it is. Work out its video types from the breakdown (stage 2).
+- **Copy the feel, not the content.** Describe the look, motion, pacing and sound in your own words. Never reuse the inspiration's logo, brand name, script lines, music or sounds in new videos.
+- **Name the style after its look** ("Glass 3D", "Paper cut-out"), never after the creator or brand.
+- **The inspiration video is kept in the style folder** (`examples/`, `reference/inspiration/` and `kit/`) so the style can be previewed. Nothing else from it goes in the repo. No client work, ever.
+- **Sounds are public domain (CC0) only**, real recordings or packs with a source link. No sounds made in code. No output from ElevenLabs or any generator whose terms forbid sharing the files.
+- **The voice is always the same:** ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
+- **You pick the sounds.** You cannot hear audio, so pick by description and how they sit in the mix, and say so in the report.
+- **Motion must be real.** A slow zoom on a still does not count as animation.
+
+## Stage 1. Break the video down
+
+1. Get the video file. If it cannot be downloaded, say so in the report and move on to the next video. Do not work around a block.
+2. Pull the evidence with ffmpeg:
+   - two frames a second, plus a frame at every cut (scene detection);
+   - the audio as a WAV file;
+   - a transcript with word timings (Whisper), to measure the speaking pace.
+3. Look at every frame. Write the breakdown under the same headings a `VIDEO.md` uses:
+   - **Look:** the stage or background, what the subject of a shot is, materials, lighting, colours as hex codes, how many colours.
+   - **On-screen words:** fonts (name the closest free font), sizes, where words sit, how many words at once, how they arrive and leave.
+   - **Motion and pacing:** average shot length, camera moves, how shots change, words per minute.
+   - **Sound:** every sound moment with its time, what happens on screen, and what kind of sound it is (click, whoosh, hit, riser). Find the moments from loudness peaks and check each against the frame. Describe the music: mood, tempo, how loud next to the voice.
+   - **How each kind of shot is made:** for every kind of shot, what it is (illustrated 3D, modelled 3D, photo cut-out, flat graphic, kinetic type, UI, real screen, presenter).
+4. Save the breakdown and a contact sheet of the frames. Name the style after its look.
+
+## Stage 2. Work out the video types
+
+Go through every type in [`playbook.md`](../../playbook.md#video-types) (promo, product demo, explainer, thought leadership, social short, testimonial) and ask: could this look carry that kind of video well, with the shots it has? Tag the style with **every** type that fits, not only the one the inspiration happens to be. Most looks fit two to four.
+
+For each type, write what the person must send for it (for example, product screenshots for a promo: how many, what size). A type that needs assets the look can't show well (a product demo in a style with no screens) is not a fit.
+
+Then set the **Professional** tag: Yes if the inspiration video was made by or for a well-known company (a launch or promo video from a brand most people in its market know), otherwise No. Never write the company's name in the repo; the tag is enough.
+
+The types go in the style's "Video type and assets" section, the Types column of `styles/index.md`, the style's entry and every matching row of the type table in `README.md`, and the site's filters.
+
+## Stage 3. Pick the tools
+
+Read [`tools.md`](../../tools.md) at the top of the repo. For every kind of shot from stage 1, pick the tool that gives the **highest-quality** result for that look, not the cheapest. For example:
+
+- illustrated, painted or realistic 3D: OpenArt image models (and image-to-video if the picture itself moves);
+- model-based 3D (one object that must stay identical, an exact camera path, a product model): Blender;
+- every on-screen word, UI, chart and kinetic type: code;
+- real products or sites: the person's own screenshots or recordings.
+
+Mark a tool Required only if the style cannot exist without it. Give every other paid tool a free fallback, and say what the video loses with the fallback. If a tool we don't have would clearly do better for this look, note it in the report and in `tools.md` under "Adding a tool".
+
+## Stage 4. Find the sounds
+
+1. From the breakdown, list the sound roles the style needs. Keep it small: three to five effects and one music bed.
+2. For each role, find two or three CC0 candidates. Sources that have worked: Kenney's sound packs and CC0 music on opengameart.org; freesound.org filtered to Creative Commons 0 (searching may need a login). Note the file name, pack, page link and licence for each.
+3. Pick one per role, by description and by levels against the inspiration's loudness peaks. None may be a file another style already uses.
+
+## Stage 5. Write the style folder
+
+1. Copy `styles/_template/` to `styles/<style-name>/` (lower case, hyphens).
+2. Write `VIDEO.md` from the breakdown. Keep every heading from the template and keep "Start here" word for word, so the style runs the same six stages as every other style.
+3. Say how the style lays out a shot in each shape (16:9, 9:16, 4:5) and give the still and final sizes for each.
+4. Fill in "Recommended tools" from stage 3 and name the Bill voice. Fill in "Video type and assets" from stage 2.
+5. Fill in the style's `tools.md` from the template: every tool, why it was picked (pointing to the top-level `tools.md`), free or paid, and the fallback.
+6. Put the sounds in `sounds/` as OGG files named by role (`click.ogg`, `hit.ogg`, `music.ogg`), with a `README.md` table: file, what it is for, level in the mix, source and licence.
+7. Write the kit code the style needs in `kit/`, with a short README.
+
+## Stage 6. File it
+
+1. `examples/`: the inspiration video and key frames from it (one per scene, about 4 to 6, as `examples/keyframes/01.jpg` and so on). No storyboard.
+2. `reference/`: the inspiration video and its frames in `reference/inspiration/`, and four or five of its frames in `reference/frames/`, with a `README.md` saying what each folder holds.
+3. `kit/`: the inspiration video, with the kit files.
+4. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`.
+5. Run the crossover check, then send it as `CONTRIBUTING.md` says.
+6. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, and the sounds picked (say you couldn't hear them).

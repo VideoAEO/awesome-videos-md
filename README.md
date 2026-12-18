@@ -11,14 +11,14 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-1-0b5cff)
+![Styles](https://img.shields.io/badge/styles-8-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
-[Browse the styles](https://videoaeo.com/video-prompts/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
+[Browse the styles](https://videoaeo.com/awesome-videos-md/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
 
 </div>
 
-> **Status:** early. One style is in, more are on the way.
+> **Status:** early. Eight styles are in, more are on the way.
 
 ## Watch an example
 
@@ -49,6 +49,10 @@ Then every style runs the same way:
 
 Each style's `tools.md` lists what to connect first. Sound effects and music come with the style.
 
+## Tools
+
+[`tools.md`](tools.md) is the guide every style picks its tools from: for each job (3D, pictures, motion, words on screen, voice, presenter, sound, assembly), which tool gives the highest-quality result, its pros and cons, its cost, and exactly when to choose it. For example: OpenArt for illustrated or realistic 3D, Blender for model-based 3D that must stay identical from shot to shot, code for every word on screen.
+
 ## For AI agents
 
 If someone asked you to make a video with this repo, do this and nothing else:
@@ -76,9 +80,20 @@ If someone asked you to make a video with this repo, do this and nothing else:
 
 ## Collection
 
-Styles are grouped by the kind of video they make.
+Every style is tagged with each type of video it can make, so most styles sit under several types. Pick by the video you need, then by the look. The [site](https://videoaeo.com/awesome-videos-md/) has the same tags as filters, plus a Professional filter for styles drawn from well-known companies' videos (the Professional column in [`styles/index.md`](styles/index.md)).
 
-### Explainer
+| Type | Styles |
+| --- | --- |
+| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/) |
+| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/) |
+| Explainer | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/) |
+| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/) |
+| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/) |
+| Testimonial | _Coming soon_ |
+
+The types are defined in [`playbook.md`](playbook.md#video-types).
+
+### All styles
 
 - [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
@@ -96,8 +111,6 @@ Styles are grouped by the kind of video they make.
   Make a Grid Noir video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-### Promo
-
 - [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, screens building out of glowing pixel blocks as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short. Assets you send: 3 to 6 product screenshots and a logo. Needs: Claude only. Sound effects and music included.
 
   <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (inspiration video)"></a>
@@ -113,16 +126,6 @@ Styles are grouped by the kind of video they make.
   ```
   Make an Orb Showcase video with https://github.com/VideoAEO/awesome-videos-md
   ```
-
-### Presenter
-
-_Coming soon._
-
-### Data
-
-_Coming soon._
-
-### Shorts
 
 - [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Types: social short, explainer, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
@@ -157,7 +160,7 @@ _Coming soon._
   ```
 
 <!-- Entry format:
-- [**Style name**](styles/style-name/) - One line on the look. Types: the video types it makes (from playbook.md). Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
+- [**Style name**](styles/style-name/) - One line on the look. Types: every video type it can make (from playbook.md); also add it to each of those rows in the type table above. Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
   (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
 -->
 
@@ -168,7 +171,7 @@ Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`]
 | Path | Purpose |
 |------|---------|
 | `VIDEO.md` | The prompt. What the agent reads and what you copy. |
-| `tools.md` | Every tool the style needs, what it is for, whether it is free, what it costs and how to set it up. |
+| `tools.md` | Every tool the style needs, why it was picked (from the top-level [`tools.md`](tools.md)), whether it is free, what it costs and how to set it up. |
 | `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
 | `sounds/` | The style's sound effects and music, public domain, ready to use. No sound tool needed. |
 | `kit/` | The code that draws and renders the style. |
