@@ -60,8 +60,11 @@ This style was drawn from an inspiration video, which is kept here so you can se
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
 | `examples/preview.mp4` | The inspiration video this style was drawn from (35 seconds, with its own voice, music and sounds) | Watch it first. Pull a frame every half second across two transitions to see the word reveals and the pace |
+| `examples/keyframes/` | Six key frames from the inspiration video, one per scene, with words on | A quick look at the finished look across the video: the paper, the cut-out, the big word. Check every still and shot against them |
 | `reference/inspiration/` | Eight frames from the inspiration video | The target for type, layout and the paper stage: the small line, the big word, the grid, the bullets, the accent pin |
 | `reference/stills/` | Raw cut-out stills made with this file's image prompt, before any words | The target for every image you make: the black and white photo look, the soft shadow, the empty paper. Give two or three of them to the image tool as a style reference |
+
+The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
 
 Copy the look, not the content. The inspiration video belongs to another brand: never use its logo, brand name, words, footage, music or sounds in my video, and never use the reference images themselves. Do not reuse these subjects unless my script calls for them.
 

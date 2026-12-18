@@ -21,7 +21,7 @@ Styles produce completely different videos, so never carry rules from one style 
 | `reference/` | Images the agent must look at before planning: `stills/` (raw pictures, also given to the image tool as a style reference), `frames/` (finished frames with words on), and optionally `avoid/` (off-style results) |
 | `sounds/` | The style's sound effects and music as audio files, public domain (CC0) only, with a README giving each one's source and mix level. The same sounds as the example video |
 | `kit/` | The code that draws and renders the style. The agent adapts it |
-| `examples/` | A finished video in the style (`preview.mp4`), a 3 second GIF for the README (`preview.gif`), a still (`preview.jpg`) and a storyboard sheet (`storyboard.jpg`) |
+| `examples/` | A finished video in the style (`preview.mp4`), a 3 second GIF for the README (`preview.gif`), a still (`preview.jpg`), 4 to 6 key frames, one per scene (`keyframes/`), and a storyboard sheet (`storyboard.jpg`). The video is the source of truth; the key frames are context |
 
 Video types (promo, product demo, explainer, thought leadership, social short, testimonial) and how assets are checked are defined in [`playbook.md`](../playbook.md). Keep the Types and Required assets columns in step with each style's "Video type and assets" section.
 

@@ -4,7 +4,7 @@ Every `VIDEO.md` in this repo follows the same six stages, so a person always kn
 
 ## Before stage 1. Get the references
 
-Words alone do not carry a look. Each style folder holds reference images (`reference/`), a finished example (`examples/`) and working code (`kit/`). A person pastes only a one-line prompt ("Make a [style] video with" and this repo's address), so the README, `AGENTS.md` and the first lines of every `VIDEO.md` all say the same thing: download this style's folder if it is not already here (only that folder, with a sparse checkout, so the download stays small as the repo grows), then look at the reference images and pull frames from the example video. The agent looks at them again when it judges its own stills and frames.
+Words alone do not carry a look. Each style folder holds reference images (`reference/`), a finished example (`examples/`) and working code (`kit/`). A person pastes only a one-line prompt ("Make a [style] video with" and this repo's address), so the README, `AGENTS.md` and the first lines of every `VIDEO.md` all say the same thing: download this style's folder if it is not already here (only that folder, with a sparse checkout, so the download stays small as the repo grows), then look at the reference images, the key frames in `examples/keyframes/` and frames pulled from the example video. The video is the source of truth; the key frames are supporting context that help the result match the video's look as closely as possible. Where they differ, the video wins. The agent looks at them again when it judges its own stills and frames.
 
 ## Stage 1. Ask what video they want
 
@@ -42,7 +42,7 @@ Ask what to change. Apply changes and show it again if they ask for any. Do not 
 1. Split the approved script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion, and which of their assets it uses. Check the assets again now that the shots are known (see "Checking the assets").
 2. Make every still in the video's shape from stage 1.
 3. Tell them what the full video will cost in paid credits before spending any.
-4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
+4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them and with the key frames in `examples/keyframes/` before showing anything. Where a key frame and the example video differ, go by the video.
 
 ## Stage 5. Wait for a yes on the storyboard
 

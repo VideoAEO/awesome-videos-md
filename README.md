@@ -146,7 +146,7 @@ Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`]
 | `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
 | `sounds/` | The style's sound effects and music, public domain, ready to use. No sound tool needed. |
 | `kit/` | The code that draws and renders the style. |
-| `examples/` | A real video made in the style, a 3 second GIF of it, a still and a storyboard sheet. |
+| `examples/` | A real video in the style, a 3 second GIF of it, a still, 4 to 6 key frames (one per scene) and a storyboard sheet. The video is the source of truth; the key frames give the agent more to match. |
 
 Every `VIDEO.md` has the same sections:
 

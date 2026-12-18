@@ -63,7 +63,10 @@ Everything in `reference/` comes from a real video made in this style. Look at a
 | `reference/frames/` | Six frames from the finished video, with words on | The target for type and layout: headline size and position, chips, the counting number, the source chip |
 | `reference/avoid/` | Three stills that were made for the same video and are off-style | What to reject: scenery, rocks, heavy machinery, realistic buildings |
 | `examples/preview.mp4` | The finished example video, 82 seconds, with the sounds from `sounds/` | Pull a frame every second or so across two transitions to see the motion, and listen to the sound level |
+| `examples/keyframes/` | Six key frames from the example video, one per scene, with words on | A quick look at the finished look across the video: the stage, the glow, the headline. Check every still and shot against them |
 | `examples/storyboard.jpg` | The storyboard sheet | The layout of the sheet you show me in stage 4 |
+
+The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
 
 Copy the look, not the content. Do not reuse these objects, words or numbers unless my script calls for them, and never use the reference images themselves in my video.
 
