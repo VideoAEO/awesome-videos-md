@@ -368,9 +368,9 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Peach Panel video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Studio Screencast**](styles/studio-screencast/) - A classic, polished software tutorial: a presenter in a dark, moody studio lit by warm practical lights, cut with full light-mode screen recordings that glide and zoom toward whatever is clicked, a soft cursor halo, the product's wordmark once and almost no other graphics, 16:9. Types: product demo, explainer, promo. Assets you send: demo, a screen recording of every step and a logo; promo, 3 to 5 feature recordings; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter. Sound effects and music included.
+- [**Studio Screencast**](styles/studio-screencast/) - A long-form software tutorial where the raw screen carries the video: a presenter in a dark, warm studio with the product's name across their chest, a quick preview of the finished results on a grey mat, then minute-long full-bleed light-mode recordings with only a soft yellow cursor spot, file windows that swing in from the right in 3D, short full-frame face spots between sections and a red-slashed follow strip. No callouts, captions or cards, 16:9. Types: product demo, explainer, promo. Assets you send: demo, a screen recording of every step, the logo and a screenshot of each file named; promo, 4 to 6 result clips plus the step recordings; explainer, none in general vibe. Needs: Claude; HeyGen for the face (light, about 15%, recommended). Sound effects and music included.
 
-  Good for: Product tutorials and demos, feature walkthroughs, sponsored product videos, 5 to 15 minutes. Not good for: Topics with nothing on screen, thought leadership, social shorts, testimonials.
+  Good for: Long product tutorials and "do this with me" demos, 6 to 15 minutes, where the result on screen is the payoff. Not good for: Short promos, social shorts, talking-head opinion pieces, dense how-tos that need callouts.
 
   <a href="styles/studio-screencast/"><img src="styles/studio-screencast/examples/preview.gif" width="420" alt="Studio Screencast style (inspiration video)"></a>
 

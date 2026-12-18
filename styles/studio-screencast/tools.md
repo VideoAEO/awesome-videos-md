@@ -7,24 +7,23 @@ Only Claude and the free tools are required. The paid tools give the best result
 | Tool | What it does here | Free or paid | Without it |
 |---|---|---|---|
 | [Claude Code](https://claude.com/claude-code) | The agent. Reads the prompt, writes the script and shot list, builds every graphic and assembles the video | Paid | Required |
-| Your screen recordings | The product. Record at 2560x1440 or more if you can, so zooms stay sharp | Free | Required for product demo and promo; generic screens in code for an explainer |
-| Python 3 with Pillow and NumPy, or ffmpeg | Eased zooms and pans, the cursor halo, assembly. Picked because exact, repeatable moves are easiest in code | Free | Required |
-| HTML and CSS in headless Chrome ([Playwright](https://playwright.dev)) | The wordmark and lower third; generic screens for an explainer | Free | Required |
+| Your screen recordings | The product, shown full frame with no zoom. Record at 1920x1080 (or 2560x1440, scaled down), light mode, browser zoom 110 to 125% so text reads on a phone. A screenshot of each file the voice names, for the fly-ins | Free | Required for product demo and promo; `generic_app()` / `generic_doc()` in `kit/screencast.py` for an explainer |
+| Python 3 with Pillow and NumPy (`kit/screencast.py`) | The cursor spot, the 3D file fly-ins, the cold-open preview mat, the wordmark and the follow strip, frame by frame. Picked because each is a few exact, repeatable moves | Free | Required |
 | [Inter](https://fonts.google.com/specimen/Inter) | The few words added | Free | Required |
-| [HeyGen](https://www.heygen.com) | The presenter: your own digital twin (Avatar 6, 1080p) speaking the voice-over, for the face share you pick. Picked because a talking presenter is this style's core (top-level `tools.md`, "Presenter face") | Paid, the biggest cost | Film yourself against a plain wall, or run the graphics full screen with no face |
+| [HeyGen](https://www.heygen.com) | The presenter: your own digital twin (Avatar 6, 1080p) on a dark, warm studio background, speaking the voice-over, for the face share you pick (light about 15% recommended, medium about 25%, heavy 40%+, or none). Picked because a talking presenter is the trusted guide here (top-level `tools.md`, "Presenter face") | Paid, the biggest cost | Film yourself in a dim room with one warm lamp behind, or leave the face out and open on the wordmark over a dark plate |
 | [ElevenLabs](https://elevenlabs.io) | The voice-over with word timings (recommended voice: "Bill - Warm, Trusted, Authoritative", ID `qPESHlSSuE2QWQXMt6DT`, a public library voice), and custom sound effects on request | Paid, optional | Your own recorded voice or another text-to-speech. Sound effects and music are already in `sounds/` |
-| [ffmpeg](https://ffmpeg.org) | Cuts, composites the face over the set, mixes the sound, encodes | Free | Required. `brew install ffmpeg` on a Mac |
+| [ffmpeg](https://ffmpeg.org) | Cuts, speed-ups of typing and loading, the mix (`kit/mix.py`), encoding | Free | Required. `brew install ffmpeg` on a Mac |
 
 ## What it costs
 
-HeyGen for the face share you pick; the rest is your recordings and code. A 9 minute tutorial needs about 1,500 words of voice-over.
+HeyGen for the face share you pick (at the light share, about 80 seconds of face for a 9 minute video); the rest is your recordings and code. A 9 minute tutorial needs about 1,500 words of voice-over.
 
 ## A better tool we don't have yet
 
-A screen recorder that logs clicks and cursor paths (such as Screen Studio) would make the auto-zooms follow the cursor with no hand timing. Not connected yet.
+A screen recorder that logs cursor positions and clicks (such as Screen Studio, or a small logging script while you record) would place the cursor spot and its click pulse with no tracking step. Not connected yet: without it, find the cursor in each frame with template matching.
 
 ## Set up
 
 1. Connect HeyGen (and ElevenLabs, if you have it) to Claude as connectors.
-2. Install the free tools: `brew install ffmpeg`, `pip install pillow numpy`, and for the HTML graphics `npm i playwright` then `npx playwright install chromium`.
+2. Install the free tools: `brew install ffmpeg` and `pip install pillow numpy`.
 3. Install the fonts: Inter (free, Google Fonts).
