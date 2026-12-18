@@ -14,7 +14,7 @@ A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding a
 
 </div>
 
-> **Status:** early. Ten styles are in, more are on the way.
+> **Status:** early. Seventeen styles are in, more are on the way.
 
 ## Watch an example
 
@@ -80,11 +80,11 @@ Every style is tagged with each type of video it can make, so most styles sit un
 
 | Type | Styles |
 | --- | --- |
-| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
-| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
-| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
-| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/) |
-| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/) |
+| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/) |
+| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/) |
+| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/) |
+| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/) |
+| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/) |
 | Testimonial | _Coming soon_ |
 
 The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots depend on the type: a promo, product demo or testimonial needs your real product assets; an explainer, tutorial, thought leadership video or social short can use just the general vibe of a style, with no screenshots.
@@ -189,6 +189,76 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   ```
   Make a Marble Flow video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Acid Tablet**](styles/acid-tablet/) - A loud vertical beat-cut reel in acid lime, black and signal red: a black tablet in the middle of the frame where a percentage counts up beat by beat, black and white macro photos (an eye, glasses) and black face silhouettes on red swapping in, giant numerals bleeding off the lime page behind, 9:16. Types: social short, promo (teaser), thought leadership, explainer. Assets you send: none (for a promo: a logo and your real figures). Needs: Claude; an image tool such as OpenArt is recommended for the macro photos. Sound effects and music included.
+
+  Good for: Vertical shorts and teaser promos built around one number or a countdown. Bold one-claim hooks. Not good for: Product demos, long explainers and testimonials. Anything past about 30 seconds.
+
+  <a href="styles/acid-tablet/"><img src="styles/acid-tablet/examples/preview.gif" width="240" alt="Acid Tablet style (inspiration video)"></a>
+
+  ```
+  Make an Acid Tablet video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Frosted Icon**](styles/frosted-icon/) - A calm, airy launch teaser: single words blur up one at a time on a pale lavender-white page, key words in a soft blue gradient, one frosted glass 3D icon floats between them, a hand cursor taps it and the camera pushes through into a white product panel, 16:9. Types: promo, social short, product demo, explainer. Assets you send: promo, a logo and 1 to 3 light-mode screenshots; demo, a screenshot per step; short and explainer, none in general vibe. Needs: Claude; an image tool such as OpenArt is recommended for the glass icon. Sound effects and music included.
+
+  Good for: Short feature teasers, launch promos and app loops built on a three-word promise. Not good for: Thought leadership, long explainers, testimonials, loud or dark brands.
+
+  <a href="styles/frosted-icon/"><img src="styles/frosted-icon/examples/preview.gif" width="420" alt="Frosted Icon style (inspiration video)"></a>
+
+  ```
+  Make a Frosted Icon video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Horizon Beam**](styles/horizon-beam/) - A short cinematic logo reveal in deep night blue: frosted glass app panels under a cold beam curve round into a bracelet, a magenta flare sweeps through, they collapse into a white four-point star that becomes the logo mark, and the name fades up over a glowing planet horizon, 16:9. Types: promo (teaser, logo reveal), social short. Assets you send: a logo, the name and one tagline; screenshots only if the panels show the product. Needs: Claude only (OpenArt optional for the panel faces). Sound effects and music included.
+
+  Good for: Launch teasers, logo reveals, end cards and openers for longer videos. Not good for: Product demos, explainers, thought leadership, testimonials, light brands.
+
+  <a href="styles/horizon-beam/"><img src="styles/horizon-beam/examples/preview.gif" width="420" alt="Horizon Beam style (inspiration video)"></a>
+
+  ```
+  Make a Horizon Beam video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Ripple Pill**](styles/ripple-pill/) - A bright product promo in white and electric blue: a big word on a crosshair grid, a blue pill counter wrapped in soft concentric ripples counting up, an app tile pulling in lines from both sides over drifting rows of question chips, a royal blue page with a tilted product panel and a cursor, and a closing sentence that types out with key words in blue, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo, a logo, 1 to 3 screenshots and your real figure; demo, a screenshot per step; explainer and short, none in general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: Developer tool and AI product promos with a big number and one clear claim. Short feature demos. Not good for: Thought leadership, testimonials, long tutorials, warm or dark brands.
+
+  <a href="styles/ripple-pill/"><img src="styles/ripple-pill/examples/preview.gif" width="420" alt="Ripple Pill style (inspiration video)"></a>
+
+  ```
+  Make a Ripple Pill video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Eclipse Orbit**](styles/eclipse-orbit/) - An abstract idea film on pure black lit only by hot pink light: a crescent planet edge, an eclipse ring framing tiny lower-case words, a field of soft glowing spheres, a comet streaking through a haze of colour, and coloured planets locking into orbit around a glowing ring that holds the key word, 16:9. Types: thought leadership, explainer, promo (teaser), social short. Assets you send: none (for a promo: a logo and the product name). Needs: Claude only. Sound effects and music included.
+
+  Good for: Thought-leadership openers, "why now" and vision films, abstract teasers for AI and deep-tech products. Not good for: Product demos, testimonials, anything that must show the product, long explainers.
+
+  <a href="styles/eclipse-orbit/"><img src="styles/eclipse-orbit/examples/preview.gif" width="420" alt="Eclipse Orbit style (inspiration video)"></a>
+
+  ```
+  Make an Eclipse Orbit video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Plum Frost**](styles/plum-frost/) - A fast AI-product promo that swings between a deep plum stage, where huge words glow white and magenta and a counter spins inside neon rings, and a pale icy stage, where frosted glass cards, an Ask AI bar and a sparkle button float at an angle and a phrase multiplies into a drifting word cloud, 16:9. Types: promo, product demo, social short, explainer. Assets you send: promo, a logo and 3 to 6 screenshots; demo, a screenshot per step; short and explainer, none in general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: AI product and feature launches, SaaS and agency promos, prompt-and-result demos. Not good for: Testimonials, quiet thought leadership, long tutorials.
+
+  <a href="styles/plum-frost/"><img src="styles/plum-frost/examples/preview.gif" width="420" alt="Plum Frost style (inspiration video)"></a>
+
+  ```
+  Make a Plum Frost video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Bounce Tiles**](styles/bounce-tiles/) - A 3D motion-design reel in deep plum and violet: a small glowing ball bounces across a dark floor of square tiles, every tile it touches lifts and lights up violet and pink, and the tiles rebuild into a ring of petals, a staircase, a wave and a twisting tower while short white phrases build word by word, 16:9. Types: promo (teaser, brand reel), thought leadership (manifesto), social short. Assets you send: none (for a promo: a logo and your web address). Needs: Claude; Blender (free) recommended for the 3D. Sound effects and music included.
+
+  Good for: Brand and agency reels, launch teasers, manifesto and values films. Not good for: Product demos, testimonials, detailed explainers, light or playful brands.
+
+  <a href="styles/bounce-tiles/"><img src="styles/bounce-tiles/examples/preview.gif" width="420" alt="Bounce Tiles style (inspiration video)"></a>
+
+  ```
+  Make a Bounce Tiles video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
 <!-- Entry format:
