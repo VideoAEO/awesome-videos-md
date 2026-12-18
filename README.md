@@ -7,14 +7,14 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-10-0b5cff)
+![Styles](https://img.shields.io/badge/styles-24-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [Browse the styles](https://videoaeo.com/awesome-videos-md/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
 
 </div>
 
-> **Status:** early. Seventeen styles are in, more are on the way.
+> **Status:** early. 24 styles are in, more are on the way.
 
 ## Watch an example
 
@@ -80,11 +80,11 @@ Every style is tagged with each type of video it can make, so most styles sit un
 
 | Type | Styles |
 | --- | --- |
-| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/) |
-| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/) |
-| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/) |
-| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/) |
-| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/) |
+| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/) |
+| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/) |
+| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Quiet Mono](styles/quiet-mono/) |
+| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Quiet Mono](styles/quiet-mono/) |
+| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/) |
 | Testimonial | _Coming soon_ |
 
 The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots depend on the type: a promo, product demo or testimonial needs your real product assets; an explainer, tutorial, thought leadership video or social short can use just the general vibe of a style, with no screenshots.
@@ -259,6 +259,76 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   ```
   Make a Bounce Tiles video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Aurora Prompt**](styles/aurora-prompt/) - A fast, glossy AI launch: a pure black stage with soft aurora light pooling at its edges, huge white verbs that land from a blur and overflow the frame, and a dark chat box where a request types, the product thinks, connects tools and answers, with light-mode cards and phones bursting in between, 16:9. Types: promo, product demo, social short, explainer. Assets you send: promo, 3 to 6 product screenshots, a logo and the chat steps; demo, a screenshot of every step; social short and explainer, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Launches and promos of AI features, agents and integrations; product demos told as a chat; 30 to 60 second social cuts. Not good for: Thought leadership, testimonials, calm or serious topics, long tutorials.
+
+  <a href="styles/aurora-prompt/"><img src="styles/aurora-prompt/examples/preview.gif" width="420" alt="Aurora Prompt style (inspiration video)"></a>
+
+  ```
+  Make an Aurora Prompt video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Sunset Grain**](styles/sunset-grain/) - A warm, playful launch film: big grainy gradients the colour of a sunset swell up from the edges of a cream page and fill soft shapes (a heart, a star, a ring), huge soft-gradient words, glossy pink bubbles, a counter that runs up beside a glowing line, and your screens floating in a glowing halo frame, 16:9. Types: promo, social short, thought leadership, explainer. Assets you send: promo, 3 to 6 screenshots and a logo; social short, thought leadership and explainer, none. Needs: Claude and free tools (Blender optional, for the bubbles). Professional: yes. Sound effects and music included.
+
+  Good for: Launches, big announcements and brand promos with energy; social shorts; thought-leadership hooks built on one bold claim and a number. Not good for: Serious or regulated topics, testimonials, long product walkthroughs.
+
+  <a href="styles/sunset-grain/"><img src="styles/sunset-grain/examples/preview.gif" width="420" alt="Sunset Grain style (inspiration video)"></a>
+
+  ```
+  Make a Sunset Grain video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Glyph Trail**](styles/glyph-trail/) - A quiet, premium brand film on a deep plum stage: one small serif line with its key phrase in red, while tiny glyphs in red, blue, pink and white flow round it as trails, rings, crossing ribbons and dot-matrix words, with frosted prompt bars and pale chart cards tilting in, 16:9. Types: promo, thought leadership, explainer, social short. Assets you send: none (promo: a logo and 1 or 2 example prompts). Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Short brand films and announcements, thought leadership with one line per beat, AI and data messages. Not good for: Product demos, testimonials, long videos, fast hype edits.
+
+  <a href="styles/glyph-trail/"><img src="styles/glyph-trail/examples/preview.gif" width="420" alt="Glyph Trail style (inspiration video)"></a>
+
+  ```
+  Make a Glyph Trail video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Linen Focus**](styles/linen-focus/) - A calm, editorial product demo in one continuous take on a warm linen page: sentences assemble word by word on offset baselines and settle into one line with one word in terracotta, and the camera glides in on one part of your light screen while the rest fades to a ghost under a bold headline, 16:9. Types: product demo, promo, explainer. Assets you send: demo and promo, 3 to 5+ light-mode screenshots and a logo; explainer, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Product demos and feature or integration launches that walk through 3 to 5 moments in an app. Not good for: Thought leadership with no product, testimonials, dark-mode products, social hooks under 15 seconds.
+
+  <a href="styles/linen-focus/"><img src="styles/linen-focus/examples/preview.gif" width="420" alt="Linen Focus style (inspiration video)"></a>
+
+  ```
+  Make a Linen Focus video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Bento Pop**](styles/bento-pop/) - A bright, fast product launch on an electric violet gradient: a key word in a white highlight pill, slides flying past in depth, an extreme close-up of a slide being edited, a prompt box that sends and builds, and a finale of rounded lilac, white and lime bento tiles springing in, each with one bold verb, 16:9. Types: promo, product demo, social short. Assets you send: promo, 6 to 12 screenshots or exports, a logo and 4 to 6 verbs; demo, a screenshot of every step; social short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Launches and promos for creative, design and productivity tools; prompt-to-result demos; 15 to 30 second social cuts. Not good for: Thought leadership, testimonials, serious topics, products with no visual output.
+
+  <a href="styles/bento-pop/"><img src="styles/bento-pop/examples/preview.gif" width="420" alt="Bento Pop style (inspiration video)"></a>
+
+  ```
+  Make a Bento Pop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Quiet Mono**](styles/quiet-mono/) - A minimal black and white launch: one small line alone in the middle of a near-white page with a faint grid, told by changing one word at a time (it types, swaps, turns into a sound wave or gains a tiny app icon), a ticker of labels, and a black circle that grows to flip the page to a dot grid. No colour, 16:9. Types: promo (teaser), thought leadership, social short, explainer. Assets you send: none (promo teaser: a logo and one screenshot). Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Understated launches and teasers, thought leadership built on one idea, social shorts, list-building explainers. Not good for: Product demos, testimonials, loud or playful brands, anything that needs colour.
+
+  <a href="styles/quiet-mono/"><img src="styles/quiet-mono/examples/preview.gif" width="420" alt="Quiet Mono style (inspiration video)"></a>
+
+  ```
+  Make a Quiet Mono video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Spectrum Edge**](styles/spectrum-edge/) - A short, sleek teaser on near-black: a band of spectrum light (blue, green, yellow, red) runs round the edge of one rounded search or prompt field, the feature name glows as neon outline type, the camera swoops past a tilted button, a dark answer page streams in at an angle and light streaks sweep across, 16:9. Types: promo (teaser), social short. Assets you send: promo teaser, a logo, the feature name, one question and a screenshot of its answer; social short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Teasers and short promos (10 to 20 seconds) for AI, search or assistant features; social shorts. Not good for: Long videos, product demos with many steps, thought leadership, testimonials, light-mode products.
+
+  <a href="styles/spectrum-edge/"><img src="styles/spectrum-edge/examples/preview.gif" width="420" alt="Spectrum Edge style (inspiration video)"></a>
+
+  ```
+  Make a Spectrum Edge video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
 <!-- Entry format:
