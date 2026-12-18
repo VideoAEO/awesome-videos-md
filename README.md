@@ -14,14 +14,14 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-24-0b5cff)
+![Styles](https://img.shields.io/badge/styles-45-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [Browse the styles](https://videoaeo.com/awesome-videos-md/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
 
 </div>
 
-> **Status:** early. 38 styles are in, more are on the way.
+> **Status:** early. 45 styles are in, more are on the way.
 
 ## Watch an example
 
@@ -87,12 +87,12 @@ Every style is tagged with each type of video it can make, so most styles sit un
 
 | Type | Styles |
 | --- | --- |
-| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Callout Walkthrough](styles/callout-walkthrough/), [Studio Screencast](styles/studio-screencast/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/) |
-| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Callout Walkthrough](styles/callout-walkthrough/), [Studio Screencast](styles/studio-screencast/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/) |
-| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Quiet Mono](styles/quiet-mono/), [Constellation Studio](styles/constellation-studio/), [Callout Walkthrough](styles/callout-walkthrough/), [Peach Panel](styles/peach-panel/), [Studio Screencast](styles/studio-screencast/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Morph Type](styles/morph-type/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/) |
-| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Quiet Mono](styles/quiet-mono/), [Constellation Studio](styles/constellation-studio/), [Peach Panel](styles/peach-panel/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Morph Type](styles/morph-type/) |
-| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Constellation Studio](styles/constellation-studio/), [Peach Panel](styles/peach-panel/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/) |
-| Testimonial | [Dusk Lounge](styles/dusk-lounge/) |
+| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Callout Walkthrough](styles/callout-walkthrough/), [Studio Screencast](styles/studio-screencast/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/) |
+| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Callout Walkthrough](styles/callout-walkthrough/), [Studio Screencast](styles/studio-screencast/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/), [Corner Sweep](styles/corner-sweep/) |
+| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Quiet Mono](styles/quiet-mono/), [Constellation Studio](styles/constellation-studio/), [Callout Walkthrough](styles/callout-walkthrough/), [Peach Panel](styles/peach-panel/), [Studio Screencast](styles/studio-screencast/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Morph Type](styles/morph-type/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/), [Corner Sweep](styles/corner-sweep/) |
+| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Quiet Mono](styles/quiet-mono/), [Constellation Studio](styles/constellation-studio/), [Peach Panel](styles/peach-panel/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Morph Type](styles/morph-type/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Ivory Player](styles/ivory-player/), [Corner Sweep](styles/corner-sweep/) |
+| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Constellation Studio](styles/constellation-studio/), [Peach Panel](styles/peach-panel/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/), [Icon Deck](styles/icon-deck/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Doodle Mascot](styles/doodle-mascot/), [Corner Sweep](styles/corner-sweep/) |
+| Testimonial | [Dusk Lounge](styles/dusk-lounge/), [Ivory Player](styles/ivory-player/) |
 
 The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots depend on the type: a promo, product demo or testimonial needs your real product assets; an explainer, tutorial, thought leadership video or social short can use just the general vibe of a style, with no screenshots.
 
@@ -476,6 +476,76 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   ```
   Make a White Studio video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Icon Deck**](styles/icon-deck/) - A launch film in two worlds: chunky rounded icon tiles with a thick edge fan out, flip and spin into rings on a deep plum stage under one bold white headline, then your product plays inside a plum-framed tablet on a pale blush stage, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo, a screen recording of each feature and a logo; demo, a recording of the flow; explainer and short, none in general vibe. Needs: Claude only (Blender optional for the best tiles). Professional: yes. Sound effects and music included.
+
+  Good for: Feature-by-feature software launches and promos, web app demos, explainers built around a few icons, 60 to 150 seconds. Not good for: Thought leadership, testimonials, faces, very short vertical hooks.
+
+  <a href="styles/icon-deck/"><img src="styles/icon-deck/examples/preview.gif" width="420" alt="Icon Deck style (inspiration video)"></a>
+
+  ```
+  Make an Icon Deck video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Wireframe Line**](styles/wireframe-line/) - A calm technical film drawn in hairlines: pale blue and mint lines draw themselves into browser frames, boxes and shapes on an off-white page, the camera glides over a blueprint, a few cells fill with a cyan-to-violet gradient and lift, and the middle third turns charcoal, 16:9. Types: promo, product demo, explainer, thought leadership. Assets you send: promo and demo, screenshots to trace into wireframes and a logo; explainer and thought leadership, none. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Promos and explainers for tools that build or organise things (websites, data, workflows, developer and no-code products), with or without a voice. Not good for: Testimonials, faces, emotional stories, fast vertical shorts.
+
+  <a href="styles/wireframe-line/"><img src="styles/wireframe-line/examples/preview.gif" width="420" alt="Wireframe Line style (inspiration video)"></a>
+
+  ```
+  Make a Wireframe Line video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Primary Pop**](styles/primary-pop/) - A loud, cheerful flat-illustration explainer: full-screen fields of electric purple, navy, bright blue and sunflower yellow cut on the beat, chunky white words that type in or fall apart letter by letter, and flat stickers with thick dark outlines and hard shadows (bubbles, coins, labels, globes, app windows), 16:9. Types: promo, product demo, explainer, thought leadership, social short. Assets you send: promo and demo, two to six screenshots (redrawn as flat app windows) and a logo; others, none. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Problem-then-solution promos, explainers, social shorts and simple thought leadership, 30 to 90 seconds. Not good for: Calm or luxury brands, testimonials, deep product demos with many real screens.
+
+  <a href="styles/primary-pop/"><img src="styles/primary-pop/examples/preview.gif" width="420" alt="Primary Pop style (inspiration video)"></a>
+
+  ```
+  Make a Primary Pop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Candy Gradient**](styles/candy-gradient/) - A bright, soft-focus product film: frosted glass document windows with calm serif titles float over vivid gradients that shift from aqua to lime to violet, glossy candy-like 3D icons drift in and out of focus, and the camera pushes right into one menu or sentence as it changes, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, light-mode screen recordings and a logo; explainer and short, none in general vibe. Needs: Claude only (OpenArt optional for the floating icons). Professional: yes. Sound effects and music included.
+
+  Good for: Feature launches and demos for writing, notes, productivity and AI tools, 30 to 60 seconds. Not good for: Data-heavy or dark-UI products, serious brands, testimonials, long tutorials.
+
+  <a href="styles/candy-gradient/"><img src="styles/candy-gradient/examples/preview.gif" width="420" alt="Candy Gradient style (inspiration video)"></a>
+
+  ```
+  Make a Candy Gradient video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Ivory Player**](styles/ivory-player/) - A warm editorial launch film inside a video player: on an ivory page, a rounded player frame with a file name and a segmented scrub bar holds a presenter, a mauve serif title card, a live dashboard and an animated 3D map, while pastel side cards, comment pop-ups and a cursor play around it, 16:9. Types: promo, product demo, explainer, thought leadership, testimonial. Assets you send: a talking-head recording (or a HeyGen avatar), product screen recordings for promo and demo, a customer recording for a testimonial. Needs: Claude only (your own recording, or HeyGen). Professional: yes. Sound effects and music included.
+
+  Good for: Launches for creative, data and AI products with a presenter, demos, explainers, thought leadership and testimonials, 45 to 90 seconds. Not good for: Fast social hooks, products with nothing to show, very corporate or very playful brands.
+
+  <a href="styles/ivory-player/"><img src="styles/ivory-player/examples/preview.gif" width="420" alt="Ivory Player style (inspiration video)"></a>
+
+  ```
+  Make an Ivory Player video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Doodle Mascot**](styles/doodle-mascot/) - A witty product film led by ink-drawn mascots: one-line faces in white circles, each with one prop (a cowboy hat, a hard hat, a headset), pop up on a warm off-white page beside short black headlines, the product plays inside a cobalt frame, and now and then one giant word types across the screen, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, light-mode screen recordings and a logo; explainer and short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Launches of AI agents, assistants, bots and automation, chat and prompt demos, light explainers and shorts. Not good for: Serious or regulated brands, testimonials, products with no interface.
+
+  <a href="styles/doodle-mascot/"><img src="styles/doodle-mascot/examples/preview.gif" width="420" alt="Doodle Mascot style (inspiration video)"></a>
+
+  ```
+  Make a Doodle Mascot video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Corner Sweep**](styles/corner-sweep/) - A face-to-camera YouTube tutorial: the presenter talks from a dim, warm home studio, and between takes the video cuts to white cards on a blue corner sweep (a face inset beside bullets with blue key words), big numbered chapter cards, highlighted research snippets and screen shares in a blue edge with a face bubble; the hook crosses out the old way, 16:9. Types: explainer (tutorials), thought leadership, product demo, social short. Assets you send: a face-to-camera recording of the script, plus one screen recording per step that shows a tool. Needs: Claude only (your own camera recording, or HeyGen). Professional: no. Sound effects and music included.
+
+  Good for: Long YouTube tutorials, how-tos, tool walk-throughs and opinion videos with chapters, 5 to 20 minutes. Not good for: Short promos, brand films and testimonials; anyone who will not appear on camera (an avatar is costly over a long video).
+
+  <a href="styles/corner-sweep/"><img src="styles/corner-sweep/examples/preview.gif" width="420" alt="Corner Sweep style (inspiration video)"></a>
+
+  ```
+  Make a Corner Sweep video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
 <!-- Entry format:
