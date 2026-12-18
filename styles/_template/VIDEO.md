@@ -58,7 +58,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
      reference/stills/  raw pictures before words (the target for generated images; also given to the image tool as a style reference)
      reference/frames/  frames from the finished video (the target for type and layout)
      reference/avoid/   optional: off-style results, so the agent knows what to reject
-     examples/keyframes/ 4 to 6 key frames from the example video made with this prompt, one per scene (01.jpg, 02.jpg ...)
+     examples/keyframes/ 4 to 6 key frames from the example or inspiration video, one per scene (01.jpg, 02.jpg ...)
      Say that the video in examples/preview.mp4 is the source of truth, the key frames are supporting context to check every still and shot against, and where they differ the video wins.
      End with: copy the look, not the content. -->
 
