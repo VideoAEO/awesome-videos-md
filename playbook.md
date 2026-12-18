@@ -19,6 +19,9 @@ Ask, in one message:
    - LinkedIn or Instagram feed: 1080x1350 (4:5)
 
    If they name somewhere else, ask for the size. Each style is written for one shape first; in another shape, keep the look and follow the style's notes on how to lay the frame out.
+5. **What type of video is it?** One of the types under "Video types" below. Read the style's "Video type and assets" section:
+   - If the style does not make that type, say so and suggest a style from `styles/index.md` that does.
+   - If it lists required assets for that type, ask for them: what, how many and what size. Then check them as "Checking the assets" below says. Do not write the script until the required assets are in.
 
 **If they gave a link, confirm the brand before anything else.** Open the link and read that site's brand: the name, the main colours (as hex codes), the fonts and the logo. Show what you found in a few lines and ask one question: "Should the video use this brand?" If they say yes, use it for the whole video and do not ask for brand details again. If they say no, or the link is not their own site (an article they want to talk about, say), ask for the name, accent colour and logo instead. If the site cannot be read, say so and ask. Do not write the script until the brand is settled.
 
@@ -36,7 +39,7 @@ Ask what to change. Apply changes and show it again if they ask for any. Do not 
 
 ## Stage 4. Make the storyboard
 
-1. Split the approved script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion.
+1. Split the approved script into shots. For each shot: the voice line, what is on screen, the on-screen words, the motion, and which of their assets it uses. Check the assets again now that the shots are known (see "Checking the assets").
 2. Make every still in the video's shape from stage 1.
 3. Tell them what the full video will cost in paid credits before spending any.
 4. Make the storyboard the way the style says (most styles: one still per shot on a single sheet, with the voice line under each). Give the style's reference stills to the image tool as a style reference, and compare each new still with them before showing anything.
@@ -47,4 +50,31 @@ Show the storyboard. Ask what to change. Apply changes and show it again if they
 
 ## Stage 6. Build the final video
 
+Before building, check the assets against the approved storyboard once more. If anything is short, say what and for which shot, and wait.
+
 Build it the way the style says: voice, picture, on-screen words, **sound effects** and music, then the mix. Check your own work against the style's checks, deliver one MP4 at the size from stage 1, and say what it cost.
+
+## Video types
+
+Every style lists which of these types it makes, in its "Video type and assets" section. Use these names only; add a new type here first if a style needs one.
+
+| Type | What it is | Assets it usually needs from the person |
+| --- | --- | --- |
+| Promo | Sells a product, offer or launch | Product screenshots or product photos, at least one per shot that shows the product; logo |
+| Product demo | Walks through how a product works, step by step | A screenshot or screen recording of every step shown; logo |
+| Explainer | Teaches an idea or how something works | None |
+| Thought leadership | Makes an argument or shares a point of view, often from a blog post | None; the source link if there is one |
+| Social short | One quick point for Shorts, Reels or TikTok | None |
+| Testimonial | A customer's story and results | The customer's exact quote, their name and company, the result figures, and their permission to use them |
+
+The style's own table decides what is required for that style; this table is only the usual case.
+
+## Checking the assets
+
+Asking for assets is not a one-off. Check what you have against what the video needs three times: when they send the assets (stage 1), when the script is split into shots (stage 4), and before the build (stage 6). Each time:
+
+1. Count them against the style's table and the shots: for example, one screenshot for every shot that shows the product.
+2. Open each one. Check it is the kind asked for, readable, and big enough (at least the video's short side, usually 1080 px, unless the style says otherwise).
+3. If anything is short, tell them exactly what is missing and for which shot ("Shot 4 shows the pricing page, and I have no screenshot of it"), ask for it, and wait. Offer to cut or rewrite that shot if they would rather not send more.
+
+Never fill a gap with a made-up screen, a stock photo or another company's product.

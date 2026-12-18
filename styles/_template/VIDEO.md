@@ -18,12 +18,12 @@ Then open and look at every image in `styles/[style-folder]/reference/` and pull
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
-1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), the length, and where the video will be used, because that sets its size (YouTube or a website: 1920x1080 (16:9); Shorts, Reels or TikTok: 1080x1920 (9:16); LinkedIn or Instagram feed: 1080x1350 (4:5). If I name somewhere else, ask me for the size). If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
+1. **Ask what video I want.** In one message, ask me: what the video is about (I can drop in a URL, paste text, or just describe it), the length, and where the video will be used, because that sets its size (YouTube or a website: 1920x1080 (16:9); Shorts, Reels or TikTok: 1080x1920 (9:16); LinkedIn or Instagram feed: 1080x1350 (4:5). If I name somewhere else, ask me for the size), and what type of video it is (promo, product demo, explainer, thought leadership, social short or testimonial; this style's types are under "Video type and assets"). If I gave no link, also ask for my brand name, one accent colour and a logo if I have one. If I gave a link, do not ask for those: open the link, read that site's brand (name, main colours as hex codes, fonts, logo), show me what you found and ask "Should the video use this brand?". If I say no, or the link is not my own site, ask me for the brand details instead. Do not write the script until the brand is settled. If "Video type and assets" says this style does not make my type, tell me and suggest a style from `styles/index.md` that does. If it lists required assets for my type, ask me for them, saying how many of each and what size, and check what I send against that list. If anything is short (too few, too small, the wrong kind, no logo), tell me exactly what is missing and for which part of the video, ask for it, and wait. Do not write the script until the required assets are in. Then check which tools under "Recommended tools" are connected. If a tool marked Required is not connected, stop here and tell me how to connect it. For any other missing paid tool, tell me which free fallback you will use, and carry on.
 2. **Write the script.** Write the full spoken script from my content and show it to me as text. Make no images yet and spend no credits.
 3. **Wait for my yes on the script.** Ask what to change. Do not start the storyboard until I approve the script.
-4. **Make the storyboard.** Split the approved script into shots, tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
+4. **Make the storyboard.** Split the approved script into shots and check that every shot that needs one of my assets has one. If any shot is short, tell me which shot and what it needs, and wait for it. Then tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
 5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
-6. **Build the final video,** with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
+6. **Build the final video.** Before building, check my assets against the approved storyboard once more, and if anything is short, tell me what and for which shot, and wait. Then build it, with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
 
 ## Recommended tools
 
@@ -37,6 +37,18 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Assembly | | |
 
 <!-- Rule: say which tools are required. If the style cannot exist without a tool (for example an image generator), mark it Required and have stage 1 stop until it is connected. Every other paid tool needs a free fallback in this table. Sound effects and music always ship in sounds/ (public domain only), so the video has sound with no extra tool. -->
+
+## Video type and assets
+
+<!-- Rule: use only the types listed in playbook.md ("Video types"). For each type this style makes, say exactly which assets the person must send, how many (tie the count to the script, e.g. "one per shot that shows the product") and the minimum size. "None" is a fine answer. List the types the style does not make, so the agent can point to another style. Keep this shape: Types line, table, Does not make line. -->
+
+**Types:** [types from playbook.md that this style makes]
+
+| Type | Required assets (how many, what size) | Optional assets |
+|------|---------------------------------------|-----------------|
+| [Type] | [e.g. product screenshots: at least one per shot that shows the product, PNG or JPG, at least 1080 px on the short side] | [e.g. logo] |
+
+**Does not make:** [types, and why]. Suggest a style from `styles/index.md` that does.
 
 ## Reference images
 

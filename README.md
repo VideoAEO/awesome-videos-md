@@ -80,7 +80,7 @@ Styles are grouped by the kind of video they make.
 
 ### Explainer
 
-- [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+- [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
   <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.gif" width="420" alt="Glass 3D style"></a>
 
@@ -98,7 +98,7 @@ _Coming soon._
 
 ### Shorts
 
-- [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+- [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Types: social short, explainer, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
   <a href="styles/mono-collage/"><img src="styles/mono-collage/examples/preview.gif" width="240" alt="Mono Collage style (inspiration video)"></a>
 
@@ -107,7 +107,7 @@ _Coming soon._
   ```
 
 <!-- Entry format:
-- [**Style name**](styles/style-name/) - One line on the look. Needs: the tools it cannot work without.
+- [**Style name**](styles/style-name/) - One line on the look. Types: the video types it makes (from playbook.md). Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
   (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
 -->
 
@@ -130,13 +130,14 @@ Every `VIDEO.md` has the same sections:
 |---|---------|------------------|
 | 1 | Start here | Get the references, then the six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build |
 | 2 | Recommended tools | The best tool for each job, and the free fallback if you don't have it |
-| 3 | Reference images | What is in `reference/` and how the agent uses it |
-| 4 | Look | Layouts, colour roles, type rules |
-| 5 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
-| 6 | Sound | Voice, music and the prompts for the style's custom sound effects |
-| 7 | Build steps | What the agent runs for the script, the storyboard and the final video |
-| 8 | Do's and don'ts | Guardrails for this style |
-| 9 | Checks | What to verify before calling the video done |
+| 3 | Video type and assets | Which video types the style makes, and the assets the person must send for each (how many, what size) |
+| 4 | Reference images | What is in `reference/` and how the agent uses it |
+| 5 | Look | Layouts, colour roles, type rules |
+| 6 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
+| 7 | Sound | Voice, music and the prompts for the style's custom sound effects |
+| 8 | Build steps | What the agent runs for the script, the storyboard and the final video |
+| 9 | Do's and don'ts | Guardrails for this style |
+| 10 | Checks | What to verify before calling the video done |
 
 ## What the prompts don't do
 
