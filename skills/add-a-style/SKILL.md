@@ -16,7 +16,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 - **No categories from folders.** Where the video came from says nothing about what it is. Work out its video types from the breakdown (stage 2).
 - **Copy the feel, not the content.** Describe the look, motion, pacing and sound in your own words. Never reuse the inspiration's logo, brand name, script lines, music or sounds in new videos.
 - **Name the style after its look** ("Glass 3D", "Paper cut-out"), never after the creator or brand.
-- **The inspiration video is kept in the style folder** (`examples/`, `reference/inspiration/` and `kit/`) so the style can be previewed. Nothing else from it goes in the repo. No client work, ever.
+- **Nothing from the inspiration goes in the repo or on the site.** Not the video, not frames, not stills, not a cut-down reel. It stays private with whoever supplied it, and so do your breakdown frames and contact sheet. The repo and site only ever show example videos made with the style's own prompt. No client work, ever.
 - **Sounds are public domain (CC0) only**, real recordings or packs with a source link. No sounds made in code. No output from ElevenLabs or any generator whose terms forbid sharing the files.
 - **The voice is always the same:** ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
 - **You pick the sounds.** You cannot hear audio, so pick by description and how they sit in the mix, and say so in the report.
@@ -83,9 +83,9 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 
 ## Stage 6. File it
 
-1. `examples/`: the inspiration video and key frames from it (one per scene, about 4 to 6, as `examples/keyframes/01.jpg` and so on). No storyboard.
-2. `reference/`: the inspiration video and its frames in `reference/inspiration/`, and four or five of its frames in `reference/frames/`, with a `README.md` saying what each folder holds.
-3. `kit/`: the inspiration video, with the kit files.
+1. `examples/` and `reference/`: leave them empty apart from a `README.md` that says "Example video coming: it will be made with this style's prompt." Never put the inspiration video, its frames or a reel cut from it here. When an example video is made with the prompt, its video, GIF, still and key frames go in `examples/`, and its own stills and frames go in `reference/`.
+2. `kit/`: the kit code only.
+3. Keep the breakdown, contact sheet and any reel private (outside the repo), with the inspiration video.
 4. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`.
 5. Run the crossover check, then send it as `CONTRIBUTING.md` says.
 6. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, and the sounds picked (say you couldn't hear them).
