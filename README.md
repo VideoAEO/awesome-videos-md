@@ -358,7 +358,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Callout Walkthrough video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Peach Panel**](styles/peach-panel/) - A warm, calm explainer: a presenter in a cosy, dimly lit room with plants, cut with light grey boards where simple line drawings fill with colour, comparison tables fill in cell by cell and soft peach panels hold dark pill-shaped list items, with the presenter in a rounded photo card beside every board, 16:9. Types: explainer, thought leadership, social short. Assets you send: none, just the real figures for any table. Needs: Claude and HeyGen for the presenter (OpenArt optional). Sound effects and music included.
+- [**Peach Panel**](styles/peach-panel/) - A warm, calm, face-led explainer: a presenter in a cosy, dimly lit room with bold white lists, ticks and bars beside them, cut with light grey boards where line drawings fill with colour, comparison tables fill in column by column and soft peach panels hold dark pill rows, with the presenter in a rounded card beside every board, 16:9. Types: explainer, thought leadership, social short. Assets you send: none, just the real figures for any table. Needs: Claude and HeyGen for the presenter (pick a light, medium or heavy face plan to set the cost; OpenArt optional). Working kit included. Sound effects and music included.
 
   Good for: Explainers that compare options or walk through numbers step by step (money, legal, health, career), 8 to 20 minutes. Not good for: Software demos, hype promos, fast social hooks.
 

@@ -1,0 +1,56 @@
+{
+  "size": [1920, 1080],
+  "fps": 30,
+  "note": "Demo shot list: one of every building block. Made-up topic (three ways to fund a small shop); swap in your own script's words and real figures.",
+  "scenes": [
+    {"type": "overlay", "dur": 3.2, "items": [
+      {"kind": "tiles", "at": 0.3, "n": 5, "locked": [4]},
+      {"kind": "popcard", "at": 1.6, "out": 2.9, "title": "Last week's video", "caption": "How shop rents really work"}]},
+    {"type": "overlay", "dur": 4.0, "items": [
+      {"kind": "bullets", "at": 0.2, "title": "Savings", "bullets": ["Own it from day one", "No interest to pay"]},
+      {"kind": "bullets", "at": 2.4, "side": "right", "title": "Bank loan", "bullets": ["Keep your cash"]}]},
+    {"type": "board", "dur": 4.6, "card": "rect", "content": {"kind": "panel", "heading": "3 Ways to Fund a Shop", "at": 0.5, "gap": 0.45,
+      "rows": [{"text": "Savings"}, {"text": "Bank loan"}, {"locked": true}],
+      "unlock": {"i": 2, "at": 3.3, "text": "Revenue-based finance"}}},
+    {"type": "board", "dur": 5.0, "card": "rect", "content": {"kind": "fill", "title": "2. Bank Loan", "sub": "paying for the fit-out in instalments",
+      "scale": "Fit-out Cost",
+      "segments": [{"label": "Deposit", "color": "var(--green)", "from": 0, "to": 0.14, "at": 1.4},
+                   {"label": "Monthly Repayments", "color": "var(--yellow)", "from": 0.14, "to": 0.86, "at": 2.4},
+                   {"label": "Final Payment", "color": "var(--grey)", "from": 0.86, "to": 1, "at": 3.6}]}},
+    {"type": "board", "dur": 4.8, "card": "circle", "content": {"kind": "flow", "title": "Bank Loan",
+      "nodes": [{"label": "Bank", "icon": "<path d=\"M8 24 L32 10 L56 24 Z\"/><path d=\"M12 28 H52 M14 50 H50 M8 56 H56\"/><path d=\"M18 30 V48 M28 30 V48 M36 30 V48 M46 30 V48\"/>"},
+                {"label": "You"},
+                {"label": "Your shop, day one", "color": "#FE9200", "icon": "<path d=\"M10 54 V26 H54 V54 Z\"/><path d=\"M6 26 L14 12 H50 L58 26\"/><path d=\"M26 54 V40 H38 V54\"/>"}],
+      "links": ["Lends you the money", "You pay the fit-out"],
+      "back": {"label": "Repaid monthly, plus interest", "at": 3.0}}},
+    {"type": "overlay", "dur": 3.4, "items": [
+      {"kind": "lowerbars", "at": 0.3, "gap": 0.8, "rows": [
+        {"label": "Bank loan", "w": 0.14, "color": "var(--orange)"},
+        {"label": "Card", "w": 0.11, "color": "#ffffff", "note": "(first year only)"}]}]},
+    {"type": "section", "dur": 2.6, "title": "Adding It All Up"},
+    {"type": "board", "dur": 6.4, "card": "rect", "content": {"kind": "table", "price": "$40,000", "at": 1.2, "colGap": 0.8,
+      "cols": ["Option", "Upfront", "Monthly", "Total Paid<br>Over 3 Years", "Net Cost"],
+      "rows": [["<b>Savings</b>", "$40,000", "$0", "$40,000", "$40,000"],
+               ["<b>Bank Loan</b>", "$4,000", "$1,180", "$46,480", "$46,480"],
+               ["<b>Revenue-based</b><br><span style='font-size:16px'>(8% of sales)</span>", "$0", "varies", "$48,200", "$48,200"]],
+      "highlight": [[0, 4]]}},
+    {"type": "board", "dur": 4.6, "card": "rect", "content": {"kind": "chart", "title": "Cash Kept vs Cost", "yLabel": "Value", "xLabels": ["Now", "Over 3 Years"],
+      "lines": [{"color": "var(--orange)", "pts": [0, 0.12, 0.28, 0.47, 0.7], "label": "Cash earning", "at": 0.6},
+                {"color": "var(--red)", "pts": [0, 0.1, 0.2, 0.3, 0.4], "label": "Loan cost", "at": 1.6}]}},
+    {"type": "board", "dur": 6.6, "card": "rect", "content": {"kind": "splitbar", "title": "Another Way", "leftShare": 0.1,
+      "leftValue": "$4,000", "leftLabel": "Deposit", "rightValue": "$36,000", "at": 0.8, "stepsAt": 2.0,
+      "steps": ["Kept in the business", "Spent on stock", "Earns a margin"], "question": "Can the margin beat the interest?", "questionAt": 4.8}},
+    {"type": "overlay", "dur": 3.6, "items": [
+      {"kind": "checklist", "at": 0.3, "gap": 0.6, "items": ["No interest", "No lender", "Full control", "Peace of mind"]}]},
+    {"type": "overlay", "dur": 2.8, "items": [
+      {"kind": "chips", "at": 0.3, "gap": 0.6, "items": ["Fees", "Cash flow", "Lender terms"]}]},
+    {"type": "overlay", "dur": 3.4, "items": [
+      {"kind": "stack", "at": 0.3, "topAt": 1.2, "total": "Total: $40,000", "base": "Your savings $30,000", "top": "$10,000", "caption": "The Fit-out"}]},
+    {"type": "overlay", "dur": 3.2, "items": [
+      {"kind": "segments", "at": 0.2, "gap": 0.5, "items": [
+        {"label": "Rent", "sub": "lease, bills", "w": 2}, {"label": "Stock", "w": 1.2}, {"label": "Wages", "w": 1.1}, {"label": "Loan", "w": 0.9}]}]},
+    {"type": "overlay", "dur": 3.6, "items": [
+      {"kind": "object", "at": 0.3, "top": "What you see", "bottom": "What you pay", "bottomAt": 1.4},
+      {"kind": "caption", "at": 2.0, "a": "Pay in cash", "b": "Sleep easy", "bAt": 2.7}]}
+  ]
+}
