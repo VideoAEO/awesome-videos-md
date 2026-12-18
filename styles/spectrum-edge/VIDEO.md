@@ -62,6 +62,8 @@ Setup and costs are in `tools.md`.
 
 **General vibe (no screenshots):** a social short can use a generic, unbranded dark answer page drawn in code. A promo always needs my real answer screen, redrawn dark.
 
+**Presenter:** none. This style has no face, so skip the face question in stage 1; HeyGen is not used.
+
 **Does not make:** product demo, explainer and thought leadership (it is built for one idea in 15 seconds) or testimonial (no faces). Suggest a style from `styles/index.md` that does.
 
 ## Reference images
