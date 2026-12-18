@@ -1,5 +1,12 @@
 <div align="center">
 
+<a href="https://videoaeo.com/awesome-videos-md/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" width="347" alt="awesome-videos.md">
+  </picture>
+</a>
+
 # Awesome VIDEO.md
 
 **Copy a prompt. Get a video in that style.**
