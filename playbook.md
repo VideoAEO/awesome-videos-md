@@ -58,6 +58,13 @@ Before building, check the assets against the approved storyboard once more. If 
 
 Build it the way the style says: voice, picture, on-screen words, **sound effects** and music, then the mix. Check your own work against the style's checks, deliver one MP4 at the size from stage 1, and say what it cost.
 
+**Nothing ever shakes.** Words, screens, logos and the cursor either hold perfectly still or move smoothly as one piece: never shivering, creeping, hopping a pixel or changing shape between frames.
+
+- No slow camera move (drift, push, rotation) over words that are meant to be read still. A fast whip or dive is fine.
+- For a push in, zoom or pan over text, never redraw the text at a new size or a rounded position each frame. Draw that screen once per state (each letter typed, each box ticked) at the deepest zoom it reaches, as one picture, then crop and scale it each frame with sub-pixel precision (in a browser build: move one layer with a CSS transform). `styles/daylight-desktop/kit/preview.py` shows how.
+- A cursor or icon rim is the shape grown outwards, never a thick stroked outline (that leaves spikes and stray lines).
+- Check: two frames 0.4 s apart on a settled text screen are identical in the text area; on every push in, 8 frames in a row cropped on the same words grow smoothly with no letter jumping back, thinning or thickening; the cursor looks clean at full size. Any shake is fixed before delivery.
+
 ## Video types
 
 Every style lists which of these types it makes, in its "Video type and assets" section. Use these names only; add a new type here first if a style needs one.

@@ -188,6 +188,7 @@ Look at the frames and stills whenever you make or judge a badge, a frame or a s
 
 Before you call the video done:
 
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video match every point in "Look" and "On-screen type" and look like the same series as `reference/frames/`, with nothing like `reference/avoid/`.
 - Every on-screen word is spelled right and, with a voice, lands on the same frame as the voice says it.
 - Every bright edge has the glow and the slight colour fringe.

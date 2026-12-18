@@ -203,6 +203,7 @@ Measured from the inspiration frame by frame (it runs at 120 BPM, so one beat is
 
 Before you call the video done:
 
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video look like the same series as `reference/inspiration/` (without its brand) and match "Look" and "On-screen type".
 - Every cut lands on a beat of the music, every wipe ends on a beat, and every key word lands with the voice.
 - Hard cuts only go into red shots; dark and light shots come in with a wipe.

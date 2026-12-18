@@ -21,6 +21,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 - **The voice for videos made with the style is always the same** (the example clip uses a library voice matched to the inspiration instead): ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
 - **You pick the sounds.** You cannot hear audio, so pick by description and how they sit in the mix, and say so in the report.
 - **Motion must be real.** A slow zoom on a still does not count as animation.
+- **Nothing ever shakes.** Text, screens and the cursor hold still or move smoothly as one piece, in the example clip and in what the style's kit draws (see "Nothing ever shakes" in `playbook.md`, stage 6). Write it into the new style's Checks.
 
 ## Stage 1. Break the video down
 

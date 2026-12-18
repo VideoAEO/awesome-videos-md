@@ -187,6 +187,7 @@ Copy the look, not the content. The inspiration video belongs to another creator
 
 Before you call the video done:
 
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video look like the same series as `reference/inspiration/` (tinted stage, the orb, glowing tilted screens), without any of its brand, screens or words.
 - Every screen shown is one of my screenshots, readable, in a glowing tilted frame.
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.

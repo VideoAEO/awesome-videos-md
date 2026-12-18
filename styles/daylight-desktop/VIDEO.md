@@ -188,6 +188,7 @@ Copy the look, not the content: the example's app, its name and its words are ma
 
 Before you call the video done:
 
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video look like the same series as `reference/frames/` (off-white type cards, light screens on soft wallpaper), without any other company's brand, screens or words.
 - Type cards and desktop shots alternate; no type card has more than eight words or any colour.
 - Every screen shown is mine (or generic code-built UI in general vibe), sharp and readable at the deepest push-in.

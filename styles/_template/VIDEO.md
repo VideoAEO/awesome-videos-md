@@ -101,3 +101,5 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 ## Checks
 
 <!-- What to verify before calling the video done. -->
+
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).

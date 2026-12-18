@@ -176,6 +176,7 @@ Copy the look, not the content. Do not reuse these objects, words or numbers unl
 
 Before you call the video done:
 
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video, put next to three from `reference/frames/`, look like the same series.
 - Every on-screen word is spelled right and matches what the voice says at that moment.
 - No shot holds a still frame; something moves in every shot.

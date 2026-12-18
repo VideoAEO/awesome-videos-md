@@ -200,6 +200,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 Before you call the video done:
 
+- Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names or screens.
 - There is no hard cut anywhere: step through every scene change.
 - Every marble is matte and textured, and keeps its colour from start to end.
