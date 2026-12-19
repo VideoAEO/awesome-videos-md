@@ -14,14 +14,14 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-45-0b5cff)
+![Styles](https://img.shields.io/badge/styles-37-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [Browse the styles](https://videoaeo.com/awesome-videos-md/) · [Add a style](CONTRIBUTING.md) · [Request a style](../../issues/new/choose)
 
 </div>
 
-> **Status:** early. 45 styles are in, more are on the way.
+> **Status:** early. 37 styles are in, more are on the way.
 
 ## Watch an example
 
@@ -87,12 +87,12 @@ Every style is tagged with each type of video it can make, so most styles sit un
 
 | Type | Styles |
 | --- | --- |
-| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Callout Walkthrough](styles/callout-walkthrough/), [Studio Screencast](styles/studio-screencast/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/) |
-| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Callout Walkthrough](styles/callout-walkthrough/), [Studio Screencast](styles/studio-screencast/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/), [Corner Sweep](styles/corner-sweep/) |
-| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Quiet Mono](styles/quiet-mono/), [Constellation Studio](styles/constellation-studio/), [Callout Walkthrough](styles/callout-walkthrough/), [Peach Panel](styles/peach-panel/), [Studio Screencast](styles/studio-screencast/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Morph Type](styles/morph-type/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/), [Corner Sweep](styles/corner-sweep/) |
-| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Quiet Mono](styles/quiet-mono/), [Constellation Studio](styles/constellation-studio/), [Peach Panel](styles/peach-panel/), [Dusk Lounge](styles/dusk-lounge/), [Sage Flowchart](styles/sage-flowchart/), [Wallpaper Split](styles/wallpaper-split/), [Morph Type](styles/morph-type/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Ivory Player](styles/ivory-player/), [Corner Sweep](styles/corner-sweep/) |
-| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Constellation Studio](styles/constellation-studio/), [Peach Panel](styles/peach-panel/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/), [Icon Deck](styles/icon-deck/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Doodle Mascot](styles/doodle-mascot/), [Corner Sweep](styles/corner-sweep/) |
-| Testimonial | [Dusk Lounge](styles/dusk-lounge/), [Ivory Player](styles/ivory-player/) |
+| Promo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Kinetic Swiss](styles/kinetic-swiss/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/) |
+| Product demo | [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Linen Focus](styles/linen-focus/), [Bento Pop](styles/bento-pop/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/) |
+| Explainer (and tutorials) | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Orb Showcase](styles/orb-showcase/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Linen Focus](styles/linen-focus/), [Quiet Mono](styles/quiet-mono/), [Morph Type](styles/morph-type/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Icon Deck](styles/icon-deck/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Ivory Player](styles/ivory-player/), [Doodle Mascot](styles/doodle-mascot/) |
+| Thought leadership | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Acid Tablet](styles/acid-tablet/), [Eclipse Orbit](styles/eclipse-orbit/), [Bounce Tiles](styles/bounce-tiles/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Quiet Mono](styles/quiet-mono/), [Morph Type](styles/morph-type/), [Wireframe Line](styles/wireframe-line/), [Primary Pop](styles/primary-pop/), [Ivory Player](styles/ivory-player/) |
+| Social short | [Glass 3D](styles/glass-3d/), [Grid Noir](styles/grid-noir/), [Mono Collage](styles/mono-collage/), [Violet Glow](styles/violet-glow/), [Red Dot Poster](styles/red-dot-poster/), [Kinetic Swiss](styles/kinetic-swiss/), [Neon UI](styles/neon-ui/), [Daylight Desktop](styles/daylight-desktop/), [Marble Flow](styles/marble-flow/), [Acid Tablet](styles/acid-tablet/), [Frosted Icon](styles/frosted-icon/), [Horizon Beam](styles/horizon-beam/), [Ripple Pill](styles/ripple-pill/), [Eclipse Orbit](styles/eclipse-orbit/), [Plum Frost](styles/plum-frost/), [Bounce Tiles](styles/bounce-tiles/), [Aurora Prompt](styles/aurora-prompt/), [Sunset Grain](styles/sunset-grain/), [Glyph Trail](styles/glyph-trail/), [Bento Pop](styles/bento-pop/), [Quiet Mono](styles/quiet-mono/), [Spectrum Edge](styles/spectrum-edge/), [Morph Type](styles/morph-type/), [Sky Hero](styles/sky-hero/), [Ember Cloud](styles/ember-cloud/), [Blush Glass](styles/blush-glass/), [Haze Canvas](styles/haze-canvas/), [Black Silk](styles/black-silk/), [White Studio](styles/white-studio/), [Icon Deck](styles/icon-deck/), [Primary Pop](styles/primary-pop/), [Candy Gradient](styles/candy-gradient/), [Doodle Mascot](styles/doodle-mascot/) |
+| Testimonial | [Ivory Player](styles/ivory-player/) |
 
 The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots depend on the type: a promo, product demo or testimonial needs your real product assets; an explainer, tutorial, thought leadership video or social short can use just the general vibe of a style, with no screenshots.
 
@@ -430,104 +430,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Spectrum Edge video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Constellation Studio**](styles/constellation-studio/) - A face-led long explainer: a presenter in a dark home studio lit by cyan and amber strips, cut with a near-black stage where a violet glow rises from one corner and a glowing sphere with a star mesh stands for "the system"; ideas build around it as brackets to label chips, grids of violet squares, numbered panels and tip cards, in numbered chapters, 16:9. You choose how much face (Light about 20% to All). Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and HeyGen for the presenter (free fallback: no face). Drawing kit, sound effects and music included.
-
-  Good for: Explainers and tutorials that break a system into parts (how an algorithm works, why something spreads), thought-leadership talks, 8 to 20 minutes. Not good for: Product demos and promos that show real screens, bright or playful brands, testimonials.
-
-  Inspired by: [How Social Media Algorithms Actually Work (And How to Beat Them)](https://www.youtube.com/watch?v=8cQidXgtGmU) by Kallaway. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/constellation-studio/"><img src="styles/constellation-studio/examples/preview.gif" width="420" alt="Constellation Studio style (inspiration video)"></a>
-
-  ```
-  Make a Constellation Studio video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-- [**Callout Walkthrough**](styles/callout-walkthrough/) - A long, presenter-led software tutorial: your HeyGen face in a warm home office, your screen recordings on a dark stage where everything but the target dims and a yellow box traces round it with a line to a typing caption, example pills, a face card at the edge, wedge-wipe chapter openers and dark mono title cards, opened by a split screen of options getting ticks and crosses, 16:9. Types: product demo, explainer, promo. Assets you send: demo, a screen recording of every step; promo, 2 to 4 feature recordings and a logo; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter (you pick Light, Medium or Heavy face). Kit code, sound effects and music included.
-
-  Good for: Tutorials, product demos and how-to walkthroughs of software with chapters, 5 to 25 minutes. Not good for: Short punchy promos, brand films, thought leadership with nothing on screen, social shorts.
-
-  Inspired by: [Learn 80% of Claude in Under 20 Minutes](https://www.youtube.com/watch?v=z9rdrNrkvDY) by Jeff Su. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/callout-walkthrough/"><img src="styles/callout-walkthrough/examples/preview.gif" width="420" alt="Callout Walkthrough style (inspiration video)"></a>
-
-  ```
-  Make a Callout Walkthrough video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-- [**Peach Panel**](styles/peach-panel/) - A warm, calm, face-led explainer: a presenter in a cosy, dimly lit room with bold white lists, ticks and bars beside them, cut with light grey boards where line drawings fill with colour, comparison tables fill in column by column and soft peach panels hold dark pill rows, with the presenter in a rounded card beside every board, 16:9. Types: explainer, thought leadership, social short. Assets you send: none, just the real figures for any table. Needs: Claude and HeyGen for the presenter (pick a light, medium or heavy face plan to set the cost; OpenArt optional). Working kit included. Sound effects and music included.
-
-  Good for: Explainers that compare options or walk through numbers step by step (money, legal, health, career), 8 to 20 minutes. Not good for: Software demos, hype promos, fast social hooks.
-
-  Inspired by: [Accountant Explains: Never Finance A Car This Way](https://www.youtube.com/watch?v=VqVMKTNOHVA) by Nischa. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/peach-panel/"><img src="styles/peach-panel/examples/preview.gif" width="420" alt="Peach Panel style (inspiration video)"></a>
-
-  ```
-  Make a Peach Panel video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-- [**Studio Screencast**](styles/studio-screencast/) - A long-form software tutorial where the raw screen carries the video: a presenter in a dark, warm studio with the product's name across their chest, a quick preview of the finished results on a grey mat, then minute-long full-bleed light-mode recordings with only a soft yellow cursor spot, file windows that swing in from the right in 3D, short full-frame face spots between sections and a red-slashed follow strip. No callouts, captions or cards, 16:9. Types: product demo, explainer, promo. Assets you send: demo, a screen recording of every step, the logo and a screenshot of each file named; promo, 4 to 6 result clips plus the step recordings; explainer, none in general vibe. Needs: Claude; HeyGen for the face (light, about 15%, recommended). Sound effects and music included.
-
-  Good for: Long product tutorials and "do this with me" demos, 6 to 15 minutes, where the result on screen is the payoff. Not good for: Short promos, social shorts, talking-head opinion pieces, dense how-tos that need callouts.
-
-  Inspired by: [How to Use Gemini for Business](https://www.youtube.com/watch?v=yP1itqkFJEY) by Kevin Stratvert. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/studio-screencast/"><img src="styles/studio-screencast/examples/preview.gif" width="420" alt="Studio Screencast style (inspiration video)"></a>
-
-  ```
-  Make a Studio Screencast video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-- [**Dusk Lounge**](styles/dusk-lounge/) - A long, face-led documentary explainer: the presenter seated like an interview in a warm living room at dusk with violet light on the wall, from two angles, for about half the video, cut with frosted-glass beats on violet, cyan and teal gradients (giant letter tiles, teal icon networks, a typing prompt box, a letter ring), a frosted 3D chapter stack, word-by-word key-line captions and warm stock clips, 16:9. You pick how much face (light, medium or heavy). Types: thought leadership, explainer, promo, testimonial. Assets you send: a HeyGen twin or your own footage; promo, a logo and 2 to 4 screenshots; testimonial, real interview footage. Needs: Claude and HeyGen for the presenter (OpenArt optional). Every graphic beat is ready as code in `kit/`. Sound effects and music included.
-
-  Good for: Thought leadership, big-picture explainers, brand films and interview-style testimonials, 8 to 20 minutes. Not good for: Step-by-step software tutorials, cheap fast shorts.
-
-  Inspired by: [You're Not Behind (Yet): Learn AI Agents in 13 Minutes](https://www.youtube.com/watch?v=P5sKKnWCvzk) by Sandeep Swadia. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/dusk-lounge/"><img src="styles/dusk-lounge/examples/preview.gif" width="420" alt="Dusk Lounge style (inspiration video)"></a>
-
-  ```
-  Make a Dusk Lounge video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-- [**Sage Flowchart**](styles/sage-flowchart/) - A soft, considered, face-led technical explainer: a presenter in a warm, sunlit room (you pick a light, medium or heavy face plan), cut with off-white pages where a flowchart builds itself in sage green, off-white terminal and code cards stacking on a sage background with faint wavy lines, serif section titles and a terracotta bar chart beside the presenter, 16:9. Types: explainer, product demo, thought leadership, promo. Assets you send: none; demo and promo, the real commands, settings or screens. Needs: Claude and HeyGen for the presenter. Professional: yes. Sound effects, music and a working drawing kit included.
-
-  Good for: Explaining how a feature or system works, developer explainers, feature launches, 3 to 10 minutes. Not good for: Hype promos, emotional brand films, long click-by-click tutorials, social shorts.
-
-  Inspired by: [How auto mode works with Claude Code](https://www.youtube.com/watch?v=b8SV4U6fEIc) by Claude. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/sage-flowchart/"><img src="styles/sage-flowchart/examples/preview.gif" width="420" alt="Sage Flowchart style (inspiration video)"></a>
-
-  ```
-  Make a Sage Flowchart video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-- [**Wallpaper Split**](styles/wallpaper-split/) - A bright, modern creator tutorial: everything sits on a vivid amber, pink, cyan and violet gradient wallpaper; black line icons pop into a white card and fly into a title beside the presenter in a tall rounded frame, then white slides (comparison tables with ticks, branching lines, wireframe sketches) and screen recordings take the frame with the presenter in a small corner card, 16:9. Face-led: you pick how much HeyGen face to use (Light, Medium, Heavy or Full). Types: explainer, product demo, thought leadership. Assets you send: demo, a screen recording of every step; explainer, none in general vibe. Needs: Claude and HeyGen for the presenter. Drawing kit, sound effects and optional music included.
-
-  Good for: Tutorials and reviews of apps and AI tools, plan comparisons, product walkthroughs, 8 to 20 minutes. Not good for: Calm or cinematic topics, brand films, vertical-first shorts.
-
-  Inspired by: [Starting a Solo AI Business Using The New X Subscription](https://www.youtube.com/watch?v=F3MEjYzc1OY) by Paul J Lipsky. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/wallpaper-split/"><img src="styles/wallpaper-split/examples/preview.gif" width="420" alt="Wallpaper Split style (inspiration video)"></a>
-
-  ```
-  Make a Wallpaper Split video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
 - [**Morph Type**](styles/morph-type/) - Launch teasers told in words: one short white line at a time on a near-black stage, each key word acting out what it means (it types, tears, sharpens from pixels, scatters into place), small glowing product moments between, a price line and gradient product names to close, 16:9. Types: promo, social short, explainer, thought leadership. Assets you send: Promo: 6 to 12 product screenshots or recordings (1600 px+), the app icon or logo, the offer line. Others: none in general vibe. Needs: Claude and free tools (OpenArt optional, for hand shots). Professional: yes. Sound effects and music included.
 
   Good for: Launch teasers, feature or bundle announcements, "everything you can do" promos, 20 to 45 seconds. Not good for: Step-by-step demos, testimonials, long explainers, anything needing more than about six words on screen.
@@ -710,21 +612,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Doodle Mascot video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Corner Sweep**](styles/corner-sweep/) - A face-to-camera YouTube tutorial: the presenter talks from a dim, warm home studio, and between takes the video cuts to white cards on a blue corner sweep (a face inset beside bullets with blue key words), big numbered chapter cards, highlighted research snippets and screen shares in a blue edge with a face bubble; the hook crosses out the old way, 16:9. Types: explainer (tutorials), thought leadership, product demo, social short. Assets you send: a face-to-camera recording of the script, plus one screen recording per step that shows a tool. Needs: Claude only (your own camera recording, or HeyGen). Professional: no. Sound effects and music included.
-
-  Good for: Long YouTube tutorials, how-tos, tool walk-throughs and opinion videos with chapters, 5 to 20 minutes. Not good for: Short promos, brand films and testimonials; anyone who will not appear on camera (an avatar is costly over a long video).
-
-  Inspired by: [The New Way of Cold Emailing in 2026](https://www.youtube.com/watch?v=h8u840Wm-BI) by Instantly. Not a 1:1 copy: the prompt describes the style in its own words.
-
-
-
-  <a href="styles/corner-sweep/"><img src="styles/corner-sweep/examples/preview.gif" width="420" alt="Corner Sweep style (inspiration video)"></a>
-
-  ```
-  Make a Corner Sweep video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
-<!-- Entry format:
 - [**Style name**](styles/style-name/) - One line on the look. Types: every video type it can make (from playbook.md); also add it to each of those rows in the type table above. Assets you send: what the person must supply, or none. Needs: the tools it cannot work without.
   (preview GIF, then the one-line prompt in a code block: Make a Style Name video with https://github.com/VideoAEO/awesome-videos-md)
 -->
