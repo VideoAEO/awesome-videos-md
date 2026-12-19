@@ -68,18 +68,16 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+The folder holds our own example made in this style (rebuilt with our own words and a made-up product; every word, pill, tile and panel drawn in code). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (15 second promo, 16:9, 736x414, 30 fps, no sound) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Six key frames, one per scene: the big word on the crosshair grid (0 s), the ripple pill counting (2.5 s), the app tile with converging lines (5.5 s), question chips drifting below the tile (7.0 s), the blue page with the tilted panel and cursor (10.5 s), the closing sentence (14.5 s) | Check every still and shot you make against them |
-| `reference/inspiration/` | 15 frames across the whole video, named by their time in seconds | The target for colours, shapes, light and layout |
-| `reference/frames/` | 5 frames with words on screen | The target for type: size, weight, placement and how few words there are |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (15 s, 16:9, with the style's music and sounds) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
+| `examples/keyframes/` | Six frames from it, one per move: word, pill, tile, chips, panel, close | Check every still and shot you make against them |
 
 The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
 
-Copy the look, not the content. The inspiration video belongs to someone else: never use its logo, wordmark, names, words, figures, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and product name are made up. Never show another company's logo, names or words.
 
 ## Look
 
@@ -95,7 +93,7 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ### On-screen type (set in code)
 
-- **Font:** Manrope (free, Google Fonts; the closest free match to the inspiration's geometric sans). Opening word SemiBold about 340 px, `#111111`, with a blue band sweeping through the letters as it lands. Pill number Bold about 92 px white. Closing line SemiBold: the wordmark starts about 420 px and the line steps smaller as words join; plain words `#111111`, the last words light blue `#5A9BD8`.
+- **Font:** Manrope (free, Google Fonts; a free geometric sans). Opening word SemiBold about 340 px, `#111111`, with a blue band sweeping through the letters as it lands. Pill number Bold about 92 px white. Closing line SemiBold: the wordmark starts about 420 px and the line steps smaller as words join; plain words `#111111`, the last words light blue `#5A9BD8`.
 - **Chips:** Manrope Medium about 36 px, about 90 px tall.
 - **Words arriving:** whole words, never letter by letter. A blue colour band (`#1670E8`) sweeps left to right through each new word in about 0.5 s; letters behind it settle near-black. Side words slide in from the right out of a soft blur. The last words of the closing line fade in from wide letter spacing in light blue.
 
@@ -107,7 +105,7 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 - **Tile and lines.** A white rounded tile pops from 35 percent with a small overshoot (0.25 s) while its icon grows from the middle out; the camera pushes in to about 1.75x, holds, pulls back. About fourteen hairlines draw in from both edges (0.3 s) and bend onto the tile; small blue dots keep travelling along them.
 - **Chips.** The camera tilts down: the tile rides to the top as three rows of chips rise in, 0.06 s apart. Rows scroll sideways the whole time, neighbouring rows in opposite directions, then lift away as the frame floods pale blue.
 - **Blue page.** Pale blue turns royal blue as a big glass panel rises from below, tipped back about 20 degrees and cropped by the frame. The title tracks in from wide letter spacing (0.3 s); more words fade in from blur. A blue bar sweeps in from both ends of one row to select it (0.2 s). The panel pulls back and turns in 3D; a second panel slides up overlapping it, its rows tick in 0.07 s apart, and the cursor runs down the list and presses the dark button, which turns blue. Hard cut.
-- **How the inspiration is timed** (15 seconds, the pacing model):
+- **How the example is timed** (15 seconds, the pacing model):
 
   | Time | What happens |
   |------|--------------|
@@ -120,10 +118,8 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ## Sound
 
-I could not listen to the inspiration's audio. What is below comes from its loudness peaks matched to the frames, and the sounds in `sounds/` were picked by their descriptions and levels, not by ear.
-
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as clear, confident and friendly, at a brisk pace.
-- **Music:** one bright, modern electronic bed, no vocals. The inspiration has no sound, so the music and sounds were picked for its look. Use `sounds/music.ogg` unless I ask for a new one. About 12 LU under the voice.
+- **Music:** one bright, modern electronic bed, no vocals. The music and sounds were picked for the look. Use `sounds/music.ogg` unless I ask for a new one. About 12 LU under the voice.
 - **Sound effects:** a few small sounds, each on the exact frame of the thing it marks. Use the set in `sounds/` (`pop.ogg`, `type.ogg`, `whoosh.ogg`, `click.ogg`, `tick.ogg`):
 
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
@@ -146,7 +142,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 2. **Shot list.** Split the script into shots of 1 to 4 seconds. For each shot give: the voice line, the page (white or blue), the main element (word, pill, tile, chips, panel, sentence), the camera move, the words on screen and which sounds land. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
-4. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+4. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
@@ -165,14 +161,14 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 - Don't add photos, illustrations or 3D objects.
 - Don't put a second colour next to the blue.
 - Don't paste a full screenshot flat in the frame.
-- Don't copy the inspiration's name, numbers or questions. Copy the look.
+- Don't copy the example's made-up name, numbers or questions. Copy the look.
 
 ## Checks
 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names, words or figures.
+- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the example's made-up names, words or figures.
 - The counter shows my real figure, spelled right, with the right separators.
 - The ripples are smooth rings with no steps.
 - The chips are readable on a phone or kept as pure texture (no misspelled words).

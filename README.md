@@ -232,7 +232,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Developer tool and AI product promos with a big number and one clear claim. Short feature demos. Not good for: Thought leadership, testimonials, long tutorials, warm or dark brands.
 
-  <a href="styles/ripple-pill/"><img src="styles/ripple-pill/examples/preview.gif" width="420" alt="Ripple Pill style (inspiration video)"></a>
+  <a href="styles/ripple-pill/"><img src="styles/ripple-pill/examples/preview.gif" width="420" alt="Ripple Pill style (our example)"></a>
 
   ```
   Make a Ripple Pill video with https://github.com/VideoAEO/awesome-videos-md
