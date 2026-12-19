@@ -1,0 +1,230 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:O;src:url(outfit.woff2);font-weight:100 900}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+canvas{position:absolute;left:0;top:0}
+</style></head><body>
+<span style="font:400 40px O;position:absolute;opacity:0">ab</span><canvas id="c" width="1280" height="720" style="transform:scaleX(-1)"></canvas><canvas id="t2" width="1280" height="720"></canvas>
+<script>
+// Eclipse Orbit, rebuilt in code. One continuous scene; render(t) draws second t exactly.
+// Made-up product "lumen". Timings (s) follow the original's measured beats.
+const W=1280,H=720,FS=42;               // phrase size at 1280 wide (= 54 px at 1920)
+const T={cut:2.83, push:[4.38,4.88], field:[4.88,8.0], comet:[8.0,13.25], trail:[13.25,15.45], orbit:15.45, end:20.1};
+const TXT={
+  a:{w:'we write every day', at:0.53},
+  b:{w:['little','gets','found'], at:[3.0,3.28,3.48]},
+  c:{w:['answers','hide','in','forty','tabs'], at:[4.9,5.0,5.12,5.2,5.3], out:7.1},
+  d:{w:['search','should','come','to','you'], at:[13.22,13.32,13.42,13.55,13.62], out:14.72},
+  e:{w:'lumen', at:17.0}
+};
+const c=document.getElementById('c'); let x=c.getContext('2d'); const y=document.getElementById('t2').getContext('2d'); const MX=v=>W-v;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), lin=(t,a,b)=>clamp((t-a)/(b-a));
+const eout=v=>1-Math.pow(1-clamp(v),3), ein=v=>Math.pow(clamp(v),3), eio=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+const mix=(a,b,p)=>a+(b-a)*p;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+// grain tiles
+const grain=[];{const r=rng(7);for(let k=0;k<6;k++){const g=document.createElement('canvas');g.width=W;g.height=H;const gx=g.getContext('2d');const id=gx.createImageData(W,H);
+ for(let i=0;i<id.data.length;i+=4){const v=r()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255}gx.putImageData(id,0,0);grain.push(g)}}
+function glow(cx,cy,r,stops,a=1){const g=x.createRadialGradient(cx,cy,0,cx,cy,r);for(const[s,col]of stops)g.addColorStop(s,col);x.globalAlpha=a;x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.globalAlpha=1}
+function ell(cx,cy,rx,ry,col,a,blur){x.save();x.filter=`blur(${blur}px)`;x.globalAlpha=a;x.fillStyle=col;x.beginPath();x.ellipse(cx,cy,rx,ry,0,0,7);x.fill();x.restore()}
+// ---------- words ----------
+x.font=`400 ${FS}px O`;
+function layout(words,size){x.font=`400 ${size}px O`;const sp=x.measureText(' ').width;let ws=words.map(w=>x.measureText(w).width);let tot=ws.reduce((a,b)=>a+b,0)+sp*(words.length-1);let p=[],cx=0;ws.forEach((w,i)=>{p.push(cx);cx+=w+sp});return{ws,p,tot}}
+// letters of one word, each with its own x
+function letters(word,size){x.font=`400 ${size}px O`;const out=[];for(let i=0;i<word.length;i++)out.push([word[i],x.measureText(word.slice(0,i)).width]);return out}
+function rise(words,at,cx,cy,t,size=FS,outT=null,alpha=.92){const X0=x;x=y;cx=MX(cx);try{
+  const L=layout(words,size);const x0=cx-L.tot/2;let n=0;
+  words.forEach((w,i)=>{const p=clamp((t-at[i])/0.22);if(p<=0){n+=w.length+1;return}const e=eout(p);
+    const s=mix(.72,1,e), dy=(1-e)*0.42*size;
+    letters(w,size).forEach(([ch,lx])=>{let a=alpha*Math.min(1,p*1.6);let gx=x0+L.p[i]+lx, sm=0;
+      if(outT!==null){const q=clamp((t-(outT+(gx-x0)/L.tot*0.32))/0.26);a*=1-eout(q);gx+=q*q*70;sm=q*18}
+      if(a<=0.004)return;
+      x.save();x.translate(gx,cy+dy);x.scale(1,s);x.font=`400 ${size}px O`;x.fillStyle='#fff';x.textBaseline='middle';
+      if((1-e)>0.02)x.filter=`blur(${(1-e)*2.2}px)`;
+      if(sm>0){for(let k=1;k<=5;k++){x.globalAlpha=a*0.22*(1-k/6);x.fillText(ch,k*sm/5,0)}}
+      x.globalAlpha=a;x.fillText(ch,0,0);x.restore()});
+    n+=w.length+1});
+}finally{x=X0}}
+// right-to-left smear reveal (first phrase)
+function reveal(str,at,cx,cy,t,size=FS){const X0=x;x=y;cx=MX(cx);try{x.font=`400 ${size}px O`;const tot=x.measureText(str).width,x0=cx-tot/2;
+  letters(str,size).forEach(([ch,lx])=>{const d=(1-lx/tot)*0.13;const p=clamp((t-at-d)/0.16);if(p<=0)return;const e=eout(p);
+    x.save();x.font=`400 ${size}px O`;x.fillStyle='#fff';x.textBaseline='middle';
+    for(let k=0;k<5;k++){x.globalAlpha=.9*e*(k?0.18*(1-e):1);x.fillText(ch,x0+lx+(1-e)*(26+k*9),cy)}x.restore()})}finally{x=X0}}
+
+// ---------- scene A: drifting sphere, planet edge, crescent ----------
+function sceneA(t){
+  x.fillStyle='#030103';x.fillRect(0,0,W,H);
+  ell(W*.5,H*1.0,W*.6,H*.35,'#160a16',.35,60);
+  if(t<0.53){
+    const p=t/0.53;
+    // horizon edge rising from the bottom
+    const R=W*.95, top=H*mix(1.25,1.02,Math.pow(p,1.3));
+    x.save();x.lineWidth=2;x.strokeStyle='rgba(235,215,205,.75)';const span=mix(.15,.5,p);x.beginPath();x.arc(W*.5,top+R,R,-Math.PI/2-span,-Math.PI/2+span);x.stroke();x.restore();
+    // sphere rising, motion-smeared downwards
+    const sy=H*mix(.78,.12,Math.pow(p,1.35)), sx=W*.36, r=W*mix(.07,.058,p);
+    for(let k=6;k>=0;k--){const o=k*r*0.16*(1.2-p*.5);x.save();x.filter='blur(5px)';x.globalAlpha=k?0.3:1;
+      const g=x.createRadialGradient(sx-r*.25,sy+o-r*.35,r*.1,sx,sy+o,r);g.addColorStop(0,'#FF9AA2');g.addColorStop(.55,'#EC6078');g.addColorStop(1,'#B8375C');
+      x.fillStyle=g;x.beginPath();x.arc(sx,sy+o,r,0,7);x.fill();x.restore()}
+    return;
+  }
+  // horizon: dark planet rising from the bottom, lit top edge, pink haze above it
+  const u=t-0.53, top=H*(u<0.47?mix(1.02,.70,eout(u/0.47)):mix(.70,.64,(u-0.47)/(T.cut-1.0)));
+  const R=W*.95, cx=W*.5, cy=top+R, warm=eout(u/0.3);
+  x.save();x.globalCompositeOperation='lighter';
+  ell(cx+W*.18,top-H*.02,W*.24,H*.14,`rgb(${mix(60,232,warm)|0},${mix(40,104,warm)|0},${mix(110,200,warm)|0})`,.72,50);
+  ell(cx-W*.05,top-H*.04,W*.30,H*.15,'#8a7480',.4*warm+.12,60);
+  ell(cx-W*.30,top-H*.01,W*.20,H*.12,'#7e7470',.45,60);
+  ell(cx+W*.32,top+H*.01,W*.10,H*.07,'#ff7ad0',.25*warm,30);
+  x.restore();
+  x.beginPath();x.arc(cx,cy,R,0,7);x.fillStyle='#030103';x.fill();
+  const g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'rgba(240,230,215,.9)');g.addColorStop(.6,'rgba(240,205,205,.9)');g.addColorStop(1,'rgba(255,150,205,.85)');
+  x.save();x.lineWidth=2.2;x.strokeStyle=g;x.filter='blur(.6px)';x.beginPath();x.arc(cx,cy,R,-Math.PI/2-.75,-Math.PI/2+.75);x.stroke();
+  x.globalCompositeOperation='lighter';x.lineWidth=7;x.globalAlpha=.25;x.filter='blur(4px)';x.beginPath();x.arc(cx,cy,R+2,-Math.PI/2-.7,-Math.PI/2+.7);x.stroke();x.restore();
+  reveal(TXT.a.w,TXT.a.at,W*.5,top+H*.13,t);
+}
+// ---------- scene B: eclipse ring, then push through it ----------
+function sceneB(t){
+  x.fillStyle='#050304';x.fillRect(0,0,W,H);
+  ell(W*.15,H*.45,W*.3,H*.4,'#0d0e05',.6,80);ell(W*.88,H*.6,W*.18,H*.4,'#0b0d1c',.8,70);
+  const u=t-T.cut, e=eout(u/1.1);
+  let cx=W*mix(.44,.495,e), r=W*mix(.19,.211,e)+u*1.2, cy=H*.5;
+  const pp=lin(t,T.push[0]-0.1,T.push[1]), s=1-ein(pp)*0.82;
+  x.save();x.translate(cx,cy);x.scale(s,s);x.translate(-cx,-cy);
+  x.save();x.globalCompositeOperation='lighter';
+  glow(cx,cy,r*1.5,[[0,'rgba(0,0,0,0)'],[.62,'rgba(0,0,0,0)'],[.69,'rgba(200,50,95,.35)'],[.8,'rgba(110,20,60,.18)'],[1,'rgba(0,0,0,0)']]);
+  x.restore();x.save();
+  x.filter='blur(9px)';x.lineWidth=r*.10;x.globalAlpha=.85;
+  const rg=x.createLinearGradient(cx-r,cy-r,cx+r,cy+r);rg.addColorStop(0,'#F07A8C');rg.addColorStop(.45,'#E04880');rg.addColorStop(1,'#C01858');
+  x.strokeStyle=rg;x.beginPath();x.arc(cx,cy,r*1.04,0,7);x.stroke();
+  x.filter='blur(2.5px)';x.lineWidth=r*.04;x.globalAlpha=.75;x.beginPath();x.arc(cx,cy,r*1.0,0,7);x.stroke();x.restore();
+  x.beginPath();x.arc(cx,cy,r*.985,0,7);x.fillStyle='#010001';x.fill();
+  x.restore();
+  rise(TXT.b.w,TXT.b.at,cx,cy,t,FS,4.2);
+  if(pp>0){x.fillStyle=`rgba(0,0,0,${ein(pp)*.9})`;x.fillRect(0,0,W,H)}
+  if(t>T.push[1]-0.08){x.fillStyle=`rgba(0,0,0,${lin(t,T.push[1]-0.08,T.push[1])})`;x.fillRect(0,0,W,H)}
+}
+// ---------- scene C: field of pink spheres ----------
+const field=[];{const r=rng(5);for(let i=0;i<26;i++){let px=r();if(px>.34&&px<.66&&r()<.75)px=px<.5?px-.2:px+.2;const dep=r();field.push({px:px*W,py:H*(r()*1.5-.1),d:r()*.35,dep,sz:mix(.035,.095,dep)*W,sp:mix(25,110,dep)})}field.sort((a,b)=>a.dep-b.dep)}
+function sceneC(t){
+  x.fillStyle='#000';x.fillRect(0,0,W,H);
+  for(const s of field){
+    const gin=eout((t-5.0-s.d*.9)/0.9), gout=1-eio((t-7.55-s.d*.25)/0.45);
+    const k=Math.min(gin,gout); if(k<=0.01)continue;
+    const dep=s.dep, R=s.sz*mix(.12,1,k);
+    const blur=mix(18,2,Math.abs(dep-.55)<.2?1:dep>.75?.3:0), b=mix(.15,1,Math.pow(dep,1.1))*Math.min(1,k*1.4);
+    const px=s.px+Math.sin(t*.7+s.d*20)*8, py=((s.py-(t-4.88)*s.sp)%(H*1.4)+H*1.4)%(H*1.4)-H*.2;
+    x.save();x.filter=`blur(${blur}px)`;
+    const g=x.createRadialGradient(px+R*.15,py-R*.45,R*.05,px,py,R);
+    const hi=`rgb(${255*b|0},${176*b|0},${176*b|0})`,mid=`rgb(${242*b|0},${82*b|0},${120*b|0})`,lo=`rgb(${214*b|0},${52*b|0},${96*b|0})`;
+    g.addColorStop(0,hi);g.addColorStop(.55,mid);g.addColorStop(1,lo);x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();x.restore();
+  }
+  rise(TXT.c.w,TXT.c.at,W*.5,H*.5,t,FS,TXT.c.out);
+}
+// ---------- comet (scenes D and E) ----------
+const parts=[];{const r=rng(11);const sh=['sq','di','tri','ci','dot','dot','dot'];const cols=['#E8C547','#9A6BF0','#F0507A','#F08A3A','#7A55E0','#F27AA0'];
+ for(let i=0;i<30;i++)parts.push({t0:8.2+r()*5.6,dy:(r()-.5)*2,sh:sh[(r()*sh.length)|0],col:cols[(r()*cols.length)|0],sz:6+r()*6,sp:60+r()*110,rot:r()*6,life:1.4+r()*1.6})}
+function cometXR(t){
+  const K=[[8.12,-.04,.038],[8.42,.42,.04],[8.67,.50,.04],[9.33,.54,.041],[10.33,.56,.047],[10.67,.62,.085],[11.0,.63,.125],[11.4,.68,.15],[11.8,.665,.158],[12.6,.67,.155],[13.3,.69,.15],[13.5,.71,.13],[13.68,.80,.075],[13.85,.86,.05],[14.4,.87,.042],[15.3,.875,.04],[15.8,.87,.036]];
+  if(t<=K[0][0])return[K[0][1]*W,K[0][2]*W];
+  for(let i=1;i<K.length;i++)if(t<=K[i][0]){const p=eio((t-K[i-1][0])/(K[i][0]-K[i-1][0]));return[mix(K[i-1][1],K[i][1],p)*W,mix(K[i-1][2],K[i][2],p)*W]}
+  return[K[K.length-1][1]*W,K[K.length-1][2]*W];
+}
+function comet(t,cx,cy,r,big){
+  x.save();x.globalCompositeOperation='lighter';
+  glow(cx,cy,r*2.6,[[0,'rgba(255,120,150,.55)'],[.45,'rgba(200,50,100,.18)'],[1,'rgba(0,0,0,0)']]);
+  x.restore();
+  x.save();x.filter=`blur(${1.5+big*r*.09}px)`;
+  const g=x.createRadialGradient(cx+r*.42,cy-r*.08,r*.05,cx,cy,r);g.addColorStop(0,'#FFFFFF');g.addColorStop(.42,'#FFEFE2');g.addColorStop(.75,'#FF8A9A');g.addColorStop(1,'rgba(235,60,110,.85)');
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.restore();
+}
+function shape(p,px,py,a){x.save();x.translate(px,py);x.rotate(p.rot);x.globalAlpha=a;x.strokeStyle=p.col;x.fillStyle=p.col;x.lineWidth=2.2;const s=p.sz;x.beginPath();
+  if(p.sh=='sq')x.rect(-s,-s,2*s,2*s);else if(p.sh=='di'){x.moveTo(0,-s*1.2);x.lineTo(s,0);x.lineTo(0,s*1.2);x.lineTo(-s,0);x.closePath()}
+  else if(p.sh=='tri'){x.moveTo(0,-s);x.lineTo(s,s*.8);x.lineTo(-s,s*.8);x.closePath()}else if(p.sh=='ci')x.arc(0,0,s,0,7);else{x.arc(0,0,s*.35,0,7);x.fill();x.restore();return}
+  x.stroke();x.restore()}
+function sceneD(t){
+  x.fillStyle='#010101';x.fillRect(0,0,W,H);
+  const [cx,r]=cometXR(t), cy=H*.5, big=clamp((r/W-.045)/.1);
+  // haze that grows as the comet nears
+  x.save();x.globalCompositeOperation='lighter';
+  ell(cx-W*.38,cy+H*.2,W*.36,H*.17,'#7a1660',.4*big,50);
+  ell(cx-W*.5,cy-H*.22,W*.2,H*.12,'#5e5216',.35*big,60);ell(cx-W*.25,cy,W*.25,H*.1,'#8a1030',.45*big,40);
+  ell(cx-W*.45,cy,W*.4,H*.12,'#2a2028',.6*big+.15,40);
+  ell(cx+W*.05,cy+H*.25,W*.12,H*.12,'#101a40',.5*big,40);
+  x.restore();
+  // smoke trail
+  for(let k=1;k<26;k++){const tx=cx-k*W*.016*(1+big),ty=cy+Math.sin(k*.9+t*3)*2;ell(tx,ty,W*.03,H*.025,'#6a6a72',(.10-k*.0035)*(1-big*.6),10)}
+  // sparks and outline shapes drift back from the comet
+  for(const p of parts){const a=t-p.t0;if(a<0||a>p.life||p.t0>13.9)continue;const k=a/p.life;
+    const px=cx-r*.6-a*p.sp*(1+big), py=cy+p.dy*(r*1.1+a*25);shape(p,px,py+Math.sin(a*2+p.rot)*8,Math.sin(Math.PI*k))}
+  if(t<16.15){x.save();x.globalAlpha=1-lin(t,15.55,16.15);comet(t,cx,cy,r,big);x.restore()}
+  // pulses of curved light lines while the comet is near
+  const pulse=Math.max(eout(1-Math.abs(t-11.35)/0.25),eout(1-Math.abs(t-12.35)/0.25),eout(1-Math.abs(t-13.45)/0.35))*big;
+  if(pulse>0.01){x.save();x.globalCompositeOperation='lighter';x.globalAlpha=pulse;x.lineWidth=2.2;x.filter='blur(.8px)';const sl=(t%1)*W*.25;
+    let g=x.createLinearGradient(W*.05,0,W,0);g.addColorStop(0,'rgba(232,197,71,.0)');g.addColorStop(.25,'#E8C547');g.addColorStop(.75,'#cfe0f0');g.addColorStop(1,'#4a6ad8');
+    x.strokeStyle=g;x.beginPath();x.moveTo(W*.05-sl*.2,H*.17);x.bezierCurveTo(W*.4,H*.12,W*.6,H*.11,W*.74,H*.16);x.stroke();
+    g=x.createLinearGradient(W*.05,0,W,0);g.addColorStop(0,'rgba(200,40,170,0)');g.addColorStop(.3,'#C62CA8');g.addColorStop(1,'#4a5ad8');
+    x.strokeStyle=g;x.beginPath();x.moveTo(W*.05-sl*.2,H*.86);x.bezierCurveTo(W*.4,H*.88,W*.6,H*.89,W*.74,H*.84);x.stroke();
+    x.restore()}
+}
+function wave(t,cx,cy,grow,fade){ // the trail the comet leaves: a slow pink ribbon and thin blue threads near the comet
+  x.save();x.globalCompositeOperation='lighter';
+  ell(W*.33,H*.6,W*.32,H*.2,'#5a1a6a',.55*fade,60);ell(W*.42,H*.38,W*.25,H*.18,'#3a2a1c',.4*fade,60);
+  const x1=mix(cx-W*.1,0,grow);
+  for(let s=0;s<14;s++){x.beginPath();for(let px=x1;px<cx-W*.06;px+=4){const d=(cx-px)/W;const A=H*.055*clamp(d*3)*(1+s*.02);
+      const y=cy+Math.sin(px*.021+s*.07-t*1.3)*A*Math.sin(px*.004+1)+(s-7)*1.4;px==x1?x.moveTo(px,y):x.lineTo(px,y)}
+    x.strokeStyle=`rgba(${245-s*3},${120+s*3},${170},${.09*fade})`;x.lineWidth=3;x.filter='blur(2.5px)';x.stroke()}
+  x.filter='none';
+  for(let s=0;s<3;s++){x.beginPath();for(let px=cx-W*.3;px<cx;px+=3){const d=(cx-px)/(W*.3);const y=cy+Math.sin(d*9+s*2.1+t*2)*H*.025*d;px==cx-W*.3?x.moveTo(px,y):x.lineTo(px,y)}
+    x.strokeStyle=`rgba(${90+s*30},${140+s*20},255,${.5*fade*grow})`;x.lineWidth=1.1;x.stroke()}
+  x.restore();
+}
+function sceneE(t){
+  sceneD(t);
+  const [cx,r]=cometXR(t);const g=eout(lin(t,13.85,15.3)), f=1-lin(t,15.6,16.4);
+  wave(t,cx,H*.5,g,f*clamp((t-13.6)/0.4));
+  rise(TXT.d.w,TXT.d.at,W*.48,H*.5,t,FS*.9,TXT.d.out);
+}
+// ---------- scene F: ring and planets lock into orbit ----------
+const PL=[['#A276F4','#E07AE0',.255,85,.1],['#F2709A','#F6A07A',.338,65,.05],['#2E8EEC','#58C6F4',.42,35,0],['#EE3D6E','#F49A5A',.50,8,0]];
+function ringC(t){const u=Math.max(0,t-15.45), p=eout(lin(t,15.45,18.2));
+  return[(mix(-.14,.41,p)+u*.016)*W,(mix(.33,.5,p)+u*.008)*H]}
+function sceneF(t){
+  if(t<16.4){sceneE(t);x.fillStyle=`rgba(2,1,2,${eio(lin(t,15.8,16.4))})`;x.fillRect(0,0,W,H)}else{x.fillStyle='#020102';x.fillRect(0,0,W,H)}
+  const [rx,ry]=ringC(Math.max(t,15.45)), S=mix(1.5,.8,1-Math.pow(1-lin(t,15.6,20.4),2.2));
+  const rot=-Math.pow(lin(t,18.7,20.3),2)*1.15;
+  x.save();x.globalCompositeOperation='lighter';
+  ell(rx+W*.05,ry,W*.32,H*.48,'#2a0c22',.9*clamp((t-15.6)/0.8),70);ell(rx+W*.45,ry+H*.45,W*.12,H*.1,'#2a2a2e',.45*clamp((t-16)/1),40);x.restore();
+  // orbit lines: wobble while settling, then clean circles
+  const oa=clamp((t-16.1)/0.9);
+  if(oa>0){x.save();x.lineWidth=1.4;for(const p of PL){const R=p[2]*W*S;const wob=H*.02*(1-eout(lin(t,16.1,17.3)));x.beginPath();
+    for(let a=0;a<=6.3;a+=.02){const rr=R+Math.sin(a*14+t*4+p[2]*30)*wob;const px=rx+Math.cos(a)*rr,py=ry+Math.sin(a)*rr;a==0?x.moveTo(px,py):x.lineTo(px,py)}
+    x.strokeStyle=`rgba(245,240,248,${.8*oa})`;x.stroke()}x.restore()}
+  // the thick glowing ring, out of focus
+  const pale=Math.pow(lin(t,16.5,20.4),1.8), RO=W*.21*(t<16.4?mix(1.15,1,eout(lin(t,15.45,16.4))):1)*mix(1,.75,pale);
+  x.save();x.filter=`blur(${W*.012}px)`;x.lineWidth=RO*.55;x.globalAlpha=eout(lin(t,15.4,15.75));
+  const g=x.createLinearGradient(rx-RO,ry+RO,rx+RO,ry-RO);g.addColorStop(0,'#F0306E');g.addColorStop(.5,'#F24A62');g.addColorStop(.8,'#FF7A66');g.addColorStop(1,'#FF9A78');
+  x.strokeStyle=g;x.beginPath();x.arc(rx,ry,RO*.7,0,7);x.stroke();
+  x.globalCompositeOperation='lighter';x.globalAlpha=.22+.25*pale;x.lineWidth=RO*.3;x.strokeStyle='#C89AE8';x.beginPath();x.arc(rx,ry,RO*.7,-.2,2.2);x.stroke();x.restore();
+  x.save();x.filter='blur(14px)';x.fillStyle='rgba(40,10,30,.9)';x.beginPath();x.arc(rx,ry,RO*.4,0,7);x.fill();x.restore();
+  // key word
+  const kw=clamp((t-TXT.e.at)/0.5);if(kw>0){y.save();y.font=`400 ${FS*1.05}px O`;y.textAlign='center';y.textBaseline='middle';y.fillStyle='#fff';
+    y.globalAlpha=.92*eout(kw);y.filter=`blur(${(1-eout(kw))*3}px)`;y.fillText(TXT.e.w,MX(rx),ry);y.restore()}
+  // planets fly in along their orbits
+  const B0=[200,110,230,100],SP=[.62,.45,.33,.25];
+  PL.forEach((p,i)=>{const k=eout(lin(t,15.6,18.4)), ang=(B0[i]*Math.PI/180)-(1-k)*1.2+(t-15.45)*SP[i];
+    if(t<15.6+p[4])return;const R=p[2]*W*S, pr=W*.028*mix(2.4,1,k), px=rx+Math.cos(ang)*R, py=ry+Math.sin(ang)*R;
+    x.save();x.globalAlpha=lin(t,15.6+p[4],15.8+p[4]);x.filter=`blur(${mix(5,1.4,k)}px)`;const pg=x.createLinearGradient(px-pr,py-pr,px+pr,py+pr);pg.addColorStop(0,p[1]);pg.addColorStop(1,p[0]);
+    x.fillStyle=pg;x.beginPath();x.arc(px,py,pr,0,7);x.fill();
+    const hg=x.createRadialGradient(px-pr*.35,py-pr*.4,0,px,py,pr);hg.addColorStop(0,'rgba(255,255,255,.35)');hg.addColorStop(.6,'rgba(255,255,255,0)');x.fillStyle=hg;x.fill();x.restore()});
+  if(t>T.end-0.0){}
+}
+const SEG=[[0,3.12,4.88],[3.12,5.95,0],[5.95,8.0,2.83],[8.0,99,8.0]];
+function render(ht){
+  y.clearRect(0,0,W,H);let t=ht;for(const[a,b,src]of SEG)if(ht>=a&&ht<b){t=src+(ht-a);break}
+  x.save();x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';
+  if(t<T.cut)sceneA(t);else if(t<T.push[1])sceneB(t);else if(t<T.comet[0])sceneC(t);else if(t<T.trail[0])sceneD(t);else if(t<T.orbit)sceneE(t);else sceneF(t);
+  // fine grain over everything
+  x.globalCompositeOperation='overlay';x.globalAlpha=.07;x.drawImage(grain[Math.floor(t*30)%6],0,0);x.restore();
+}
+window.render=render;
+</script></body></html>

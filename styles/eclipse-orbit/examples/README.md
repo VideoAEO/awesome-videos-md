@@ -1,10 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt in code with our own words and a made-up product ("lumen"), with the music and sounds in `../sounds/`.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from: 20 second film, 16:9, 736x414, 30 fps, with its own music and sound. The source of truth for the look and the pacing |
-| `preview.gif` | Three seconds of it (planets locking into orbit round the glowing ring (15.5 to 18.5 s)), for the README |
-| `preview.jpg` | A still from the video |
-| `keyframes/` | One frame per scene: `01` the crescent planet edge with a phrase (1.5 s), `02` the eclipse ring with a phrase inside (3.5 s), `03` the field of pink spheres (6.0 s), `04` the comet at its biggest (11.5 s), `05` planets flying in to the ring (16.5 s), `06` the orbit ring with the key word (18.5 s) |
+| `preview.mp4` | The example, 1280x720, 20.5 s, with music and sound |
+| `preview.gif` | 3 seconds of it (planets circling the ring), for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per scene (below) |
 
-No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
+## Key frames
+
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Planet edge: a dark planet rising from the bottom, its lit edge with pink haze above, a phrase on the dark side |
+| `keyframes/02.jpg` | Eclipse ring: a black disc with a glowing pink rim, words inside it |
+| `keyframes/03.jpg` | Sphere stream: soft pink spheres drifting upward, a phrase in the clear middle |
+| `keyframes/04.jpg` | Comet close up: big and out of focus, magenta haze, small outline sparks |
+| `keyframes/05.jpg` | The trail: the comet small, a wavy pink trail behind it, a phrase in its wake |
+| `keyframes/06.jpg` | Orbit ring: a thick blurred ring with the key word inside, four planets circling on thin white orbit lines |

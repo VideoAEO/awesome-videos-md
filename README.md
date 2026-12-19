@@ -238,11 +238,11 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
   Make a Ripple Pill video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Eclipse Orbit**](styles/eclipse-orbit/) - An abstract idea film on pure black lit only by hot pink light: a crescent planet edge, an eclipse ring framing tiny lower-case words, a field of soft glowing spheres, a comet streaking through a haze of colour, and coloured planets locking into orbit around a glowing ring that holds the key word, 16:9. Types: thought leadership, explainer, promo (teaser), social short. Assets you send: none (for a promo: a logo and the product name). Needs: Claude only. Sound effects and music included.
+- [**Eclipse Orbit**](styles/eclipse-orbit/) - An abstract idea film on pure black lit only by hot pink light: a planet edge rising like a horizon, an eclipse ring framing tiny lower-case words, a stream of soft glowing spheres, a comet streaking through a haze of colour, and coloured planets circling a glowing ring that holds the key word, 16:9. Types: thought leadership, explainer, promo (teaser), social short. Assets you send: none (for a promo: a logo and the product name). Needs: Claude only. Sound effects and music included.
 
   Good for: Thought-leadership openers, "why now" and vision films, abstract teasers for AI and deep-tech products. Not good for: Product demos, testimonials, anything that must show the product, long explainers.
 
-  <a href="styles/eclipse-orbit/"><img src="styles/eclipse-orbit/examples/preview.gif" width="420" alt="Eclipse Orbit style (inspiration video)"></a>
+  <a href="styles/eclipse-orbit/"><img src="styles/eclipse-orbit/examples/preview.gif" width="420" alt="Eclipse Orbit style"></a>
 
   ```
   Make an Eclipse Orbit video with https://github.com/VideoAEO/awesome-videos-md
