@@ -1,10 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt in code with our own words and a made-up app. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from: 5.7 second teaser, 16:9, 736x414, 30 fps, silent. The source of truth for the look and the pacing |
-| `preview.gif` | Three seconds of it (words blurring up and the glass folder arriving (1 to 4 s)), for the README |
-| `preview.jpg` | A still from the video |
-| `keyframes/` | One frame per scene: `01` "Turn Books" (0.3 s), `02` "Audio" alone in blue (1.0 s), `03` "Any language" (2.5 s), `04` the glass folder between "Any language" and "Instantly" (3.5 s), `05` the cursor tapping the folder as the camera pushes in (4.5 s), `06` the white panel (5.0 s) |
+| `preview.mp4` | The example, 1280x720, 6.0 s, no sound |
+| `preview.gif` | 3 seconds of it, for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per move, in order (below) |
 
-No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
+## Key frames
+
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Two words: A blue key word and a plain word, centred. |
+| `keyframes/02.jpg` | One big word: A single blue word, much larger, alone on the page. |
+| `keyframes/03.jpg` | A line forms: A second word joins and the line starts sliding left. |
+| `keyframes/04.jpg` | The icon line: Two words, the frosted folder, and a blue word, on one line. |
+| `keyframes/05.jpg` | The dive: The words have gone; the camera pushes in on the folder under the cursor. |
+| `keyframes/06.jpg` | The window: The folder has sunk into a tilted white app window as stacked soft cards. |

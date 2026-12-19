@@ -238,7 +238,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/frosted-icon/"><img src="styles/frosted-icon/examples/preview.gif" width="420" alt="Frosted Icon style (inspiration video)"></a>
+  <a href="styles/frosted-icon/"><img src="styles/frosted-icon/examples/preview.gif" width="420" alt="Frosted Icon style (our example)"></a>
 
   ```
   Make a Frosted Icon video with https://github.com/VideoAEO/awesome-videos-md

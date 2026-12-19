@@ -24,7 +24,7 @@ cd awesome-videos-md
 git sparse-checkout set styles/frosted-icon
 ```
 
-Then open and look at every image in `styles/frosted-icon/reference/` and pull a few frames from `styles/frosted-icon/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+Then look at every image in `styles/frosted-icon/examples/keyframes/` and pull a few frames from `styles/frosted-icon/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
@@ -70,18 +70,16 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+The folder holds our own example made in this style (rebuilt in code with our own words and a made-up app). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (5.7 second teaser, 16:9, 736x414, 30 fps, silent) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Six key frames, one per scene: "Turn Books" (0.3 s), "Audio" alone in blue (1.0 s), "Any language" (2.5 s), the glass folder between "Any language" and "Instantly" (3.5 s), the cursor tapping the folder as the camera pushes in (4.5 s), the white panel (5.0 s) | Check every still and shot you make against them |
-| `reference/inspiration/` | 11 frames across the whole video, named by their time in seconds | The target for colours, shapes, light and layout |
-| `reference/frames/` | 3 frames with words on screen | The target for type: size, weight, placement and how few words there are |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (6.0 s, 16:9, silent) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every still and shot against them |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to someone else: never use its logo, wordmark, names, words, figures, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -143,18 +141,18 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 2. **Shot list.** Split the words into beats of 0.5 to 0.8 seconds. For each beat give: the words and their colours, the icon's place, the camera move, and which sound lands. End with the tap and the push into the panel. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
-4. **Glass icon.** Generate the icon on plain white, then cut it out with rembg. Give two frames from `reference/inspiration/` to the image tool as a style reference. Use this prompt, changing only the object:
+4. **Glass icon.** Generate the icon on plain white, then cut it out with rembg. Give two frames from `examples/keyframes/` to the image tool as a style reference. Use this prompt, changing only the object:
 
    > A single frosted glass 3D icon of [OBJECT, e.g. a folder holding white paper sheets], soft blue tinted glass, thick bright refracting edges, gentle inner glow, soft blue shadow, clean studio light, centred on a plain white background. No text, no letters, no logos.
 
    Regenerate any that looks plastic, has text or a busy background.
-5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings (skip if I chose no voice). If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and nudge the changes onto the nearest beat of the music.
 7. **Frames.** Build the video at 30 fps in HTML and CSS rendered frame by frame (or start from `kit/frosted.py` for the page, words and blur-in). Composite the icon as a transparent layer with a slow 3D float and one light sweep. Render the panel push as a CSS 3D move.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/`. Fix any word that is soft or blurred after it settles, any colour other than the page, two blues, grey and white, any word that wraps at the video's size.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/`. Fix any word that is soft or blurred after it settles, any colour other than the page, two blues, grey and white, any word that wraps at the video's size.
 9. **Sound.** Place the effects from `sounds/` on their frames, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
