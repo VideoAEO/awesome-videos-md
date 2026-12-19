@@ -1,10 +1,10 @@
 # Examples
 
-Our own example in this style, rebuilt from scratch with our own words, a made-up studio ("Oddline") and black and white subjects made with OpenArt (Nano Banana 2), cut out with rembg; every word, shape and move is drawn in code. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo.
+Our own example in this style, rebuilt from scratch with our own words, a made-up studio ("Oddline") and black and white subjects made with OpenArt (Nano Banana 2), cut out with rembg; every word, shape and move is drawn in code. It plays with the style's own music from `../sounds/`. Nothing from the video this style was drawn from is kept in the repo.
 
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The example, 720x1280 (9:16), 13.4 s, no sound: six moves joined in order, then the end card |
+| `preview.mp4` | The example, 720x1280 (9:16), 13.4 s, with music: six moves joined in order, then the end card |
 | `preview.gif` | 3 seconds of it, for previews |
 | `preview.jpg` | One frame of it |
 | `keyframes/` | One frame per move, in order (below) |

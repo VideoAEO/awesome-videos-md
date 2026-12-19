@@ -1,10 +1,10 @@
 # Examples
 
-Our own example in this style, rebuilt in code with our own words and a made-up app. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+Our own example in this style, rebuilt in code with our own words and a made-up app. It plays with the style's own music from `../sounds/`. Nothing from the video this style was drawn from is kept in the repo;
 
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The example, 1280x720, 6.0 s, no sound |
+| `preview.mp4` | The example, 1280x720, 6.0 s, with music |
 | `preview.gif` | 3 seconds of it, for previews |
 | `preview.jpg` | One frame of it |
 | `keyframes/` | One frame per move, in order (below) |

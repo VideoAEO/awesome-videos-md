@@ -1,10 +1,10 @@
 # Examples
 
-Our own example in this style, rebuilt in code with our own words, our own OpenArt cut-outs and a made-up brand. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+Our own example in this style, rebuilt in code with our own words, our own OpenArt cut-outs and a made-up brand. It plays with the style's own music from `../sounds/`. Nothing from the video this style was drawn from is kept in the repo;
 
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The example, 720x1280, 18.6 s, no sound |
+| `preview.mp4` | The example, 720x1280, 18.6 s, with music |
 | `preview.gif` | 3 seconds of it, for previews |
 | `preview.jpg` | One frame of it |
 | `keyframes/` | One frame per move, in order (below) |
