@@ -94,9 +94,9 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ### On-screen type (set in code)
 
-- **Font:** Poppins (free, Google Fonts), Regular, lower case. If I said yes to a site's brand and its font is free, use that.
-- **Size:** about 28 px for a phrase, 34 px for the key word in the ring. White, 90 percent opacity.
-- **Arrival:** words type in letter by letter (about 20 characters a second) or resolve from a scramble of dim letters in 8 frames; they leave by dissolving into a horizontal smear.
+- **Font:** Outfit (free, Google Fonts), Regular, lower case. If I said yes to a site's brand and its font is free, use that.
+- **Size:** about 48 px for a phrase (a three-word phrase spans about a quarter of the width), 50 px for the key word in the ring. White, 90 percent opacity.
+- **Arrival:** each word rises into place in about 0.22 s, from about 72 percent size and half a line lower, out of a light blur; words follow each other 0.1 to 0.3 s apart. The first phrase can sweep in right to left with a short sideways smear. Words leave by smearing sideways and fading, left to right, in about 0.3 s.
 
 ## Motion and pacing
 
@@ -108,17 +108,17 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
   | Time | What happens |
   |------|--------------|
-  | 0 to 3 s | A pink sphere drifts past; a huge crescent planet edge fills the right side; a short phrase |
-  | 3 to 5 s | The eclipse ring: a black disc with a pink rim, a phrase types inside it, then dissolves |
-  | 5 to 8 s | A field of soft pink spheres in rows, a phrase across the middle |
-  | 8 to 15 s | A comet crosses with a coloured trail, grows big and bright, a phrase appears in its haze, then it shrinks away |
-  | 15 to 20 s | A thick glowing ring swings in, planets land on orbit lines around it, the key word sits inside the ring |
+  | 0 to 2.8 s | A pink sphere drifts right past a thin planet limb (0.5 s), then the shot flips to the planet's dark side: its lit edge with pink haze on the right, a short phrase on the dark side. The one hard cut is at 2.8 s |
+  | 2.8 to 4.9 s | The eclipse ring: a black disc with a pink rim settles to centre over about 1 s while three words rise inside it one by one; in the last 0.5 s the ring grows about 1.4 times and dims while the words smear out |
+  | 4.9 to 8 s | A staggered field of soft pink spheres grows in place (about 1 s), dark and blurred on the left, bright and sharp on the right; a phrase across the middle; then the spheres shrink back to dots |
+  | 8 to 15.4 s | A comet shoots in from the left, creeps right with smoke and outline sparks, comes close (about 10.4 s) with magenta haze and pulsing light lines, then at about 13.5 s shrinks away to the right leaving a wavy pink trail; a phrase rises in its haze |
+  | 15.4 to 20 s | A thick out-of-focus ring swings in from the left; four planets sweep up round their orbits from the bottom left and settle in a row (about 2 s); the key word fades up inside the ring; from 18.7 s the camera pulls back and the system turns |
 
 ## Sound
 
 I could not listen to the inspiration's audio. What is below comes from its loudness peaks matched to the frames, and the sounds in `sounds/` were picked by their descriptions and levels, not by ear.
 
-- **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as calm, thoughtful and a little hushed, like a film trailer for an idea. In the inspiration the loudness peaks fall on the scene changes (about 0.4, 2.9, 5.3, 9.1, 12.0, 15.7 and 18.1 s); keep that rhythm.
+- **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as calm, thoughtful and a little hushed, like a film trailer for an idea. In the inspiration there is no voice; small swishes sit on the words rising in the eclipse and on the scene changes, and one high sparkle on the first phrase (about nine clear effects in 20 s, plus accents in the music). Keep that rhythm.
 - **Music:** one calm, spacious electronic bed, no vocals. Use `sounds/music.ogg` unless I ask for a new one. About 10 LU under the voice; the scene changes land on its phrases.
 - **Sound effects:** a few small sounds, each on the exact frame of the thing it marks. Use the set in `sounds/` (`swell.ogg`, `whoosh.ogg`, `ping.ogg`, `pop.ogg`):
 
