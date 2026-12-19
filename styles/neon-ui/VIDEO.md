@@ -68,20 +68,17 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from one inspiration video (24 s, blue). It is kept here so you can see the look, motion and pace for yourself.
+The folder holds our own example made in this style (rebuilt in code with our own words and a made-up app). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video (24 s, 16:9, blue) | Watch it first. Pull a frame every fifth of a second around each move: the word build, the button click, the push into the prompt box, the screen in its glowing frame, the three pill buttons, the light ring, the icon cluster, the logo |
-| `examples/keyframes/` | Six frames from the video, one per scene | Check every still and shot against them |
-| `examples/storyboard.jpg` | A four-shot sample storyboard made in code from this file only, beside inspiration frames | What a storyboard sheet for this style looks like |
-| `reference/inspiration/` | Seven frames from the video, named by time | The target for glow, colour, type and layout |
-| `reference/frames/` | The four sample frames from the storyboard, drawn with `kit/neon.py` | A starting point you can match in code |
-| `kit/inspiration.mp4` | The same video, beside the code | Compare your frames with them side by side |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (17.7 s, 16:9, silent) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every still and shot against them |
+| `reference/frames/` | Four sample frames drawn with `kit/neon.py` | A starting point you can match in code |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to another creator and shows another company's product: never use its brand name, logo, screens, words, footage, music or sounds in my video, and never use their frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -158,14 +155,14 @@ Copy the look, not the content. The inspiration video belongs to another creator
 
 2. **Shot list.** Split the script into shots of 2 to 2.5 seconds. Use the subjects under "Look" (glow card, screen, pill button, light ring, icon cluster, end card); no subject more than twice in a row, and at least half the shots show one of my screens. For each shot write: the voice line, which of my screenshots it uses, the on-screen words, the move into it and the camera move, and which sound lands where. Check every screen shot has a screenshot. Save it as `storyboard.md`.
 3. **Cost check.** Everything is drawn in code, so the only paid step is the ElevenLabs voice (a few hundred characters). Tell me the cost, or that it is free if I am recording the voice.
-4. **Stills.** Draw one frame per shot in code at the video's size with `kit/neon.py` (`stage`, `glow_card`, `perspective`, `place`, `pill_button`, `cursor`, `light_ring`, `words`, `vignette`; `kit/storyboard.py` shows all four kinds of shot). Put my screenshot inside each screen's glow card. Compare each frame with `reference/inspiration/` and `examples/keyframes/`: the stage must stay near-black, the glow must be visible on every edge, and only one colour of light may appear.
-5. **Sheet.** Put the stills on one sheet, numbered, with the voice line, the move and the sound under each, and three or four frames from `reference/inspiration/` beside them, as in `examples/storyboard.jpg`. Show it to me and wait for my yes.
+4. **Stills.** Draw one frame per shot in code at the video's size with `kit/neon.py` (`stage`, `glow_card`, `perspective`, `place`, `pill_button`, `cursor`, `light_ring`, `words`, `vignette`; `kit/storyboard.py` shows all four kinds of shot). Put my screenshot inside each screen's glow card. Compare each frame with `examples/keyframes/` and `examples/keyframes/`: the stage must stay near-black, the glow must be visible on every edge, and only one colour of light may appear.
+5. **Sheet.** Put the stills on one sheet, numbered, with the voice line, the move and the sound under each, and three or four frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and each word lands, and nudge shot starts onto the nearest beat of the music.
 7. **Frames.** Write a script that draws every frame at 30 fps from the same functions, animating the numbers in each function over time: words revealed in time with the voice, cursor position and press, the pixel-block reveal and page scroll, camera push (scale and offset of the whole frame), glow strength pulsing on a press. Add motion blur on the fast pushes (average 3 to 5 sub-frames). Grain changes every frame.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" and `reference/inspiration/`. Fix any text that is cut off, overlaps a screen or a ring, or is too small to read on a phone.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" and `examples/keyframes/`. Fix any text that is cut off, overlaps a screen or a ring, or is too small to read on a phone.
 9. **Sound.** Place the effects from `sounds/` on the press, word and move times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -187,7 +184,7 @@ Copy the look, not the content. The inspiration video belongs to another creator
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video look like the same series as `reference/inspiration/` (dark stage, one colour of light, glowing rims), without any of their brands, screens or words.
+- Three frames from your video look like the same series as `examples/keyframes/` (dark stage, one colour of light, glowing rims), without any of their brands, screens or words.
 - Every screen shown is one of my screenshots, readable, and in a glowing frame.
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.
 - No shot holds a still frame; something moves in every shot.

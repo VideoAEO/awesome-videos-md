@@ -67,18 +67,17 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, type, motion and pace for yourself. `reference/frames/` and `reference/avoid/` come with the first real video made with this prompt.
+The folder holds our own example made in this style (rebuilt in code with our own words, our own OpenArt cut-outs and a made-up brand). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (35 seconds, with its own voice, music and sounds) | Watch it first. Pull a frame every half second across two transitions to see the word reveals and the pace |
-| `examples/keyframes/` | Six key frames from the inspiration video, one per scene, with words on | A quick look at the finished look across the video: the paper, the cut-out, the big word. Check every still and shot against them |
-| `reference/inspiration/` | Eight frames from the inspiration video | The target for type, layout and the paper stage: the small line, the big word, the grid, the bullets, the accent pin |
-| `reference/stills/` | Raw cut-out stills made with this file's image prompt, before any words | The target for every image you make: the black and white photo look, the soft shadow, the empty paper. Give two or three of them to the image tool as a style reference |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (18.6 s, 9:16, silent) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every still and shot against them |
+| `reference/stills/` | Raw cut-out stills on the paper stage, made with OpenArt | Give two or three to the image tool as a style reference |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to another brand: never use its logo, brand name, words, footage, music or sounds in my video, and never use the reference images themselves. Do not reuse these subjects unless my script calls for them.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -150,7 +149,7 @@ Copy the look, not the content. The inspiration video belongs to another brand: 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out from the timings when each shot starts and each word lands.
 7. **Cut-outs.** Cut each subject off its background (keep the alpha channel) so the code can draw the shadow, the slide and the spin-blur. If a clip was made for a moving figure, cut that out frame by frame or keep it on its own paper background.
 8. **Frames.** Write a script that builds every frame at 30 fps: paper, vignette, grain, the corner stars, the grid behind the words, the subject with its shadow and motion, the word reveals timed to the word timings, the wordmark, and the end card.
-9. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" (and `reference/inspiration/`). Fix any text that is cut off, overlaps the subject, or is a different size, weight or position from what this file says.
+9. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" (and `examples/keyframes/`). Fix any text that is cut off, overlaps the subject, or is a different size, weight or position from what this file says.
 10. **Sound.** Place the effects from `sounds/` on the word and cut times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 11. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -172,7 +171,7 @@ Copy the look, not the content. The inspiration video belongs to another brand: 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and "On-screen type" (and look like the same series as `reference/inspiration/`, without its brand).
+- Three frames from your video match every point in "Look" and "On-screen type" (and look like the same series as `examples/keyframes/`, without its brand).
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.
 - The only colour in the video is the one accent object (and the end card is the only dark frame).
 - No shot holds a still frame; something moves in every shot.

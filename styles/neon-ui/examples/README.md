@@ -1,22 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt in code with our own words and a made-up app. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from (24 s, 16:9, blue). It is not a video made with this prompt, and it belongs to another creator: copy its look, never its brand, screens, words, footage, music or sounds |
-| `preview.gif` | 3 seconds of `preview.mp4` (the pill buttons), 480 px wide, for previews |
-| `preview.jpg` | One frame of `preview.mp4` |
-| `keyframes/` | One frame per scene of `preview.mp4`, in order (see below) |
-| `storyboard.jpg` | A four-shot sample storyboard for a made-up notes app, drawn in code from `VIDEO.md` only, with inspiration frames beside it |
+| `preview.mp4` | The example, 1280x720, 17.7 s, no sound |
+| `preview.gif` | 3 seconds of it, for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per move, in order (below) |
 
 ## Key frames
 
-| File | Time | Scene |
-|------|------|-------|
-| `keyframes/01.jpg` | 2.0 s | The small glowing "new" button, cursor gliding in |
-| `keyframes/02.jpg` | 3.5 s | The glowing prompt box under a bright tab |
-| `keyframes/03.jpg` | 9.0 s | A screen inside a big glowing frame, the prompt box floating over it |
-| `keyframes/04.jpg` | 14.0 s | The third pill button inside its outline rings, hand cursor pressing |
-| `keyframes/05.jpg` | 17.0 s | The icon cluster of glowing dark tiles |
-| `keyframes/06.jpg` | 20.5 s | The logo end card |
-
-A video made with this style's prompt gets added here after the first real run.
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Prompt box: A glowing dark card under a tab bar; a request types in. |
+| `keyframes/02.jpg` | The button: One outlined button, punched in to fill the frame, with a blue cursor on its corner. |
+| `keyframes/03.jpg` | The screen: The product page inside a big glowing frame, an address pill above it. |
+| `keyframes/04.jpg` | Pill button: A blue pill with one cyan word; a white hand presses it. |
+| `keyframes/05.jpg` | Light ring: Broken arcs of light turning around two short lines. |
+| `keyframes/06.jpg` | Icon tiles: Dark glowing tiles at different depths, orbiting past. |

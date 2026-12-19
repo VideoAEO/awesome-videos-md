@@ -1,10 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt in code (one CSS 3D scene) with a made-up brand. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from: 6.9 second reveal, 16:9, 736x414, 30 fps, silent. The source of truth for the look and the pacing |
-| `preview.gif` | Three seconds of it (the bracelet collapsing into the star and the name (2 to 5 s)), for the README |
-| `preview.jpg` | A still from the video |
-| `keyframes/` | One frame per scene: `01` three glass panels under the beam (0.5 s), `02` the ring turning (2.0 s), `03` the ring seen from above as the magenta comes in (3.0 s), `04` the star closing over the ring (3.5 s), `05` the white star alone (4.0 s), `06` the end card over the horizon (5.5 s) |
+| `preview.mp4` | The example, 1280x720, 6.9 s, no sound |
+| `preview.gif` | 3 seconds of it, for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per move, in order (below) |
 
-No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
+## Key frames
+
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Panels: Three frosted glass panels under the beam, the centre one bright and in front. |
+| `keyframes/02.jpg` | The ring forms: The side panels swing round and the row closes into a ring. |
+| `keyframes/03.jpg` | Ring from above: The camera rises and rolls; the ring turns and a violet wash comes in. |
+| `keyframes/04.jpg` | Star iris: A four-point star closes over the ring, magenta inside. |
+| `keyframes/05.jpg` | White star: The star washes to white and starts to spin. |
+| `keyframes/06.jpg` | End card: The star is now the mark beside the name, the beam landing on the horizon. |

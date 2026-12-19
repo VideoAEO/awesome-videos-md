@@ -69,18 +69,16 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+The folder holds our own example made in this style (rebuilt in code (3D scenes in a browser) with our own words). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (26 second promo, 16:9, 736x414, 60 fps, with its own music and sound) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Six key frames, one per scene: huge glowing letters (0.5 s), the phrase with a sparkle on the key word (5.0 s), the sparkle button and glass answer card (7.5 s), the word cloud on ice (11.0 s), neon rings with the counter (14.5 s), the glass stack of website screens (17.0 s) | Check every still and shot you make against them |
-| `reference/inspiration/` | 17 frames across the whole video, named by their time in seconds | The target for colours, shapes, light and layout |
-| `reference/frames/` | 5 frames with words on screen | The target for type: size, weight, placement and how few words there are |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (20.1 s, 16:9, silent) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every still and shot against them |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to someone else: never use its logo, wordmark, names, words, figures, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -151,7 +149,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 2. **Shot list.** Split the script into shots of 1.5 to 4 seconds and mark each one plum or ice, alternating. For each: the voice line, the words and key word, the main element (letters, bar, button, word cloud, rings, glass stack, cards), the camera move, the transition and which sound lands. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
-4. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+4. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 

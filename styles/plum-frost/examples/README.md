@@ -1,10 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt in code (3D scenes in a browser) with our own words. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from: 26 second promo, 16:9, 736x414, 60 fps, with its own music and sound. The source of truth for the look and the pacing |
-| `preview.gif` | Three seconds of it (the glass stack of screens on plum (16 to 19 s)), for the README |
-| `preview.jpg` | A still from the video |
-| `keyframes/` | One frame per scene: `01` huge glowing letters (0.5 s), `02` the phrase with a sparkle on the key word (5.0 s), `03` the sparkle button and glass answer card (7.5 s), `04` the word cloud on ice (11.0 s), `05` neon rings with the counter (14.5 s), `06` the glass stack of website screens (17.0 s) |
+| `preview.mp4` | The example, 1280x720, 20.1 s, no sound |
+| `preview.gif` | 3 seconds of it, for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per move, in order (below) |
 
-No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
+## Key frames
+
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | The phrase: A short line builds word by word on plum; the second line is bigger and glowing magenta. |
+| `keyframes/02.jpg` | Ask AI: A tilted glass prompt bar types a request, a sparkle button is pressed and an answer card slides in. |
+| `keyframes/03.jpg` | Glass stack: Website screens on violet glass, stacked in depth; the front card sharp, the rest blurred. |
+| `keyframes/04.jpg` | Word cloud: One phrase repeated many times in depth on ice, one copy sharp in the middle. |
+| `keyframes/05.jpg` | Rings: Neon rings travel outward while the number in the middle counts up. |
+| `keyframes/06.jpg` | End card: A blue star and the product name, small and centred on ice. |

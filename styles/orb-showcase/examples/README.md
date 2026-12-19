@@ -1,21 +1,21 @@
 # Examples
 
+Our own example in this style, six moves cut from our own explainer in this style, made in a client's brand (light linen stage, violet orb), joined back to back. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo; VIDEO.md links to it where we have a link.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from (66 s, 16:9, green). It is not a video made with this prompt, and it belongs to another creator: copy its look, never its brand, screens, words, footage, music or sounds |
-| `preview.gif` | 3 seconds of it (the orb with the job list), 480 px wide, for previews |
-| `preview.jpg` | One frame of it (the dome over the dashboard) |
-| `keyframes/` | One frame per scene of the video, in order (see below) |
+| `preview.mp4` | The example, 960x540, 25.6 s, no sound |
+| `preview.gif` | 3 seconds of it, for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per move, in order (below) |
 
 ## Key frames
 
-| File | Time | Scene |
-|------|------|-------|
-| `keyframes/01.jpg` | 4 s | The small orb with tool icons inside and dots orbiting |
-| `keyframes/02.jpg` | 8 s | The side orb full of icon bubbles, a job name to its right |
-| `keyframes/03.jpg` | 31 s | The dome of light over the main dashboard |
-| `keyframes/04.jpg` | 47.5 s | A light-mode screen in its thick glowing frame |
-| `keyframes/05.jpg` | 57 s | A closing word |
-| `keyframes/06.jpg` | 63 s | The web address typing into the glowing pill |
-
-A video made with this style's prompt, and a storyboard sheet, get added here after the first real run.
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Words beside the subject: A short line lands word by word; the subject (here a document card) waits beside it. |
+| `keyframes/02.jpg` | The orbit: Small icons ring the subject and turn slowly, then a stamp lands. |
+| `keyframes/03.jpg` | Side orb: The orb grows huge off the left edge, full of icon bubbles, with one question to its right. |
+| `keyframes/04.jpg` | Tiles: A field of small tiles fills in to show a share at a glance. |
+| `keyframes/05.jpg` | List: Rows slide in one at a time, each with a small round icon. |
+| `keyframes/06.jpg` | Bar: One bar and one label make the point. |

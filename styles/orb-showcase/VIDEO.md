@@ -67,20 +67,16 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from one inspiration video (66 s, green). It is kept here so you can see the look, motion and pace for yourself.
+The folder holds our own example made in this style (six moves cut from our own explainer in this style, made in a client's brand (light linen stage, violet orb), joined back to back). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video (66 s, 16:9) | Watch it first. Pull a frame every fifth of a second around each move: the words building, the orbit of tools around a person icon, the tools pulled into a small orb, the orb growing to fill the left of the frame, the list of jobs, the dome reveal, the floating keywords, the screens tilting past, the closing words, the URL pill |
-| `examples/keyframes/` | Six frames from the video, one per scene | Check every still and shot against them |
-| `reference/inspiration/` | Fourteen frames from the video, named by time | The target for colour, glow, type and layout |
-| `kit/inspiration.mp4` | The same video, beside the code | Compare your frames with it side by side |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (25.6 s, 16:9, silent) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every still and shot against them |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-There is no sample storyboard for this style yet; the first real video made with this prompt adds one.
-
-Copy the look, not the content. The inspiration video belongs to another creator and shows another company's product: never use its brand name, logo, screens, words, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -160,14 +156,14 @@ Copy the look, not the content. The inspiration video belongs to another creator
 
 2. **Shot list.** Split the script into shots following the inspiration's order (opening line, orbit, small orb, side orb with job names, optional stock clip, "the better way", logo bubble into dome, floating keywords, screens, closing words, URL). For each shot write: the voice line, which of my screenshots it uses, the on-screen words, the move, and which sound lands where. Check every screen shot has a screenshot. Save it as `storyboard.md`.
 3. **Cost check.** Everything is drawn in code, so the only paid step is the ElevenLabs voice. Tell me the cost, or that it is free if I am recording the voice.
-4. **Stills.** Draw one frame per shot in code at the video's size with `kit/orb.py` (`stage`, `orb`, `icon_bubble`, `screen_frame`, `perspective`, `place`, `url_pill`, `words`, `vignette`). Put my screenshot inside each frame. Compare each frame with `reference/inspiration/` and `examples/keyframes/`: the stage must be tinted (never pure black), the orb rim bright and thin, the screens tilted in glowing frames, and only one colour of light.
-5. **Sheet.** Put the stills on one sheet, numbered, with the voice line, the move and the sound under each, and three or four frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+4. **Stills.** Draw one frame per shot in code at the video's size with `kit/orb.py` (`stage`, `orb`, `icon_bubble`, `screen_frame`, `perspective`, `place`, `url_pill`, `words`, `vignette`). Put my screenshot inside each frame. Compare each frame with `examples/keyframes/` and `examples/keyframes/`: the stage must be tinted (never pure black), the orb rim bright and thin, the screens tilted in glowing frames, and only one colour of light.
+5. **Sheet.** Put the stills on one sheet, numbered, with the voice line, the move and the sound under each, and three or four frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and each word lands, and nudge shot starts onto the nearest beat of the music.
 7. **Frames.** Write a script that draws every frame at 30 fps from the same functions, animating over time: words revealed in time with the voice, the orbit turning, the orb's centre and radius, bubble pops, the dome rising, screen scale, tilt and position, the background light bands drifting, the URL typing. Add motion blur on the fast moves. Grain changes every frame.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" and `reference/inspiration/`. Fix any text that is cut off, covered by the orb or a screen, or too small to read on a phone.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and check them against "On-screen type" and `examples/keyframes/`. Fix any text that is cut off, covered by the orb or a screen, or too small to read on a phone.
 9. **Sound.** Place the effects from `sounds/` on the pop, word and move times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1, 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -188,7 +184,7 @@ Copy the look, not the content. The inspiration video belongs to another creator
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video look like the same series as `reference/inspiration/` (tinted stage, the orb, glowing tilted screens), without any of its brand, screens or words.
+- Three frames from your video look like the same series as `examples/keyframes/` (tinted stage, the orb, glowing tilted screens), without any of its brand, screens or words.
 - Every screen shown is one of my screenshots, readable, in a glowing tilted frame.
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.
 - No shot holds a still frame; something moves in every shot.

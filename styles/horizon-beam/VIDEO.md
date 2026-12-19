@@ -67,18 +67,16 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+The folder holds our own example made in this style (rebuilt in code (one CSS 3D scene) with a made-up brand). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (6.9 second reveal, 16:9, 736x414, 30 fps, silent) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Six key frames, one per scene: three glass panels under the beam (0.5 s), the ring turning (2.0 s), the ring seen from above as the magenta comes in (3.0 s), the star closing over the ring (3.5 s), the white star alone (4.0 s), the end card over the horizon (5.5 s) | Check every still and shot you make against them |
-| `reference/inspiration/` | 13 frames across the whole video, named by their time in seconds | The target for colours, shapes, light and layout |
-| `reference/frames/` | 2 frames with words on screen | The target for type: size, weight, placement and how few words there are |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (6.9 s, 16:9, silent) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every still and shot against them |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to someone else: never use its logo, wordmark, names, words, figures, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -140,12 +138,12 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 2. **Shot list.** Plan the four moves (panels, bend and turn, star iris, reveal) with their lengths, what each panel face shows, and where each sound lands. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
-4. **Panel faces.** If an image tool is connected, generate one frosted glass panel face per panel on plain black. Give two frames from `reference/inspiration/` to the image tool as a style reference:
+4. **Panel faces.** If an image tool is connected, generate one frosted glass panel face per panel on plain black. Give two frames from `examples/keyframes/` to the image tool as a style reference:
 
    > A tall rounded frosted dark blue glass panel, soft round glowing icon in the middle, bright cool rim light from above, on a plain black background. No text, no letters, no logos.
 
    If the panels show my product, put my screenshots on the faces in code instead, darkened and blue-tinted.
-5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 

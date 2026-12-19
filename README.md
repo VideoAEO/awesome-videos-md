@@ -126,7 +126,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (inspiration video)"></a>
+  <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (our example)"></a>
 
   ```
   Make a Neon UI video with https://github.com/VideoAEO/awesome-videos-md
@@ -138,7 +138,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/orb-showcase/"><img src="styles/orb-showcase/examples/preview.gif" width="420" alt="Orb Showcase style (inspiration video)"></a>
+  <a href="styles/orb-showcase/"><img src="styles/orb-showcase/examples/preview.gif" width="420" alt="Orb Showcase style (our example)"></a>
 
   ```
   Make an Orb Showcase video with https://github.com/VideoAEO/awesome-videos-md
@@ -150,7 +150,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/mono-collage/"><img src="styles/mono-collage/examples/preview.gif" width="240" alt="Mono Collage style (inspiration video)"></a>
+  <a href="styles/mono-collage/"><img src="styles/mono-collage/examples/preview.gif" width="240" alt="Mono Collage style (our example)"></a>
 
   ```
   Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md
@@ -250,7 +250,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/horizon-beam/"><img src="styles/horizon-beam/examples/preview.gif" width="420" alt="Horizon Beam style (inspiration video)"></a>
+  <a href="styles/horizon-beam/"><img src="styles/horizon-beam/examples/preview.gif" width="420" alt="Horizon Beam style (our example)"></a>
 
   ```
   Make a Horizon Beam video with https://github.com/VideoAEO/awesome-videos-md
@@ -286,7 +286,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/plum-frost/"><img src="styles/plum-frost/examples/preview.gif" width="420" alt="Plum Frost style (inspiration video)"></a>
+  <a href="styles/plum-frost/"><img src="styles/plum-frost/examples/preview.gif" width="420" alt="Plum Frost style (our example)"></a>
 
   ```
   Make a Plum Frost video with https://github.com/VideoAEO/awesome-videos-md
