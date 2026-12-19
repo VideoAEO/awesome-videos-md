@@ -1,6 +1,6 @@
 # Frosted Icon video style
 
-A light, airy product teaser on a pale lavender-white page. Single words fade up out of a blur one at a time, in a soft blue gradient beside plain dark grey words. Then one frosted-glass 3D icon (a folder, in the inspiration) floats in between two words, a hand cursor taps it, and the camera pushes through it into a soft white product panel. Quiet, clean and premium. It suits a short feature or launch teaser built on a three-word promise.
+A light, airy product teaser on a pale lavender-white page. One or two words at a time arrive big and soft, settle sharp, then shrink away into the distance, key words in a soft blue gradient beside plain near-black words. Then one frosted-glass icon (a folder, in the inspiration) drops into the line between two words, a hand cursor taps it, and the camera dives into a tilted white app window. Quiet, clean and premium. It suits a short feature or launch teaser built on a three-word promise.
 
 ## At a glance
 
@@ -86,35 +86,35 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 ## Look
 
 - **Frame.** Made for 16:9, 1920x1080. Words sit on one line across the middle. For 9:16 (1080x1920) stack the words: one word per line, the icon between two lines, the panel filling about 85 percent of the width. For 4:5 (1080x1350) keep one line of up to two words, icon below. Sizes below are for 1920x1080; scale them to the short side.
-- **Page.** A pale lavender-white `#F8F7FD`, flat, nothing else. Very faint white glow behind the icon. Never pure white, never a gradient across the whole frame.
-- **Two kinds of word.** Key words in a soft blue gradient, `#3B8BEB` to `#8EC0FB` left to right, with a slight glow. Plain words in near-black grey `#2B2D33`. A line mixes them: "Turn" blue, "Books" grey.
-- **The icon.** One frosted glass 3D object, about 180 px across: blue-tinted glass `#AACAF5` with a thick bright edge, a soft inner shadow, white paper sheets peeking out, a small white label. It floats between two words on the line and casts a soft blue shadow.
+- **Page.** A pale lavender-white `#F8F7FE`, flat, nothing else. Very faint white glow behind the icon. Never pure white, never a gradient across the whole frame.
+- **Two kinds of word.** Key words in a soft blue gradient, `#3A7BDC` to `#8AB9F7` left to right. Plain words in near-black `#0E1022` (not grey). A line mixes them: "Turn" blue, "Books" grey.
+- **The icon.** One frosted glass object, about a third of the frame height (about 330 px at 1080p), turned about 4 degrees clockwise: blue-tinted glass `#AACAF5` with a thick bright edge, a soft inner shadow, white paper sheets peeking out, a small white label. It floats between two words on the line and casts a soft blue shadow.
 - **The cursor.** A white hand pointer with a thin dark outline, about 44 px, that taps the icon once (a small press, a white ring).
-- **The panel.** After the tap, a white product panel with 16 px corners, a hairline border `#DCE3F2` and a soft shadow, tilted back a little in 3D. My screenshot sits inside it, or a generic panel.
+- **The panel.** After the tap, a white app window with 16 px corners and a thin blue rim `#6C9BEC`, tilted back about 40 degrees with its top half fading into the page. It swings up from a thin line behind the icon. My screenshot sits inside it, or soft stacked white cards.
 - **Corner wordmark.** My logo small and grey in the top left (about 40 px tall, 50 percent opacity) the whole time.
 - **Words are never drawn by the image model.** Every word on screen is set in code. Image prompts must ask for no text.
 
 ### On-screen type (set in code)
 
 - **Font:** Inter (free, Google Fonts), Regular for grey words, Medium for blue words. If I said yes to a site's brand and its font is free, use that.
-- **Size:** about 72 px for a single word alone, 52 px when a line holds three items. Never more than three words on screen.
-- **Arrival:** each word fades up from a 12 px blur and 40 percent opacity to sharp in 10 frames, rising 6 px. It leaves the same way.
+- **Size:** at 1920x1080, about 120 px for a two-word line, about 155 px for a single word alone, about 96 px on the line that holds the icon. Never more than three words on screen.
+- **Arrival:** a new word starts about twice its final size, lightly blurred, and eases down to sharp in about 0.5 seconds (a second word joining a line starts only a little large). **Leaving:** the line shrinks to about 40 percent and blurs in about 0.35 seconds, fading only in the last two frames; the next word arrives on the same frame.
 
 ## Motion and pacing
 
-- **One word at a time.** A new word every 0.5 to 0.8 seconds. Words grow slightly (2 to 4 percent) while they hold.
-- **Slow push the whole time.** The camera pushes in gently through every word beat, then fast through the icon into the panel.
-- **The tap.** The cursor glides in on an ease-out curve, taps (icon dips 4 percent, a white ring spreads), then the camera pushes into the icon and through to the panel in about 0.8 seconds, the words sliding out to the sides.
+- **One beat at a time.** A new beat about every second (0.95 to 1.15 s). While a line holds it keeps shrinking slowly (10 to 25 percent a second), as if the camera pulls back.
+- **The slide.** On the beat before the icon, the line slides left (about 0.7 s, ease in and out); on its fastest frame the blue word turns near-black, a new blue word appears on the right, and the icon grows into the gap from 70 percent in 0.33 s.
+- **The tap.** The cursor appears below the icon's corner and glides up onto it in 0.25 s, then taps (the icon dips to 90 percent around the cursor and comes back, 0.33 s). The words turn grey, blur and fade where they are (0.2 s; they do not slide away), the camera pushes in on the cursor point (icon 1.5x in 0.27 s), the icon tips back as the window swings up behind it, and it sinks into the window as a soft white card (about 0.7 s in all).
 - **No hard cuts.** Every change is a blur, a push or a slide.
 - **How the inspiration is timed** (5.7 seconds, the pacing model):
 
   | Time | What happens |
   |------|--------------|
-  | 0 to 0.8 s | "Turn" in blue beside "Books" in grey |
-  | 0.8 to 2 s | "Audio" alone, large, blue, glowing |
-  | 2 to 3 s | "Any" in blue, then "language" in grey joins it |
-  | 3 to 4.3 s | "Any language", the glass folder icon, "Instantly" in blue, on one line; the cursor taps the folder |
-  | 4.3 to 5.7 s | The camera pushes through the folder into a tilted white panel, which fills the frame |
+  | 0 to 0.97 s | "Turn" in blue, "Books" in near-black joins at 0.2 s; the line shrinks away |
+  | 0.97 to 2.1 s | "Audio" alone, larger, blue; arrives big and soft, shrinks away |
+  | 2.1 to 3.05 s | "Any" in blue, "language" joins at 2.5 s, the line slides left |
+  | 3.05 to 4.3 s | "Any language" (now near-black), the glass folder, "Instantly" in blue, on one line; the cursor glides in at 3.67 s and taps at 3.97 s |
+  | 4.3 to 5.7 s | Words fade, the camera pushes in on the folder, a tilted white window swings up, the folder sinks into it as stacked soft cards |
 
 ## Sound
 
