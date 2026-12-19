@@ -34,20 +34,20 @@ def args():
     os.makedirs(out, exist_ok=True); return out, W, H
 # --- end of shared helpers ---
 
-LINEN = hexrgb("#F9F6F1"); INK = hexrgb("#1F1E1C"); ACCENT = hexrgb("#D9573B")
+LINEN = hexrgb("#F8F3EE"); INK = hexrgb("#1F1E1C"); ACCENT = hexrgb("#D9482F")
 
 def main():
     out, W, H = args(); s = H / 1080; fps = 30
-    f = font(["InterDisplay-Medium", "Inter-Medium"], int(64 * s))
+    f = font(["Lexend-Regular", "Lexend"], int(60 * s))  # Lexend (Google Fonts, free)
     words = ["Your", "team", "is", "the", "first", "to", "know"]; hot = 4
-    offs = [(-30, 0), (24, 0), (-18, 0), (36, 0), (0, -70), (28, 0), (-40, 0)]  # where each word first lands
+    offs = [(-14, -26), (10, 18), (-6, -34), (16, 10), (0, -45), (22, 30), (-10, 14)]  # where each word first lands
     d0 = ImageDraw.Draw(Image.new("RGB", (8, 8))); sp = d0.textlength(" ", font=f)
     ws = [d0.textlength(w, font=f) for w in words]; x0 = (W - sum(ws) - sp * (len(words) - 1)) / 2
     for i in range(int(3 * fps)):
         t = i / fps; im = Image.new("RGB", (W, H), LINEN); d = ImageDraw.Draw(im); x = x0
-        settle = ease((t - 1.6) / 0.6)  # all words slide onto one baseline together
+        settle = ease((t - 0.9) / 0.3)  # all words slide onto one baseline together
         for j, w in enumerate(words):
-            k = ease((t - j * 0.16) / 0.3)
+            k = ease((t - 0.1 - j * 0.067) / 0.24)
             if k > 0:
                 dy = (offs[j][1] * s + 26 * s * (1 - k)) * (1 - settle); dx = offs[j][0] * s * (1 - settle)
                 c = ACCENT if j == hot else INK

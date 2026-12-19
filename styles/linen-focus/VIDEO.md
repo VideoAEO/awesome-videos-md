@@ -45,7 +45,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Sound effects | The set in `sounds/`: click, pop, whoosh, toggle. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
 | Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), with word timings | Record the script yourself, or any text-to-speech. Claude gets word timings with Whisper |
-| Assembly | ffmpeg, Inter and a free serif (Newsreader) for the greeting line | Free |
+| Assembly | ffmpeg, Lexend and a free serif (Newsreader) for the greeting line | Free |
 
 Only Claude and the free tools are required. The paid tools make it look better; a missing one is never a reason to stop.
 
@@ -83,10 +83,10 @@ Copy the look, not the content. The inspiration video belongs to another company
 ## Look
 
 - **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080. For 9:16 (1080x1920) the headline sits in the top third and one screen part fills the lower two thirds; for 4:5 (1080x1350) use the 16:9 layout cropped to the middle. Sizes below are for 1920x1080.
-- **Page.** Warm linen `#F9F6F1`, flat, no texture, no shadow on the page itself. Screens sit right on it, white `#FDFDFA` with a hairline `#E6E2DD` border and a very soft shadow.
-- **Sentences.** Inter Display Medium, 56 to 72 px, near-black `#1F1E1C`, one word in terracotta `#D9573B`. Each word arrives on its own baseline (some up to 70 px above or below, some a little left or right) and then all settle onto one line.
+- **Page.** Warm linen `#F8F3EE`, flat, no texture, no shadow on the page itself. Screens sit right on it, white `#FDFDFA` with a hairline `#E6E2DD` border and a very soft shadow.
+- **Sentences.** Lexend Regular, about 60 px, near-black `#1F1E1C`, one word in terracotta `#D9482F`. Each word arrives on its own baseline (up to about 45 px above or below, some a little left or right) and then all settle onto one line.
 - **Greeting.** Above a chat box, one serif line (Newsreader about 44 px, dark grey) with a small terracotta asterisk-like mark beside it. Use my own mark or a simple shape, never another brand's.
-- **Focus and ghosting.** One part of the screen (a menu, a chart, an input) is sharp and full strength; the rest of the screen fades to about 25 percent and softens with a 2 px blur. A bold headline (Inter SemiBold 44 to 60 px, two lines, the second line bigger and offset to the right) sits over the ghosted area.
+- **Focus and ghosting.** One part of the screen (a menu, a chart, an input) is sharp and full strength; the rest of the screen fades to about 25 percent and softens with a 2 px blur. A two-line headline sits over the ghosted area: Lexend Medium about 50 px, then a bigger Lexend SemiBold second line (about 75 px) offset to the right. Its words arrive one by one, about 0.085 s apart.
 - **Charts.** Soft blues `#7FB6EE`, a pie in blue, violet, coral and peach, a flow chart in teal, green, orange and pink. A cursor pulls one slice out with a label chip.
 - **Cursor.** A plain black arrow, about 28 px, moving in smooth curves.
 - **End.** The linen page with my logo centred (beside a partner's, divided by a thin line, if it is a joint launch).
@@ -94,14 +94,14 @@ Copy the look, not the content. The inspiration video belongs to another company
 
 ### On-screen type (set in code)
 
-- **Font:** Inter and Inter Display (free) for sentences, headlines and the UI; Newsreader (free) only for the greeting line.
-- **Sizes (1920x1080):** sentences 56 to 72 px Medium; headlines 44 px (first line) and 60 px (second line) SemiBold; UI text 16 to 22 px; chip labels 18 px SemiBold.
-- **Typing:** prompts type at about 20 characters a second with a caret.
+- **Font:** Lexend (free) for sentences, headlines and the UI; Newsreader (free) only for the greeting line.
+- **Sizes (1920x1080):** sentences about 60 px Regular; headlines about 50 px Medium (first line) and 75 px SemiBold (second line); UI text 15 to 20 px; chip labels about 16 px Medium.
+- **Typing:** prompts type at about 25 characters a second with a caret.
 
 ## Motion and pacing
 
 - **One continuous take, no hard cuts.** The camera glides, pushes in and pulls back across one big linen page; new screens rise into it and old ones fade out.
-- **Word drops:** each word fades in while dropping about 26 px onto its offset baseline, 0.16 seconds after the last; after the sentence is in, all words slide together onto one line in about 0.6 seconds.
+- **Word drops:** each word fades in while dropping about 26 px onto its offset baseline, 0.067 seconds (two frames) after the last; after the sentence is in, all words slide together onto one line in about 0.3 seconds. When the next sentence comes, the old words lift away one by one while the new ones drop in around them.
 - **How the inspiration is timed** (37 seconds; use it as the pacing model):
 
   | Time | What happens |
@@ -117,12 +117,12 @@ Copy the look, not the content. The inspiration video belongs to another company
   | 34 to 36 s | The closing sentence assembles on offset baselines |
   | 36 to 37 s | Logo (and partner logo) on linen |
 
-- **Ghosting** fades the rest of the screen over about 0.5 seconds while the camera pushes in on the focused part.
+- **Ghosting** fades the rest of the screen over about 0.45 seconds while the camera pushes in on the focused part (pushes in are about 0.4 to 0.45 s, eased in and out).
 - **Toggles and slices** move with a small spring (0.25 seconds).
 
 ## Sound
 
-I could not listen to the inspiration's audio (no transcription in the cloud). What is below comes from its loudness peaks matched to the frames; whether it had a voice-over could not be confirmed. Videos made with this style have a voice-over.
+Measured from the inspiration's audio: a calm music bed (about 103 BPM) at -15.7 LUFS with no voice-over, and about 14 soft effects in 37 seconds, mostly in the first nine (whooshes on sentence swaps and camera glides, small ticks as parts land). Videos made with this style have a voice-over.
 
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as calm and clear, a little warm, like a product lead showing a feature.
 - **Music:** one calm, light piano and synth bed, no vocals. Use `sounds/music.ogg` (60 seconds) unless I ask for a new one. About 12 LU under the voice; it stays in the background.
