@@ -85,25 +85,25 @@ Copy the look, not the content. The inspiration video belongs to another company
 ## Look
 
 - **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080. For 9:16 (1080x1920) the chat box fills about 85 percent of the width and sits in the middle third, verbs set on two lines; for 4:5 (1080x1350) use the 16:9 layout cropped to the middle. Sizes below are for 1920x1080; scale them to the short side.
-- **Stage.** Pure black `#000001` to `#090C1B`. Aurora light pools at one or two edges at a time: pink `#E086CC`, periwinkle `#6470EE`, indigo `#483E87`, a touch of hot pink `#FF5FA2`. The middle third stays black, so words read. The light drifts slowly the whole time; it never sits still and never covers the centre.
-- **Big verbs.** One word per shot (Unlock, Launch, Run, Action), white Inter Display ExtraBold, 280 to 420 px. Often so large it runs off both edges. Some are filled with a soft periwinkle-to-violet gradient instead of white. A short line follows it in 64 px Bold ("Launch your ads").
-- **Chat box.** The product's prompt, dark: a rounded panel `#1C1D20` with a 1 px border `#2F303C`, 32 px corners, placeholder text in grey `#7A7D8C`, a white round send button. Requests type in; "Thinking..." pulses with a small gradient icon; connector rows (a tool's icon, its name, a blue `#3D5AFE` Connect pill) appear one by one and turn "Connected" with a gradient sweep along the row; answers type in, with key words in a pink-to-blue gradient.
-- **Light-mode bursts.** Bright white cards and screens (dashboards, search results, listings, a phone) burst in as a tilted collage over the aurora: stickers with prices that count up, a receipt, food or product photos with rounded corners, a small "Loading analytics..." label. Shallow depth: the front card is sharp, the back ones slightly blurred.
-- **Desktop moments.** A glassy macOS-style dock with app icons; the cursor (a white pointing hand with a black outline, about 60 px) clicks one and the camera pushes into it.
-- **End.** Tool icons orbit the logo on the aurora, then the logo alone, centred, on black.
+- **Stage.** Pure black `#000000`. The aurora is one big, slowly wobbling black shape with soft bands of light stacked round its rim: deep blue `#3346B8` nearest the black, then periwinkle `#6470EE`, violet `#A98AF4`, pink `#FD8FE8`, hot pink `#FD4191`, and a touch of orange `#FF6412` at the far corner. The black shape is wide and tilted, so the bands show at one or two edges or corners at a time (often top-left and bottom-right). The middle stays black, so words read. The light drifts the whole time; it never sits still and never covers the centre.
+- **Big verbs.** One word per shot, white Inter Display ExtraBold, landing at 400 to 540 px so it runs to or off both edges, then shrinking. Some words are filled with a two-colour gradient that cycles (orange-pink, pink-violet, periwinkle, pale blue) instead of white. A short line follows in about 62 px Bold, building one word at a time, and its first word fills with an orange-to-pink gradient.
+- **Chat box.** Seen close up, inside a big dark app window `#262623` with very round corners, a white window edge just showing at the right and the aurora at the left and bottom. The input is a rounded box (about 60 px corners at 1280 wide) `#282825` with a 1.5 px border `#4A4A44`, grey placeholder `#7D7D77`, a round + button at left and a white round send button at right. Text is large (about 40 px at 1280 wide). Requests type in; after send the text becomes a bubble `#31312E` above an empty input; "Thinking..." runs a travelling pink-orange-blue gradient; connector rows (a white round icon, the tool's name, a blue `#3B4BE6` Connect pill) rise in above the input and turn "Connected" with a lit band; answers type in, with key words in a pink-to-blue gradient.
+- **Light-mode bursts.** A hard cut to a plain white stage (no aurora). Around a small centred line with the logo ("Loading..."), cards spring in one by one: a receipt on a coloured card, a pink price sticker that counts up, product photos with rounded corners, a status pill with a spinner, a bar chart whose bars grow, a summary card whose numbers count. Photos arrive washed in pink and clear to full colour in about 0.4 seconds. The camera zooms out slowly. Later light-mode shots (a dashboard in an app frame, search results, phones) follow the same flat, airy look.
+- **Desktop moments.** A dark grey stage `#1A1A1A` with the aurora rising from the bottom as two soft hills, and a glassy dock of app icons across the middle. The cursor (a white pointing hand with a black outline, about 60 px) drifts up to one icon, then a hard punch-in to about 3 times closer; the icon shrinks about 8 percent as it is clicked.
+- **End.** App icons spiral in round the logo mark over the aurora, shrinking; a hard flash to a full orange-pink aurora with the small white mark; the light drains off to one corner, leaving black; the mark turns to its gradient and the name types in beside it.
 - **Words are never drawn by an image model.** Every word is set in code.
 
 ### On-screen type (set in code)
 
 - **Font:** Inter and Inter Display (free). If I said yes to a site's brand and its font is free, use it for the big verbs.
 - **Sizes (1920x1080):** verbs 280 to 420 px ExtraBold, tracking -2 percent; follow-up line 64 px Bold; chat text 30 px Regular `#EBEBF0`; placeholder 30 px `#7A7D8C`; connector rows 26 px Medium; card labels 18 to 24 px.
-- **Typing:** about 30 characters a second with a thin caret; the send button pulses once when pressed.
+- **Typing:** about 26 characters a second with a thin caret; the send button shrinks about 20 percent while the hand presses it.
 - **Gradient words:** periwinkle `#6D99EC` to violet `#7F68C4` to pink `#E086CC`, left to right.
 
 ## Motion and pacing
 
 - **Hard cuts on the beat,** a new shot about every 2.4 seconds, faster in the busy middle. Inside a shot the camera is always moving: a slow push in, or a pan across the collage.
-- **Verbs land** from 112 percent to 100 percent while a blur of about 18 px clears, in about 0.45 seconds, then hold still. A verb can swap to the next word in place on a beat.
+- **Verbs land** huge with one blurred frame, shrink fast (to about 60 percent in 0.35 seconds), step down smaller again with a two-frame blur, then shrink slowly. The next word hard-swaps in place on a beat. The short line after a verb snaps in small and builds a word about every 0.1 seconds.
 - **How the inspiration is timed** (51 seconds; use it as the pacing model):
 
   | Time | What happens |
@@ -120,17 +120,17 @@ Copy the look, not the content. The inspiration video belongs to another company
   | 46 to 48 s | Three phones fan out showing the results, little hearts pop |
   | 48 to 51 s | Last verb and line, tool icons round the logo, the logo on black |
 
-- **Chat beats** move like the real app: each row slides up 20 px and fades in over 0.25 seconds; "Connected" sweeps a gradient left to right in 0.4 seconds.
-- **Cards burst** with a spring (0 to 105 to 100 percent in about 0.35 seconds), each 0.08 seconds after the last, a few degrees of tilt.
-- **Close:** icons orbit the logo for about 1.5 seconds, then the logo holds about 2 seconds on black.
+- **Chat beats** move like the real app: each row slides up 20 px and fades in over 0.25 seconds, pushing the rows above it up. On a Connect click the pill flashes pink-violet for about 0.25 seconds, the label becomes "Connected ...", then a lit band (blue core, hot-pink edges) fills the row from the pill leftwards in about 0.6 seconds and fades.
+- **Cards burst** with a spring (0 to 105 to 100 percent in about 0.3 seconds), each about 0.07 seconds after the last. Ads generate from grey placeholders: aurora light rises inside them from the bottom, the ads appear pink-washed and clear to full colour, then a hard cut shows them on three phones over the aurora while glossy hearts float up and pop.
+- **Close:** icons spiral in for about 1.5 seconds, the orange flash drains in about 0.5 seconds, the name types in at about 25 letters a second, then the logo holds about 2 seconds on black.
 
 ## Sound
 
-I could not listen to the inspiration's audio (no transcription in the cloud). What is below comes from its loudness peaks matched to the frames; whether it had a voice-over could not be confirmed. Videos made with this style have a voice-over.
+Measured from the inspiration's audio: it is music only, no voice (master about -13 LUFS). The music pulse is 0.88 seconds (about 136 beats a minute, counted in halves); most peaks are the music. There are only about 16 real effects a minute: soft pops as cards and rows appear, a click on a Connect press, whooshes as phones and results move, and quick ticks as the name types in at the end. Videos made with this style have a voice-over.
 
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as upbeat and confident, short sentences, a small pause after each verb so it can land. Leave space: the music and the verbs carry much of this style.
-- **Music:** one driving electronic track with a steady pulse, no vocals, about 130 beats a minute. Use `sounds/music.ogg` (70 seconds) unless I ask for a new one. It sits high: about 8 LU under the voice, ducked a little under speech; cut every shot on a beat.
-- **Sound effects:** a sound on most beats in the chat section (in the inspiration the peaks fall every half second from about 7.5 to 22 seconds, then every 0.9 seconds from 27 seconds). Use the set in `sounds/` (`click.ogg`, `pop.ogg`, `whoosh.ogg`, `done.ogg`, `type.ogg`):
+- **Music:** one driving electronic track with a steady pulse, no vocals, about 130 to 136 beats a minute. Use `sounds/music.ogg` (70 seconds) unless I ask for a new one. It sits high: about 8 LU under the voice, ducked a little under speech; cut every shot on a beat.
+- **Sound effects:** sparing: one on a moment, not on every beat (in the inspiration, about 16 a minute; the beat itself is carried by the music). Use the set in `sounds/` (`click.ogg`, `pop.ogg`, `whoosh.ogg`, `done.ogg`, `type.ogg`):
 
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
   |---|---|---|
