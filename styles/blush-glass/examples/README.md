@@ -14,7 +14,3 @@
 | `keyframes/07.jpg` | The chat thread (52 s) |
 
 No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
-
-## Credit
-
-`preview.mp4` and the key frames are from the original video this style is inspired by: a Claude x Higgsfield MCP launch film by [Higgsfield](https://higgsfield.ai). They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

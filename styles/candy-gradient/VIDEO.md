@@ -2,9 +2,7 @@
 
 A bright, soft-focus product film. Frosted glass windows float over vivid, slowly shifting colour gradients (aqua, lime, lavender into violet), each with a calm serif title, while glossy 3D icons drift in and out of focus around them. Then the camera pushes right into the product until one panel, one menu or one sentence fills the frame and the change happens up close. It suits a feature launch for a writing, productivity or AI tool.
 
-> **Credit.** This style is inspired by [Adapt Your Writing for Any Style With Grammarly's Paraphraser Agent](https://www.youtube.com/watch?v=a2nYw3gao7E) by Grammarly. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=a2nYw3gao7E)
 
 ## At a glance
 
@@ -123,7 +121,6 @@ Copy the look, not the content. The inspiration video belongs to another company
   | 35 to 38 s | A suggestion card; accept; the line turns green |
   | 39 to 42 s | Pull back over layered documents |
   | 43 to 50 s | Icons burst out, the logo, one line and the URL |
-
 
 ## Sound
 

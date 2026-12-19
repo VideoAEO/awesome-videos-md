@@ -20,7 +20,3 @@
 | `keyframes/06.jpg` | 20.5 s | The logo end card |
 
 A video made with this style's prompt gets added here after the first real run.
-
-## Credit
-
-`preview.mp4` and the key frames are from the original video this style is inspired by: a product promo by [Earn Edits](https://earnedits.com). They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

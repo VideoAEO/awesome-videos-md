@@ -7,7 +7,7 @@ description: Turn an inspiration video into a new style folder for this repo, en
 
 Use this when someone gives you one or more videos and says "I want a style like this". The result is one new folder in `styles/` per video, usable with the one-line prompt.
 
-**It runs automatically, with no stops.** Pick the name, types, tools, sounds and wording yourself. Don't rebuild the video: the inspiration video, credited to its creator, is the style's example. No storyboard, no example clip, no image credits. Report once at the end.
+**It runs automatically, with no stops.** Pick the name, types, tools, sounds and wording yourself. Don't rebuild the video: the inspiration video is the style's example. No storyboard, no example clip, no image credits. Report once at the end.
 
 ## Rules that never change
 
@@ -16,7 +16,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 - **No categories from folders.** Where the video came from says nothing about what it is. Work out its video types from the breakdown (stage 2).
 - **Copy the feel, not the content.** Describe the look, motion, pacing and sound in your own words. Never reuse the inspiration's logo, brand name, script lines, music or sounds in new videos.
 - **Name the style after its look** ("Glass 3D", "Paper cut-out"), never after the creator or brand.
-- **Credit the creator, every time.** Record the inspiration video's title, link (the original post: YouTube, Instagram, Dribbble and so on) and creator. If the link or creator isn't known, find them (file name, watermark, end card) and ask the person who gave you the video for whatever you can't find; never file a style without its credit. The credit goes under the title of `VIDEO.md`, in `examples/README.md`, in the README entry and on the site, always with the disclaimer: the `VIDEO.md` describes the style in our own words and is not a 1:1 copy. The breakdown and contact sheet stay private. No client work, ever.
+- **Link the original, every time.** Record the link to where the inspiration video was posted (YouTube, Instagram, Dribbble and so on). If it isn't known, find it (file name, watermark, end card) and ask the person who gave you the video. The link goes under the title of `VIDEO.md` as "Original video", in `examples/README.md`, in the README entry and on the site. Just the link: no credit wording and no takedown notice. The breakdown and contact sheet stay private. No client work, ever.
 - **Sounds are public domain (CC0) only**, real recordings or packs with a source link. No sounds made in code. No output from ElevenLabs or any generator whose terms forbid sharing the files.
 - **The voice for videos made with the style is always the same:** ElevenLabs library voice "Bill - Warm, Trusted, Authoritative", voice ID `qPESHlSSuE2QWQXMt6DT`, newest model, default settings, normal speed. Never a private or cloned voice.
 - **You pick the sounds.** You cannot hear audio, so pick by description and how they sit in the mix, and say so in the report.
@@ -25,7 +25,7 @@ Use this when someone gives you one or more videos and says "I want a style like
 
 ## Stage 1. Break the video down
 
-1. Get the video file, and write down its credit: the original title, the link to where it was posted, and who made it ("Credit the creator, every time" above). If it cannot be downloaded, say so in the report and move on to the next video. Do not work around a block.
+1. Get the video file, and write down the link to where it was posted ("Link the original, every time" above). If it cannot be downloaded, say so in the report and move on to the next video. Do not work around a block.
 2. **Long video (over about 60 seconds): cut a reel first.** Nobody needs to cut anything by hand; do it with ffmpeg:
    - Run scene detection over the whole video and sort the shots into the editing moves they show (title card, presenter with overlay, screen inset, pop-up graphic, list beat, transition, chart, and so on).
    - Make one reel of **30 to 45 seconds**: the **first 20 seconds** (the hook, always the most heavily edited part), then **4 or 5 short moments of 3 to 6 seconds**, one per editing move, each the clearest example of that move. Keep the moments in their original order with hard cuts between them.
@@ -86,13 +86,13 @@ Mark a tool Required only if the style cannot exist without it. Give every other
 8. Write the kit code the style needs in `kit/`.
 9. Keep this draft outside the repo until stage 7.
 
-## Stage 6. Credit the creator
+## Stage 6. Link the original video
 
-Write the credit from stage 1's record: under the title of `VIDEO.md`, a "Credit" line from the template (original title linked to the original post, the creator, "All credit for the original video goes to them", and the "not a 1:1 copy" disclaimer); a "Credit" section at the end of `examples/README.md` saying `preview.mp4` is the credited original; and "Inspired by: ..." in the style's README entry. Don't make an example clip: the original is the example.
+Write the link from stage 1's record: an "Original video" line under the title of `VIDEO.md` (from the template), an "Original video" section at the end of `examples/README.md`, and the same link in the style's README entry. Don't make an example clip: the original is the example.
 
 ## Stage 7. File it
 
 1. `examples/`: the inspiration video as `preview.mp4` (the reel for a long video), a 3 second `preview.gif` (480 px wide, under 2 MB), `preview.jpg`, and one key frame per scene in `examples/keyframes/`, with a `README.md` ending in its "Credit" section. `reference/`: frames that show the look, with a `README.md`. `kit/`: the style's code.
 2. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`. In the Status column: "Ready. Example is the credited inspiration video".
-3. Check the credit is in all three places and its link works. Check `VIDEO.md` tells the agent to copy the look, never the original's logo, brand, script or music. Run the crossover check, then send it as `CONTRIBUTING.md` says.
-4. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, the sounds picked (say you couldn't hear them), and the credit (title, link, creator), saying plainly if any part of it is still missing.
+3. Check the original video link is in all three places and works. Check `VIDEO.md` tells the agent to copy the look, never the original's logo, brand, script or music. Run the crossover check, then send it as `CONTRIBUTING.md` says.
+4. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, the sounds picked (say you couldn't hear them), and the original video link, saying plainly if it is still missing.

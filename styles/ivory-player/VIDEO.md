@@ -2,9 +2,7 @@
 
 A warm, editorial launch film that lives inside a video player. On an ivory page, a rounded player frame with a file name above it and a segmented scrub bar below holds everything: a presenter talking to camera, a mauve title card in an elegant serif, a live dashboard, an animated 3D map. Small pastel side cards, comment pop-ups and a cursor play around the frame, and the camera dives in and out of it. It suits launching a creative, data or AI product made by people who care about craft.
 
-> **Credit.** This style is inspired by [Introducing Claude Dashboards and Claude Motion](https://www.youtube.com/watch?v=en0GuyhieQk) by Claude. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=en0GuyhieQk)
 
 ## At a glance
 
@@ -129,7 +127,6 @@ Copy the look, not the content. The inspiration video belongs to another company
   | 47 to 61 s | The 3D map animates; comments ask for changes |
   | 62 to 72 s | Comments, the map in the player, Export with app icons |
   | 73 to 82 s | The caption is edited; the end mark |
-
 
 ## Sound
 

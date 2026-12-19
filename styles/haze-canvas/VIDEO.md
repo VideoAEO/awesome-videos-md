@@ -2,10 +2,6 @@
 
 A bright, design-tool launch film where you watch a page being made. A pale lilac, sky and mint haze floats behind everything; a ring of photos and objects orbits a single word; then a design editor opens and a black dot cursor works through it like a person: it selects a headline and a thin blue frame with square handles snaps around it, types a request into a floating prompt chip, and the page changes. Big editorial type gets restyled, pictures get swapped and tinted, a palette of colour cards fans out, a site builds, and new pages fly past. It closes on the logo on the haze. It suits a launch or demo of any tool where you make or edit something visual.
 
-> **Credit.** This style is inspired by a Wix Harmony launch film by [Wix](https://www.wix.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |
@@ -38,7 +34,6 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 4. **Make the storyboard.** Split the approved script into shots and check that every shot that needs one of my assets has one. If any shot is short, tell me which shot and what it needs, and wait for it. Then tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
 5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
 6. **Build the final video.** Before building, check my assets against the approved storyboard once more, and if anything is short, tell me what and for which shot, and wait. Then build it, with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
-
 
 ## Recommended tools
 

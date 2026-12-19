@@ -2,9 +2,7 @@
 
 A short, sleek teaser made only of light on a near-black stage. A band of prism light (teal, lime, amber, coral, or the brand's own colours) runs round the edge of one rounded search or prompt field and spills a soft halo onto the black; the feature name lights up as neon outline type; the camera swoops past a tilted, out-of-focus close-up of a button; a dark answer page tilts in and streams its answer; a burst of light streaks sweeps across; and a glowing pill carries the last line before shrinking to a dot that opens into the logo. Every change lands on the music's pulse. It suits a 10 to 20 second teaser for an AI, search or assistant feature.
 
-> **Credit.** This style is inspired by [Meet AI Mode: Try a whole new way to search](https://www.youtube.com/watch?v=0uVRHl9gAco) by Google. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=0uVRHl9gAco)
 
 ## At a glance
 

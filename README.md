@@ -112,8 +112,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Short vertical explainers that break one idea into steps or reasons ("why your hook fails", "three signs..."). Thought-leadership shorts. Not good for: Promos, product demos and testimonials (no screens or real people). Long, calm videos: it is built to be fast.
 
-  Inspired by: a vertical explainer reel by @rami.visualz. Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/grid-noir/"><img src="styles/grid-noir/examples/preview.gif" width="240" alt="Grid Noir style (inspiration video)"></a>
@@ -125,8 +123,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, screens building out of glowing pixel blocks as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short, explainer. Assets you send: 3 to 6 product screenshots and a logo for a promo or demo; none for a short or explainer in the general vibe. Needs: Claude only. Sound effects and music included.
 
   Good for: Software promos, launch videos and product demos that show the product's real screens. Social shorts and tutorials in the general vibe. Not good for: Thought leadership and testimonials. Anything without a product or screens to show. Non-software products.
-
-  Inspired by: a product promo by [Earn Edits](https://earnedits.com). Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -140,8 +136,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Promos for software that replaces a pile of tools ("one place for X, Y and Z"), product overviews, and tutorials in the general vibe. Not good for: Thought leadership, social shorts and testimonials. Single-feature products with few screens. Videos under about 45 seconds.
 
-  Inspired by: a promo for Taskip by [Taskip](https://taskip.net). Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/orb-showcase/"><img src="styles/orb-showcase/examples/preview.gif" width="420" alt="Orb Showcase style (inspiration video)"></a>
@@ -153,8 +147,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Types: social short, explainer, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
 
   Good for: Short vertical arguments and explainers: a claim, a contrast, a list of three, a turn. Thought-leadership shorts from a blog post. Not good for: Promos, product demos and testimonials (no screens, products or clear faces). Long videos.
-
-  Inspired by: a short vertical promo by [Solution Wagon](https://www.solutionwagon.com). Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -168,8 +160,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Very short, punchy vertical videos (under about 30 seconds): one idea, a hook, a quick promo with a few screenshots. Not good for: Product demos, longer explainers and testimonials. It flashes screens for only 2 to 3 seconds and can't teach at length.
 
-  Inspired by: a vertical short by another creator. Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/violet-glow/"><img src="styles/violet-glow/examples/preview.gif" width="240" alt="Violet Glow style example video"></a>
@@ -181,8 +171,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Red Dot Poster**](styles/red-dot-poster/) - Fast editorial poster reel: black and white cut-outs in front of one big red circle, on grey posters and black pages, with tiny print labels and a huge blurred word, cutting about every 1.4 seconds, vertical 9:16. Types: social short, explainer, thought leadership, promo. Assets you send: none (for a promo: product shots or screenshots and a logo). Needs: Claude. An image tool such as OpenArt is optional. Sound effects and music included.
 
   Good for: Punchy vertical shorts with one idea: a claim, a reframe, a quick list. Promos for physical products or personal brands with real photos. Not good for: Product demos (cuts are too fast to show steps) and testimonials. Long or calm videos.
-
-  Inspired by: a vertical editorial reel by Miracle Studios. Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -196,8 +184,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Beat-cut promos and launch reels, social shorts with one bold message, and short explainers driven by numbers. Not good for: Product demos and tutorials (no time to walk through steps), testimonials, and long talking explainers.
 
-  Inspired by: a motion showreel by another creator. Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/kinetic-swiss/"><img src="styles/kinetic-swiss/examples/preview.gif" width="240" alt="Kinetic Swiss style (inspiration video)"></a>
@@ -210,7 +196,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Feature launches, product promos and click-through demos of light-mode software. Tutorials and social shorts in the general vibe. Not good for: Thought leadership and testimonials, dark-mode products, hardware, loud hype-heavy brands.
 
-  Inspired by: [Introducing Notion Notetaker](https://www.youtube.com/watch?v=cpGUz4a8W1A) by Notion. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=cpGUz4a8W1A)
 
 
 
@@ -224,7 +210,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Software promos and launch films, product demos that tour several views (list, board, calendar, timeline), workflow explainers, 45 to 90 seconds. Not good for: Thought leadership, testimonials, faces, and fast social hooks under about 20 seconds.
 
-  Inspired by: [Meet Asana, your work manager. But better.](https://www.youtube.com/watch?v=jY0-gsNImlk) by Asana. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=jY0-gsNImlk)
 
 
 
@@ -238,8 +224,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Vertical shorts and teaser promos built around one number or a countdown. Bold one-claim hooks. Not good for: Product demos, long explainers and testimonials. Anything past about 30 seconds.
 
-  Inspired by: a vertical reel by another creator. Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/acid-tablet/"><img src="styles/acid-tablet/examples/preview.gif" width="240" alt="Acid Tablet style (inspiration video)"></a>
@@ -251,8 +235,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Frosted Icon**](styles/frosted-icon/) - A calm, airy launch teaser: single words blur up one at a time on a pale lavender-white page, key words in a soft blue gradient, one frosted glass 3D icon floats between them, a hand cursor taps it and the camera pushes through into a white product panel, 16:9. Types: promo, social short, product demo, explainer. Assets you send: promo, a logo and 1 to 3 light-mode screenshots; demo, a screenshot per step; short and explainer, none in general vibe. Needs: Claude; an image tool such as OpenArt is recommended for the glass icon. Sound effects and music included.
 
   Good for: Short feature teasers, launch promos and app loops built on a three-word promise. Not good for: Thought leadership, long explainers, testimonials, loud or dark brands.
-
-  Inspired by: a teaser by Zelios. Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -266,8 +248,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launch teasers, logo reveals, end cards and openers for longer videos. Not good for: Product demos, explainers, thought leadership, testimonials, light brands.
 
-  Inspired by: a product reveal by Zelios. Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/horizon-beam/"><img src="styles/horizon-beam/examples/preview.gif" width="420" alt="Horizon Beam style (inspiration video)"></a>
@@ -279,8 +259,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Ripple Pill**](styles/ripple-pill/) - A bright product promo in white and electric blue: a big word on a crosshair grid, a blue pill counter wrapped in soft concentric ripples counting up, an app tile pulling in lines from both sides over drifting rows of question chips, a royal blue page with a tilted product panel and a cursor, and a closing sentence that types out with key words in blue, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo, a logo, 1 to 3 screenshots and your real figure; demo, a screenshot per step; explainer and short, none in general vibe. Needs: Claude only. Sound effects and music included.
 
   Good for: Developer tool and AI product promos with a big number and one clear claim. Short feature demos. Not good for: Thought leadership, testimonials, long tutorials, warm or dark brands.
-
-  Inspired by: a promo for Backboard.io by [beliv8 motion](https://dribbble.com/beliv8motion). Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -294,8 +272,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Thought-leadership openers, "why now" and vision films, abstract teasers for AI and deep-tech products. Not good for: Product demos, testimonials, anything that must show the product, long explainers.
 
-  Inspired by: a short film by another creator. Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/eclipse-orbit/"><img src="styles/eclipse-orbit/examples/preview.gif" width="420" alt="Eclipse Orbit style (inspiration video)"></a>
@@ -307,8 +283,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Plum Frost**](styles/plum-frost/) - A fast AI-product promo that swings between a deep plum stage, where huge words glow white and magenta and a counter spins inside neon rings, and a pale icy stage, where frosted glass cards, an Ask AI bar and a sparkle button float at an angle and a phrase multiplies into a drifting word cloud, 16:9. Types: promo, product demo, social short, explainer. Assets you send: promo, a logo and 3 to 6 screenshots; demo, a screenshot per step; short and explainer, none in general vibe. Needs: Claude only. Sound effects and music included.
 
   Good for: AI product and feature launches, SaaS and agency promos, prompt-and-result demos. Not good for: Testimonials, quiet thought leadership, long tutorials.
-
-  Inspired by: a promo by lolkiy. Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -322,8 +296,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Brand and agency reels, launch teasers, manifesto and values films. Not good for: Product demos, testimonials, detailed explainers, light or playful brands.
 
-  Inspired by: a motion reel by [Neuronfx](https://neuronfx.gumroad.com). Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/bounce-tiles/"><img src="styles/bounce-tiles/examples/preview.gif" width="420" alt="Bounce Tiles style (inspiration video)"></a>
@@ -336,7 +308,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches and promos of AI features, agents and integrations; product demos told as a chat; 30 to 60 second social cuts. Not good for: Thought leadership, testimonials, calm or serious topics, long tutorials.
 
-  Inspired by: [Announcing Lovable Growth Tools](https://www.youtube.com/watch?v=EOxxULOG8SI) by Lovable. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=EOxxULOG8SI)
 
 
 
@@ -350,7 +322,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches, big announcements and brand promos with energy; social shorts; thought-leadership hooks built on one bold claim and a number. Not good for: Serious or regulated topics, testimonials, long product walkthroughs.
 
-  Inspired by: [Lovable 2.0 is here](https://www.youtube.com/watch?v=xDwR1_vrIg8) by Lovable. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=xDwR1_vrIg8)
 
 
 
@@ -364,7 +336,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Short brand films and announcements, thought leadership with one line per beat, AI and data messages. Not good for: Product demos, testimonials, long videos, fast hype edits.
 
-  Inspired by: [HubSpot: One Platform for ChatGPT, Claude, Copilot and Gemini](https://www.youtube.com/watch?v=3-MFiaNsSlM) by HubSpot. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=3-MFiaNsSlM)
 
 
 
@@ -378,7 +350,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Product demos and feature or integration launches that walk through 3 to 5 moments in an app. Not good for: Thought leadership with no product, testimonials, dark-mode products, social hooks under 15 seconds.
 
-  Inspired by: [HubSpot is the first CRM to launch a connector for Claude](https://www.youtube.com/watch?v=zTjCtbJiSAs) by HubSpot. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=zTjCtbJiSAs)
 
 
 
@@ -392,7 +364,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches and promos for creative, design and productivity tools; prompt-to-result demos; 15 to 30 second social cuts. Not good for: Thought leadership, testimonials, serious topics, products with no visual output.
 
-  Inspired by: [Pitch Agent: On-brand AI presentations made for professionals](https://www.youtube.com/watch?v=sFP0JFVk6vs) by Pitch. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=sFP0JFVk6vs)
 
 
 
@@ -406,7 +378,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Understated launches and teasers, thought leadership built on one idea, social shorts, list-building explainers. Not good for: Product demos, testimonials, loud or playful brands, anything that needs colour.
 
-  Inspired by: [Introducing Ask Attio](https://www.youtube.com/watch?v=HSVVMgExV9U) by Attio. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=HSVVMgExV9U)
 
 
 
@@ -420,7 +392,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Teasers and short promos (10 to 20 seconds) for AI, search or assistant features; social shorts. Not good for: Long videos, product demos with many steps, thought leadership, testimonials, light-mode products.
 
-  Inspired by: [Meet AI Mode: Try a whole new way to search](https://www.youtube.com/watch?v=0uVRHl9gAco) by Google. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=0uVRHl9gAco)
 
 
 
@@ -434,8 +406,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launch teasers, feature or bundle announcements, "everything you can do" promos, 20 to 45 seconds. Not good for: Step-by-step demos, testimonials, long explainers, anything needing more than about six words on screen.
 
-  Inspired by: an Apple Creator Studio film by [Apple](https://www.apple.com). Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/morph-type/"><img src="styles/morph-type/examples/preview.gif" width="420" alt="Morph Type style (inspiration video)"></a>
@@ -447,8 +417,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Sky Hero**](styles/sky-hero/) - Airy product hero films: a near-white stage with a faint sky-blue wash, one thin line at a time with a key word in a soft blue gradient, and the product gliding, opening and turning in the air between lines, with macro close-ups of its finish, 16:9. Types: promo, product demo, social short. Assets you send: Promo and demo: 3 to 6 product photos on a plain background (2000 px+) or a 3D model, a logo, the real feature figures. Social short: none in general vibe. Needs: Claude and free tools (Blender or OpenArt recommended for the product moves). Professional: yes. Sound effects and music included.
 
   Good for: Product launches and feature roll calls for physical or very visual products, 30 to 60 seconds. Not good for: Talking points, tutorials, testimonials, anything without a strong hero product picture.
-
-  Inspired by: a MacBook Air film by [Apple](https://www.apple.com). Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -462,8 +430,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: AI and automation launches, "type a request, get a result" demos, 30 to 60 seconds. Not good for: Thought leadership, testimonials, physical products, long tutorials.
 
-  Inspired by: an Eleven Creative launch film by [ElevenLabs](https://elevenlabs.io). Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/ember-cloud/"><img src="styles/ember-cloud/examples/preview.gif" width="420" alt="Ember Cloud style (inspiration video)"></a>
@@ -475,8 +441,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 - [**Blush Glass**](styles/blush-glass/) - Soft use-case films: a blush-pink gradient stage, frosted white glass pills and cards, a big pointer cursor pressing an orange-red send button, then the results as calm footage in rounded frames with italic serif captions, phone clips side by side and a chat where the result is sent, 16:9. Types: promo, product demo, explainer, social short. Assets you send: Promo: 6 to 12 result photos or clips (1920 px+), a recording of the result page, a logo, the request. Demo: each step. Explainer and social short: none in general vibe. Needs: Claude and free tools (OpenArt optional, for result footage). Professional: yes. Sound effects and music included.
 
   Good for: Use-case promos for AI tools and integrations, partner announcements, one workflow from request to result, 30 to 60 seconds. Not good for: Thought leadership, testimonials, abstract brand films, anything without a real result to show.
-
-  Inspired by: a Claude x Higgsfield MCP launch film by [Higgsfield](https://higgsfield.ai). Not a 1:1 copy: the prompt describes the style in its own words.
 
 
 
@@ -490,8 +454,6 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches and demos of design, website and creative tools, 45 to 90 seconds. Not good for: Thought leadership, testimonials, products with no visual output, hooks under about 20 seconds.
 
-  Inspired by: a Wix Harmony launch film by [Wix](https://www.wix.com). Not a 1:1 copy: the prompt describes the style in its own words.
-
 
 
   <a href="styles/haze-canvas/"><img src="styles/haze-canvas/examples/preview.gif" width="420" alt="Haze Canvas style (inspiration video)"></a>
@@ -504,7 +466,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launch teasers, new versions and feature drops for software, 25 to 45 seconds. Not good for: Bright or friendly brands, tutorials, testimonials, products with no interface.
 
-  Inspired by: [New Raycast, Coming 2026](https://www.youtube.com/watch?v=Mi173xGb0ZA) by Raycast. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=Mi173xGb0ZA)
 
 
 
@@ -518,7 +480,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Short brand spots and social ads, 10 to 20 seconds. Not good for: Long demos, tutorials, explainers, testimonials that need speech, anything over about 30 seconds.
 
-  Inspired by: [Type It, Create It: Build with AI Tools from Squarespace](https://www.youtube.com/watch?v=U2ZPYdsyFpI) by Squarespace. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=U2ZPYdsyFpI)
 
 
 
@@ -532,7 +494,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Feature-by-feature software launches and promos, web app demos, explainers built around a few icons, 60 to 150 seconds. Not good for: Thought leadership, testimonials, faces, very short vertical hooks.
 
-  Inspired by: [Meet Rippling Spend](https://www.youtube.com/watch?v=4ohl9Pazeec) by Rippling. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=4ohl9Pazeec)
 
 
 
@@ -546,7 +508,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Promos and explainers for tools that build or organise things (websites, data, workflows, developer and no-code products), with or without a voice. Not good for: Testimonials, faces, emotional stories, fast vertical shorts.
 
-  Inspired by: [Introducing Webflow CMS](https://www.youtube.com/watch?v=w22rNRCoV7Y) by Webflow. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=w22rNRCoV7Y)
 
 
 
@@ -560,7 +522,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Problem-then-solution promos, explainers, social shorts and simple thought leadership, 30 to 90 seconds. Not good for: Calm or luxury brands, testimonials, deep product demos with many real screens.
 
-  Inspired by: [Introducing Deel Payroll](https://www.youtube.com/watch?v=VbRpxqVkfDM) by Deel. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=VbRpxqVkfDM)
 
 
 
@@ -574,7 +536,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Feature launches and demos for writing, notes, productivity and AI tools, 30 to 60 seconds. Not good for: Data-heavy or dark-UI products, serious brands, testimonials, long tutorials.
 
-  Inspired by: [Adapt Your Writing for Any Style With Grammarly's Paraphraser Agent](https://www.youtube.com/watch?v=a2nYw3gao7E) by Grammarly. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=a2nYw3gao7E)
 
 
 
@@ -588,7 +550,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches for creative, data and AI products with a presenter, demos, explainers, thought leadership and testimonials, 45 to 90 seconds. Not good for: Fast social hooks, products with nothing to show, very corporate or very playful brands.
 
-  Inspired by: [Introducing Claude Dashboards and Claude Motion](https://www.youtube.com/watch?v=en0GuyhieQk) by Claude. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=en0GuyhieQk)
 
 
 
@@ -602,7 +564,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches of AI agents, assistants, bots and automation, chat and prompt demos, light explainers and shorts. Not good for: Serious or regulated brands, testimonials, products with no interface.
 
-  Inspired by: [Introducing Notion 3.0: Agents](https://www.youtube.com/watch?v=R1cF4T4lgI4) by Notion. Not a 1:1 copy: the prompt describes the style in its own words.
+  [Original video](https://www.youtube.com/watch?v=R1cF4T4lgI4)
 
 
 
@@ -645,13 +607,9 @@ Every `VIDEO.md` has the same sections:
 | 9 | Do's and don'ts | Guardrails for this style |
 | 10 | Checks | What to verify before calling the video done |
 
-## Credits
+## Original videos
 
-Every style here is inspired by a real video made by someone else. Each style credits and links that video and its creator at the top of its `VIDEO.md`, in its `examples/README.md`, and on the [site](https://videoaeo.com/awesome-videos-md/). Where a style shows the original video as its example, it is shown with credit, and it still belongs to its creator.
-
-A `VIDEO.md` describes an editing style in our own words: the look, the motion, the pacing and the sound. It is not a 1:1 copy of the original video, and the videos it makes won't be either. Never reuse the original's logo, brand, footage, script or music.
-
-Made one of these videos? If you want the credit changed or your video taken down, email [andy@videoaeo.com](mailto:andy@videoaeo.com) (or [open an issue](../../issues/new/choose)) and we'll sort it out.
+Each style was drawn from a real video, linked at the top of its `VIDEO.md`. A `VIDEO.md` describes the editing style in our own words: the look, the motion, the pacing and the sound. It is not a copy of the original, and the videos it makes won't be either. Never reuse the original's logo, brand, footage, script or music.
 
 ## Contributing
 

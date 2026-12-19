@@ -2,10 +2,6 @@
 
 A fast, vertical short in the dark. Bold white words glow on a near-black violet stage, one key word at a time, with a violet highlight bar swiped across it as if selected with a mouse. Dark chrome icon badges (a speech bubble, a play button, a scroll-down arrow, a magnifier) float beside the words or drift past out of focus. The signature move: the whole frame flashes, shrinks into a post card on a light grey social feed, tilts and drifts while the likes count up and the caption types in, then cuts hard back to the dark. It suits one sharp idea told in under 30 seconds: a quote, a turn of thought, a launch teaser, a "stop waiting" push for Shorts, Reels and TikTok.
 
-> **Credit.** This style is inspired by a vertical short by another creator. All credit for the original video goes to its creator. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either. The example video in `examples/` was made by us with this prompt.
-
-
-
 ## At a glance
 
 | | |
@@ -38,7 +34,6 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 4. **Make the storyboard.** Split the approved script into shots and check that every shot that needs one of my assets has one. If any shot is short, tell me which shot and what it needs, and wait for it. Then tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
 5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
 6. **Build the final video.** Before building, check my assets against the approved storyboard once more, and if anything is short, tell me what and for which shot, and wait. Then build it, with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
-
 
 ## Recommended tools
 

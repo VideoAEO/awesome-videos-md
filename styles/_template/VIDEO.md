@@ -2,8 +2,6 @@
 
 <!-- One or two lines: what this style looks like and what kind of video it suits. -->
 
-> **Credit.** This style is inspired by [<original video title>](<link to the original video>) by <creator or company>. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
 ## At a glance
 
 <!-- Five rows, one or two short sentences each, so a person can tell in seconds whether this style fits their video. Good for: the video types and topics it does best. Not good for: the types and topics it can't do well, and why. Best audience: who the finished video suits (platform, industry, age, taste). Pros: what this look does better than other styles. Cons: cost, required tools or assets, and where it struggles. -->

@@ -2,9 +2,7 @@
 
 A bright, fast product launch on an electric violet gradient. A key word gets a white highlight pill, slides fly past in depth, the camera dives into an extreme close-up of a slide being edited, a prompt box sends a request and the product builds it, and the finale is a bento grid of rounded UI tiles (lilac, white and lime) springing in, each with one bold verb. It suits a launch or promo for a creative or productivity tool.
 
-> **Credit.** This style is inspired by [Pitch Agent: On-brand AI presentations made for professionals](https://www.youtube.com/watch?v=sFP0JFVk6vs) by Pitch. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=sFP0JFVk6vs)
 
 ## At a glance
 

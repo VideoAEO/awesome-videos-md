@@ -2,9 +2,7 @@
 
 A quiet, premium brand film on a deep plum stage. One small serif line sits in the middle with a phrase in red, while tiny glyphs (dots, rings, squares, sparkles) in red, blue, pink and white flow round it: as trails, loops, rings, crossing ribbons, a dot-matrix word, a grid that lights up letter by letter. Frosted prompt bars and pale chart cards tilt in, and the film ends on a cream card with logos. It suits a short brand message or an AI and data announcement.
 
-> **Credit.** This style is inspired by [HubSpot: One Platform for ChatGPT, Claude, Copilot and Gemini](https://www.youtube.com/watch?v=3-MFiaNsSlM) by HubSpot. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=3-MFiaNsSlM)
 
 ## At a glance
 

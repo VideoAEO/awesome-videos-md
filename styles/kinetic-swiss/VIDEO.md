@@ -2,10 +2,6 @@
 
 A fast, beat-cut motion reel in three colours: near-black, signal red and warm off-white. Each shot is one flat graphic idea (a single huge word, a set of geometric shapes, a dashboard of counting numbers, red blobs that merge, rows of sliding type) framed by a thin technical HUD with a timecode, a chapter counter and a progress ruler. Everything is flat shapes and type, so it is all drawn in code. It suits launches, brand intros, product promos and short punchy points for Shorts, Reels, TikTok and LinkedIn.
 
-> **Credit.** This style is inspired by a motion showreel by another creator. All credit for the original video goes to its creator. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

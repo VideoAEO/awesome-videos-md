@@ -2,10 +2,6 @@
 
 A bright, clean product promo in white and electric blue. A big word sits on a fine crosshair grid, then a blue pill counter pushes in, wrapped in soft concentric blue ripples, and counts up. An app tile in the middle pulls in thin lines from both sides while rows of question chips drift past below. The frame floods royal blue and a tilted white product panel slides up while a cursor picks an option. It ends on one sentence that types itself out, key words in blue. It suits a developer tool or AI product promo with a big number and one clear claim.
 
-> **Credit.** This style is inspired by a promo for Backboard.io by [beliv8 motion](https://dribbble.com/beliv8motion). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

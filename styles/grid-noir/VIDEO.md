@@ -2,10 +2,6 @@
 
 A fast, moody vertical explainer. Shots swap between grey graph-paper pages and black pages: one black and white cut-out object per shot (an eye, an ear, a brain, a hook), a handwritten script line paired with a bold sans line, one key phrase in red (a red highlighter on grey pages, glowing red on black), and a thin red and teal split on every edge. It suits explainers that break one idea into "why it works" steps, for Shorts, Reels and TikTok.
 
-> **Credit.** This style is inspired by a vertical explainer reel by @rami.visualz. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

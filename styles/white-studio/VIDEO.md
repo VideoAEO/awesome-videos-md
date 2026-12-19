@@ -2,9 +2,7 @@
 
 A short live-action brand spot. One person stands in a seamless pale grey studio holding a laptop, and the request they are typing appears beside them as big white words, letter by letter, as if the studio wall were the screen. Over the shoulder, the laptop shows the result building. Then the studio fills: the same person now stands in the world they asked for (paintings on the walls, tools on the floor), and the film cuts to a full-frame close-up texture from that world (brushed paint, fabric, wood) with one closing line and the logo. Clean, human and fast. It suits a short promo or social ad for any product that turns a sentence into something real.
 
-> **Credit.** This style is inspired by [Type It, Create It: Build with AI Tools from Squarespace](https://www.youtube.com/watch?v=U2ZPYdsyFpI) by Squarespace. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=U2ZPYdsyFpI)
 
 ## At a glance
 
@@ -38,7 +36,6 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 4. **Make the storyboard.** Split the approved script into shots and check that every shot that needs one of my assets has one. If any shot is short, tell me which shot and what it needs, and wait for it. Then tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
 5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
 6. **Build the final video.** Before building, check my assets against the approved storyboard once more, and if anything is short, tell me what and for which shot, and wait. Then build it, with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
-
 
 ## Recommended tools
 

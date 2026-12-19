@@ -2,9 +2,7 @@
 
 A fast, glossy launch video for an AI feature. A pure black stage with soft aurora light (pink, periwinkle, indigo) pooling at its edges, huge white verbs that land from a blur and often overflow the frame, and a dark chat box where a request types itself, the product "thinks", connects tools and answers. Between the chat beats, bright light-mode cards and screens burst in as a collage, a cursor clicks an app in a dock, and phones fan out with the results. It suits a launch or promo of something that works from a prompt.
 
-> **Credit.** This style is inspired by [Announcing Lovable Growth Tools](https://www.youtube.com/watch?v=EOxxULOG8SI) by Lovable. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=EOxxULOG8SI)
 
 ## At a glance
 

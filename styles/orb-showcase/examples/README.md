@@ -19,7 +19,3 @@
 | `keyframes/06.jpg` | 63 s | The web address typing into the glowing pill |
 
 A video made with this style's prompt, and a storyboard sheet, get added here after the first real run.
-
-## Credit
-
-`preview.mp4` and the key frames are from the original video this style is inspired by: a promo for Taskip by [Taskip](https://taskip.net). They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

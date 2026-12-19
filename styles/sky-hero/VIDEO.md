@@ -2,10 +2,6 @@
 
 A bright, airy product hero film. The stage is near-white with a faint sky-blue wash, a single thin line of type floats in the middle where one or two words are filled with a soft blue gradient, and between the lines the product itself glides through the air: it opens, turns, rises from below, slides off the edge and fills the frame in a slow close-up of its finish. Short full-colour moments (the screen showing real work, a glowing chip on deep blue) break up the white. Calm, premium and spare. It suits a hardware or device launch, or any physical or very visual product with a few headline features.
 
-> **Credit.** This style is inspired by a MacBook Air film by [Apple](https://www.apple.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |
@@ -38,7 +34,6 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 4. **Make the storyboard.** Split the approved script into shots and check that every shot that needs one of my assets has one. If any shot is short, tell me which shot and what it needs, and wait for it. Then tell me what the full video will cost in credits, then make the storyboard as "Build steps" describes.
 5. **Wait for my yes on the storyboard.** Show me the sheet and ask what to change. Do not build until I approve it.
 6. **Build the final video.** Before building, check my assets against the approved storyboard once more, and if anything is short, tell me what and for which shot, and wait. Then build it, with voice, on-screen words, sound effects and music, as "Build steps" describes. Check it, hand me one MP4, and tell me what it cost.
-
 
 ## Recommended tools
 

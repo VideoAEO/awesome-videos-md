@@ -2,10 +2,6 @@
 
 A software promo on a deep stage tinted with one brand colour, built around a giant glowing orb: it holds a cluster of app-icon bubbles beside a list of jobs, then becomes a dome of light over the product, and bright light-mode screens tilt and fly past in 3D before big closing words and a web address typing into a pill. Made for promos of software that replaces a pile of tools, in 16:9 first. Everything is drawn in code from the person's screenshots, so no image tool is needed.
 
-> **Credit.** This style is inspired by a promo for Taskip by [Taskip](https://taskip.net). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

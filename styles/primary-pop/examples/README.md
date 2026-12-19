@@ -9,6 +9,6 @@
 
 No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
 
-## Credit
+## Original video
 
-`preview.mp4` and the key frames are from the original video this style is inspired by: [Introducing Deel Payroll](https://www.youtube.com/watch?v=VbRpxqVkfDM) by Deel. They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+[Original video](https://www.youtube.com/watch?v=VbRpxqVkfDM)

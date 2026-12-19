@@ -2,10 +2,6 @@
 
 A short, cinematic logo reveal in deep night blue. A row of frosted glass app panels hangs in the dark, lit from above by a cold blue beam; the panels curve round like a bracelet, a magenta flare washes through, and they collapse into one bright four-point star. The star becomes the logo's mark, the name fades up beside it, and the beam settles on a glowing planet horizon at the bottom of the frame. It suits a launch teaser or the end card of a longer video.
 
-> **Credit.** This style is inspired by a product reveal by Zelios. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

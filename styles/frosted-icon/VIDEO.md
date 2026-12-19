@@ -2,10 +2,6 @@
 
 A light, airy product teaser on a pale lavender-white page. Single words fade up out of a blur one at a time, in a soft blue gradient beside plain dark grey words. Then one frosted-glass 3D icon (a folder, in the inspiration) floats in between two words, a hand cursor taps it, and the camera pushes through it into a soft white product panel. Quiet, clean and premium. It suits a short feature or launch teaser built on a three-word promise.
 
-> **Credit.** This style is inspired by a teaser by Zelios. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

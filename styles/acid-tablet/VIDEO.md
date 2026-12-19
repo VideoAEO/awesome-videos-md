@@ -2,10 +2,6 @@
 
 A loud vertical reel in three colours: acid lime, black and signal red. A black tablet floats in the middle of the frame and every beat something new shows inside it: a lime block with a big percentage counting up, a black and white macro photo (an eye, a pair of glasses), a red block with a black face in profile. Behind the tablet, huge black numerals bleed off the lime page, and every cut swaps the whole page between lime, black and a full-bleed photo. It suits a short, punchy message with one number at its heart.
 
-> **Credit.** This style is inspired by a vertical reel by another creator. All credit for the original video goes to its creator. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |

@@ -2,9 +2,7 @@
 
 A friendly, witty product film led by a cast of ink-drawn mascots. Simple black line faces in white circles, each with one prop (a cowboy hat, a hard hat, a headset), pop up on a warm off-white page beside short black headlines. Between them the camera drops into the product, framed by a cobalt-blue border, where a prompt is typed and a table fills itself in; once in a while a single word types huge across the whole screen. It suits launching AI agents, assistants or any product with a personality.
 
-> **Credit.** This style is inspired by [Introducing Notion 3.0: Agents](https://www.youtube.com/watch?v=R1cF4T4lgI4) by Notion. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
+> [Original video](https://www.youtube.com/watch?v=R1cF4T4lgI4)
 
 ## At a glance
 
@@ -124,7 +122,6 @@ Copy the look, not the content. The inspiration video belongs to another company
   | 60 to 75 s | A meeting is transcribed (waveform), the table updates; "all complete" |
   | 75 to 82 s | Named mascot cards, then a grid of many |
   | 82 to 90 s | The group over the closing line, the URL, the logo |
-
 
 ## Sound
 

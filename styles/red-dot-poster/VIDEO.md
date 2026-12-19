@@ -2,10 +2,6 @@
 
 A fast, vertical editorial reel where every shot is a designed poster. A black and white cut-out subject stands in front of one big red circle or red block, on a soft grey poster or a pure black page, with tiny print-style labels, thin guide lines, a huge blurred word behind it and two lines of words on top. It suits punchy one-idea shorts for Shorts, Reels and TikTok: a claim, a reframe, a short list, a call to act.
 
-> **Credit.** This style is inspired by a vertical editorial reel by Miracle Studios. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
-
-
-
 ## At a glance
 
 | | |
