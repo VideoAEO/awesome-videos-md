@@ -24,7 +24,7 @@ cd awesome-videos-md
 git sparse-checkout set styles/bounce-tiles
 ```
 
-Then open and look at every image in `styles/bounce-tiles/reference/` and pull a few frames from `styles/bounce-tiles/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+Then open and look at every image in `styles/bounce-tiles/examples/keyframes/` and pull a few frames from `styles/bounce-tiles/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
@@ -67,18 +67,17 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+The folder holds our own example made in this style (rebuilt with our own words and a made-up studio; every tile, ball and word drawn in code by `kit/engine/`). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (27.6 second reel, 16:9, 736x414, 25 fps, with its own music) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Six key frames, one per scene: the tile pyramid lighting up under the title (2.0 s), the ring of petals (5.0 s), the ball dropping through scattered blocks (7.5 s), the wave of steps (11.0 s), the ring of scattered blocks (13.5 s), the tilted floor lit from below (17.0 s) | Check every still and shot you make against them |
-| `reference/inspiration/` | 19 frames across the whole video, named by their time in seconds | The target for colours, shapes, light and layout |
-| `reference/frames/` | 5 frames with words on screen | The target for type: size, weight, placement and how few words there are |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (18 s, 16:9, with the style's music and sounds) | Watch it first, start to end. Pull frames every 0.1 s around the hard cuts to see how each scene starts already in motion |
+| `examples/keyframes/` | Six frames from it, one per move: lift, petals, stairs, wave, orbit, impact | Check every still and shot against them |
+| `kit/` | The code that drew the example | A starting point for the scenes in code |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to someone else: never use its logo, wordmark, names, words, figures, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and studio name are made up. Never show another company's logo, names or words.
 
 ## Look
 
@@ -93,7 +92,7 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ### On-screen type (set in code)
 
-- **Font:** Manrope (free, Google Fonts), SemiBold, about 60 px, white (a double-storey a and a single-storey g, like the inspiration's type). If I said yes to a site's brand and its font is free, use that.
+- **Font:** Manrope (free, Google Fonts), SemiBold, about 60 px, white (a double-storey a and a single-storey g). If I said yes to a site's brand and its font is free, use that.
 - **Waiting words:** the same size at 30 percent opacity, lit one by one as the voice reaches them.
 - **Arrival:** each word shows at 30 percent about 0.15 s early, then brightens to 100 percent in about 0.2 s; a new word every 0.3 to 0.6 s. The phrase leaves by dimming left to right, about 0.1 s apart, and is gone by the cut.
 
@@ -102,8 +101,8 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 - **The ball drives everything.** Every bounce lands on a beat; every landing lifts or lights a tile. The camera follows the ball smoothly.
 - **Hard cuts between scenes.** Each scene is its own tile shape and lasts 2 to 4 seconds; the change is a hard cut, right after the phrase has dimmed away. Inside a scene the tiles move all the time: they rise under the ball (about 0.4 s each, small overshoot, 0.05 s apart), flare as it passes or light up where it lands. The camera trucks across the scene and is never still.
 - **Lift and glow.** A tile the ball touches rises a little and glows magenta, then cools to violet and settles.
-- **Quiet start, louder end.** In the inspiration the music builds from about -24 LUFS in the first seconds to about -10 LUFS from 12 seconds on; the bounces get bigger with it.
-- **How the inspiration is timed** (27.6 seconds, the pacing model):
+- **Quiet start, louder end.** In the original the music builds from about -24 LUFS in the first seconds to about -10 LUFS from 12 seconds on; the bounces get bigger with it.
+- **How the original is timed** (27.6 seconds, the pacing model):
 
   | Time | What happens |
   |------|--------------|
@@ -119,7 +118,7 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ## Sound
 
-Measured from the inspiration: no voice and no sound effect stands out above the music. One building electronic track (about 77 beats a minute) carries the whole reel. The effects below are planned additions; the sounds in `sounds/` were picked by their descriptions and levels, not by ear.
+Measured from the original: no voice and no sound effect stands out above the music. One building electronic track (about 77 beats a minute) carries the whole reel. The effects below are planned additions; the sounds in `sounds/` were picked by their descriptions and levels, not by ear.
 
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as confident and steady, a little slow, leaving room for each phrase to build on screen. Many videos in this style use no voice, words and music only: ask me in stage 1.
 - **Music:** one building electronic track, quiet at first and fuller from the middle, no vocals. Use `sounds/music.ogg` unless I ask for a new one. About 10 LU under the voice; the bounces land on its beat.
@@ -145,14 +144,14 @@ Measured from the inspiration: no voice and no sound effect stands out above the
 
 2. **Shot list.** Split the phrases into scenes of 2.5 to 4 seconds, one tile shape per scene. For each: the phrase, the shape, the ball's path, how the tiles react to the ball, the camera move, and which sounds land on which bounces. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
-4. **Blender scene.** Set up one Blender scene: a grid of rounded square tiles with a glossy top material whose emission can be driven (indigo to violet to magenta), one emissive white ball, and a camera with depth of field. Key the ball path first, then drive each tile's lift and glow from its distance to the ball. Render one still per scene for the storyboard sheet and put three frames from `reference/inspiration/` beside them. Without Blender, draw the stills with `kit/tiles.py`.
-5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+4. **Blender scene.** Set up one Blender scene: a grid of rounded square tiles with a glossy top material whose emission can be driven (indigo to violet to magenta), one emissive white ball, and a camera with depth of field. Key the ball path first, then drive each tile's lift and glow from its distance to the ball. Render one still per scene for the storyboard sheet and put three frames from `examples/keyframes/` beside them. Without Blender, draw the stills with `kit/engine/` (three.js) or `kit/tiles.py`.
+5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings (skip if I chose no voice). If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and nudge the changes onto the nearest beat of the music.
 7. **Frames.** Render the scenes from Blender at 30 fps (or draw them with `kit/tiles.py` without Blender), then composite the words in code. Set every bounce on a beat of the music before rendering.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/`. Fix tiles that flicker or z-fight, a ball path line that jitters, a glow that clips to flat white, words over a bright tile.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/`. Fix tiles that flicker or z-fight, a ball path line that jitters, a glow that clips to flat white, words over a bright tile.
 9. **Sound.** Place the effects from `sounds/` on their frames, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -165,14 +164,14 @@ Measured from the inspiration: no voice and no sound effect stands out above the
 - Don't add other objects, characters or screens.
 - Don't use colours outside plum, indigo, violet and magenta (plus the white ball).
 - Don't light the whole floor at once: the glow belongs near the ball.
-- Don't copy the inspiration's phrases or credit. Copy the look.
+- Don't copy another video's phrases. Copy the look.
 
 ## Checks
 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names, words or figures.
+- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without anyone else's logo, names, words or figures.
 - Every bounce lands on a beat (check five against the waveform).
 - No tile flickers between frames.
 - Every phrase is readable on a phone.

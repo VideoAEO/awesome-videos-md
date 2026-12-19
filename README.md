@@ -262,7 +262,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Brand and agency reels, launch teasers, manifesto and values films. Not good for: Product demos, testimonials, detailed explainers, light or playful brands.
 
-  <a href="styles/bounce-tiles/"><img src="styles/bounce-tiles/examples/preview.gif" width="420" alt="Bounce Tiles style (inspiration video)"></a>
+  <a href="styles/bounce-tiles/"><img src="styles/bounce-tiles/examples/preview.gif" width="420" alt="Bounce Tiles style (our example)"></a>
 
   ```
   Make a Bounce Tiles video with https://github.com/VideoAEO/awesome-videos-md
