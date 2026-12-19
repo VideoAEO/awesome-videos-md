@@ -651,7 +651,7 @@ Every style here is inspired by a real video made by someone else. Each style cr
 
 A `VIDEO.md` describes an editing style in our own words: the look, the motion, the pacing and the sound. It is not a 1:1 copy of the original video, and the videos it makes won't be either. Never reuse the original's logo, brand, footage, script or music.
 
-Made one of these videos? If you want the credit changed or your video removed, [open an issue](../../issues/new/choose) and we'll sort it out.
+Made one of these videos? If you want the credit changed or your video taken down, email [andy@videoaeo.com](mailto:andy@videoaeo.com) (or [open an issue](../../issues/new/choose)) and we'll sort it out.
 
 ## Contributing
 
