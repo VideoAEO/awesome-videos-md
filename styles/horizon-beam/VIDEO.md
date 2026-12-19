@@ -1,6 +1,6 @@
 # Horizon Beam video style
 
-A short, cinematic logo reveal in deep night blue. A row of frosted glass app panels hangs in the dark, lit from above by a cold blue beam; the panels curve round like a bracelet, a magenta flare washes through, and they collapse into one bright four-point star. The star becomes the logo's mark, the name fades up beside it, and the beam settles on a glowing planet horizon at the bottom of the frame. It suits a launch teaser or the end card of a longer video.
+A short, cinematic logo reveal in deep night blue. Three frosted glass app panels hang in the dark, lit from above by a cold blue beam; they swing round into a turning ring (a bracelet of eight), then a four-point star, magenta inside, closes over the ring like a cut-out window and washes to white. The star becomes the logo's mark, the name fades up beside it, and the beam settles on a glowing planet horizon at the bottom of the frame. It suits a launch teaser or the end card of a longer video.
 
 ## At a glance
 
@@ -72,7 +72,7 @@ This style was drawn from an inspiration video, which is kept here so you can se
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
 | `examples/preview.mp4` | The inspiration video this style was drawn from (6.9 second reveal, 16:9, 736x414, 30 fps, silent) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Six key frames, one per scene: five glass panels under the beam (0.5 s), the side panels turning in (2.0 s), the magenta flare as the bracelet closes (3.0 s), the collapse into the star (3.5 s), the white star alone (4.0 s), the end card over the horizon (5.5 s) | Check every still and shot you make against them |
+| `examples/keyframes/` | Six key frames, one per scene: three glass panels under the beam (0.5 s), the ring turning (2.0 s), the ring seen from above as the magenta comes in (3.0 s), the star closing over the ring (3.5 s), the white star alone (4.0 s), the end card over the horizon (5.5 s) | Check every still and shot you make against them |
 | `reference/inspiration/` | 13 frames across the whole video, named by their time in seconds | The target for colours, shapes, light and layout |
 | `reference/frames/` | 2 frames with words on screen | The target for type: size, weight, placement and how few words there are |
 
@@ -82,36 +82,36 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ## Look
 
-- **Frame.** Made for 16:9, 1920x1080. Panels centred, the horizon arc along the bottom 15 percent, the logo just above the middle. For 9:16 (1080x1920) stack three panels vertically in the middle, put the horizon in the bottom fifth and the logo in the upper third. For 4:5 (1080x1350) use the 16:9 layout with three panels instead of five. Sizes below are for 1920x1080; scale them to the short side.
+- **Frame.** Made for 16:9, 1920x1080. Panels centred, the horizon arc along the bottom 15 percent, the logo just above the middle. For 9:16 (1080x1920) stack three panels vertically in the middle, put the horizon in the bottom fifth and the logo in the upper third. For 4:5 (1080x1350) use the 16:9 layout with slightly narrower panels. Sizes below are for 1920x1080; scale them to the short side.
 - **Night stage.** Near-black blue `#090B18` fading to `#0F1734` at the edges, with a soft vertical beam of light from the top centre in `#3575B3` to `#4B93E1`, brightest at the top, feathered wide.
-- **Glass panels.** Five tall rounded panels (about 300x420 px, 24 px corners) in a row, frosted dark blue glass with a bright rim `#79A1E3` where the beam catches them, a soft round icon on each face. The middle panel is brighter and nearer.
-- **Magenta flash.** Once, a wide soft flare of `#C03BD8` to `#8A73C3` sweeps across behind the panels as they curve together.
-- **The star.** A four-point star with concave sides, pure white with a cool blue glow, about 160 px. It is the hinge: the panels collapse into it and it becomes the logo mark.
+- **Glass panels.** Three tall rounded panels at the start (each about 28% of the frame wide and 55% high, about 27 px corners at 1080p), frosted dark blue glass with a bright rim `#79A1E3` where the beam catches them, a soft round icon on each face. The middle panel is brighter and in front; the side panels are dim and set back. They become a ring of about eight panels touching edge to edge.
+- **Magenta flash.** Once, as the star starts to close: the inside of the star (most of the frame at first) fills with violet `#5046DC` to magenta `#D046E0` behind the ring, with a magenta glow along the star's lower edges, then washes to white. A soft violet glow sits in the top right from about 1 s.
+- **The star.** A four-point star with deeply curved-in sides and long sharp tips, pure white with a cool blue glow. It is the hinge: it closes over the ring like an iris (to about 40% of the frame width), turns white, then becomes the logo mark (about 9% of the frame height).
 - **Horizon.** A huge planet edge: a thin bright arc `#4B93E1` along the bottom, the beam landing on it as a glow, dark below.
-- **End card.** The star mark and the name in white, about 64 px, centred; one small grey-blue line under it (about 18 px, `#7F95B8`), one or two words of it picked out in brighter blue.
+- **End card.** The star mark and the name, about 140 px, centred just above the middle; one grey-blue line under it (about 44 px, `#AAB8D2`), one or two words of it picked out brighter (`#D4E4FF`). A faint square grid and specks of light fill the stage above the horizon.
 - **Words are never drawn by the image model.** Every word on screen is set in code. Image prompts must ask for no text.
 
 ### On-screen type (set in code)
 
 - **Font:** Inter (free, Google Fonts), Medium for the name, Regular for the line. If I said yes to a site's brand and its font is free, use that.
-- **Name:** about 64 px white with a faint blue glow. **Line:** about 18 px `#7F95B8`.
-- **Arrival:** the name fades in from left to right behind a soft mask in 12 frames as the star settles; the line follows 0.3 seconds later.
+- **Name:** about 140 px, pale blue-white (`#E4ECFF` at the top to `#A9C2F5` at the bottom) with a faint blue glow. **Line:** about 44 px `#AAB8D2`.
+- **Arrival:** the name fades in whole, faint at first, while the star slides left across it; it is full brightness about 0.5 seconds later. The line follows 0.2 seconds behind.
 
 ## Motion and pacing
 
 - **Slow, steady camera.** A gentle push in on the panels, never shaking.
-- **The bend.** The row of panels curves round (outer panels swing towards camera in 3D) until it closes like a bracelet, over about 1.5 seconds.
-- **The collapse.** The magenta flare sweeps, the bracelet shrinks fast into the white star (about 0.4 seconds), the star spins a quarter turn and settles.
-- **The reveal.** The star slides left as the name wipes in beside it; the beam brightens and the horizon arc rises into frame.
+- **The bend.** The side panels swing round in about 0.5 seconds (1.0 to 1.5 s) until the row is a closed ring; the ring then turns right to left about 110 degrees while the camera rises to look down on it (about 17 degrees) and rolls about 13 degrees. A cyan highlight sweeps across the ring as it turns.
+- **The iris.** A four-point star closes over the ring from far bigger than the frame to about 40% of its width in 0.95 seconds, fastest in the middle, tilted about 45 degrees at first and turning upright as it closes; inside it goes magenta, then white.
+- **The reveal.** The white star spins a quarter turn, shrinks to the mark and slides left across the name in about 0.85 seconds; the horizon arc rises into the bottom in 0.3 seconds and the beam widens and brightens for a second after. No hard cuts anywhere: it is one continuous take.
 - **How the inspiration is timed** (6.9 seconds, the pacing model):
 
   | Time | What happens |
   |------|--------------|
-  | 0 to 1.5 s | Five glass panels in a row under the beam; camera pushes in, the side panels turn towards camera |
-  | 1.5 to 3 s | The row curves into a bracelet and brightens |
-  | 3 to 4 s | Magenta flare; the bracelet collapses into the white four-point star |
-  | 4 to 5 s | The star becomes the logo mark; the name and line fade in |
-  | 5 to 6.9 s | Hold on the end card with the beam on the horizon arc |
+  | 0 to 1.2 s | Three glass panels under the beam; camera pushes in, the icon fades up on the middle panel |
+  | 1.2 to 3 s | The side panels swing round into a ring; the ring turns as the camera rises and rolls |
+  | 3 to 3.95 s | The star closes over the ring like an iris, magenta inside, then white |
+  | 3.95 to 4.8 s | The star spins, shrinks to the logo mark beside the name; name and line fade in; horizon rises |
+  | 4.8 to 6.9 s | Hold on the end card with the beam on the horizon arc |
 
 ## Sound
 
@@ -123,8 +123,8 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
   |-------|------------|-------------------------------------------------|
-  | Swell | The panels curving together (start it 1 second early so it peaks on the collapse) | "A soft rising sci-fi swell, one second, airy" |
-  | Whoosh | The magenta flare sweeping across | "A very short airy swish" |
+  | Swell | The panels curving together (start it 1 second early so it peaks as the star closes) | "A soft rising sci-fi swell, one second, airy" |
+  | Whoosh | The magenta coming in as the star starts to close | "A very short airy swish" |
   | Sparkle | The star appearing and settling | "A small bright glass chime" |
   | Hum | A low bed under the opening panels and the beam, faded in and out | "A quiet low electronic hum, steady" |
 
@@ -138,7 +138,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 **For the storyboard (stage 4, after my yes on the script):**
 
-2. **Shot list.** Plan the four moves (panels, bend, collapse, reveal) with their lengths, what each panel face shows, and where each sound lands. Save it as `storyboard.md`.
+2. **Shot list.** Plan the four moves (panels, bend and turn, star iris, reveal) with their lengths, what each panel face shows, and where each sound lands. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
 4. **Panel faces.** If an image tool is connected, generate one frosted glass panel face per panel on plain black. Give two frames from `reference/inspiration/` to the image tool as a style reference:
 
@@ -150,7 +150,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings (skip if I chose no voice). If I recorded it myself or used another tool, get the word timings with Whisper. Work out when each shot starts and nudge the changes onto the nearest beat of the music.
-7. **Frames.** Build every frame at 30 fps starting from `kit/horizon.py` (stage, beam, horizon, star). Render the panels as CSS 3D cards (or Python perspective warps) so the curve is exact, and composite the flare as a soft additive glow.
+7. **Frames.** Build every frame at 30 fps starting from `kit/horizon.py` (stage, beam, horizon, star). Render the panels as CSS 3D cards (or Python perspective warps) so the curve is exact, and draw the star iris as a mask (clip path) over the ring, with a soft magenta glow on its lower edges.
 8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/`. Fix any panel that warps unevenly, a star with straight (not concave) sides, banding in the beam, a name that is soft after it settles.
 9. **Sound.** Place the effects from `sounds/` on their frames, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
@@ -173,7 +173,7 @@ Before you call the video done:
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names, words or figures.
 - The beam and horizon have no visible banding (add 1 percent grain if they do).
-- The collapse into the star reads in one move.
+- The star closing over the ring reads in one move.
 - The end card holds steady and sharp.
 - Every on-screen word is spelled right, and no text is cut off at the video's size.
 - The voice (if any) is clear over the music and effects for the whole video.
