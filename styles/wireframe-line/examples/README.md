@@ -9,6 +9,3 @@
 
 No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
 
-## Original video
-
-[Original video](https://www.youtube.com/watch?v=w22rNRCoV7Y)

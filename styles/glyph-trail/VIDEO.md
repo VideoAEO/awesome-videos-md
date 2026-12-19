@@ -2,8 +2,6 @@
 
 A quiet, premium brand film on a deep plum stage. One small serif line sits in the middle with a phrase in red, while tiny glyphs (dots, rings, squares, sparkles) in red, blue, pink and white flow round it: as trails, loops, rings, crossing ribbons, a dot-matrix word, a grid that lights up letter by letter. Frosted prompt bars and pale chart cards tilt in, and the film ends on a cream card with logos. It suits a short brand message or an AI and data announcement.
 
-> [Original video](https://www.youtube.com/watch?v=3-MFiaNsSlM)
-
 ## At a glance
 
 | | |

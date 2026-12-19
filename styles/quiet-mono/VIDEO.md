@@ -2,8 +2,6 @@
 
 A minimal, almost silent-feeling launch in black and white. Small text sits alone in the middle of a near-white page with a faint grid, and the video tells its story by changing one word at a time: a word types, swaps, turns into a sound wave, gains a tiny app icon, or a row of labels scrolls past like a ticker. A black circle grows from the centre to flip the page to black with a dot grid. No colour at all. It suits a confident, understated launch or a one-idea message.
 
-> [Original video](https://www.youtube.com/watch?v=HSVVMgExV9U)
-
 ## At a glance
 
 | | |

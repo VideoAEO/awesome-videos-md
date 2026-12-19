@@ -2,8 +2,6 @@
 
 A calm, bright software launch film. Grain-textured coloured marbles roll along soft white paths across a pale grey world, and each one lands in the product: a marble becomes a teammate's avatar, a task bar, a date on a timeline. Clean product screens float in layers and the camera glides from one to the next without a single hard cut. Black and white photo cut-outs (a hand that points or pinches, a plant, a vase) and one loud collage of "chaos" (stickers, alerts, a climbing counter on a navy field) give it its texture. It suits a launch or product promo that tells one story: from noise to order.
 
-> [Original video](https://www.youtube.com/watch?v=jY0-gsNImlk)
-
 ## At a glance
 
 | | |

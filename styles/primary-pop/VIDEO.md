@@ -2,8 +2,6 @@
 
 A loud, cheerful flat-illustration explainer. Every scene is one full-screen field of saturated colour (electric purple, navy, bright blue, sunflower yellow) with chunky white words that type in and sometimes fall apart letter by letter, and flat stickers drawn with thick dark outlines and hard offset shadows: speech bubbles, coins, labels, globes, little app windows. Scenes hard-cut on the beat. It suits a punchy problem-then-solution promo.
 
-> [Original video](https://www.youtube.com/watch?v=VbRpxqVkfDM)
-
 ## At a glance
 
 | | |

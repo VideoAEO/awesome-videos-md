@@ -2,8 +2,6 @@
 
 A fast, glossy launch video for an AI feature. A pure black stage with soft aurora light (pink, periwinkle, indigo) pooling at its edges, huge white verbs that land from a blur and often overflow the frame, and a dark chat box where a request types itself, the product "thinks", connects tools and answers. Between the chat beats, bright light-mode cards and screens burst in as a collage, a cursor clicks an app in a dock, and phones fan out with the results. It suits a launch or promo of something that works from a prompt.
 
-> [Original video](https://www.youtube.com/watch?v=EOxxULOG8SI)
-
 ## At a glance
 
 | | |

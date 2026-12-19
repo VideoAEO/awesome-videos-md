@@ -23,6 +23,3 @@ Voice: ElevenLabs library voice "Instructional Marina - Warm & clear" (one take,
 | `keyframes/05.jpg` | 10.95 s | The plan has widened into a week: each marble pulled a coloured bar, the Today flag dropped, the hand taps the last bar |
 | `keyframes/06.jpg` | 14.0 s | End card: the marbles form the logo ring, wordmark and pill |
 
-## Original video
-
-[Original video](https://www.youtube.com/watch?v=jY0-gsNImlk)

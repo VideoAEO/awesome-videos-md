@@ -2,8 +2,6 @@
 
 A calm, editorial product demo on a warm linen page, in one continuous take. Sentences assemble word by word, each word dropping in on its own slightly offset baseline before they settle into one line, one word in a terracotta accent. The product's light screens rise out of the page; the camera glides in on the one part that matters while everything else fades to a ghost, and a big headline sits over the faded screen as a cursor pulls out a chart slice or toggles a switch. It suits a feature demo or integration launch.
 
-> [Original video](https://www.youtube.com/watch?v=zTjCtbJiSAs)
-
 ## At a glance
 
 | | |

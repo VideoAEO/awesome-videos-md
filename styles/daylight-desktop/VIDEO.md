@@ -2,8 +2,6 @@
 
 A bright, calm software promo that alternates two shots all the way through: an off-white page where one short line writes itself in near-black, and the product's own light-mode screen floating on a soft painted wallpaper while a cursor clicks through it and the camera pushes in until a single button or line fills the frame. Made for launch promos and product demos of software, in 16:9 first. Only the wallpaper may come from an image tool; everything else is the person's screens and code.
 
-> [Original video](https://www.youtube.com/watch?v=cpGUz4a8W1A)
-
 ## At a glance
 
 | | |

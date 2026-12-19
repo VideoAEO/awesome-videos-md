@@ -2,8 +2,6 @@
 
 A short, sleek teaser made only of light on a near-black stage. A band of prism light (teal, lime, amber, coral, or the brand's own colours) runs round the edge of one rounded search or prompt field and spills a soft halo onto the black; the feature name lights up as neon outline type; the camera swoops past a tilted, out-of-focus close-up of a button; a dark answer page tilts in and streams its answer; a burst of light streaks sweeps across; and a glowing pill carries the last line before shrinking to a dot that opens into the logo. Every change lands on the music's pulse. It suits a 10 to 20 second teaser for an AI, search or assistant feature.
 
-> [Original video](https://www.youtube.com/watch?v=0uVRHl9gAco)
-
 ## At a glance
 
 | | |

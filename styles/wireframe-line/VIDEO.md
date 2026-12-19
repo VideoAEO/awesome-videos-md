@@ -2,8 +2,6 @@
 
 A quiet, technical film drawn in hairlines. Thin pale-blue and mint lines draw themselves into browser frames, boxes, triangles and circles on an off-white page, the camera glides across a sprawling blueprint of a website, and now and then one cell fills with a glowing cyan-to-violet gradient and lifts off the page. Halfway through, the page turns charcoal and the same lines glow. No people, no photos, few words. It suits a launch or explainer for a product that builds, structures or connects things.
 
-> [Original video](https://www.youtube.com/watch?v=w22rNRCoV7Y)
-
 ## At a glance
 
 | | |

@@ -2,8 +2,6 @@
 
 A friendly, witty product film led by a cast of ink-drawn mascots. Simple black line faces in white circles, each with one prop (a cowboy hat, a hard hat, a headset), pop up on a warm off-white page beside short black headlines. Between them the camera drops into the product, framed by a cobalt-blue border, where a prompt is typed and a table fills itself in; once in a while a single word types huge across the whole screen. It suits launching AI agents, assistants or any product with a personality.
 
-> [Original video](https://www.youtube.com/watch?v=R1cF4T4lgI4)
-
 ## At a glance
 
 | | |

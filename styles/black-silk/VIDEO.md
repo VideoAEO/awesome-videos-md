@@ -2,8 +2,6 @@
 
 A dark, tactile launch teaser for software. Black satin folds drift slowly behind everything, catching soft grey highlights, and the product's interface floats over them as dark glass: a huge command bar seen in a macro close-up with its caret blinking, a word typing into it, a list of results, a grid of glossy icons sliding past with one of them framed, a voice input bar with a moving waveform, an assistant listing what it is doing. The camera is always moving, pushing in or sliding across. Then the silk drops away and the film ends on pure black with tiny monospace capitals, two words far apart, switching on the beat: NEW ... FEATURE, NEW ... FEATURE, and finally the name and "coming" with a date. It suits a launch teaser, a new version or a feature drop.
 
-> [Original video](https://www.youtube.com/watch?v=Mi173xGb0ZA)
-
 ## At a glance
 
 | | |

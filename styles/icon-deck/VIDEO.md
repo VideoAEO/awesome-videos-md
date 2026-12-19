@@ -2,8 +2,6 @@
 
 A confident fintech-style launch film in two worlds. On a deep plum stage, chunky rounded icon tiles with a visible thick edge fan out, flip and spin into rings while one bold white headline sits above them. Then the camera drops into a pale blush room where the product's screens play inside a tablet with a thick plum frame, a short feature title over the top. Tiles carry the ideas; the tablet carries the proof. It suits a feature-by-feature product launch.
 
-> [Original video](https://www.youtube.com/watch?v=4ohl9Pazeec)
-
 ## At a glance
 
 | | |

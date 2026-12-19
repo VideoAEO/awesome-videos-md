@@ -27,6 +27,3 @@ A 15.8 second example made with this style's prompt, in the general vibe: a made
 
 Script (on-screen words only): "Forty tasks. One launch date." / a page title types in, the list builds, a new task types in, push in and tick / "Shifting 3 dates..." then "On track" / the board / "Plans that keep up." / the name. The two wallpapers come from OpenArt (Nano Banana 2, prompts in `../VIDEO.md`); everything else is drawn in code with `../kit/`. Sounds are the style's own set in `../sounds/`.
 
-## Original video
-
-[Original video](https://www.youtube.com/watch?v=cpGUz4a8W1A)

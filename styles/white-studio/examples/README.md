@@ -23,6 +23,3 @@ Voice: ElevenLabs library voice "Bill - Warm, Trusted, Authoritative" (one take,
 | `keyframes/05.jpg` | 12.8 s | Full-frame glaze close-up, drifting; the closing line |
 | `keyframes/06.jpg` | 15.0 s | The wordmark on the glaze |
 
-## Original video
-
-[Original video](https://www.youtube.com/watch?v=U2ZPYdsyFpI)

@@ -2,8 +2,6 @@
 
 A bright, fast product launch on an electric violet gradient. A key word gets a white highlight pill, slides fly past in depth, the camera dives into an extreme close-up of a slide being edited, a prompt box sends a request and the product builds it, and the finale is a bento grid of rounded UI tiles (lilac, white and lime) springing in, each with one bold verb. It suits a launch or promo for a creative or productivity tool.
 
-> [Original video](https://www.youtube.com/watch?v=sFP0JFVk6vs)
-
 ## At a glance
 
 | | |
