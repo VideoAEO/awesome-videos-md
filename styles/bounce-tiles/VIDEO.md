@@ -1,6 +1,6 @@
 # Bounce Tiles video style
 
-A 3D motion-design reel in deep plum and violet. A small glowing white ball bounces across a dark floor of square tiles, and every tile it touches lifts and lights up in violet and pink. The tiles rebuild themselves into each scene: a fanned ring of petals, a staircase rising to the ball, a wave of steps, a ring of scattered blocks, a twisting tower. Short white phrases build word by word above the action, and the ball's path is a thin white line. It suits a brand or agency reel, a launch teaser, or a values or manifesto film.
+A 3D motion-design reel in deep plum and violet. A small glowing white ball bounces across a dark floor of square tiles, and every tile it touches lifts and lights up in violet and pink. Each scene is built from the same tiles, with a hard cut between them: a fanned ring of petals, a staircase rising to the ball, a wave of steps, a ring of scattered blocks, a twisting tower. Short white phrases build word by word above the action, and the ball's path is a thin white line. It suits a brand or agency reel, a launch teaser, or a values or manifesto film.
 
 ## At a glance
 
@@ -87,22 +87,22 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 - **Tiles.** Square tiles with slightly rounded edges, dark indigo `#1C1640` at rest with a faint edge light. When touched or lifted they glow: indigo-blue `#403DC2`, violet `#6A53D7`, magenta-pink `#B84AE1` to `#FF72FF` at the hottest. Glossy tops, matte sides.
 - **The ball.** A small white-lavender sphere (about 30 px on screen) with a soft glow and a bright core. Its path is a thin white line (1 to 2 px, 70 percent opacity) that trails behind it.
 - **Scene shapes made of tiles.** A flat floor grid; a ring of fanned petals; a staircase or ramp rising to the ball; a wave of steps; a loose ring of scattered blocks; a twisting tower; a large tilted glass slab with a pink edge for the end.
-- **Words.** White, short phrases, centred, building word by word; the next word waits in dim grey before it lights.
+- **Words.** White, short phrases, centred, building word by word; the next word waits in dim grey before it lights. The phrase leaves by dimming word by word from left to right just before the cut.
 - **End card.** A small white line ("designed by" style credit or a call to action) and my web address, centred on plain plum, my logo above if I have one.
 - **Words are never drawn by the renderer.** Every word on screen is set in code and composited over the render.
 
 ### On-screen type (set in code)
 
-- **Font:** Poppins (free, Google Fonts), SemiBold, about 34 px, white. If I said yes to a site's brand and its font is free, use that.
+- **Font:** Manrope (free, Google Fonts), SemiBold, about 60 px, white (a double-storey a and a single-storey g, like the inspiration's type). If I said yes to a site's brand and its font is free, use that.
 - **Waiting words:** the same size at 30 percent opacity, lit one by one as the voice reaches them.
-- **Arrival:** each word brightens from 30 to 100 percent in 6 frames; the phrase leaves by dimming left to right.
+- **Arrival:** each word shows at 30 percent about 0.15 s early, then brightens to 100 percent in about 0.2 s; a new word every 0.3 to 0.6 s. The phrase leaves by dimming left to right, about 0.1 s apart, and is gone by the cut.
 
 ## Motion and pacing
 
 - **The ball drives everything.** Every bounce lands on a beat; every landing lifts or lights a tile. The camera follows the ball smoothly.
-- **Tiles rebuild between scenes.** Instead of cuts, tiles rise, rotate and slide into the next shape (floor to ring, ring to stairs) over about 0.6 seconds, the camera turning with them.
+- **Hard cuts between scenes.** Each scene is its own tile shape and lasts 2 to 4 seconds; the change is a hard cut, right after the phrase has dimmed away. Inside a scene the tiles move all the time: they rise under the ball (about 0.4 s each, small overshoot, 0.05 s apart), flare as it passes or light up where it lands. The camera trucks across the scene and is never still.
 - **Lift and glow.** A tile the ball touches rises a little and glows magenta, then cools to violet and settles.
-- **Quiet start, louder end.** In the inspiration the music is quiet for the first 10 seconds and gets louder from about 12 seconds; the bounces get bigger with it.
+- **Quiet start, louder end.** In the inspiration the music builds from about -24 LUFS in the first seconds to about -10 LUFS from 12 seconds on; the bounces get bigger with it.
 - **How the inspiration is timed** (27.6 seconds, the pacing model):
 
   | Time | What happens |
@@ -119,7 +119,7 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 
 ## Sound
 
-I could not listen to the inspiration's audio. What is below comes from its loudness peaks matched to the frames, and the sounds in `sounds/` were picked by their descriptions and levels, not by ear.
+Measured from the inspiration: no voice and no sound effect stands out above the music. One building electronic track (about 77 beats a minute) carries the whole reel. The effects below are planned additions; the sounds in `sounds/` were picked by their descriptions and levels, not by ear.
 
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as confident and steady, a little slow, leaving room for each phrase to build on screen. Many videos in this style use no voice, words and music only: ask me in stage 1.
 - **Music:** one building electronic track, quiet at first and fuller from the middle, no vocals. Use `sounds/music.ogg` unless I ask for a new one. About 10 LU under the voice; the bounces land on its beat.
@@ -143,7 +143,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 **For the storyboard (stage 4, after my yes on the script):**
 
-2. **Shot list.** Split the phrases into scenes of 2.5 to 4 seconds, one tile shape per scene. For each: the phrase, the shape, the ball's path, how the tiles rebuild into the next shape, the camera move, and which sounds land on which bounces. Save it as `storyboard.md`.
+2. **Shot list.** Split the phrases into scenes of 2.5 to 4 seconds, one tile shape per scene. For each: the phrase, the shape, the ball's path, how the tiles react to the ball, the camera move, and which sounds land on which bounces. Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. Look up the current credit cost of any paid tool, tell me the total, and offer the free route if it is high.
 4. **Blender scene.** Set up one Blender scene: a grid of rounded square tiles with a glossy top material whose emission can be driven (indigo to violet to magenta), one emissive white ball, and a camera with depth of field. Key the ball path first, then drive each tile's lift and glow from its distance to the ball. Render one still per scene for the storyboard sheet and put three frames from `reference/inspiration/` beside them. Without Blender, draw the stills with `kit/tiles.py`.
 5. **Sheet.** Build one frame per shot at the video's size with the words on, put them on one sheet, numbered, with the voice line and the transition under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
@@ -160,11 +160,11 @@ I could not listen to the inspiration's audio. What is below comes from its loud
 
 - Do make every scene from the same tiles and the same ball.
 - Do land bounces on the beat.
-- Do rebuild the tiles between scenes instead of cutting.
+- Do cut hard to the next scene every 2 to 4 seconds, after the phrase has dimmed away.
 - Do keep phrases to five words or fewer.
 - Don't add other objects, characters or screens.
 - Don't use colours outside plum, indigo, violet and magenta (plus the white ball).
-- Don't cut hard between scenes.
+- Don't light the whole floor at once: the glow belongs near the ball.
 - Don't copy the inspiration's phrases or credit. Copy the look.
 
 ## Checks
