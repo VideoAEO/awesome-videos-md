@@ -45,7 +45,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Sound effects | The set in `sounds/`: click, tick, whoosh, hit. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
 | Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
-| Assembly | ffmpeg, Python with Pillow and NumPy, the Inter font | Free |
+| Assembly | ffmpeg, Python with Pillow and NumPy, the Archivo font | Free |
 
 Only Claude and the free tools are required. ElevenLabs makes it sound better; a missing paid tool is never a reason to stop.
 
@@ -86,47 +86,48 @@ Copy the look, not the content. The inspiration video belongs to another creator
 ## Look
 
 - **Frame.** The size I chose in stage 1. The style is made for 16:9, 1920x1080. For 9:16 (1080x1920), stack instead of placing side by side: words in the top third, the screen below them, filling about 85 percent of the width and cropped so the camera can scroll down it; the button and logo shots stay centred. For 4:5 (1080x1350), keep the 16:9 layouts but put words above the screen rather than beside it. Type sizes below are for 1920x1080; scale them with the short side.
-- **Stage.** Near-black (`#020306`). One soft pool of light in the accent colour sits behind the subject, very dark (the accent mixed about 80 percent toward black), as if a light under the floor were shining up. A thin film grain and a vignette on every frame. Sometimes a wide, faint arc of light sits behind a screen's frame, like a horizon.
-- **One colour of light.** Everything bright is the accent colour or white. The default accent is electric blue `#1F6FFF` (glow `#5A93FF`); if I said yes to a site's brand, its main colour replaces it everywhere. Nothing else is coloured, apart from what is inside my screenshots.
+- **Stage.** Pure black (`#000000`), no grain. One faint pool of light in the accent colour (`#001C3F` for blue) sits behind the subject on some shots, as if a light under the floor were shining up. Sometimes a wide, faint arc of light sits behind a screen's frame, like a horizon.
+- **One colour of light.** Everything bright is a shade of the accent colour or white. The default accent is electric blue `#1C72DE` (pill fill `#0074CD`, pill label cyan `#30FBFF`, newest word lavender `#7DA5FC`, rim highlight `#E9F0FF`); if I said yes to a site's brand, its main colour replaces it everywhere. Nothing else is coloured, apart from what is inside my screenshots.
 - **Glow on every edge.** Every card, button, ring and word has a wide soft halo (blur about 60 px at 1.5 to 2 times strength) plus a tight bright one (about 14 px). Rims are 4 to 5 px, white on the top edge fading to the accent colour at the bottom, like light catching the top of glass.
 - **Subjects are the product, one at a time.** In each shot one of these, never two side by side:
   - *Glow card:* a dark rounded card (`#0A0C14`, corner radius about 36 px) with the glowing rim. Inside it: a prompt box with a blinking caret, or a small form.
   - *Screen:* one of my screenshots inside a glow card, facing the camera square on, with a thin address-bar strip above it and a band of light along the top edge that spills down both sides. Shown big, so its lower part runs off the bottom of the frame and the camera can scroll down it. Dark-mode screenshots suit the style best; if I only have light ones, dim them about 15 percent so they don't outshine the glow.
-  - *Pill button:* a rounded button filled with an accent gradient (lighter at the top), label in a pale tint of the accent, inside one or two faint outline rings. Used for a call to action or a run of three verbs.
-  - *Light ring:* a thin open ring of light around one or two lines of words.
+  - *Pill button:* a rounded button filled with an accent gradient (lighter at the top), glowing rim, label in a bright cyan tint of the accent with its own glow, about 160 px. Used for a call to action or a run of three verbs, hard-cut 0.5 s apart.
+  - *Light ring:* a broken ring of light (about six arcs of different lengths, turning about 30 degrees a second) around one or two lines of words; the ring is bigger than the frame's height.
   - *Icon cluster:* three to six rounded dark tiles with the rim glow, each holding a simple white icon (a feature, not another company's logo), floating at slightly different depths.
-  - *Cursor:* a white arrow (or a white hand when pressing) with a thin dark edge, about 64 px.
-  - *End card:* my logo mark forming out of light and blur in the centre, then my name sliding out beside it in white. Nothing else on screen.
+  - *Cursor:* an arrow filled with an accent gradient (pale at the tip) and a soft glow, about 64 px, large when the camera is close; a white hand with a dark outline only for the last press.
+  - *End card:* my logo mark appears big and glowing in the accent out of an LED dot-matrix flicker, shrinks and dims, turns small and white, then my name slides out beside it in accent glow and fades to white. Nothing else on screen.
 - **Screens are mine.** Only use the screenshots I sent. Never invent a screen, use a stock interface, or show another company's product. The cards, buttons and icons around them are generic and drawn in code.
 
 ### On-screen type (set in code)
 
-- **Font:** Inter (free, Google Fonts), SemiBold for words, Bold for the wordmark, Medium for small lines. If I said yes to a site's brand and its headline font is free, it replaces Inter.
+- **Font:** Archivo (free, Google Fonts), the closest free match to the inspiration's wide Helvetica-style grotesk: Medium for words and buttons, SemiBold for the wordmark. If I said yes to a site's brand and its headline font is free, it replaces Archivo.
 - **Case:** sentence case. No all-caps.
 - **One accent word.** In each line one key word (or the last two or three) is in the accent glow colour; the rest is white `#F5F7FA`.
-- **Sizes:** a phrase on its own 96 to 112 px; a caption beside a screen 64 px with its accent line at 88 px; a single punch word 160 to 200 px; small labels inside cards 28 to 34 px.
+- **Sizes:** the opening line small, about 45 px, centred; a phrase on its own 96 to 112 px; a button label after the punch-in about 150 px; a caption beside a screen 64 px with its accent line at 88 px; a single punch word 160 to 200 px; small labels inside cards 28 to 34 px.
 - **Few words at once.** One to six words on screen, never a full sentence across the frame. Captions sit beside a screen (left third), never on top of it.
 - **Position:** phrases centred; captions left-aligned in the left third when a screen is on the right.
 
 ## Motion and pacing
 
-- **Flowing, not cut.** A new idea about every 2 to 2.5 seconds, but most changes are moves, not hard cuts: the camera pushes into a button and the button becomes the next card; a screen builds out of glowing blocks; a ring closes around words. In 24 seconds the blue video has two hard cuts. Use hard cuts only on a strong beat, two or three in 30 seconds.
+- **Flowing, not cut.** A new idea about every 2 to 2.5 seconds, but most changes are moves, not hard cuts: the camera pushes into a button and the button becomes the next card; a screen builds out of glowing blocks; a ring closes around words. In 22 seconds the blue video has one hard cut into the prompt box, one punch-in on the button, and one run of three pill cuts 0.5 s apart on the music. Use hard cuts only on a strong beat.
 - **How the blue inspiration is timed** (24 seconds; use it as the pacing model):
 
   | Time | What happens |
   |------|--------------|
-  | 0.0 to 2.5 s | Words type in at the top of a black frame, one at a time |
-  | 2.5 to 4.5 s | A small glowing "new" button appears; the cursor slides in, clicks; the camera pushes in until the button fills the top of the frame |
-  | 4.5 to 7.5 s | Push down into a glowing prompt box; a short request types in; the send button pulses and glows brighter |
-  | 7.5 to 12 s | Pull back: a screen builds inside a big glowing frame, its blocks sliding into place; the prompt box floats over it, then away; the camera drifts down the page |
-  | 12 to 15 s | Three pill buttons, one word each, each pushing in from the last; the hand cursor presses the third |
-  | 15 to 17 s | A ring of light closes around two lines of words |
-  | 17 to 19 s | An icon cluster drifts and turns slightly in 3D |
-  | 19 to 22 s | The logo forms out of light and blur, then the name slides out beside it |
+  | 0.0 to 1.75 s | LED dot-matrix flicker; one small centred line decodes word by word, holds, then erases word by word from the end |
+  | 1.8 to 3.4 s | A small blue button fades in, drains to an outline, its label types out; hard punch-in about 4x; the cursor presses its corner |
+  | 3.4 to 5.4 s | Cut to a glowing prompt box; a blue sweep crosses its tab; a request types in at about 40 characters a second; push into the send button, which flashes |
+  | 5.4 to 8.0 s | Close on the top-left corner of a big glowing frame; the page builds through solid blue blocks; fast pull-back (about 0.1 s) to the whole frame; the lower part builds the same way |
+  | 8.0 to 12.5 s | The prompt box floats over the page and types a second request, then blurs away; push in, fast scroll down; feature cards build through blue blocks |
+  | 12.55 to 14.15 s | Three pill buttons, one word each, hard cuts 0.5 s apart; a white hand presses the third; an outline appears and the camera pulls back through a bigger card |
+  | 14.15 to 16.0 s | Broken arcs of light sweep in and turn around one line; a second line arrives out of a blur |
+  | 16.0 to 17.7 s | Icon tiles pop in and orbit right to left, far ones blurred |
+  | 17.7 to 22.0 s | LED flicker clears to a big glowing logo mark; it shrinks to small and white; the name slides out in glow and turns white; hold |
 
-- **Words:** each word arrives out of a short blur (about 10 px to 0) with a small glow flash, about 0.15 to 0.25 seconds apart, in time with the voice. In a prompt box the letters type in with a caret instead.
+- **Words:** each word decodes: a solid accent block, then scrambled glyphs, then the word in lavender, about 0.12 to 0.17 seconds apart, turning white as the next arrives. To leave, the line erases word by word from the end, about 0.07 s per word. In a prompt box the letters type in instead, at about 40 characters a second.
 - **Cursor:** glides in on an ease-out curve, stops a beat on the target, presses (shrinks 10 percent for 3 frames) and the button pulses brighter at the same frame.
-- **Screens:** build in section by section: a grid of accent-coloured squares (about 40 px) flickers over each section and clears away in a random order over about 0.6 seconds, leaving the screen behind. Then the camera scrolls slowly down the page, and a glow card may float over it and away.
+- **Screens:** build in section by section: solid accent-coloured blocks (irregular clumps of squares, about 25 to 35 px each) cover each section and clear in a random order, each block lasting about 0.15 s, over about 0.4 to 0.6 seconds per section, leaving the screen behind. Then the camera scrolls slowly down the page, and a glow card may float over it and away.
 - **Camera:** always moving. A slow push of 5 to 10 percent across every shot, plus a slight drift. Between shots, push hard into the subject (about 0.4 seconds, with motion blur) to reveal the next.
 - **Pops:** tiles, icons and buttons scale in from 0 to 108 to 100 percent in about 0.25 seconds.
 - **Close:** the end card holds about 2 seconds, then fades to black.
