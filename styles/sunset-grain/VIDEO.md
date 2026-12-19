@@ -99,7 +99,7 @@ Copy the look, not the content. The inspiration video belongs to another company
 
 - **Font:** Inter Display for big words, Inter for everything else (free). If I said yes to a site's brand and its font is free, use it.
 - **Sizes (1920x1080):** big words 180 to 260 px Bold; counters 220 px Bold Italic; short lines 56 px Medium; prompt text 34 px Regular, white on black; screen labels 18 to 24 px.
-- **Typing:** about 25 characters a second with a caret; code glyphs scramble for 0.3 seconds before settling.
+- **Typing:** about 22 to 26 characters a second with a caret (big words type slower, about 10 a second); code glyphs scramble for 0.3 seconds before settling.
 
 ## Motion and pacing
 
@@ -124,11 +124,11 @@ Copy the look, not the content. The inspiration video belongs to another company
 
 - **Words** rise 40 px and fade in over about 0.5 seconds; two-word lines can arrive word by word on the beat.
 - **Halo frames** grow or shrink round their content in about 0.6 seconds; the glow pulses slowly.
-- **Counters** run up over about 1.5 seconds while the line draws ahead of them.
+- **Counters** run up over about 1.6 seconds, fast then slow, with the digits smeared while they run fast, while the line draws ahead of them.
 
 ## Sound
 
-I could not listen to the inspiration's audio (no transcription in the cloud). What is below comes from its loudness peaks matched to the frames; whether it had a voice-over could not be confirmed. Videos made with this style have a voice-over.
+Measured from the inspiration's audio: it is music only (no voice), an upbeat track at about 110 beats a minute, mastered loud (about -12 LUFS). About 23 real effects a minute sit on top: short high ticks on word beats, a long whoosh as the logo appears, and quick clicks and swishes while a page is being edited; the rest of the peaks are the music's own accents on a 1.1 second grid. Videos made with this style have a voice-over.
 
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as warm, bright and a little playful, with clear pauses between word beats.
 - **Music:** one upbeat retro-pop electronic track, no vocals, about 110 to 120 beats a minute. Use `sounds/music.ogg` (85 seconds) unless I ask for a new one. About 9 LU under the voice; cut word beats on its beat.
