@@ -174,7 +174,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/red-dot-poster/"><img src="styles/red-dot-poster/examples/preview.gif" width="240" alt="Red Dot Poster style (inspiration video)"></a>
+  <a href="styles/red-dot-poster/"><img src="styles/red-dot-poster/examples/preview.gif" width="240" alt="Red Dot Poster style (our example)"></a>
 
   ```
   Make a Red Dot Poster video with https://github.com/VideoAEO/awesome-videos-md

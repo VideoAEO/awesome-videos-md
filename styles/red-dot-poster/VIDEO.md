@@ -24,7 +24,7 @@ cd awesome-videos-md
 git sparse-checkout set styles/red-dot-poster
 ```
 
-Then open and look at every image in `styles/red-dot-poster/reference/` and pull a few frames from `styles/red-dot-poster/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+Then open and look at every image in `styles/red-dot-poster/examples/keyframes/` and pull a few frames from `styles/red-dot-poster/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
@@ -40,7 +40,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Job | Best result | If you don't have it (free) |
 |-----|-------------|------------------------------|
 | The agent | **Claude** (Claude Code, on the strongest model you have) | Required |
-| Images | **OpenArt** (or a similar image generator), with two or three frames from `reference/inspiration/` attached as a style reference | My own photos, product shots or screenshots, cut out and made black and white in code. Every shot then uses one of them as its subject |
+| Images | **OpenArt** (or a similar image generator), with two or three frames from `examples/keyframes/` attached as a style reference | My own photos, product shots or screenshots, cut out and made black and white in code. Every shot then uses one of them as its subject |
 | Sound effects | The set in `sounds/`: swish, click, thump, shutter. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
 | Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), with word timings | Record the script yourself, or use any text-to-speech you have. Claude gets word timings with Whisper |
@@ -67,16 +67,17 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, type, motion and pace for yourself. `reference/stills/`, `reference/frames/` and `reference/avoid/` come with the first real video made with this prompt.
+The folder holds our own example made in this style (rebuilt with our own words, a made-up studio and OpenArt subjects; every word, shape and move drawn in code by `kit/`). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (15 seconds, 9:16, with its own voice, music and sounds) | Watch it first. Pull a frame every 0.05 seconds across the three moving transitions (about 2.7 to 3.05 s, 4.15 to 4.5 s and 6.8 to 7.2 s) to see the scroll-up, the zoom through the words and the side slide |
-| `reference/inspiration/` | A frame every half second of the inspiration video (`t00.0s.jpg` to `t13.5s.jpg`), and three strips at 20 frames a second, one per moving transition (`transition-*.jpg`) | The target for every frame you build: the grey poster and the black page, the red shape behind the subject, the word stack with its dim and lit words, the tiny labels, the huge blurred word, and how each transition moves |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (13.4 s, 9:16, silent) | Watch it first. Pull a frame every 0.05 seconds across the three moving transitions (about 2.7 to 3.05 s, 4.15 to 4.5 s and 6.9 to 7.25 s) to see the scroll-up, the zoom through the words and the side slide |
+| `examples/keyframes/` | Six frames from it, one per poster layout | Check every still and shot against them |
+| `kit/` | The code that drew the example | A starting point for the frames in code |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames in `examples/keyframes/` are supporting context: look at them whenever you make or judge a still or a shot, so the result matches the video's look as closely as possible. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to another brand and shows real actors and film characters: never use its logo, brand name, words, footage, music, sounds, people or characters in my video, and never use the reference frames themselves as images.
+Copy the look, not the content: the example's words, labels and studio name are made up. Never show a real or famous person, a film or cartoon character, or another company's logo.
 
 ## Look
 
@@ -109,8 +110,8 @@ Copy the look, not the content. The inspiration video belongs to another brand a
 
 ## Motion and pacing
 
-- **Very fast.** A new shot every 0.7 to 1.7 seconds; the inspiration averages about 1.4 seconds, with one quick 0.7 second shot and the last subject before the end card held for about 2.5. The words change with the voice, about every 0.5 to 0.8 seconds.
-- **Voice pace.** About 160 to 175 words a minute in the inspiration. Write the script for about 160 words a minute and keep the voice at normal speed.
+- **Very fast.** A new shot every 0.7 to 1.7 seconds; the original averages about 1.4 seconds, with one quick 0.7 second shot and the last subject before the end card held for about 2.5. The words change with the voice, about every 0.5 to 0.8 seconds.
+- **Voice pace.** About 160 to 175 words a minute in the original. Write the script for about 160 words a minute and keep the voice at normal speed.
 - **Word reveals:** a stack arrives out of a blur (about 12 px to 0) with a fade and a small rise of about 10 px, in 0.2 seconds, the lead line 0.1 to 0.2 seconds before the big line, then its words light up one by one as "On-screen type" describes. Old words leave by blurring out in 0.15 seconds as the next words land. When a line follows another on the same shot, the old stack slides up and out of the top of the frame as the new one comes in below it, like a feed scrolling.
 - **Inside every shot something moves.** Pick one per shot: the whole poster drifts up slowly (about 3 percent of the frame height per second); the camera tilts so the subject passes out of the bottom (a planet rising and leaving); the camera pans so the subject slides to one side and the words re-centre; the subject slides in from a side edge in the first 0.2 seconds while the red shape is already there. The red circle can rise and grow behind the subject in the first half second. The huge background word slides sideways all shot (two staggered lines both moving left on black pages) and sharpens as the shot goes on. Small furniture pops on with a click (a white square, an arrow, a red dot, a red cross mark). Nothing is ever frozen.
 - **Transitions.** About six in ten are hard cuts on the beat, with nothing before them. The rest use one of three moving transitions, each at most once or twice per video, always right before a cut:
@@ -147,19 +148,19 @@ Copy the look, not the content. The inspiration video belongs to another brand a
 
 2. **Shot list.** Split the script into shots of 0.7 to 1.7 seconds (one or two script lines each). For each one write: the voice lines, the stage (grey poster or black page), the subject and any twist, the red shape (circle or block, and where), the word stacks in order, the huge background word, the one movement inside the shot, how the shot ends (hard cut, scroll up, zoom through the words or side slide), three to five pieces of poster furniture with their label words, which of my assets it uses, and which sound lands where. Plan the grey and black alternation for the whole video. For a promo, use my product shots as the subjects of about half the shots, and check that every such shot has one (see "Video type and assets"). Save it as `storyboard.md`.
 3. **Cost check.** Say which tools you will use and which free fallbacks. With an image tool, each shot needs one image (a 30 second video is about 20 to 22 shots). Look up the current credit cost, tell me the total, and offer the free route (my own photos, cut out in code) if it is high.
-4. **Stills.** Generate one subject image per shot, in a tall shape for 9:16 (1080x1920), a wide shape for 16:9 (1920x1080) or 4:5 (1080x1350), as stage 1 decided. Attach two or three frames from `reference/inspiration/` to every generation as a style reference for the photo look only. Use this prompt, changing only the subject line:
+4. **Stills.** Generate one subject image per shot, in a tall shape for 9:16 (1080x1920), a wide shape for 16:9 (1920x1080) or 4:5 (1080x1350), as stage 1 decided. Attach two or three frames from `examples/keyframes/` to every generation as a style reference for the photo look only. Use this prompt, changing only the subject line:
 
    > Black and white photograph, high contrast, deep blacks, sharp detail, [9:16, 16:9 or 4:5]. [THE SUBJECT AND ANY TWIST], shot large and close, isolated on a plain flat light grey background so it can be cut out. Editorial poster photography, studio light, soft shadow. No colour, no text, no letters, no logos, not a real or famous person, not a film or cartoon character.
 
    With no image tool, take my photos or product shots instead, cut them out and turn them black and white in code (keep the one colour inset only if I want it). Check every still against "Look". Regenerate any that has colour, a busy background, text, a real or famous face, or a painted or 3D-cartoon look.
-5. **Sheet.** Build one finished frame per shot in code (stage, red shape, subject, furniture, huge word, word stack) at the video's size, put them on one sheet, numbered, with the voice line under each, beside three frames from `reference/inspiration/` for comparison. Show it to me and wait for my yes.
+5. **Sheet.** Build one finished frame per shot in code (stage, red shape, subject, furniture, huge word, word stack) at the video's size, put them on one sheet, numbered, with the voice line under each, beside three frames from `examples/keyframes/` for comparison. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Work out from the timings when each shot starts and each word lands, and nudge cuts onto the nearest music beat if it is within 0.1 seconds.
 7. **Cut-outs.** Cut each subject off its background with rembg (keep the alpha channel), make it greyscale, and lift the contrast so blacks are deep.
 8. **Frames.** Write a script that builds every frame at 30 fps: the stage gradient or black page, the guide circles and lines, the huge blurred word, the red shape, the subject with its shadow, the furniture, the word stacks timed to the word timings, the one movement inside each shot, the dim-then-lit word timing, the three moving transitions where the storyboard puts them, and the end card. Draw the subject and the red shape on separate layers so they can move a little differently (subject slightly faster, for depth).
-9. **Check frames.** Before the full render, render single frames at the busiest moments and at the peak of one moving transition, and check them against "On-screen type" (and `reference/inspiration/`). Fix any text that is cut off, unreadable over the subject, or a different size, weight or position from what this file says.
+9. **Check frames.** Before the full render, render single frames at the busiest moments and at the peak of one moving transition, and check them against "On-screen type" (and `examples/keyframes/`). Fix any text that is cut off, unreadable over the subject, or a different size, weight or position from what this file says.
 10. **Sound.** Place the effects from `sounds/` on the word and cut times, add the music, and mix. `sounds/README.md` gives the level for each sound.
 11. **Deliver.** One MP4 at the size I chose in stage 1 (1080x1920, 1920x1080 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -181,7 +182,7 @@ Copy the look, not the content. The inspiration video belongs to another brand a
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and "On-screen type" (and look like the same series as `reference/inspiration/`, without its brand or people).
+- Three frames from your video match every point in "Look" and "On-screen type" (and look like the same series as `examples/keyframes/`).
 - Every on-screen word is spelled right and lands on the same frame as the voice says it.
 - The only colour in the video is the red (or my brand colour), plus at most one colour inset.
 - Something moves in every shot, at least half the lines use the dim-then-lit words, and no moving transition is used more than twice.

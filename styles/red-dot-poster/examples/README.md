@@ -1,15 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt from scratch with our own words, a made-up studio ("Oddline") and black and white subjects made with OpenArt (Nano Banana 2), cut out with rembg; every word, shape and move is drawn in code. It is silent: the sounds and music for a real video are in `../sounds/`. Nothing from the video this style was drawn from is kept in the repo.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from (15 s, 9:16). It is not a video made with this prompt, and it belongs to another brand: copy its look, never its logo, name, words, footage, people, music or sounds |
-| `preview.gif` | 3 seconds of it, 480 px wide, for previews |
+| `preview.mp4` | The example, 720x1280 (9:16), 13.4 s, no sound: six moves joined in order, then the end card |
+| `preview.gif` | 3 seconds of it, for previews |
 | `preview.jpg` | One frame of it |
-| `keyframes/01.jpg` | Grey poster: cut-out with a boulder for a head inside the red circle, the dim-then-lit words "getting good at editing" (1.0 s) |
-| `keyframes/02.jpg` | Grey poster: red block with outline frame, colour inset top left, huge blurred word at the bottom (2.5 s) |
-| `keyframes/03.jpg` | Black page: white word stack over a planet edge, before the zoom through the words (4.0 s) |
-| `keyframes/04.jpg` | Grey poster: portrait in front of the red circle, words high, the lit word "in" and the dim word "movies" (6.5 s) |
-| `keyframes/05.jpg` | Black page: close object, small badge and corner bracket (9.8 s) |
-| `keyframes/06.jpg` | Black page: profile subject, huge ghost word in two grey lines, a lone small line before its big word lights up (12.0 s) |
+| `keyframes/` | One frame per move, in order (below) |
 
-A video made with this style's prompt gets added here after the first real run.
+## Key frames
+
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Red circle: A surreal cut-out in front of a big red circle, a dotted red arc, a barcode strip and a code block. |
+| `keyframes/02.jpg` | Red block: A tall red rectangle in a thin red frame, big guide circles, a colour inset top left and a huge blurred word along the bottom. |
+| `keyframes/03.jpg` | Black page: A planet-sized object rising from the corner, a thin lit rim top right, white words in the middle. |
+| `keyframes/04.jpg` | Quiet shot: One small line of ink beside a lone figure on a tall black plinth, guide lines down both sides. |
+| `keyframes/05.jpg` | Scattered red: Subject on a red circle with a small red dot and red cross marks around it; words high. |
+| `keyframes/06.jpg` | Ghost word: A profile on black with a two-line grey word sliding behind and through it. |
