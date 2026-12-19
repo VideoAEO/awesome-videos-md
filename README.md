@@ -282,7 +282,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
   Good for: Launches, big announcements and brand promos with energy; social shorts; thought-leadership hooks built on one bold claim and a number. Not good for: Serious or regulated topics, testimonials, long product walkthroughs.
 
-  <a href="styles/sunset-grain/"><img src="styles/sunset-grain/examples/preview.gif" width="420" alt="Sunset Grain style (inspiration video)"></a>
+  <a href="styles/sunset-grain/"><img src="styles/sunset-grain/examples/preview.gif" width="420" alt="Sunset Grain style (our own example)"></a>
 
   ```
   Make a Sunset Grain video with https://github.com/VideoAEO/awesome-videos-md

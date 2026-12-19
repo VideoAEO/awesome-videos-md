@@ -24,7 +24,7 @@ cd awesome-videos-md
 git sparse-checkout set styles/sunset-grain
 ```
 
-Then open and look at every image in `styles/sunset-grain/reference/` and pull a few frames from `styles/sunset-grain/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+Then look at every key frame in `styles/sunset-grain/examples/keyframes/` and pull a few frames from `styles/sunset-grain/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
@@ -69,18 +69,17 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself.
+The folder holds our own example made in this style (rebuilt in code with our own words and a made-up product (glowpost)). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
+| File | What it is | How to use it |
 |---|---|---|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (80 seconds, 16:9, 720p here, with its own music and sound) | Watch it first, start to end. It is the source of truth for the look, the motion, the pace and the sound |
-| `examples/keyframes/` | Six key frames, one per scene: `01` a word on glossy pink bubbles (0.5 s), `02` a big word on the grainy gradient (8 s), `03` a counter beside a glowing line (15 s), `04` a black prompt pill in a gradient halo (24 s), `05` a screen inside the glowing halo frame (27 s), `06` the closing line on the gradient (74 s) | Check every frame you make against them |
-| `reference/inspiration/` | A frame every four seconds across the whole video, named by its time | The target for colours, type, spacing and how full a frame is |
+| `examples/preview.mp4` | Our own example (20 s, 16:9, with the style's music and sounds) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move | Check every frame you make against them |
 | `kit/` | Working drawing code for the signature move (see `kit/README.md`) | Start your frames from it |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a frame. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth for the look. The key frames are supporting context: look at them whenever you make or judge a frame. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, wording, screens, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -105,7 +104,7 @@ Copy the look, not the content. The inspiration video belongs to another company
 
 - **Cuts and morphs on the beat,** a new shot about every 2 seconds in the word runs, longer (4 to 6 seconds) on screens. A gradient shape often morphs into the next shape instead of cutting.
 - **Gradients breathe:** they swell from an edge in about 1.5 seconds and keep drifting slowly while a shot holds.
-- **How the inspiration is timed** (80 seconds; use it as the pacing model):
+- **How the original is timed** (80 seconds; use it as the pacing model):
 
   | Time | What happens |
   |---|---|
@@ -128,11 +127,11 @@ Copy the look, not the content. The inspiration video belongs to another company
 
 ## Sound
 
-Measured from the inspiration's audio: it is music only (no voice), an upbeat track at about 110 beats a minute, mastered loud (about -12 LUFS). About 23 real effects a minute sit on top: short high ticks on word beats, a long whoosh as the logo appears, and quick clicks and swishes while a page is being edited; the rest of the peaks are the music's own accents on a 1.1 second grid. Videos made with this style have a voice-over.
+Measured from the original's audio: it is music only (no voice), an upbeat track at about 110 beats a minute, mastered loud (about -12 LUFS). About 23 real effects a minute sit on top: short high ticks on word beats, a long whoosh as the logo appears, and quick clicks and swishes while a page is being edited; the rest of the peaks are the music's own accents on a 1.1 second grid. Videos made with this style have a voice-over.
 
 - **Voice:** one take for the whole script (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a clear library voice and tell me which. Get word-level timings with it. Direct it as warm, bright and a little playful, with clear pauses between word beats.
 - **Music:** one upbeat retro-pop electronic track, no vocals, about 110 to 120 beats a minute. Use `sounds/music.ogg` (85 seconds) unless I ask for a new one. About 9 LU under the voice; cut word beats on its beat.
-- **Sound effects:** one on most word beats and every morph (the inspiration peaks roughly every half second from about 9 seconds). Use the set in `sounds/` (`click.ogg`, `pop.ogg`, `whoosh.ogg`, `chime.ogg`, `morph.ogg`):
+- **Sound effects:** one on most word beats and every morph (the original peaks roughly every half second from about 9 seconds). Use the set in `sounds/` (`click.ogg`, `pop.ogg`, `whoosh.ogg`, `chime.ogg`, `morph.ogg`):
 
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
   |---|---|---|
@@ -156,13 +155,13 @@ Measured from the inspiration's audio: it is music only (no voice), an upbeat tr
 2. **Shot list.** Split the script into shots of 1 to 2 seconds for word beats and 4 to 6 seconds for screens, and give each one: the voice line, the page (cream, gradient or black), the shape, the words, the screen, any morph into the next shot, and the sounds. Save it as `storyboard.md`.
 3. **Cost check.** All code, unless you use Blender for the glossy bubbles (render time only). With my own voice it costs nothing beyond Claude. Tell me the total before spending anything, and offer the free route if it is high.
 4. **Screens and pieces.** Build each screen as a clean card in HTML and CSS from my screenshot, set it inside the halo frame, and draw the gradients, shapes and counters from the kit.
-5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Snap word beats and morphs to the nearest beat of the music.
 7. **Frames.** Render every shot at 30 fps, starting from `kit/sunset.py`. Draw the grainy gradients and words from the kit, render screens from HTML as transparent layers, and add grain last over the whole frame.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/inspiration/`. Fix any gradient with banding (raise the grain), any word that sits on the brightest part of a gradient and loses contrast, any screen text too small to read.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/`. Fix any gradient with banding (raise the grain), any word that sits on the brightest part of a gradient and loses contrast, any screen text too small to read.
 9. **Sound.** Place the effects from `sounds/` on their moments, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
@@ -175,14 +174,14 @@ Measured from the inspiration's audio: it is music only (no voice), an upbeat tr
 - Don't use flat, smooth gradients without grain.
 - Don't put more than about six words on screen at once outside a screen.
 - Don't use cool greys or muted colours as the main look.
-- Don't copy the inspiration's logo, wording, screens or product. Copy the look.
+- Don't copy the original's logo, wording, screens or product. Copy the look.
 
 ## Checks
 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names, screens or wording.
+- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the original's logo, names, screens or wording.
 - The grain is still visible in the final MP4 (look at a gradient at 100 percent).
 - Every word has enough contrast against the gradient behind it.
 - Every on-screen word is spelled right, and typed words finish before the shot moves on.

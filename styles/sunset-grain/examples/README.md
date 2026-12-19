@@ -1,11 +1,21 @@
 # Examples
 
+Our own example in this style, rebuilt in code with our own words and a made-up product (glowpost). It carries the style's music and sounds from `../sounds/`. Nothing from the video this style was drawn from is kept in the repo.
+
 | File | What it is |
 |------|------------|
-| `preview.mp4` | The inspiration video this style was drawn from: an 80 second launch film, 16:9, 720p, with its own music and sound. The source of truth for the look, the motion and the pacing |
-| `preview.gif` | Three seconds of it ("Meet" and the logo over the grainy gradient), 480 px wide, for the README |
-| `preview.jpg` | A still: the logo on the grainy sunset gradient (8 s) |
-| `keyframes/` | One frame per scene: `01` a word on glossy pink bubbles (0.5 s), `02` a big word on the grainy gradient (8 s), `03` a counter beside a glowing line (15 s), `04` a black prompt pill in a gradient halo (24 s), `05` a screen inside the glowing halo frame (27 s), `06` the closing line on the gradient (74 s) |
+| `preview.mp4` | The example, 1280x720, 20 s, with music and sound effects |
+| `preview.gif` | 3 seconds of it, for previews |
+| `preview.jpg` | One frame of it |
+| `keyframes/` | One frame per move (below) |
 
-No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
+## Key frames
 
+| File | Scene |
+|------|-------|
+| `keyframes/01.jpg` | Bubble field: Glossy bubbles across the cream page, one word on the middle one. |
+| `keyframes/02.jpg` | Big word on the gradient: One huge white word on the full grainy sunset. |
+| `keyframes/03.jpg` | Line in brackets: A short typed line on cream inside tall gradient brackets. |
+| `keyframes/04.jpg` | Counter: A big italic number beside a glowing line with a white dot at its tip. |
+| `keyframes/05.jpg` | Prompt in a halo: A black pill typing a request inside a thick glowing halo on black. |
+| `keyframes/06.jpg` | Closing glow: A soft star-shaped glow behind the closing question. |
