@@ -24,7 +24,7 @@ cd awesome-videos-md
 git sparse-checkout set styles/linen-focus
 ```
 
-Then open and look at every image in `styles/linen-focus/reference/` and pull a few frames from `styles/linen-focus/examples/preview.mp4`, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
+Then watch `styles/linen-focus/examples/preview.mp4`, look at the key frames in `styles/linen-focus/examples/keyframes/` and pull a few more frames from the video, as "Reference images" below describes. If you cannot download the folder, say so plainly before going on, because the result will be less close to the style.
 
 Every video goes through six stages, in this order. Do not skip one or merge two.
 
@@ -67,18 +67,17 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself.
+The folder holds our own example made in this style, rebuilt in code with our own words and a made-up analytics tool. Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|---|---|---|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (37 seconds, 16:9, 720p, with its own music and sound) | Watch it first, start to end. It is the source of truth for the look, the motion, the pace and the sound |
-| `examples/keyframes/` | Six key frames, one per scene: `01` a sentence assembling on offset baselines (3 s), `02` a serif greeting over a chat box (7 s), `03` a menu with a toggle, close up (10 s), `04` a headline over a ghosted screen with a pie slice pulled out (19 s), `05` a headline over a flow chart (23 s), `06` stacked prompt cards with small labels (33 s) | Check every frame you make against them |
-| `reference/inspiration/` | A frame every four seconds across the whole video, named by its time | The target for colours, type, spacing and how full a frame is |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (29.5 s, 16:9, with music and sound, no voice) | Watch it first. Pull a frame every fifth of a second around each move to see the timing |
+| `examples/keyframes/` | Six frames from it, one per move: `01` a sentence landing on uneven baselines, `02` a push in on a switch with the rest ghosted, `03` a prompt card typing, `04` a headline over a ghosted dashboard with one chart sharp, `05` a picked donut slice with a label chip, `06` a node graph drawing in | Check every frame you make against them |
 | `kit/` | Working drawing code for the signature move (see `kit/README.md`) | Start your frames from it |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a frame. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a frame. Where a key frame and the video differ, go by the video. The timings in "Motion and pacing" below were measured on the original and are the pacing model.
 
-Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, wording, screens, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words and names are made up. Never show another company's product, logo or screens unless they are mine to show.
 
 ## Look
 
@@ -148,14 +147,14 @@ Measured from the inspiration's audio: a calm music bed (about 103 BPM) at -15.7
 
 2. **Shot list.** Split the script into moments of 3 to 5 seconds and give each one: the voice line, the screen and the part in focus, the headline, what the cursor does, how the camera glides to the next moment, and the sounds. Save it as `storyboard.md`.
 3. **Cost check.** All code. With my own voice it costs nothing beyond Claude. Tell me the total before spending anything, and offer the free route if it is high.
-4. **Screens and pieces.** Redraw each of my screenshots in HTML and CSS as layers (the part in focus separate from the rest), at the video's size, with real labels only where the camera focuses. Compare with `reference/inspiration/`.
-5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+4. **Screens and pieces.** Redraw each of my screenshots in HTML and CSS as layers (the part in focus separate from the rest), at the video's size, with real labels only where the camera focuses. Compare with `examples/keyframes/`.
+5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Start each moment on the first word of its line.
 7. **Frames.** Render every shot at 30 fps, starting from `kit/linen.py`. Render screens from HTML as transparent layers and composite them on the linen page in Python, with the camera move and ghosting; draw sentences from the kit.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/inspiration/`. Fix any hard cut, any screen text that is unreadable where the camera focuses, any ghosted area that is still distracting.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `examples/keyframes/`. Fix any hard cut, any screen text that is unreadable where the camera focuses, any ghosted area that is still distracting.
 9. **Sound.** Place the effects from `sounds/` on their moments, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
