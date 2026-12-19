@@ -101,14 +101,14 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 - **Huge opening letters:** about 900 px, cropped by the frame, then a cut to the whole phrase at about 48 px.
 - **Key words:** magenta `#E218EB` with a glow, about 56 px; plain words white about 48 px.
 - **Ice stage words:** `#3A3FD8`, 28 to 48 px. **Word cloud:** the same phrase repeated at 14 to 40 px with depth blur.
-- **Arrival:** words slide in from a blur one by one; the typed line in the prompt bar types at about 25 characters a second.
+- **Arrival:** words slide in from a blur one by one; the typed line in the prompt bar types at about 13 characters a second.
 
 ## Motion and pacing
 
 - **Swing between stages.** About every 2 to 4 seconds the video swaps between plum and ice, through a fast push, a flare or a white flash.
 - **Tilted glass, moving camera.** Glass cards and bars always sit at an angle and the camera slides along them diagonally.
 - **Pulse on the beat.** In the inspiration the loudness peaks come about every 1.2 to 1.6 seconds; land each new element on one.
-- **Rings count.** The neon rings pulse outward while the number in the middle counts up in three steps.
+- **Rings count.** New rings are born in the centre and travel outward while the number in the middle counts up smoothly, about 130 a second; in the last half second the tunnel rolls and the number turns, then a hard cut.
 - **How the inspiration is timed** (26 seconds, the pacing model):
 
   | Time | What happens |
@@ -178,7 +178,7 @@ Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
 - Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, names, words or figures.
-- Every swap between stages has a move (push, flare or flash), never a plain cut.
+- Every swap between stages has a move (a punch-in, flare or flash), or a hard cut on a beat; never a slow fade.
 - The counter shows my real figure.
 - Typed text in the prompt bar is spelled right.
 - Every on-screen word is spelled right, and no text is cut off at the video's size.

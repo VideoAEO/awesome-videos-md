@@ -96,3 +96,14 @@ Write the link from stage 1's record: an "Original video" line under the title o
 2. Add the style to `styles/index.md` (with all its types and the Professional tag) and to `README.md` (its entry under "All styles", and its name in every matching row of the type table), with its one-line prompt: `Make a <Style name> video with https://github.com/VideoAEO/awesome-videos-md`. In the Status column: "Ready. Example is the credited inspiration video".
 3. Check the original video link is in all three places and works. Check `VIDEO.md` tells the agent to copy the look, never the original's logo, brand, script or music. Run the crossover check, then send it as `CONTRIBUTING.md` says.
 4. Report: style name, link, types, Professional yes or no, the tools picked and why, any better tool we lack, the sounds picked (say you couldn't hear them), and the original video link, saying plainly if it is still missing.
+
+## Stage 8. Find the key moments (for the style page)
+
+The style's analysis page shows 4 to 6 key moments, rebuilt from scratch in code. Nothing from the original goes on it: no clips, frames or stills, only the "Original video" link. Find the moments like this:
+
+1. **Flag every move over the whole video.** Run ffmpeg scene detection (`select='gt(scene,0.12)'`) for the cuts, and score motion on every frame at full frame rate (mean pixel change between frames on a small greyscale copy). Peaks without a cut are pushes, flares and fly-pasts. Note the stage or background colour per frame too, so you can see when the look swaps.
+2. **Skim at 2 to 4 frames a second** as contact sheets with timestamps, to name each layout and shot type.
+3. **Go to full frame rate only around the flagged moves** (a sheet of 20 to 26 frames over each move) to read its timing and easing: how long it takes, where it is fastest, what it overshoots, how it enters and exits. Read counters and typing speed off the frames.
+4. **Pick 4 to 6 moments** that repeat or are the most distinctive, and check each against `VIDEO.md`. Where the frames disagree with `VIDEO.md`, fix `VIDEO.md`.
+5. **Rebuild each moment as a 2 to 4 second silent loop** in the style's kit code, at the measured timing, with our own words and a made-up product. Don't mirror the original's sentences: change the words and the sentence shape.
+6. Write the timings into the page's style values and the move notes.
