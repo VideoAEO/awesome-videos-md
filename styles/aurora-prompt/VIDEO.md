@@ -69,18 +69,16 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself.
+The folder holds our own example made in this style (rebuilt with our own words, a made-up product and generated photos; every verb, chat box, card and phone drawn in code). Nothing from the video the style was drawn from is kept here.
 
-| Folder | What is in it | How to use it |
-|---|---|---|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (51 seconds, 16:9, 720p, with its own music and sound) | Watch it first, start to end. It is the source of truth for the look, the motion, the pace and the sound |
-| `examples/keyframes/` | Six key frames, one per scene: `01` a gradient verb on the aurora (1 s), `02` a cursor clicking an app in a dock (5.5 s), `03` the light-mode card collage (6.5 s), `04` the dark chat box with connector rows (14 s), `05` a huge white verb overflowing the frame (20.5 s), `06` a dashboard card with a cursor (32.5 s) | Check every frame you make against them |
-| `reference/inspiration/` | A frame every four seconds across the whole video, named by its time | The target for colours, type, spacing and how full a frame is |
-| `kit/` | Working drawing code for the signature move (see `kit/README.md`) | Start your frames from it |
+| File | What it is | How to use it |
+|------|------------|---------------|
+| `examples/preview.mp4` | Our own example (23 s, 16:9, with the style's music and sounds) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
+| `examples/keyframes/` | Six frames from it, one per move: verbs, dock, cards, chat, connect, phones | Check every still and shot you make against them |
 
-The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a frame. Where a key frame and the video differ, go by the video.
+The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
 
-Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, wording, screens, footage, music or sounds in my video, and never use its frames as images in my video.
+Copy the look, not the content: the example's words, product and shop are made up. Never show another company's logo, names or words.
 
 ## Look
 
@@ -153,14 +151,14 @@ Measured from the inspiration's audio: it is music only, no voice (master about 
 
 2. **Shot list.** Split the script into shots of 1.5 to 3 seconds and give each one: the voice line, the shot kind (verb, chat beat, card burst, dock, phones, end), the words on screen, which of my screenshots it uses, and which sound lands where. Save it as `storyboard.md`.
 3. **Cost check.** This style is built in code; with my own voice it costs nothing beyond Claude. With ElevenLabs, say the voice cost. Tell me the total before spending anything, and offer the free route if it is high.
-4. **Screens and pieces.** Redraw each of my screenshots as a clean card in HTML and CSS at the video's size (same layout and colours, sharp text, rounded corners), and build the chat box rows from my steps. Compare with `reference/inspiration/`.
-5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+4. **Screens and pieces.** Redraw each of my screenshots as a clean card in HTML and CSS at the video's size (same layout and colours, sharp text, rounded corners), and build the chat box rows from my steps. Compare with `examples/keyframes/`.
+5. **Sheet.** Build one frame per shot at the video's size, put them on one numbered sheet with the voice line under each, and three frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
 6. **Voice.** Generate the voice-over in one take with word timings. If I recorded it myself or used another tool, get the word timings with Whisper. Snap every cut and every verb to the nearest beat of the music.
 7. **Frames.** Render every shot at 30 fps, starting from `kit/aurora.py`. Draw the aurora stage and the verbs from the kit; render the chat box, cards and screens from HTML as transparent layers and composite them.
-8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `reference/inspiration/`. Fix any aurora that drifts over the centre, any verb that lands soft (it must end sharp), any card text too small to read.
+8. **Check frames.** Before the full render, render single frames at the busiest moments and compare them with `examples/keyframes/` and `examples/preview.mp4`. Fix any aurora that drifts over the centre, any verb that lands soft (it must end sharp), any card text too small to read.
 9. **Sound.** Place the effects from `sounds/` on their moments, add the music, and mix. `sounds/README.md` gives the level for each sound.
 10. **Deliver.** One MP4 at the size I chose in stage 1 (1920x1080, 1080x1920 or 1080x1350), 30 fps, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
 
