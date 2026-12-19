@@ -48,7 +48,7 @@ Every video goes through six stages, in this order. Do not skip one or merge two
 | Every word | **Code: Python with Pillow**, starting from `kit/studio.py`, or HTML and CSS | Required, free |
 | Sound effects | The set in `sounds/`: typing, whoosh, brush, click. Included, free to use | Already included. With **ElevenLabs** connected you can ask for custom ones from the prompts under "Sound" |
 | Music | `sounds/music.ogg`. Included, free to use | Already included |
-| Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), for one closing line at most | No voice (the default; the inspiration has none) |
+| Voice | **ElevenLabs**, voice "Bill - Warm, Trusted, Authoritative" (voice ID `qPESHlSSuE2QWQXMt6DT`), for one closing line at most | No voice; the spot works on music and effects alone |
 | Assembly | ffmpeg, the Inter font | Free |
 
 Only Claude and the free tools are required, but this style needs footage of a person to look right: my own or generated. Say so before the script if neither is available.
@@ -72,58 +72,60 @@ Setup and costs are in `tools.md`.
 
 ## Reference images
 
-This style was drawn from an inspiration video, which is kept here so you can see the look, motion, pace and sound for yourself. `reference/stills/`, `reference/avoid/` and an example made with this prompt come later.
+This style's example was made with this prompt. Nothing from the video that first inspired the style is kept here.
 
 | Folder | What is in it | How to use it |
 |--------|---------------|---------------|
-| `examples/preview.mp4` | The inspiration video this style was drawn from (15 seconds, 16:9, 1280x720, 24 fps, with its own music and sound) | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
-| `examples/keyframes/` | Five key frames, one per scene: the person in the empty studio, the two typed lines, over the shoulder onto the laptop, the filled studio, the closing line on the paint texture | Check every still and shot you make against them |
-| `reference/inspiration/` | Ten frames across the whole video | The target for colours, light, layout and how much is on screen |
-| `reference/frames/` | Four frames with words on screen | The target for type: size, weight, position and how few words there are |
+| `examples/preview.mp4` | The example video (15.4 seconds, 16:9, 1920x1080, 24 fps, one closing voice line, sound effects and music) for a made-up website builder and a made-up potter | Watch it first, start to end. It is the source of truth for the look, the motion and the pacing |
+| `examples/keyframes/` | One frame per scene: the empty studio with the first line typing, both lines with the person in front of the words, the shop on the laptop, the filled studio, the closing line on the glaze, the wordmark | Check every still and shot you make against them |
+| `reference/frames/` | Five finished frames | The target for type: size, weight, position and how few words there are |
+| `reference/stills/` | The four OpenArt stills the example was built from: the person in the empty studio, the over-the-shoulder laptop with a blank white screen, the filled studio, the glaze close-up | Give one or two to the image tool as a style reference, and start every shot of the person from one still |
+| `reference/avoid/` | Rejected results, each named for what is wrong | Check your frames do not repeat them |
+| `examples/storyboard.jpg` | The storyboard sheet the example was built from | The target for what a storyboard sheet looks like |
+| `kit/` | The code that drew and rendered the example | Start from it rather than writing the renderer from scratch |
 
 The video in `examples/preview.mp4` is the source of truth. The key frames are supporting context: look at them whenever you make or judge a still or a shot. Where a key frame and the video differ, go by the video.
-
-Copy the look, not the content. The inspiration video belongs to another company: never use its logo, wordmark, product name, lines, screens, footage, music or sounds in my video, and never use its frames as images in my video.
 
 ## Look
 
 - **Frame.** The size I chose in stage 1. Made for 16:9, 1920x1080, with the person centred in a wide shot and the words over the upper half. For 9:16 (1080x1920), the person fills the lower two thirds and the words sit in the top third, two or three short lines. For 4:5 (1080x1350), the 16:9 layout cropped to the middle. Sizes below are for 1920x1080; scale them to the short side.
 - **The studio.** A seamless pale warm grey paper sweep `#D5D5D1`, soft even light, a faint shadow under the person's feet, nothing else. The person wears simple, casual clothes with one strong texture or colour.
-- **The words.** Big white `#FFFFFF` type over the studio, left aligned on the centre column, two lines: the first is what they want ("Create a website"), the second the detail ("for my art studio."), slightly heavier. It types letter by letter with a thin white caret; the person can be partly in front of the letters.
+- **The words.** Big white `#FFFFFF` type over the studio, left aligned, two lines: the first is what they want ("Build a shop"), the second the detail ("for my ceramics."), slightly heavier. It types letter by letter with a thin white caret. The signature: the person stands in front of the words, so part of a line passes behind them. Place the lines so the first letters typed are in the open (in the example the first line sits above the person's head and the second crosses the head and neck), and so only a small word is ever hidden, never the key word ("shop", "ceramics").
 - **Over the shoulder.** A close shot over the person's shoulder onto the laptop: the result (a site, a page, a design) building on its screen, the keyboard and hands in soft focus.
-- **The filled studio.** The same framing as the opening, but the studio is now full of the world from the request (big canvases on the walls, tools on the floor). Same person, same light.
-- **The closing texture.** A full-frame macro of that world (brushed paint in teal, red and cream; or fabric, wood, clay), slowly drifting, with one closing line centred in white, then the logo in white on the same texture.
+- **The filled studio.** The same framing as the opening, but the studio is now full of the world from the request (shelves of pots, a wheel, bags of clay). Same person, same light.
+- **The closing texture.** A full-frame macro of that world (glaze in sage, rust and cream; or paint, fabric, wood), slowly drifting, with one closing line centred in white, then the logo in white on the same texture.
 - **Words are never drawn by an image model.** Every word on screen is set in code.
 
 ### On-screen type (set in code)
 
 - **Font:** Inter (free): SemiBold for the first typed line, Bold for the second, Medium for the closing line. If I said yes to a site's brand and its font is free, use that.
-- **Sizes (1920x1080):** typed lines about 96 px; the closing line about 64 px; the logo about 60 px tall.
+- **Sizes (1920x1080):** typed lines about 130 px; the closing line about 92 px; the logo about 96 px tall (the example's sizes).
 - **Shadow:** a soft 25 percent black shadow behind white type so it reads on the pale studio.
 
 ## Motion and pacing
 
 - **Few shots, each held:** four to six shots in 15 seconds, hard cuts.
-- **How the inspiration is timed** (15 seconds; use it as the pacing model):
+- **How the example is timed** (15.4 seconds; use it as the pacing model):
 
   | Time | What happens |
   |------|--------------|
-  | 0 to 2 s | The person in the empty studio, typing; the logo over them |
-  | 2 to 4.7 s | The two lines type in beside them |
-  | 4.7 to 9 s | Over the shoulder: the result builds on the laptop, the camera drifts in |
-  | 9 to 11.4 s | The filled studio: the same person, now in their world |
-  | 11.4 to 13 s | Full-frame paint texture; the closing line |
-  | 13 to 15 s | The logo on the texture |
+  | 0 to 2.4 s | The person in the empty studio, typing; the first line types in from 0.25 s, in the open |
+  | 2.4 to 4.8 s | The second line types in behind them, finishes and holds; a key click |
+  | 4.8 to 8.8 s | Over the shoulder: the result builds on the laptop, the camera drifts in |
+  | 8.8 to 11.2 s | The filled studio: the same person, now in their world, looks up |
+  | 11.2 to 13.7 s | Full-frame glaze texture; the closing line, spoken once |
+  | 13.7 to 15.4 s | The logo on the texture |
 
+- **Words from the first frame:** typing starts within a quarter second, and the first letters land where they can be read. An opening that shows only a caret, or letters typing behind the person, reads as empty.
 - **Typing** at about 16 letters a second with the caret blinking 1.5 times a second; it finishes and holds before the cut.
 - **The camera** drifts slowly in each shot (a gentle push or slide), never still and never fast.
 - **The texture** drifts sideways slowly under the closing line.
 
 ## Sound
 
-I could not listen to the inspiration's audio. Its level rises steadily through the 15 seconds with small peaks on each cut (about 5.5, 7, 8.5, 10 and 12.5 s). There is no voice in the inspiration.
+The music rises steadily through the spot with a small effect on each cut. The voice, if any, is one closing line.
 
-- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a warm, clear library voice and tell me which. Direct it as warm and simple, one line at the end only. By default, do not use a voice: ask me only if I want one.
+- **Voice:** one take for the whole script, so the pacing flows (ElevenLabs if connected; otherwise my own recording or another text-to-speech). With ElevenLabs, use the public library voice **"Bill - Warm, Trusted, Authoritative"**, voice ID `qPESHlSSuE2QWQXMt6DT`, on the newest model the account has, default voice settings, normal speed (never slowed down). Tell me which voice you are using when you show the script, and use a different one if I name it. If that voice is not available, pick a warm, clear library voice and tell me which. Direct it as warm and simple, one line at the end only (the example speaks its closing line). Keep the music about 5 dB lower under it.
 - **Music:** one bright, building indie-pop or acoustic-electronic bed, no vocals. Use `sounds/music.ogg` (55 seconds; take a 15 to 20 second section that builds) unless I ask for a new one. Normalise it to about -16 LUFS.
 - **Sound effects:** few and real. Use the set in `sounds/`:
 
@@ -146,16 +148,16 @@ I could not listen to the inspiration's audio. Its level rises steadily through 
 
 2. **Shot list.** One row per shot: framing, what moves, the words on screen, the length, the sound. Save it as `storyboard.md`. Check that every shot has footage or a planned generated clip.
 3. **Cost check.** Generated shots cost credits per clip (usually four or five clips); say the total, and offer to use my own footage instead.
-4. **Footage.** If generating: first one still of the person, then every shot from that still with image-to-video, changing only the shot:
+4. **Footage.** If generating: first one still of the person (OpenArt, Nano Banana 2, 16:9, 2K), then every other still from it as an image reference, then animate each shot with image-to-video (the example used Veo 3.1 lite, about 120 credits for 4 s and 180 for 6 s, with "locked-off static camera" in the prompt; the push is added in code). For the laptop shot, ask for a blank pure white screen so the result can be mapped onto it in code:
 
    > [SHOT, e.g. Wide shot of a person standing still and typing on an open laptop held in one arm], in a seamless pale warm grey photo studio, soft even light, a faint floor shadow, calm, photoreal, a slow gentle camera push. No text, no logos on the laptop or clothes.
 
    Regenerate any clip where the face, clothes or laptop change, hands look wrong, or text appears.
-5. **Sheet.** One frame per shot, numbered, with the words and move under each, and three frames from `reference/inspiration/` beside them. Show it to me and wait for my yes.
+5. **Sheet.** One frame per shot, numbered, with the words and move under each, and the key frames from `examples/keyframes/` beside them. Show it to me and wait for my yes.
 
 **For the final video (stage 6, after my yes on the storyboard):**
 
-6. **Frames.** Cut the footage to length, map my screen recording onto the laptop screen, and type the lines over the studio with `kit/studio.py` at 30 fps (or 25 if the footage is 25).
+6. **Frames.** Cut the footage to length. Cut the person out of every frame of the wide shot (`kit/matte.py`, then `kit/fixmatte.py` so the laptop is solid) and put the words between the studio and the person. Track the laptop's white screen (`kit/track.py`) and map my screen recording onto it. Render with `kit/render.py` at the footage's frame rate (24 for Veo clips). Generated clips can carry thin black bars at the top and bottom: crop them with the camera push (start it at 1.02).
 7. **Check frames.** Compare with `examples/keyframes/` and `reference/frames/`: the words read over the studio, the person looks the same in every shot, the laptop screen is sharp.
 8. **Sound.** Place the effects from `sounds/`, add the music, mix as above.
 9. **Deliver.** One MP4 at the size I chose in stage 1, H.264, AAC audio. Tell me what it cost and anything that does not match the storyboard.
@@ -169,14 +171,15 @@ I could not listen to the inspiration's audio. Its level rises steadily through 
 - Don't have the person talk to camera.
 - Don't add captions, lower thirds or extra text.
 - Don't make it longer than the idea: 10 to 20 seconds.
-- Don't copy the inspiration's logo, line, person, paintings or footage. Copy the look.
+- Don't hide the key word, or the first letters typed, behind the person.
+- Don't copy another brand's logo, line, person, artwork or footage. Copy the look.
 
 ## Checks
 
 Before you call the video done:
 
 - Nothing shakes: settled text is pixel-identical 0.4 s apart; on every push in, zoom or pan, words grow or slide smoothly frame by frame; the cursor and icons are clean (see "Nothing ever shakes" in `playbook.md`).
-- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, without the inspiration's logo, person or artwork.
+- Three frames from your video match every point in "Look" and look like the same series as `examples/keyframes/`, and the key words are never behind the person.
 - The person's face, clothes and laptop are the same in every shot.
 - The typed lines finish and hold at least 0.5 seconds before the cut, and read on a phone.
 - Every on-screen word is spelled right and no text is cut off at the video's size.

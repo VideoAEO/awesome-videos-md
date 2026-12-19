@@ -484,7 +484,7 @@ The types are defined in [`playbook.md`](playbook.md#video-types). Screenshots d
 
 
 
-  <a href="styles/white-studio/"><img src="styles/white-studio/examples/preview.gif" width="420" alt="White Studio style (inspiration video)"></a>
+  <a href="styles/white-studio/"><img src="styles/white-studio/examples/preview.gif" width="420" alt="White Studio style"></a>
 
   ```
   Make a White Studio video with https://github.com/VideoAEO/awesome-videos-md
