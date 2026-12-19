@@ -9,3 +9,7 @@
 | `kit-beats.jpg` | One still of every beat drawn by `../kit/` (overlay beats on a dark stand-in for the presenter). Made by us, not from the source |
 
 No video has been made with this prompt yet. When one is, it goes here beside the reel. For frames from across the whole source video, see `../reference/frames/`.
+
+## Credit
+
+`preview.mp4` and the key frames are from the original video this style is inspired by: [You're Not Behind (Yet): Learn AI Agents in 13 Minutes](https://www.youtube.com/watch?v=P5sKKnWCvzk) by Sandeep Swadia. They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

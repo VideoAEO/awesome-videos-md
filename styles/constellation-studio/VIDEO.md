@@ -2,6 +2,10 @@
 
 A face-led YouTube explainer. A presenter talks to camera from a dark home studio lit by cyan and amber strips, and every new idea cuts to a near-black stage with a deep violet glow rising from one corner. One hero object carries the whole video: a dark glass sphere with a glowing violet-to-pink edge and a mesh of star points inside, standing for "the system" being explained. Around it, the ideas build up as small, calm graphics: a white bracket to label chips, grids of violet squares for audiences, numbered panels for steps, tip cards beside a small face card. Long videos (8 to 20 minutes), split into numbered chapters, with the face on screen about half the time.
 
+> **Credit.** This style is inspired by [How Social Media Algorithms Actually Work (And How to Beat Them)](https://www.youtube.com/watch?v=8cQidXgtGmU) by Kallaway. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

@@ -2,6 +2,10 @@
 
 A fast, vertical explainer in black and white. Every shot is one surreal photo cut-out (a person with a monitor for a head, a marble bust, a giant chess piece) on warm off-white paper, with a short bold line of words above it. It suits short punchy arguments for Shorts, Reels and TikTok: a claim, a contrast, a list of three, a turn.
 
+> **Credit.** This style is inspired by a short vertical promo by [Solution Wagon](https://www.solutionwagon.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

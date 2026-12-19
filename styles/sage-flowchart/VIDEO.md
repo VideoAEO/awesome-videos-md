@@ -2,6 +2,10 @@
 
 A calm, considered technical explainer led by a person talking to camera. A presenter sits in a warm, sunlit room with wooden shelves and lamps and carries most of the video; between their lines the explanation moves onto quiet off-white pages where a flowchart builds itself in sage green (warm grey boxes, sage diamonds, thick dark arrows with rounded elbows), onto a pale sage stage with faint doodled wavy lines where off-white terminal and code cards slide up and overlap, and onto a titled bar chart on a white card. Back on the presenter, small white pills stack in the lower right and terracotta bars count up beside them. A serif line titles each section. Terracotta is used for one thing at a time: the risky branch, the winning bar, the line that matters. It suits explaining how a system, product feature or process works, step by step, in 3 to 10 minutes.
 
+> **Credit.** This style is inspired by [How auto mode works with Claude Code](https://www.youtube.com/watch?v=b8SV4U6fEIc) by Claude. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 **This is a face-led style.** The presenter is on screen for a large share of a long video, so the face is the main cost and the main decision (see "Presenter (face) plan").
 
 ## At a glance

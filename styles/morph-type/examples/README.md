@@ -13,3 +13,7 @@
 | `keyframes/06.jpg` | A smeared blue word (25 s) |
 
 No video has been made with this prompt yet. When one is, it goes here beside the inspiration.
+
+## Credit
+
+`preview.mp4` and the key frames are from the original video this style is inspired by: an Apple Creator Studio film by [Apple](https://www.apple.com). They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

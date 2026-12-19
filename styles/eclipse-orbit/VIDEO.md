@@ -2,6 +2,10 @@
 
 An abstract, cosmic idea film on pure black. Soft hot-pink light does all the work: a glowing sphere drifts past a huge crescent, an eclipse ring frames a few small words, a field of pink spheres fills the frame, a comet streaks through a haze of colour, and coloured planets lock into orbit around a glowing ring that holds the one key word. Words are tiny, lower case and centred. It suits a short argument or a "why now" opener for an idea, a category or a launch.
 
+> **Credit.** This style is inspired by a short film by another creator. All credit for the original video goes to its creator. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

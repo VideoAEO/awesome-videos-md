@@ -2,6 +2,10 @@
 
 A warm, modern launch film for an AI or workflow product. It opens on a drifting watercolour sky in orange, red and cream; a crisp white prompt card pops onto the clouds and a request types into it. Then it cuts to a calm light-grey working canvas where the product does the work: a typing word with a gradient caret, a checklist of steps appearing line by line, a list of options rolling past a selected one, nodes and connector lines spreading across the canvas, generated pictures landing in place, and a big moodboard pulling back. It closes back on the clouds with the logo. It suits a launch or demo of any tool that turns a request into results.
 
+> **Credit.** This style is inspired by an Eleven Creative launch film by [ElevenLabs](https://elevenlabs.io). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

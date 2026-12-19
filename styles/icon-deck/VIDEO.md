@@ -2,6 +2,10 @@
 
 A confident fintech-style launch film in two worlds. On a deep plum stage, chunky rounded icon tiles with a visible thick edge fan out, flip and spin into rings while one bold white headline sits above them. Then the camera drops into a pale blush room where the product's screens play inside a tablet with a thick plum frame, a short feature title over the top. Tiles carry the ideas; the tablet carries the proof. It suits a feature-by-feature product launch.
 
+> **Credit.** This style is inspired by [Meet Rippling Spend](https://www.youtube.com/watch?v=4ohl9Pazeec) by Rippling. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

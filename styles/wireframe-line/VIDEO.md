@@ -2,6 +2,10 @@
 
 A quiet, technical film drawn in hairlines. Thin pale-blue and mint lines draw themselves into browser frames, boxes, triangles and circles on an off-white page, the camera glides across a sprawling blueprint of a website, and now and then one cell fills with a glowing cyan-to-violet gradient and lifts off the page. Halfway through, the page turns charcoal and the same lines glow. No people, no photos, few words. It suits a launch or explainer for a product that builds, structures or connects things.
 
+> **Credit.** This style is inspired by [Introducing Webflow CMS](https://www.youtube.com/watch?v=w22rNRCoV7Y) by Webflow. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

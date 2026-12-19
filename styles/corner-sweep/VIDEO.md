@@ -2,6 +2,10 @@
 
 A face-to-camera YouTube tutorial with clean, bright overlays. The presenter talks from a dim, warm home studio; between takes the video cuts to white cards with a blue gradient sweeping up from the corner, holding the presenter in a rounded inset beside a short bulleted list with key words in blue, big numbered chapter cards, highlighted research snippets and the presenter's own screen inside a blue-edged frame with a small face bubble in the corner. The hook shows a struck-through old way and a "later in the video" teaser. It suits long-form how-to and opinion videos.
 
+> **Credit.** This style is inspired by [The New Way of Cold Emailing in 2026](https://www.youtube.com/watch?v=h8u840Wm-BI) by Instantly. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

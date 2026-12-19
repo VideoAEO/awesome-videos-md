@@ -2,6 +2,10 @@
 
 A fast, confident launch teaser told almost entirely in words. Short white lines sit alone on a near-black stage, one at a time, and every key word acts out what it means: "Type it." types itself, "Glitch it." tears sideways, "Sharpen it." resolves from blocks of pixels with a short glow, "Scatter it." flies in letter by letter, "Delete it." drops into a bin. Between the word beats, small glowing product moments flash by (a timeline of coloured bars, a tablet with a poster on it, a dock of app icons, a wall of screens) and the film ends on a price line and a stack of product names in bright gradients. It suits a launch, a feature list or a bundle offer that can be said as a run of verbs.
 
+> **Credit.** This style is inspired by an Apple Creator Studio film by [Apple](https://www.apple.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

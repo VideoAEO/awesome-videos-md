@@ -2,6 +2,10 @@
 
 A fast AI-product promo that swings between two worlds: a deep plum-purple stage where huge glowing words and neon rings live, and a pale icy blue stage where frosted glass cards, an "Ask AI" bar and a sparkle button float at an angle. Words light up in hot magenta, a counter spins inside concentric neon rings, layered website screens fly past in glass, a phrase multiplies into a drifting word cloud, and it lands on a calm icy end card with a star mark. It suits an AI feature or agency launch.
 
+> **Credit.** This style is inspired by a promo by lolkiy. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

@@ -2,6 +2,10 @@
 
 A calm, editorial product demo on a warm linen page, in one continuous take. Sentences assemble word by word, each word dropping in on its own slightly offset baseline before they settle into one line, one word in a terracotta accent. The product's light screens rise out of the page; the camera glides in on the one part that matters while everything else fades to a ghost, and a big headline sits over the faded screen as a cursor pulls out a chart slice or toggles a switch. It suits a feature demo or integration launch.
 
+> **Credit.** This style is inspired by [HubSpot is the first CRM to launch a connector for Claude](https://www.youtube.com/watch?v=zTjCtbJiSAs) by HubSpot. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

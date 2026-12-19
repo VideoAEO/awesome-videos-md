@@ -2,6 +2,10 @@
 
 A 3D motion-design reel in deep plum and violet. A small glowing white ball bounces across a dark floor of square tiles, and every tile it touches lifts and lights up in violet and pink. The tiles rebuild themselves into each scene: a fanned ring of petals, a staircase rising to the ball, a wave of steps, a ring of scattered blocks, a twisting tower. Short white phrases build word by word above the action, and the ball's path is a thin white line. It suits a brand or agency reel, a launch teaser, or a values or manifesto film.
 
+> **Credit.** This style is inspired by a motion reel by [Neuronfx](https://neuronfx.gumroad.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

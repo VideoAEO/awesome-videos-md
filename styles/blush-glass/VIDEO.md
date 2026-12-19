@@ -2,6 +2,10 @@
 
 A soft, editorial use-case film that shows one real job done end to end with AI. A blush-pink gradient stage, frosted white glass pills and cards, a big friendly pointer cursor: a headline line types with a little sparkle, a payment notification slides in, a map and a listing card float by, then a glass prompt bar types the whole request and a big round send button is pressed. A dark "generating" card glows, and the results arrive: full-bleed footage framed in rounded corners, a website in a browser frame with an italic serif caption, three tall phone clips side by side, a contact card, a chat thread where the result gets sent. It closes on the two logos and one last prompt. It suits any "here is what you can now do with our tool" story.
 
+> **Credit.** This style is inspired by a Claude x Higgsfield MCP launch film by [Higgsfield](https://higgsfield.ai). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

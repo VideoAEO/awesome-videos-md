@@ -20,3 +20,7 @@ The example's script: "Your best ideas are stuck in a blog. But buyers don't scr
 | `keyframes/04.jpg` | 7.0 s | The hero badge: chrome play button, small line, big glowing word |
 | `keyframes/05.jpg` | 8.9 s | The zoom out: the previous frame as a tilted post card on the grey feed, caption typing in |
 | `keyframes/06.jpg` | 10.6 s | The final three-word stack |
+
+## Credit
+
+The example video here was made by us with this style's prompt. The style itself is inspired by a vertical short by another creator. All credit for the original video goes to its creator. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

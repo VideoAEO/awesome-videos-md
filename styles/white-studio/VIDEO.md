@@ -2,6 +2,10 @@
 
 A short live-action brand spot. One person stands in a seamless pale grey studio holding a laptop, and the request they are typing appears beside them as big white words, letter by letter, as if the studio wall were the screen. Over the shoulder, the laptop shows the result building. Then the studio fills: the same person now stands in the world they asked for (paintings on the walls, tools on the floor), and the film cuts to a full-frame close-up texture from that world (brushed paint, fabric, wood) with one closing line and the logo. Clean, human and fast. It suits a short promo or social ad for any product that turns a sentence into something real.
 
+> **Credit.** This style is inspired by [Type It, Create It: Build with AI Tools from Squarespace](https://www.youtube.com/watch?v=U2ZPYdsyFpI) by Squarespace. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

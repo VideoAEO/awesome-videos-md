@@ -2,6 +2,10 @@
 
 A plain-spoken, long-form software tutorial where the real screen carries the video and the edit stays out of the way. A presenter in a dark, warm studio opens the video with the product's name big and white across their chest, a 9-second "here's what you'll build" preview flicks through the finished results inset on a grey mat, and then the screen takes over: full-bleed, square-on light-mode recordings that run for a minute or more at a time with a soft yellow spot under the cursor and nothing drawn on top. When the voice names a file, that file's window swings in from the right in 3D, settles, and swings away again. The presenter comes back full frame for a few seconds between sections and closes with a red-slashed follow strip. No callouts, no captions, no chapter cards, no face bubble.
 
+> **Credit.** This style is inspired by [How to Use Gemini for Business](https://www.youtube.com/watch?v=yP1itqkFJEY) by Kevin Stratvert. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

@@ -2,6 +2,10 @@
 
 A fast, vertical short in the dark. Bold white words glow on a near-black violet stage, one key word at a time, with a violet highlight bar swiped across it as if selected with a mouse. Dark chrome icon badges (a speech bubble, a play button, a scroll-down arrow, a magnifier) float beside the words or drift past out of focus. The signature move: the whole frame flashes, shrinks into a post card on a light grey social feed, tilts and drifts while the likes count up and the caption types in, then cuts hard back to the dark. It suits one sharp idea told in under 30 seconds: a quote, a turn of thought, a launch teaser, a "stop waiting" push for Shorts, Reels and TikTok.
 
+> **Credit.** This style is inspired by a vertical short by another creator. All credit for the original video goes to its creator. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either. The example video in `examples/` was made by us with this prompt.
+
+
+
 ## At a glance
 
 | | |

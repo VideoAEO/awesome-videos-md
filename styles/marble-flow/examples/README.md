@@ -22,3 +22,7 @@ Voice: ElevenLabs library voice "Instructional Marina - Warm & clear" (one take,
 | `keyframes/04.jpg` | 8.6 s | The signature: the marbles have ridden white arcs into the plan, landed as avatars and ticked their rows |
 | `keyframes/05.jpg` | 10.95 s | The plan has widened into a week: each marble pulled a coloured bar, the Today flag dropped, the hand taps the last bar |
 | `keyframes/06.jpg` | 14.0 s | End card: the marbles form the logo ring, wordmark and pill |
+
+## Credit
+
+The example video here was made by us with this style's prompt. The style itself is inspired by [Meet Asana, your work manager. But better.](https://www.youtube.com/watch?v=jY0-gsNImlk) by Asana. All credit for the original video goes to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

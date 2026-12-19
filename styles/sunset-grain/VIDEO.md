@@ -2,6 +2,10 @@
 
 A warm, playful launch film. A cream page and big grainy gradients the colour of a sunset (orange, hot pink, violet, electric blue) that swell up from an edge, fill soft shapes (a heart, a star, a ring, a cloud, a pill) and sit behind huge soft-gradient words. Glossy pink bubbles, a counter that runs up beside a glowing line, and the product's screens floating inside a glowing halo frame. Black pages with the same glow break it up. It suits a launch or promo with an optimistic, consumer-friendly voice.
 
+> **Credit.** This style is inspired by [Lovable 2.0 is here](https://www.youtube.com/watch?v=xDwR1_vrIg8) by Lovable. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

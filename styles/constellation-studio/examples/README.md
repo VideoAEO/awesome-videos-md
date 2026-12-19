@@ -10,3 +10,7 @@
 The reel covers the first 20 seconds and five moves. The rest of the video's moves (chapter cards, branch diagram, question card, mid-video hook word, topic cards, recap menu, screen card, name pill) are frames in `../reference/frames/`, and the kit draws each one (`../kit/stills/`).
 
 No video has been made with this prompt yet. When one is, it goes here beside the reel.
+
+## Credit
+
+`preview.mp4` and the key frames are from the original video this style is inspired by: [How Social Media Algorithms Actually Work (And How to Beat Them)](https://www.youtube.com/watch?v=8cQidXgtGmU) by Kallaway. They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

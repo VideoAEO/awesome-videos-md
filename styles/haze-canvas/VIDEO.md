@@ -2,6 +2,10 @@
 
 A bright, design-tool launch film where you watch a page being made. A pale lilac, sky and mint haze floats behind everything; a ring of photos and objects orbits a single word; then a design editor opens and a black dot cursor works through it like a person: it selects a headline and a thin blue frame with square handles snaps around it, types a request into a floating prompt chip, and the page changes. Big editorial type gets restyled, pictures get swapped and tinted, a palette of colour cards fans out, a site builds, and new pages fly past. It closes on the logo on the haze. It suits a launch or demo of any tool where you make or edit something visual.
 
+> **Credit.** This style is inspired by a Wix Harmony launch film by [Wix](https://www.wix.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

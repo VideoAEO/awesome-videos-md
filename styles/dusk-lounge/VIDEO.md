@@ -2,6 +2,10 @@
 
 A long, face-led explainer with a documentary feel. A presenter sits cross-legged on a chair in a warm living room at dusk, violet and blue light washing the wall behind, filmed like an interview from two angles. About half of the video is the face. The other half cuts away to frosted-glass graphics floating on violet, cyan and teal gradients (giant letter tiles, glowing teal icons, a prompt box that types, a ring of letters), a frosted 3D chapter stack on white, and short warm stock clips with frosted speech bubbles. Key lines arrive as a word-by-word caption, one word boxed in bright blue. It suits 8 to 20 minute thought leadership and big-picture explainers that should feel calm, premium and personal.
 
+> **Credit.** This style is inspired by [You're Not Behind (Yet): Learn AI Agents in 13 Minutes](https://www.youtube.com/watch?v=P5sKKnWCvzk) by Sandeep Swadia. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

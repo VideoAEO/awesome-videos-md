@@ -2,6 +2,10 @@
 
 A bright, calm software promo that alternates two shots all the way through: an off-white page where one short line writes itself in near-black, and the product's own light-mode screen floating on a soft painted wallpaper while a cursor clicks through it and the camera pushes in until a single button or line fills the frame. Made for launch promos and product demos of software, in 16:9 first. Only the wallpaper may come from an image tool; everything else is the person's screens and code.
 
+> **Credit.** This style is inspired by [Introducing Notion Notetaker](https://www.youtube.com/watch?v=cpGUz4a8W1A) by Notion. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either. The example video in `examples/` was made by us with this prompt.
+
+
+
 ## At a glance
 
 | | |

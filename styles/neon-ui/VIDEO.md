@@ -2,6 +2,10 @@
 
 A product promo where the product's own screens, buttons and logo glow on a near-black stage lit by one brand colour; screens build out of glowing pixel blocks as the camera pushes and scrolls through them. Made for promos and product demos of software, in 16:9 first. Everything is drawn in code from the person's screenshots, so no image tool is needed.
 
+> **Credit.** This style is inspired by a product promo by [Earn Edits](https://earnedits.com). All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

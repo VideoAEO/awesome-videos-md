@@ -26,3 +26,7 @@ A 15.8 second example made with this style's prompt, in the general vibe: a made
 ## How it was made
 
 Script (on-screen words only): "Forty tasks. One launch date." / a page title types in, the list builds, a new task types in, push in and tick / "Shifting 3 dates..." then "On track" / the board / "Plans that keep up." / the name. The two wallpapers come from OpenArt (Nano Banana 2, prompts in `../VIDEO.md`); everything else is drawn in code with `../kit/`. Sounds are the style's own set in `../sounds/`.
+
+## Credit
+
+The example video here was made by us with this style's prompt. The style itself is inspired by [Introducing Notion Notetaker](https://www.youtube.com/watch?v=cpGUz4a8W1A) by Notion. All credit for the original video goes to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

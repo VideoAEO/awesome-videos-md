@@ -8,6 +8,8 @@ The Types column lists every video type a style can make, not just the one it wa
 
 Screenshots depend on the video type: promo, product demo and testimonial always need the real assets; explainer (including tutorials), thought leadership and social short can use the general vibe with no screenshots (see [`../playbook.md`](../playbook.md#real-product-or-general-vibe)).
 
+Every style is inspired by a real video by another creator, credited and linked at the top of its `VIDEO.md`. A `VIDEO.md` describes the style in our own words; it is not a 1:1 copy of that video.
+
 Each style's `VIDEO.md` opens with an **At a glance** table: good for, not good for, best audience, pros and cons.
 
 **Professional** is Yes when the style was drawn from a video made by or for a well-known company (a launch or promo video from a brand most people in its market know). It is a tag for filtering, not a quality score. The company is never named in the repo.

@@ -2,6 +2,10 @@
 
 A warm, calm, face-led explainer. A presenter talks to camera from a cosy, dimly lit room (a dark wall, a big plant, a lamp, warm low light) for about half the video, with bold white lists, orange ticks, chips and bars writing on beside them. The other half cuts to clean light grey boards with a faint grid: line drawings that fill with flat colour as each part is named, arrow diagrams, line charts, a huge price over a comparison table that fills in column by column, and soft peach panels of dark pill rows with a padlock on the one still to come. The presenter never leaves: on every board they sit in a rounded photo card on the right. Peach section cards with an orange brush underline mark each new part. It suits a careful, trustworthy video that walks a viewer through options and numbers.
 
+> **Credit.** This style is inspired by [Accountant Explains: Never Finance A Car This Way](https://www.youtube.com/watch?v=VqVMKTNOHVA) by Nischa. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

@@ -2,6 +2,10 @@
 
 A dark, tactile launch teaser for software. Black satin folds drift slowly behind everything, catching soft grey highlights, and the product's interface floats over them as dark glass: a huge command bar seen in a macro close-up with its caret blinking, a word typing into it, a list of results, a grid of glossy icons sliding past with one of them framed, a voice input bar with a moving waveform, an assistant listing what it is doing. The camera is always moving, pushing in or sliding across. Then the silk drops away and the film ends on pure black with tiny monospace capitals, two words far apart, switching on the beat: NEW ... FEATURE, NEW ... FEATURE, and finally the name and "coming" with a date. It suits a launch teaser, a new version or a feature drop.
 
+> **Credit.** This style is inspired by [New Raycast, Coming 2026](https://www.youtube.com/watch?v=Mi173xGb0ZA) by Raycast. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 ## At a glance
 
 | | |

@@ -8,3 +8,7 @@
 | `keyframes/` | One frame per moment of the reel, at 2, 6, 12, 19, 25.5, 30, 36 and 45 s |
 
 No video has been made with this prompt yet. When one is, it goes here beside the reel.
+
+## Credit
+
+`preview.mp4` and the key frames are from the original video this style is inspired by: [How to Use Gemini for Business](https://www.youtube.com/watch?v=yP1itqkFJEY) by Kevin Stratvert. They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

@@ -2,6 +2,10 @@
 
 A bright, modern creator tutorial that looks like a laptop desktop. Everything sits on a vivid gradient wallpaper (amber and coral across the top, cyan and cobalt down the left, navy and violet along the bottom). It opens with a big white rounded card on the left, where minimal black line icons pop in, fly into a stack and become a title, and the presenter stands in a tall rounded frame on the right. Then the white slide takes the whole frame, or a screen recording fills the frame inside a thin wallpaper border, and the presenter shrinks to a small rounded card in the lower right, talking the whole way through. It suits a long tutorial or review that mixes talking, simple slides and a lot of screen work.
 
+> **Credit.** This style is inspired by [Starting a Solo AI Business Using The New X Subscription](https://www.youtube.com/watch?v=F3MEjYzc1OY) by Paul J Lipsky. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 This is a **face-led** style: in the source the presenter is on screen for almost the whole video. Here the face is a HeyGen digital twin, and because that is the most expensive part of the video, **you choose how much face to use** (see "Presenter: how much face" below). The slides and screens carry the video at every face amount.
 
 ## At a glance

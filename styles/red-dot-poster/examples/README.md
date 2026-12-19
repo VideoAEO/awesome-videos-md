@@ -13,3 +13,7 @@
 | `keyframes/06.jpg` | Black page: profile subject, huge ghost word in two grey lines, a lone small line before its big word lights up (12.0 s) |
 
 A video made with this style's prompt gets added here after the first real run.
+
+## Credit
+
+`preview.mp4` and the key frames are from the original video this style is inspired by: a vertical editorial reel by Miracle Studios. They are shown here with credit, and the video belongs to them. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.

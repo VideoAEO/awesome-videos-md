@@ -2,6 +2,10 @@
 
 A long, friendly software tutorial led by a presenter. The presenter talks to camera from a warm home office; the screen recording takes over for each step, and the edit always tells you where to look: everything but the target dims and softens, a yellow box traces round the thing being named, and a thin line runs to a white caption that types itself in. White pills in the lower left name the example ("Example 2 | Processing PDFs"), the presenter rides along in a rounded card at the right edge, and each chapter opens with a black-and-white wedge wipe and a condensed title that sweeps in. Dark mono title cards (numbered cards, bars, a row of circles counting up) sum up each idea. It suits 10 to 25 minute tutorials and product walkthroughs that have to stay easy to follow.
 
+> **Credit.** This style is inspired by [Learn 80% of Claude in Under 20 Minutes](https://www.youtube.com/watch?v=z9rdrNrkvDY) by Jeff Su. All credit for the original video goes to them. This file describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
+
+
+
 **How it differs from its neighbours.** Corner Sweep is also a presenter tutorial, but it lives on bright white cards with a blue corner gradient and bulleted lists; Callout Walkthrough lives on the real screen, on a near-black stage, and its signature is the dim-and-box callout. Studio Screencast is a plain screen-first recording with no callout system, chapter openers or title cards.
 
 ## At a glance

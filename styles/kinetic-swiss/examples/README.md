@@ -9,3 +9,7 @@
 | `storyboard.jpg` | A four-shot sample storyboard drawn with `../kit/storyboard.py`, on a neutral subject |
 
 A video made with this style's prompt gets added here after the first real run.
+
+## Credit
+
+`preview.mp4` and the key frames are from the original video this style is inspired by: a motion showreel by another creator. They are shown here with credit, and the video belongs to its creator. `VIDEO.md` describes the editing style in our own words. It is not a 1:1 copy of that video, and videos made with it won't be either.
