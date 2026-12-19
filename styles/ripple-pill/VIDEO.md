@@ -1,6 +1,6 @@
 # Ripple Pill video style
 
-A bright, clean product promo in white and electric blue. A big word sits on a fine crosshair grid, then a blue pill counter pushes in, wrapped in soft concentric blue ripples, and counts up. An app tile in the middle pulls in thin lines from both sides while rows of question chips drift past below. The frame floods royal blue and a tilted white product panel slides up while a cursor picks an option. It ends on one sentence that types itself out, key words in blue. It suits a developer tool or AI product promo with a big number and one clear claim.
+A bright, clean product promo in white and electric blue. A big word sits on a fine crosshair grid, then a blue pill counter pushes in, wrapped in soft concentric blue ripples, and counts up. An app tile in the middle pulls in thin lines from both sides while rows of question chips drift past below. The frame floods royal blue and a tilted white product panel slides up while a cursor picks an option. It ends on one sentence that builds itself word by word, the last words in light blue. It suits a developer tool or AI product promo with a big number and one clear claim.
 
 ## At a glance
 
@@ -90,31 +90,33 @@ Copy the look, not the content. The inspiration video belongs to someone else: n
 - **App tile.** A white rounded square (about 140 px, 28 px corners) with a soft shadow and a blue waveform icon in the middle. Thin grey lines (`#9AA6B8`, 1 px) run in from both edges and converge on it, with small dots travelling along them.
 - **Question chips.** Rows of small pills: blue fill with white text and white fill with grey text, alternating, about 32 px tall, drifting sideways in opposite directions per row.
 - **Blue screen.** One full-frame royal blue page `#0B36B4` to `#1871E5`, a large white panel tilted back in 3D with a soft shadow, a white hand cursor, and a short line of white words at the top.
-- **Closing line.** Black words on white, one sentence, two or three key words in blue.
+- **Closing line.** The wordmark lands huge, then the sentence grows to its right word by word while the whole line steps smaller and re-centres; near-black words, the last words in light blue.
 - **Words are never drawn by an image model.** Every word on screen is set in code.
 
 ### On-screen type (set in code)
 
-- **Font:** Inter (free, Google Fonts). Opening word Medium about 200 px, `#111111`, the last letters may be blue. Pill number SemiBold about 72 px white. Closing sentence Regular about 64 px, `#111111`, key words `#1871E5`.
-- **Chips:** Inter Regular about 16 px.
-- **Typing:** words type in letter by letter at about 22 characters a second, each new word sliding in from a soft blur.
+- **Font:** Manrope (free, Google Fonts; the closest free match to the inspiration's geometric sans). Opening word SemiBold about 340 px, `#111111`, with a blue band sweeping through the letters as it lands. Pill number Bold about 92 px white. Closing line SemiBold: the wordmark starts about 420 px and the line steps smaller as words join; plain words `#111111`, the last words light blue `#5A9BD8`.
+- **Chips:** Manrope Medium about 36 px, about 90 px tall.
+- **Words arriving:** whole words, never letter by letter. A blue colour band (`#1670E8`) sweeps left to right through each new word in about 0.5 s; letters behind it settle near-black. Side words slide in from the right out of a soft blur. The last words of the closing line fade in from wide letter spacing in light blue.
 
 ## Motion and pacing
 
-- **Push and pull.** The camera keeps moving: a pull back on the opening word, a fast push into the pill, a drift with the chips.
-- **The pill arrives with its ripples.** It slides in from the right, the rings ripple outward once and settle, the number counts up three times.
-- **Lines converge.** Lines draw in from both edges towards the tile over 1 second, dots run along them, then the chips rise into rows.
-- **Blue flood.** A hard wipe to the blue page; the panel tilts in, the cursor moves and picks an option, a second panel slides beside it.
+- **Push and pull.** The camera keeps moving: a quick push in then an accelerating pull back on the opening word, a whip pan out of the pill scene, a push in and out on the tile, a tilt down to the chips, a pull back on the panel.
+- **The word.** The video opens out of a blue frame through a white burst (about 0.15 s). A blue band sweeps through the letters (0.5 s). Four faint copies of the word stack above and below for half a second while the camera pulls back until the word is a tenth of the frame (1.1 s). Hard cut.
+- **The pill arrives, then its ripples.** The bare pill rushes in from the right, big, and settles centred in 0.35 s; 0.1 s later six soft rings grow out around it (0.3 s). The number counts up every frame for exactly 1 s, then a white ring bursts from the centre and turns blue as it leaves the frame (0.35 s). Two short grey phrases slide in beside the pill, 0.14 s apart, then a fast whip pan left (0.2 s).
+- **Tile and lines.** A white rounded tile pops from 35 percent with a small overshoot (0.25 s) while its icon grows from the middle out; the camera pushes in to about 1.75x, holds, pulls back. About fourteen hairlines draw in from both edges (0.3 s) and bend onto the tile; small blue dots keep travelling along them.
+- **Chips.** The camera tilts down: the tile rides to the top as three rows of chips rise in, 0.06 s apart. Rows scroll sideways the whole time, neighbouring rows in opposite directions, then lift away as the frame floods pale blue.
+- **Blue page.** Pale blue turns royal blue as a big glass panel rises from below, tipped back about 20 degrees and cropped by the frame. The title tracks in from wide letter spacing (0.3 s); more words fade in from blur. A blue bar sweeps in from both ends of one row to select it (0.2 s). The panel pulls back and turns in 3D; a second panel slides up overlapping it, its rows tick in 0.07 s apart, and the cursor runs down the list and presses the dark button, which turns blue. Hard cut.
 - **How the inspiration is timed** (15 seconds, the pacing model):
 
   | Time | What happens |
   |------|--------------|
-  | 0 to 1 s | The big word on the crosshair grid, camera pulling back |
-  | 1 to 3.5 s | The ripple pill slides in and counts up ("15,267+", "16,267+", "17,000+"); words slide in beside it |
-  | 3.5 to 4.5 s | Camera pushes past; the app tile appears alone |
-  | 4.5 to 8 s | Lines converge on the tile; question chips fill three rows below and drift |
-  | 8 to 12 s | Blue page: a words line at the top, a tilted white panel, the cursor picks an option, a second panel with check boxes, Apply |
-  | 12 to 15 s | White page: the closing sentence types out, key words in blue |
+  | 0 to 1.1 s | White burst out of blue; the big word on the crosshair grid, blue sweep, echo copies, camera pulling back. Hard cut |
+  | 1.1 to 4.3 s | The pill rushes in, rings grow, the number counts up for 1 s, the ripple wave, two phrases slide in, whip pan |
+  | 4.3 to 5.6 s | The tile pops, push in and out, lines converge |
+  | 5.6 to 8.0 s | Tilt down; three rows of chips drift; rows lift away into a pale blue flood |
+  | 8.0 to 12.0 s | Blue page: title, tilted panel, row selected, second panel, button pressed. Hard cut |
+  | 12.0 to 15 s | White page: the wordmark punches in; the sentence builds word by word, stepping smaller; last words in light blue |
 
 ## Sound
 
@@ -127,7 +129,7 @@ I could not listen to the inspiration's audio. What is below comes from its loud
   | Sound | Use it for | Prompt (only for custom sounds with ElevenLabs) |
   |-------|------------|-------------------------------------------------|
   | Pop | The pill arriving, the tile appearing, a panel landing | "A soft round drop pop, short" |
-  | Type | Each word of the closing sentence arriving (not every letter) | "A tiny soft key tap" |
+  | Type | Each group of words of the closing sentence arriving | "A tiny soft key tap" |
   | Whoosh | The fast pushes, the wipe to blue | "A short soft air swish" |
   | Click | The cursor picking an option, Apply | "A clean UI select click" |
   | Tick | Each counter step, the chips settling | "A light scroll tick" |
