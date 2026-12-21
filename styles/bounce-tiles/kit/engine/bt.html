@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Manrope;font-weight:600;src:url(node_modules/@fontsource/manrope/files/manrope-latin-600-normal.woff2)}
+@font-face{font-family:Manrope;font-weight:700;src:url(node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0C061E}
+#c{position:absolute;left:0;top:0;width:1280px;height:720px}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.05;
+ background-image:linear-gradient(rgba(255,255,255,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.5) 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:screen}
+#words{position:absolute;left:0;width:1280px;text-align:center;font:600 40px/1 Manrope,sans-serif;color:#fff;letter-spacing:.005em;white-space:pre}
+#words span{display:inline-block;margin:0 .14em}
+#end{position:absolute;left:0;top:340px;width:1280px;text-align:center;font:600 40px/1 Manrope,sans-serif;color:#fff}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c" width="1280" height="720"></canvas>
+<div id="grain"></div>
+<div id="words"></div>
+<script type="module" src="bt.js"></script>
+</body></html>

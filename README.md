@@ -1,0 +1,551 @@
+<div align="center">
+
+<a href="https://videoaeo.com/awesome-videos-md/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <img src="assets/logo-light.png" width="347" alt="awesome-videos.md">
+  </picture>
+</a>
+
+**Copy a prompt. Get a video in that style.**
+
+A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
+
+[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
+![Styles](https://img.shields.io/badge/styles-37-0b5cff)
+![License](https://img.shields.io/badge/license-MIT-2f2a28)
+
+[**Browse the styles →**](https://videoaeo.com/awesome-videos-md/) · [Request a style](../../issues/new/choose)
+
+</div>
+
+## Watch an example
+
+This video was made with the [Candy Gradient](styles/candy-gradient/) style: the visuals, the on-screen words, the sound effects and the music.
+
+<div align="center">
+  <a href="styles/candy-gradient/examples/preview.mp4"><img src="styles/candy-gradient/examples/preview.gif" width="720" alt="Candy Gradient example video"></a>
+  <br>
+  <a href="https://videoaeo.com/awesome-videos-md/"><b>Browse all 37 styles with video previews on the site →</b></a>
+</div>
+
+## How to use
+
+Paste one line into Claude Code (or Codex, or Cursor):
+
+```
+Make a Candy Gradient video with https://github.com/VideoAEO/awesome-videos-md
+```
+
+That is the whole prompt. The agent downloads that style's folder from this repo and follows it. Swap "Candy Gradient" for any style in the [collection](#collection) — or pick one on the [interactive gallery](https://videoaeo.com/awesome-videos-md/), where you can hover to preview, filter by video type or tools, and copy the prompt in one click.
+
+Then every style runs the same way:
+
+1. **It asks what video you want** and where it will be used, which sets the size (YouTube 16:9, Shorts, Reels and TikTok 9:16, LinkedIn or Instagram feed 4:5). Drop in a link, paste text, or just describe it. If you give a link, it reads that site's brand (colours, fonts, logo) and asks whether the video should use it.
+2. **It writes the script.** You approve it, or ask for changes.
+3. **It makes a storyboard** and tells you what the video will cost. You approve it, or ask for changes.
+4. **It builds the final video,** with voice, on-screen words, sound effects and music.
+
+Each style's `tools.md` lists what to connect first. Sound effects and music come with the style.
+
+## Collection
+
+> [!TIP]
+> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 37 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
+
+### Featured styles
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/candy-gradient/"><img src="styles/candy-gradient/examples/preview.gif" alt="Candy Gradient style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/candy-gradient/"><b>Candy Gradient</b></a> — Frosted glass UI over shifting aqua, lime and violet gradients with glossy 3D icons.<br>
+      <code>Make a Candy Gradient video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/glass-3d/"><img src="styles/glass-3d/examples/preview.gif" alt="Glass 3D style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/glass-3d/"><b>Glass 3D</b></a> — Glowing 3D glass objects on a near-black stage with one accent colour and blurred type.<br>
+      <code>Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/daylight-desktop/"><img src="styles/daylight-desktop/examples/preview.gif" alt="Daylight Desktop style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/daylight-desktop/"><b>Daylight Desktop</b></a> — Calm light-mode software promos with self-writing lines and cursor click-throughs.<br>
+      <code>Make a Daylight Desktop video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/aurora-prompt/"><img src="styles/aurora-prompt/examples/preview.gif" alt="Aurora Prompt style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/aurora-prompt/"><b>Aurora Prompt</b></a> — Glossy AI launches with oversized verbs, aurora lighting and a live chat-to-result demo.<br>
+      <code>Make an Aurora Prompt video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/bento-pop/"><img src="styles/bento-pop/examples/preview.gif" alt="Bento Pop style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/bento-pop/"><b>Bento Pop</b></a> — Fast product launches on electric violet with flying slides and springing bento tiles.<br>
+      <code>Make a Bento Pop video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/doodle-mascot/"><img src="styles/doodle-mascot/examples/preview.gif" alt="Doodle Mascot style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/doodle-mascot/"><b>Doodle Mascot</b></a> — Witty ink-drawn mascots with props beside bold headlines and a cobalt product frame.<br>
+      <code>Make a Doodle Mascot video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Browse all 37 styles (with GIFs & prompts)</b></summary>
+
+<br>
+
+- [**Glass 3D**](styles/glass-3d/) - One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur. Types: explainer, thought leadership, social short. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+
+  Good for: Explainers and thought-leadership videos that tell a story through simple metaphors (a pile, a door, a figure on a pedestal). YouTube videos of 1 to 5 minutes. Not good for: Promos, product demos and testimonials: it never shows real screens, products or faces. Fast-cut shorts.
+
+  <a href="styles/glass-3d/"><img src="styles/glass-3d/examples/preview.gif" width="420" alt="Glass 3D style"></a>
+
+  ```
+  Make a Glass 3D video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Grid Noir**](styles/grid-noir/) - A moody vertical explainer that swaps between grey graph-paper pages and black pages: one black and white cut-out object per shot, a handwritten script line over a bold sans line, one key phrase in red (a highlighter, or glowing on black) and a red and teal split on every edge, vertical 9:16. Types: explainer, social short, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+
+  Good for: Short vertical explainers that break one idea into steps or reasons ("why your hook fails", "three signs..."). Thought-leadership shorts. Not good for: Promos, product demos and testimonials (no screens or real people). Long, calm videos: it is built to be fast.
+
+  <a href="styles/grid-noir/"><img src="styles/grid-noir/examples/preview.gif" width="240" alt="Grid Noir style (our own example)"></a>
+
+  ```
+  Make a Grid Noir video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Neon UI**](styles/neon-ui/) - Your product's own screens, buttons and logo glowing on a near-black stage lit by one brand colour, screens building out of glowing pixel blocks as the camera pushes from one to the next, 16:9. Types: promo, product demo, social short, explainer. Assets you send: 3 to 6 product screenshots and a logo for a promo or demo; none for a short or explainer in the general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: Software promos, launch videos and product demos that show the product's real screens. Social shorts and tutorials in the general vibe. Not good for: Thought leadership and testimonials. Anything without a product or screens to show. Non-software products.
+
+  <a href="styles/neon-ui/"><img src="styles/neon-ui/examples/preview.gif" width="420" alt="Neon UI style (our example)"></a>
+
+  ```
+  Make a Neon UI video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Orb Showcase**](styles/orb-showcase/) - A deep stage tinted with your brand colour and a giant glowing orb: app-icon bubbles inside it beside a list of the jobs your product handles, then a dome of light over your dashboard, light-mode screens tilting past in 3D, big closing words and your web address typing into a pill, 16:9. Types: promo, product demo, explainer. Assets you send: 5 to 10 product screenshots, a logo and the list of jobs for a promo or demo; just the list of steps for an explainer in the general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: Promos for software that replaces a pile of tools ("one place for X, Y and Z"), product overviews, and tutorials in the general vibe. Not good for: Thought leadership, social shorts and testimonials. Single-feature products with few screens. Videos under about 45 seconds.
+
+  <a href="styles/orb-showcase/"><img src="styles/orb-showcase/examples/preview.gif" width="420" alt="Orb Showcase style (our example)"></a>
+
+  ```
+  Make an Orb Showcase video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Mono Collage**](styles/mono-collage/) - Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour, vertical 9:16. Types: social short, explainer, thought leadership. Assets you send: none (logo optional). Needs: Claude and an image tool such as OpenArt. Sound effects and music included.
+
+  Good for: Short vertical arguments and explainers: a claim, a contrast, a list of three, a turn. Thought-leadership shorts from a blog post. Not good for: Promos, product demos and testimonials (no screens, products or clear faces). Long videos.
+
+  <a href="styles/mono-collage/"><img src="styles/mono-collage/examples/preview.gif" width="240" alt="Mono Collage style (our example)"></a>
+
+  ```
+  Make a Mono Collage video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Violet Glow**](styles/violet-glow/) - Bold white words that glow on a near-black violet stage, a key word selected with a violet bar, dark chrome icon badges drifting in and out of focus, and the frame zooming out into a post card on a social feed, vertical 9:16. No interface screens. Types: social short, thought leadership, promo teaser. Assets you send: none (logo optional). Needs: Claude; an image tool (OpenArt) for the badges is strongly recommended. Sound effects and music included.
+
+  Good for: Very short, punchy vertical videos (under about 30 seconds): one idea, a hook, a quick promo with a few screenshots. Not good for: Product demos, longer explainers and testimonials. It flashes screens for only 2 to 3 seconds and can't teach at length.
+
+  <a href="styles/violet-glow/"><img src="styles/violet-glow/examples/preview.gif" width="240" alt="Violet Glow style example video"></a>
+
+  ```
+  Make a Violet Glow video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Red Dot Poster**](styles/red-dot-poster/) - Fast editorial poster reel: black and white cut-outs in front of one big red circle, on grey posters and black pages, with tiny print labels and a huge blurred word, cutting about every 1.4 seconds, vertical 9:16. Types: social short, explainer, thought leadership, promo. Assets you send: none (for a promo: product shots or screenshots and a logo). Needs: Claude. An image tool such as OpenArt is optional. Sound effects and music included.
+
+  Good for: Punchy vertical shorts with one idea: a claim, a reframe, a quick list. Promos for physical products or personal brands with real photos. Not good for: Product demos (cuts are too fast to show steps) and testimonials. Long or calm videos.
+
+  <a href="styles/red-dot-poster/"><img src="styles/red-dot-poster/examples/preview.gif" width="240" alt="Red Dot Poster style (our example)"></a>
+
+  ```
+  Make a Red Dot Poster video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Kinetic Swiss**](styles/kinetic-swiss/) - A beat-cut motion reel in near-black, signal red and off-white: one flat graphic idea per shot (a huge word, geometric shapes, a dashboard that counts up, red blobs, rows of sliding type) under a technical HUD with a running timecode, vertical 9:16 or any size. Types: promo, social short, explainer, thought leadership. Assets you send: none (for a promo: 2 to 4 product screenshots and your real figures). Needs: Claude only. Sound effects and music included.
+
+  Good for: Beat-cut promos and launch reels, social shorts with one bold message, and short explainers driven by numbers. Not good for: Product demos and tutorials (no time to walk through steps), testimonials, and long talking explainers.
+
+  <a href="styles/kinetic-swiss/"><img src="styles/kinetic-swiss/examples/preview.gif" width="240" alt="Kinetic Swiss style (our own example)"></a>
+
+  ```
+  Make a Kinetic Swiss video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Daylight Desktop**](styles/daylight-desktop/) - A bright, calm software promo: off-white pages where one short line writes itself, taking turns with your light-mode screens floating on a soft painted wallpaper, a cursor clicking through them and the camera pushing in until one button or line fills the frame, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, 4 to 8 light-mode screen recordings or screenshots and a logo; explainer and social short, none in general vibe. Needs: Claude and free tools (OpenArt optional, for the wallpaper). Professional: yes.
+
+  Good for: Feature launches, product promos and click-through demos of light-mode software. Tutorials and social shorts in the general vibe. Not good for: Thought leadership and testimonials, dark-mode products, hardware, loud hype-heavy brands.
+
+  <a href="styles/daylight-desktop/"><img src="styles/daylight-desktop/examples/preview.gif" width="420" alt="Daylight Desktop style (example video)"></a>
+
+  ```
+  Make a Daylight Desktop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Marble Flow**](styles/marble-flow/) - A calm, bright software launch film: grain-textured coloured marbles roll along soft white paths across a pale grey world and land in your product as avatars, tasks and timeline bars, black and white photo cut-outs (a pointing hand, a plant), one loud navy collage of "chaos" near the start, and one continuous camera with no hard cuts, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, 4 to 8 product screenshots and a logo; explainer and social short, none in the general vibe. Needs: Claude and free tools (OpenArt optional, for the collage stickers, marbles and photo cut-outs; Blender optional, for the closing fly-over). Professional: yes. Sound effects and music included.
+
+  Good for: Software promos and launch films, product demos that tour several views (list, board, calendar, timeline), workflow explainers, 45 to 90 seconds. Not good for: Thought leadership, testimonials, faces, and fast social hooks under about 20 seconds.
+
+  <a href="styles/marble-flow/"><img src="styles/marble-flow/examples/preview.gif" width="420" alt="Marble Flow style example"></a>
+
+  ```
+  Make a Marble Flow video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Acid Tablet**](styles/acid-tablet/) - A loud vertical beat-cut reel in acid lime, black and signal red: a black tablet in the middle of the frame where a percentage counts up beat by beat, black and white macro photos (an eye, glasses) and black face silhouettes on red swapping in, giant numerals bleeding off the lime page behind, 9:16. Types: social short, promo (teaser), thought leadership, explainer. Assets you send: none (for a promo: a logo and your real figures). Needs: Claude; an image tool such as OpenArt is recommended for the macro photos. Sound effects and music included.
+
+  Good for: Vertical shorts and teaser promos built around one number or a countdown. Bold one-claim hooks. Not good for: Product demos, long explainers and testimonials. Anything past about 30 seconds.
+
+  <a href="styles/acid-tablet/"><img src="styles/acid-tablet/examples/preview.gif" width="240" alt="Acid Tablet style (our own example)"></a>
+
+  ```
+  Make an Acid Tablet video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Frosted Icon**](styles/frosted-icon/) - A calm, airy launch teaser: single words blur up one at a time on a pale lavender-white page, key words in a soft blue gradient, one frosted glass 3D icon floats between them, a hand cursor taps it and the camera pushes through into a white product panel, 16:9. Types: promo, social short, product demo, explainer. Assets you send: promo, a logo and 1 to 3 light-mode screenshots; demo, a screenshot per step; short and explainer, none in general vibe. Needs: Claude; an image tool such as OpenArt is recommended for the glass icon. Sound effects and music included.
+
+  Good for: Short feature teasers, launch promos and app loops built on a three-word promise. Not good for: Thought leadership, long explainers, testimonials, loud or dark brands.
+
+  <a href="styles/frosted-icon/"><img src="styles/frosted-icon/examples/preview.gif" width="420" alt="Frosted Icon style (our example)"></a>
+
+  ```
+  Make a Frosted Icon video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Horizon Beam**](styles/horizon-beam/) - A short cinematic logo reveal in deep night blue: frosted glass app panels under a cold beam curve round into a bracelet, a magenta flare sweeps through, they collapse into a white four-point star that becomes the logo mark, and the name fades up over a glowing planet horizon, 16:9. Types: promo (teaser, logo reveal), social short. Assets you send: a logo, the name and one tagline; screenshots only if the panels show the product. Needs: Claude only (OpenArt optional for the panel faces). Sound effects and music included.
+
+  Good for: Launch teasers, logo reveals, end cards and openers for longer videos. Not good for: Product demos, explainers, thought leadership, testimonials, light brands.
+
+  <a href="styles/horizon-beam/"><img src="styles/horizon-beam/examples/preview.gif" width="420" alt="Horizon Beam style (our example)"></a>
+
+  ```
+  Make a Horizon Beam video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Ripple Pill**](styles/ripple-pill/) - A bright product promo in white and electric blue: a big word on a crosshair grid, a blue pill counter wrapped in soft concentric ripples counting up, an app tile pulling in lines from both sides over drifting rows of question chips, a royal blue page with a tilted product panel and a cursor, and a closing sentence that types out with key words in blue, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo, a logo, 1 to 3 screenshots and your real figure; demo, a screenshot per step; explainer and short, none in general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: Developer tool and AI product promos with a big number and one clear claim. Short feature demos. Not good for: Thought leadership, testimonials, long tutorials, warm or dark brands.
+
+  <a href="styles/ripple-pill/"><img src="styles/ripple-pill/examples/preview.gif" width="420" alt="Ripple Pill style (our example)"></a>
+
+  ```
+  Make a Ripple Pill video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Eclipse Orbit**](styles/eclipse-orbit/) - An abstract idea film on pure black lit only by hot pink light: a planet edge rising like a horizon, an eclipse ring framing tiny lower-case words, a stream of soft glowing spheres, a comet streaking through a haze of colour, and coloured planets circling a glowing ring that holds the key word, 16:9. Types: thought leadership, explainer, promo (teaser), social short. Assets you send: none (for a promo: a logo and the product name). Needs: Claude only. Sound effects and music included.
+
+  Good for: Thought-leadership openers, "why now" and vision films, abstract teasers for AI and deep-tech products. Not good for: Product demos, testimonials, anything that must show the product, long explainers.
+
+  <a href="styles/eclipse-orbit/"><img src="styles/eclipse-orbit/examples/preview.gif" width="420" alt="Eclipse Orbit style"></a>
+
+  ```
+  Make an Eclipse Orbit video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Plum Frost**](styles/plum-frost/) - A fast AI-product promo that swings between a deep plum stage, where huge words glow white and magenta and a counter spins inside neon rings, and a pale icy stage, where frosted glass cards, an Ask AI bar and a sparkle button float at an angle and a phrase multiplies into a drifting word cloud, 16:9. Types: promo, product demo, social short, explainer. Assets you send: promo, a logo and 3 to 6 screenshots; demo, a screenshot per step; short and explainer, none in general vibe. Needs: Claude only. Sound effects and music included.
+
+  Good for: AI product and feature launches, SaaS and agency promos, prompt-and-result demos. Not good for: Testimonials, quiet thought leadership, long tutorials.
+
+  <a href="styles/plum-frost/"><img src="styles/plum-frost/examples/preview.gif" width="420" alt="Plum Frost style (our example)"></a>
+
+  ```
+  Make a Plum Frost video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Bounce Tiles**](styles/bounce-tiles/) - A 3D motion-design reel in deep plum and violet: a small glowing ball bounces across a dark floor of square tiles, every tile it touches lifts and lights up violet and pink, and the tiles rebuild into a ring of petals, a staircase, a wave and a twisting tower while short white phrases build word by word, 16:9. Types: promo (teaser, brand reel), thought leadership (manifesto), social short. Assets you send: none (for a promo: a logo and your web address). Needs: Claude; Blender (free) recommended for the 3D. Sound effects and music included.
+
+  Good for: Brand and agency reels, launch teasers, manifesto and values films. Not good for: Product demos, testimonials, detailed explainers, light or playful brands.
+
+  <a href="styles/bounce-tiles/"><img src="styles/bounce-tiles/examples/preview.gif" width="420" alt="Bounce Tiles style (our example)"></a>
+
+  ```
+  Make a Bounce Tiles video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Aurora Prompt**](styles/aurora-prompt/) - A fast, glossy AI launch: a pure black stage with soft aurora light pooling at its edges, huge white verbs that land from a blur and overflow the frame, and a dark chat box where a request types, the product thinks, connects tools and answers, with light-mode cards and phones bursting in between, 16:9. Types: promo, product demo, social short, explainer. Assets you send: promo, 3 to 6 product screenshots, a logo and the chat steps; demo, a screenshot of every step; social short and explainer, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Launches and promos of AI features, agents and integrations; product demos told as a chat; 30 to 60 second social cuts. Not good for: Thought leadership, testimonials, calm or serious topics, long tutorials.
+
+  <a href="styles/aurora-prompt/"><img src="styles/aurora-prompt/examples/preview.gif" width="420" alt="Aurora Prompt style (our own example)"></a>
+
+  ```
+  Make an Aurora Prompt video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Sunset Grain**](styles/sunset-grain/) - A warm, playful launch film: big grainy gradients the colour of a sunset swell up from the edges of a cream page and fill soft shapes (a heart, a star, a ring), huge soft-gradient words, glossy pink bubbles, a counter that runs up beside a glowing line, and your screens floating in a glowing halo frame, 16:9. Types: promo, social short, thought leadership, explainer. Assets you send: promo, 3 to 6 screenshots and a logo; social short, thought leadership and explainer, none. Needs: Claude and free tools (Blender optional, for the bubbles). Professional: yes. Sound effects and music included.
+
+  Good for: Launches, big announcements and brand promos with energy; social shorts; thought-leadership hooks built on one bold claim and a number. Not good for: Serious or regulated topics, testimonials, long product walkthroughs.
+
+  <a href="styles/sunset-grain/"><img src="styles/sunset-grain/examples/preview.gif" width="420" alt="Sunset Grain style (our own example)"></a>
+
+  ```
+  Make a Sunset Grain video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Glyph Trail**](styles/glyph-trail/) - A quiet, premium brand film on a deep plum stage: one small serif line with its key phrase in red, while tiny glyphs in red, blue, pink and white flow round it as trails, rings, crossing ribbons and dot-matrix words, with frosted prompt bars and pale chart cards tilting in, 16:9. Types: promo, thought leadership, explainer, social short. Assets you send: none (promo: a logo and 1 or 2 example prompts). Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Short brand films and announcements, thought leadership with one line per beat, AI and data messages. Not good for: Product demos, testimonials, long videos, fast hype edits.
+
+  <a href="styles/glyph-trail/"><img src="styles/glyph-trail/examples/preview.gif" width="420" alt="Glyph Trail style (our own example)"></a>
+
+  ```
+  Make a Glyph Trail video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Linen Focus**](styles/linen-focus/) - A calm, editorial product demo in one continuous take on a warm linen page: sentences assemble word by word on offset baselines and settle into one line with one word in terracotta, and the camera glides in on one part of your light screen while the rest fades to a ghost under a bold headline, 16:9. Types: product demo, promo, explainer. Assets you send: demo and promo, 3 to 5+ light-mode screenshots and a logo; explainer, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Product demos and feature or integration launches that walk through 3 to 5 moments in an app. Not good for: Thought leadership with no product, testimonials, dark-mode products, social hooks under 15 seconds.
+
+  <a href="styles/linen-focus/"><img src="styles/linen-focus/examples/preview.gif" width="420" alt="Linen Focus style (our own example)"></a>
+
+  ```
+  Make a Linen Focus video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Bento Pop**](styles/bento-pop/) - A bright, fast product launch on an electric violet gradient: a key word in a white highlight pill, slides flying past in depth, an extreme close-up of a slide being edited, a prompt box that sends and builds, and a finale of rounded lilac, white and lime bento tiles springing in, each with one bold verb, 16:9. Types: promo, product demo, social short. Assets you send: promo, 6 to 12 screenshots or exports, a logo and 4 to 6 verbs; demo, a screenshot of every step; social short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Launches and promos for creative, design and productivity tools; prompt-to-result demos; 15 to 30 second social cuts. Not good for: Thought leadership, testimonials, serious topics, products with no visual output.
+
+  <a href="styles/bento-pop/"><img src="styles/bento-pop/examples/preview.gif" width="420" alt="Bento Pop style (our own example)"></a>
+
+  ```
+  Make a Bento Pop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Quiet Mono**](styles/quiet-mono/) - A minimal black and white launch: one small line alone in the middle of a near-white page with a faint grid, told by changing one word at a time (it types, swaps, turns into a sound wave or gains a tiny app icon), a ticker of labels, and a black circle that grows to flip the page to a dot grid. No colour, 16:9. Types: promo (teaser), thought leadership, social short, explainer. Assets you send: none (promo teaser: a logo and one screenshot). Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Understated launches and teasers, thought leadership built on one idea, social shorts, list-building explainers. Not good for: Product demos, testimonials, loud or playful brands, anything that needs colour.
+
+  <a href="styles/quiet-mono/"><img src="styles/quiet-mono/examples/preview.gif" width="420" alt="Quiet Mono style (our own example)"></a>
+
+  ```
+  Make a Quiet Mono video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Spectrum Edge**](styles/spectrum-edge/) - A short, sleek teaser on near-black: a band of prism light (teal, lime, amber and coral, or the brand's own colours) runs round the edge of one rounded search or prompt field, the feature name glows as neon outline type, the camera swoops past a tilted button, a dark answer page streams in at an angle and light streaks sweep across, 16:9. Types: promo (teaser), social short. Assets you send: promo teaser, a logo, the feature name, one question and a screenshot of its answer; social short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Teasers and short promos (10 to 20 seconds) for AI, search or assistant features; social shorts. Not good for: Long videos, product demos with many steps, thought leadership, testimonials, light-mode products.
+
+  <a href="styles/spectrum-edge/"><img src="styles/spectrum-edge/examples/preview.gif" width="420" alt="Spectrum Edge style (our example)"></a>
+
+  ```
+  Make a Spectrum Edge video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Morph Type**](styles/morph-type/) - Launch teasers told in words: one short white line at a time on a near-black stage, each key word acting out what it means (it types, tears, sharpens from pixels, scatters into place), small glowing product moments between, a price line and gradient product names to close, 16:9. Types: promo, social short, explainer, thought leadership. Assets you send: Promo: 6 to 12 product screenshots or recordings (1600 px+), the app icon or logo, the offer line. Others: none in general vibe. Needs: Claude and free tools (OpenArt optional, for hand shots). Professional: yes. Sound effects and music included.
+
+  Good for: Launch teasers, feature or bundle announcements, "everything you can do" promos, 20 to 45 seconds. Not good for: Step-by-step demos, testimonials, long explainers, anything needing more than about six words on screen.
+
+  <a href="styles/morph-type/"><img src="styles/morph-type/examples/preview.gif" width="420" alt="Morph Type style (our own example)"></a>
+
+  ```
+  Make a Morph Type video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Sky Hero**](styles/sky-hero/) - Airy product hero films: a near-white stage with a faint sky-blue wash, one thin line at a time with a key word in a soft blue gradient, and the product gliding, opening and turning in the air between lines, with macro close-ups of its finish, 16:9. Types: promo, product demo, social short. Assets you send: Promo and demo: 3 to 6 product photos on a plain background (2000 px+) or a 3D model, a logo, the real feature figures. Social short: none in general vibe. Needs: Claude and free tools (Blender or OpenArt recommended for the product moves). Professional: yes. Sound effects and music included.
+
+  Good for: Product launches and feature roll calls for physical or very visual products, 30 to 60 seconds. Not good for: Talking points, tutorials, testimonials, anything without a strong hero product picture.
+
+  <a href="styles/sky-hero/"><img src="styles/sky-hero/examples/preview.gif" width="420" alt="Sky Hero style (our own example)"></a>
+
+  ```
+  Make a Sky Hero video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Ember Cloud**](styles/ember-cloud/) - Warm launch films for AI and workflow tools: a drifting orange and red watercolour sky with a white prompt card that types a request, then a calm light-grey canvas where steps list, options roll, nodes spread and results land, 16:9. Types: promo, product demo, explainer, social short. Assets you send: Promo: 4 to 8 real results (1080 px+), 2 or 3 screenshots, a logo, the request. Demo: each step. Explainer and social short: none in general vibe. Needs: Claude and free tools (OpenArt optional, for the sky). Professional: yes. Sound effects and music included.
+
+  Good for: AI and automation launches, "type a request, get a result" demos, 30 to 60 seconds. Not good for: Thought leadership, testimonials, physical products, long tutorials.
+
+  <a href="styles/ember-cloud/"><img src="styles/ember-cloud/examples/preview.gif" width="420" alt="Ember Cloud style (our own example)"></a>
+
+  ```
+  Make an Ember Cloud video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Blush Glass**](styles/blush-glass/) - Soft use-case films: a blush-pink gradient stage, frosted white glass pills and cards, a big pointer cursor pressing an orange-red send button, then the results as calm footage in rounded frames with italic serif captions, phone clips side by side and a chat where the result is sent, 16:9. Types: promo, product demo, explainer, social short. Assets you send: Promo: 6 to 12 result photos or clips (1920 px+), a recording of the result page, a logo, the request. Demo: each step. Explainer and social short: none in general vibe. Needs: Claude and free tools (OpenArt optional, for result footage). Professional: yes. Sound effects and music included.
+
+  Good for: Use-case promos for AI tools and integrations, partner announcements, one workflow from request to result, 30 to 60 seconds. Not good for: Thought leadership, testimonials, abstract brand films, anything without a real result to show.
+
+  <a href="styles/blush-glass/"><img src="styles/blush-glass/examples/preview.gif" width="420" alt="Blush Glass style (our own example)"></a>
+
+  ```
+  Make a Blush Glass video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Haze Canvas**](styles/haze-canvas/) - Design-tool launch films: a pale lilac, sky and mint haze, a ring of photos orbiting one word, then an editor where a black dot cursor selects things (a thin blue frame with handles snaps on), types a request into a chip, and big editorial pages restyle, 16:9. Types: promo, product demo, explainer, social short. Assets you send: Promo: editor screenshots, 3 to 5 example pages (1920 px+), 8 to 15 pictures, a logo. Demo: each step before and after. Explainer and social short: none in general vibe. Needs: Claude and free tools (OpenArt optional, for editorial pictures). Professional: yes. Sound effects and music included.
+
+  Good for: Launches and demos of design, website and creative tools, 45 to 90 seconds. Not good for: Thought leadership, testimonials, products with no visual output, hooks under about 20 seconds.
+
+  <a href="styles/haze-canvas/"><img src="styles/haze-canvas/examples/preview.gif" width="420" alt="Haze Canvas style (our own example)"></a>
+
+  ```
+  Make a Haze Canvas video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Black Silk**](styles/black-silk/) - Dark launch teasers for software: black satin folds drifting behind dark glass interface pieces in macro close-up (a command bar typing, results, an icon grid, a voice bar), ending on pure black with tiny monospace capitals switching on the beat, 16:9. Types: promo, social short, product demo. Assets you send: Promo: 4 to 8 dark-mode screenshots (1600 px+), the app icon, 3 to 6 two-word feature names, the launch line. Demo: each step. Social short: none in general vibe. Needs: Claude and free tools (OpenArt optional, for the satin). Professional: yes. Sound effects and music included.
+
+  Good for: Launch teasers, new versions and feature drops for software, 25 to 45 seconds. Not good for: Bright or friendly brands, tutorials, testimonials, products with no interface.
+
+  <a href="styles/black-silk/"><img src="styles/black-silk/examples/preview.gif" width="420" alt="Black Silk style (our example)"></a>
+
+  ```
+  Make a Black Silk video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**White Studio**](styles/white-studio/) - Short live-action spots: one person with a laptop in a seamless pale grey studio while their request types beside them in big white words, the result building on the laptop over their shoulder, the studio filled with their world, a full-frame texture and one closing line, 16:9. Types: promo, social short. Assets you send: your own footage of a person (3 to 5 clips) or one photo of them to generate from, a recording of the result, a logo, the sentence they type. Needs: Claude, free tools and footage of a person (your own, or a video tool such as OpenArt). Professional: yes. Sound effects and music included.
+
+  Good for: Short brand spots and social ads, 10 to 20 seconds. Not good for: Long demos, tutorials, explainers, testimonials that need speech, anything over about 30 seconds.
+
+  <a href="styles/white-studio/"><img src="styles/white-studio/examples/preview.gif" width="420" alt="White Studio style"></a>
+
+  ```
+  Make a White Studio video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Icon Deck**](styles/icon-deck/) - A launch film in two worlds: chunky rounded icon tiles with a thick edge fan out, flip and spin into rings on a deep plum stage under one bold white headline, then your product plays inside a plum-framed tablet on a pale blush stage, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo, a screen recording of each feature and a logo; demo, a recording of the flow; explainer and short, none in general vibe. Needs: Claude only (Blender optional for the best tiles). Professional: yes. Sound effects and music included.
+
+  Good for: Feature-by-feature software launches and promos, web app demos, explainers built around a few icons, 60 to 150 seconds. Not good for: Thought leadership, testimonials, faces, very short vertical hooks.
+
+  <a href="styles/icon-deck/"><img src="styles/icon-deck/examples/preview.gif" width="420" alt="Icon Deck style (our example)"></a>
+
+  ```
+  Make an Icon Deck video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Wireframe Line**](styles/wireframe-line/) - A calm technical film drawn in hairlines: pale blue and mint lines draw themselves into browser frames, boxes and shapes on an off-white page, the camera glides over a blueprint, a few cells fill with a cyan-to-violet gradient and lift, and the middle third turns charcoal, 16:9. Types: promo, product demo, explainer, thought leadership. Assets you send: promo and demo, screenshots to trace into wireframes and a logo; explainer and thought leadership, none. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Promos and explainers for tools that build or organise things (websites, data, workflows, developer and no-code products), with or without a voice. Not good for: Testimonials, faces, emotional stories, fast vertical shorts.
+
+  <a href="styles/wireframe-line/"><img src="styles/wireframe-line/examples/preview.gif" width="420" alt="Wireframe Line style (our example)"></a>
+
+  ```
+  Make a Wireframe Line video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Primary Pop**](styles/primary-pop/) - A loud, cheerful flat-illustration explainer: full-screen fields of electric purple, navy, bright blue and sunflower yellow cut on the beat, chunky white words that type in or fall apart letter by letter, and flat stickers with thick dark outlines and hard shadows (bubbles, coins, labels, globes, app windows), 16:9. Types: promo, product demo, explainer, thought leadership, social short. Assets you send: promo and demo, two to six screenshots (redrawn as flat app windows) and a logo; others, none. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Problem-then-solution promos, explainers, social shorts and simple thought leadership, 30 to 90 seconds. Not good for: Calm or luxury brands, testimonials, deep product demos with many real screens.
+
+  <a href="styles/primary-pop/"><img src="styles/primary-pop/examples/preview.gif" width="420" alt="Primary Pop style (our own example)"></a>
+
+  ```
+  Make a Primary Pop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Candy Gradient**](styles/candy-gradient/) - A bright, soft-focus product film: frosted glass document windows with calm serif titles float over vivid gradients that shift from aqua to lime to violet, glossy candy-like 3D icons drift in and out of focus, and the camera pushes right into one menu or sentence as it changes, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, light-mode screen recordings and a logo; explainer and short, none in general vibe. Needs: Claude only (OpenArt optional for the floating icons). Professional: yes. Sound effects and music included.
+
+  Good for: Feature launches and demos for writing, notes, productivity and AI tools, 30 to 60 seconds. Not good for: Data-heavy or dark-UI products, serious brands, testimonials, long tutorials.
+
+  <a href="styles/candy-gradient/"><img src="styles/candy-gradient/examples/preview.gif" width="420" alt="Candy Gradient style (our own example)"></a>
+
+  ```
+  Make a Candy Gradient video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Ivory Player**](styles/ivory-player/) - A warm editorial launch film inside a video player: on an ivory page, a rounded player frame with a file name and a segmented scrub bar holds a presenter, a mauve serif title card, a live dashboard and an animated 3D map, while pastel side cards, comment pop-ups and a cursor play around it, 16:9. Types: promo, product demo, explainer, thought leadership, testimonial. Assets you send: a talking-head recording (or a HeyGen avatar), product screen recordings for promo and demo, a customer recording for a testimonial. Needs: Claude only (your own recording, or HeyGen). Professional: yes. Sound effects and music included.
+
+  Good for: Launches for creative, data and AI products with a presenter, demos, explainers, thought leadership and testimonials, 45 to 90 seconds. Not good for: Fast social hooks, products with nothing to show, very corporate or very playful brands.
+
+  <a href="styles/ivory-player/"><img src="styles/ivory-player/examples/preview.gif" width="420" alt="Ivory Player style (our own example)"></a>
+
+  ```
+  Make an Ivory Player video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Doodle Mascot**](styles/doodle-mascot/) - A witty product film led by ink-drawn mascots: one-line faces in white circles, each with one prop (a cowboy hat, a hard hat, a headset), pop up on a warm off-white page beside short black headlines, the product plays inside a cobalt frame, and now and then one giant word types across the screen, 16:9. Types: promo, product demo, explainer, social short. Assets you send: promo and demo, light-mode screen recordings and a logo; explainer and short, none in general vibe. Needs: Claude only. Professional: yes. Sound effects and music included.
+
+  Good for: Launches of AI agents, assistants, bots and automation, chat and prompt demos, light explainers and shorts. Not good for: Serious or regulated brands, testimonials, products with no interface.
+
+  <a href="styles/doodle-mascot/"><img src="styles/doodle-mascot/examples/preview.gif" width="420" alt="Doodle Mascot style (our own example)"></a>
+
+  ```
+  Make a Doodle Mascot video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+</details>
+
+<details>
+<summary><b>Filter by video type</b></summary>
+
+<br>
+
+| Primary type | Styles |
+| --- | --- |
+| Product demo (14) | [Neon UI](https://videoaeo.com/awesome-videos-md/neon-ui/), [Orb Showcase](https://videoaeo.com/awesome-videos-md/orb-showcase/), [Daylight Desktop](https://videoaeo.com/awesome-videos-md/daylight-desktop/), [Marble Flow](https://videoaeo.com/awesome-videos-md/marble-flow/), [Ripple Pill](https://videoaeo.com/awesome-videos-md/ripple-pill/), [Aurora Prompt](https://videoaeo.com/awesome-videos-md/aurora-prompt/), [Linen Focus](https://videoaeo.com/awesome-videos-md/linen-focus/), [Bento Pop](https://videoaeo.com/awesome-videos-md/bento-pop/), [Blush Glass](https://videoaeo.com/awesome-videos-md/blush-glass/), [Haze Canvas](https://videoaeo.com/awesome-videos-md/haze-canvas/), [Icon Deck](https://videoaeo.com/awesome-videos-md/icon-deck/), [Wireframe Line](https://videoaeo.com/awesome-videos-md/wireframe-line/), [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/), [Ivory Player](https://videoaeo.com/awesome-videos-md/ivory-player/) |
+| Promo (14) | [Frosted Icon](https://videoaeo.com/awesome-videos-md/frosted-icon/), [Horizon Beam](https://videoaeo.com/awesome-videos-md/horizon-beam/), [Plum Frost](https://videoaeo.com/awesome-videos-md/plum-frost/), [Bounce Tiles](https://videoaeo.com/awesome-videos-md/bounce-tiles/), [Sunset Grain](https://videoaeo.com/awesome-videos-md/sunset-grain/), [Glyph Trail](https://videoaeo.com/awesome-videos-md/glyph-trail/), [Spectrum Edge](https://videoaeo.com/awesome-videos-md/spectrum-edge/), [Morph Type](https://videoaeo.com/awesome-videos-md/morph-type/), [Sky Hero](https://videoaeo.com/awesome-videos-md/sky-hero/), [Ember Cloud](https://videoaeo.com/awesome-videos-md/ember-cloud/), [Black Silk](https://videoaeo.com/awesome-videos-md/black-silk/), [White Studio](https://videoaeo.com/awesome-videos-md/white-studio/), [Primary Pop](https://videoaeo.com/awesome-videos-md/primary-pop/), [Doodle Mascot](https://videoaeo.com/awesome-videos-md/doodle-mascot/) |
+| Social short (5) | [Mono Collage](https://videoaeo.com/awesome-videos-md/mono-collage/), [Violet Glow](https://videoaeo.com/awesome-videos-md/violet-glow/), [Red Dot Poster](https://videoaeo.com/awesome-videos-md/red-dot-poster/), [Kinetic Swiss](https://videoaeo.com/awesome-videos-md/kinetic-swiss/), [Acid Tablet](https://videoaeo.com/awesome-videos-md/acid-tablet/) |
+| Explainer (2) | [Glass 3D](https://videoaeo.com/awesome-videos-md/glass-3d/), [Grid Noir](https://videoaeo.com/awesome-videos-md/grid-noir/) |
+| Thought leadership (2) | [Eclipse Orbit](https://videoaeo.com/awesome-videos-md/eclipse-orbit/), [Quiet Mono](https://videoaeo.com/awesome-videos-md/quiet-mono/) |
+
+Each style is listed under its primary video type (matching the filters on [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/)). Many styles can also be adapted to other types — see [`playbook.md`](playbook.md#video-types) and [`styles/index.md`](styles/index.md).
+
+</details>
+
+## What is VIDEO.md?
+
+`VIDEO.md` is a plain markdown file that describes one video editing style: how it looks, how it moves, how it sounds and how to build it. The one-line prompt points the agent at it.
+
+| File | Who reads it | What it defines |
+|------|--------------|-----------------|
+| `AGENTS.md` | Coding agents | How to build the project |
+| `DESIGN.md` | Design agents | How a page should look |
+| `VIDEO.md` | Video agents | How a video should look, move and sound |
+
+## What's inside each style
+
+Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`](styles/index.md):
+
+| Path | Purpose |
+|------|---------|
+| `VIDEO.md` | The prompt. What the agent reads and what you copy. |
+| `tools.md` | Every tool the style needs, why it was picked (from the top-level [`tools.md`](tools.md)), whether it is free, what it costs and how to set it up. |
+| `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
+| `sounds/` | The style's sound effects and music, public domain, ready to use. No sound tool needed. |
+| `kit/` | The code that draws and renders the style. |
+| `examples/` | A real video in the style, a 3 second GIF of it, a still, 4 to 6 key frames (one per scene) and a storyboard sheet. The video is the source of truth; the key frames give the agent more to match. |
+
+Every `VIDEO.md` has the same sections:
+
+| # | Section | What it captures |
+|---|---------|------------------|
+| 1 | Start here | Get the references, then the six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build |
+| 2 | Recommended tools | The best tool for each job, and the free fallback if you don't have it |
+| 2b | At a glance | Good for, not good for, best audience, pros and cons |
+| 3 | Video type and assets | Which video types the style makes, and the assets the person must send for each (how many, what size) |
+| 4 | Reference images | What is in `reference/` and how the agent uses it |
+| 5 | Look | Layouts, colour roles, type rules |
+| 6 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
+| 7 | Sound | Voice, music and the prompts for the style's custom sound effects |
+| 8 | Build steps | What the agent runs for the script, the storyboard and the final video |
+| 9 | Do's and don'ts | Guardrails for this style |
+| 10 | Checks | What to verify before calling the video done |
+
+## Tools
+
+[`tools.md`](tools.md) is the guide every style picks its tools from: for each job (3D, pictures, motion, words on screen, voice, presenter, sound, assembly), which tool gives the highest-quality result, its pros and cons, its cost, and exactly when to choose it. For example: OpenArt for illustrated or realistic 3D, Blender for model-based 3D that must stay identical from shot to shot, code for every word on screen.
+
+## For AI agents
+
+If someone asked you to make a video with this repo, do this and nothing else:
+
+1. Find the style they named in [`styles/index.md`](styles/index.md). If they named none, show them the list and ask.
+2. Download only that style's folder:
+
+   ```
+   git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
+   cd awesome-videos-md
+   git sparse-checkout set styles/<style-folder>
+   ```
+
+3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here". It is the only source of rules for the video. Do not build from this README or from memory of the style.
+
+## License
+
+[MIT](LICENSE)
