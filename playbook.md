@@ -6,6 +6,8 @@ Every `VIDEO.md` in this repo follows the same six stages, so a person always kn
 
 Words alone do not carry a look. Each style folder holds reference images (`reference/`), a finished example (`examples/`) and working code (`kit/`). A person pastes only a one-line prompt ("Make a [style] video with" and this repo's address), so the README, `AGENTS.md` and the first lines of every `VIDEO.md` all say the same thing: download this style's folder if it is not already here (only that folder, with a sparse checkout, so the download stays small as the repo grows), then look at the reference images, the key frames in `examples/keyframes/` and frames pulled from the example video. The video is the source of truth; the key frames are supporting context that help the result match the video's look as closely as possible. Where they differ, the video wins. The agent looks at them again when it judges its own stills and frames.
 
+Then open the style's live page, `https://videoaeo.com/awesome-videos-md/<style-folder>/`, and go through all of it: the example video, every move clip and its caption, the shot types, fonts, sound, and do's and don'ts. It shows how each move animates, which `VIDEO.md` can only describe. Go back to it at the storyboard, before building each move and when checking frames. Where the page and `VIDEO.md` differ, the page wins.
+
 ## Stage 1. Ask what video they want
 
 Ask, in one message:

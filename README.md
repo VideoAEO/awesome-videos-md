@@ -544,7 +544,7 @@ If someone asked you to make a video with this repo, do this and nothing else:
    git sparse-checkout set styles/<style-folder>
    ```
 
-3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here". It is the only source of rules for the video. Do not build from this README or from memory of the style.
+3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here", including the style's live page on videoaeo.com that it links to. Together they are the only source of rules for the video. Do not build from this README or from memory of the style.
 
 ## License
 
