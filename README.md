@@ -26,7 +26,7 @@ This video was made with the [Candy Gradient](styles/candy-gradient/) style: the
 <div align="center">
   <a href="styles/candy-gradient/examples/preview.mp4"><img src="styles/candy-gradient/examples/preview.gif" width="720" alt="Candy Gradient example video"></a>
   <br>
-  <a href="https://videoaeo.com/awesome-videos-md/"><b>Browse all 37 styles with video previews on the site →</b></a>
+  <a href="https://videoaeo.com/awesome-videos-md/"><b>Browse more video styles →</b></a>
 </div>
 
 ## How to use
