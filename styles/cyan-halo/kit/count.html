@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf8><script src="ch.js"></script><body><div id=s><div class=a id=bg style="inset:0"></div>
+<div class=a id=st style="left:0;width:1280px;top:0;height:720px">
+ <div class=a id=r1 style="left:0;width:1280px;top:236px;text-align:center"></div>
+ <div class=a id=pc style="left:640px;top:378px;height:96px;border-radius:26px;background:#fff;display:flex;align-items:center;padding:0 30px 0 22px;gap:18px;box-shadow:0 18px 50px rgba(34,211,224,.28);white-space:nowrap">
+  <div id=tg style="width:74px;height:40px;border-radius:20px;position:relative;flex:none"><div id=kn style="position:absolute;top:5px;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(6,5,29,.3)"></div></div>
+  <div style="font:600 15px IN;color:#8C8AA6;line-height:1.25">Auto<br>win-back</div>
+  <div style="width:1.5px;height:52px;background:#E6E5F0"></div>
+  <div id=avs style="display:flex"></div>
+  <div><div id=num style="font:800 40px MR;color:#14142B;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1"></div><div style="font:600 14px IN;color:#5B57D9;margin-top:3px">came back this month</div></div></div>
+</div></div><script>
+// redesigned: one centred line lands word by word from a blur, then a white counter card springs up under it:
+// its switch flips on, faces fill in and the number runs up
+const R1=.1,PC=[1.25,1.7],TG=[1.45,1.75],NUM=[1.7,2.65];
+words($('#r1'),'Quiet members get a nudge.',80);
+$('#avs').innerHTML=[0,1,2,3,4].map(i=>`<div class=v style="margin-left:${i?-12:0}px">${av(i,46,'')}</div>`).join('');
+let PW=0;
+function SCENE(t){if(!PW)PW=$('#pc').offsetWidth;
+ halo($('#bg'),{r:.62,hue:mix(.2,.85,lin(t,0,3.4)),cy:mix(56,50,lin(t,0,3.4)),open:.08});
+ const L=$('#r1');wordsAt(L,t,R1,.24,.32);
+ // one gradient across the whole centred line
+ const lw=[...L.querySelectorAll('.w')];const x0=lw[0].offsetLeft,x1=lw[lw.length-1].offsetLeft+lw[lw.length-1].offsetWidth;
+ lw.forEach(s=>S(s,{backgroundSize:`${x1-x0}px 100%`,backgroundPosition:`${x0-s.offsetLeft}px 0`}));
+ const p=back(lin(t,...PC),1.4);S($('#pc'),{left:640-PW/2+'px',opacity:clamp(lin(t,PC[0],PC[0]+.1)),transform:`translateY(${(1-clamp(p))*60}px) scale(${mix(.7,1,p)})`,filter:`blur(${(1-eout(lin(t,...PC)))*8}px)`});
+ const on=eio(lin(t,...TG));S($('#tg'),{background:`linear-gradient(90deg,#8B7CF6 ${on*100-30}%,#D9D8E6 ${on*100+10}%)`,boxShadow:`0 0 ${on*22}px rgba(139,124,246,${on*.55})`});S($('#kn'),{left:mix(5,39,on)+'px'});
+ const nv=eio(lin(t,...NUM));$$('#avs .v').forEach((v,i)=>{const q=lin(t,NUM[0]+i*.12,NUM[0]+i*.12+.2);S(v,{transform:`scale(${i<1?1:eout5(q)})`,opacity:i<1?1:clamp(q*3)})});
+ $('#num').textContent=Math.max(12,Math.round(nv*1204)).toLocaleString('en-US');
+ const k=eio(lin(t,2.6,3.4));S($('#st'),{transform:`scale(${1+k*.03})`})}
+</script>

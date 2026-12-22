@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf8><script src="ch.js"></script><body><div id=s><div class=a id=bg style="inset:0"></div>
+<canvas id=fx class=a width=1920 height=1080 style="left:0;top:0;width:1280px;height:720px"></canvas>
+<div class=a id=ans style="left:430px;top:430px;display:flex;flex-direction:row-reverse;align-items:center;gap:16px">
+ <div id=av style="width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C9E9F7 55%,#9C95F0);display:grid;place-items:center"></div>
+ <div id=atx style="background:#fff;border-radius:18px;padding:18px 26px;font:500 24px IN;letter-spacing:-.015em;white-space:nowrap;box-shadow:0 20px 50px rgba(6,5,29,.4)"></div></div>
+<div class=a id=ph style="left:820px;top:70px;width:300px;height:580px;border-radius:34px;overflow:hidden;opacity:0;box-shadow:0 30px 80px rgba(6,5,29,.55),0 0 0 6px rgba(255,255,255,.12)">
+ <div class=a id=fill style="inset:0;background:linear-gradient(160deg,#5B57D9,#2D89D8 55%,#22D3E0)"></div>
+ <div class=a id=ui style="inset:0;background:#F6F5F8;opacity:0;padding:46px 20px 0"></div></div>
+</div><script>
+// redesigned: the answer card shatters into square pixels that fly right and stack up into a phone, which fills with colour and then its screen
+const FLICK=[.15,.75],BREAK=[.62,1.45],FILL=[1.35,1.7],UI=[1.75,2.25],G=12;
+$('#av').innerHTML=MARK(30,'#5B57D9');
+$('#atx').innerHTML='<span style="color:#14142B">312 members went quiet. </span><span style="background:linear-gradient(90deg,#5B57D9,#2AA9D8);-webkit-background-clip:text;color:transparent">Want them back?</span>';
+const rows=[['Maya R.','last climb 19 days ago',0],['Jonas P.','last climb 23 days ago',1],['Ife A.','last climb 16 days ago',2],['Theo K.','last climb 31 days ago',3],['Sana M.','last climb 18 days ago',4]];
+$('#ui').innerHTML=`<div style="font:700 22px MR;letter-spacing:-.02em;color:#14142B">Quiet members</div><div style="font:500 12px IN;color:#8C8AA6;margin:4px 0 16px">No climbs in 14+ days &middot; 312</div>`+
+ rows.map(([n,s,i])=>`<div class=row style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:9px 10px;margin-bottom:9px;box-shadow:0 2px 6px rgba(40,36,110,.06)">${av(i,32,n[0])}<div><div style="font:600 13px IN">${n}</div><div style="font:500 11px IN;color:#8C8AA6">${s}</div></div></div>`).join('')+
+ `<div class=row style="margin-top:14px;background:#5B57D9;color:#fff;border-radius:12px;text-align:center;padding:12px;font:600 14px IN">Win them back</div>`;
+let cells=null;
+function build(){const r=$('#atx').getBoundingClientRect();cells=[];const P=$('#ph');
+ for(let y=r.top;y<r.bottom;y+=G)for(let x=r.left;x<r.right;x+=G){const u=(x-r.left)/r.width,v=(y-r.top)/r.height,i=cells.length;
+  cells.push({x,y,tx:820+u*300,ty:70+v*580,d:rnd(i)*.42+u*.18,ink:rnd(i+99)<.16})}}
+function SCENE(t){if(!cells)build();
+ halo($('#bg'),{r:.6,hue:mix(.9,.4,lin(t,0,3.2)),cy:mix(28,40,lin(t,0,3.2)),open:.2});
+ const g=$('#fx').getContext('2d');g.setTransform(1.5,0,0,1.5,0,0);g.clearRect(0,0,1280,720);
+ // flicker: loose squares light up over the lower half and over the card
+ const fl=lin(t,FLICK[0],FLICK[1])*(1-lin(t,1.3,1.9));
+ for(let i=0;i<260;i++){const on=rnd(i*3.1+Math.floor(t*14))<fl*.7;if(!on)continue;const x=Math.floor(rnd(i)*1280/24)*24,y=Math.floor(mix(300,720,Math.pow(rnd(i+7),.6))/24)*24;
+  g.fillStyle=`rgba(${rnd(i+3)<.5?'34,211,224':'91,87,217'},${.25+.35*rnd(i+5)})`;g.fillRect(x,y,22,22)}
+ // the card: DOM until it breaks, then canvas cells
+ const br=lin(t,BREAK[0]-.08,BREAK[0]);S($('#ans'),{opacity:1-br});
+ if(t>=BREAK[0]-.08){const fill=lin(t,FILL[0],FILL[1]);
+  cells.forEach((c,i)=>{const p=eio(lin(t,BREAK[0]+c.d,BREAK[0]+c.d+.55)),j=(1-p)*p*4;
+   const x=mix(c.x,c.tx,p)+Math.sin(i*1.7)*j*18,y=mix(c.y,c.ty,p)+Math.cos(i*2.3)*j*30,s=G*mix(1,1.1,p)*(1-.35*j);
+   g.globalAlpha=1-fill;g.fillStyle=c.ink&&p<.3?'#2A2850':p<.5?'#fff':mixc('#C8C6FA','#7FE3EE',(c.ty-70)/580);g.fillRect(x,y,s-1,s-1)});g.globalAlpha=1}
+ // phone takes over
+ const ph=lin(t,FILL[0],FILL[1]);S($('#ph'),{opacity:ph,transform:`scale(${mix(.98,1,eout(ph))})`});
+ const u=eout(lin(t,...UI));S($('#ui'),{opacity:u});
+ $$('#ui .row').forEach((r,i)=>{const q=eout5(lin(t,UI[0]+.1+i*.07,UI[0]+.5+i*.07));S(r,{opacity:q,transform:`translateY(${(1-q)*16}px)`})})}
+</script>

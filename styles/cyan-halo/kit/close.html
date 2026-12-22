@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf8><script src="ch.js"></script><body><div id=s><div class=a id=bg style="inset:0"></div>
+<div class=a id=lk style="left:0;width:1280px;top:300px;height:120px;display:flex;justify-content:center;align-items:center">
+ <div id=mk></div><div id=nm style="font:800 84px MR;letter-spacing:-.04em;color:#fff;white-space:nowrap;overflow:hidden"></div></div>
+<div class=a id=tag style="left:0;width:1280px;top:420px;text-align:center;font:600 25px MR;letter-spacing:-.01em;color:#C9CCF2"></div>
+<div class=a id=url style="left:0;width:1280px;top:640px;text-align:center;font:600 21px IN;color:#A9ACD6"></div>
+</div><script>
+// keep-and-vary: our mark spins up out of a blur while the halo breathes twice and swings from indigo to cyan;
+// then the mark shifts left and the name types out beside it, a gradient sweep crossing it, then the line and the address
+const IN=[0,.45],BREATH=[.45,1.75],SHIFT=[1.85,2.3],NAME=2.0,TAG=2.65,URL=3.05;
+$('#mk').innerHTML=MARK(118);
+function SCENE(t){
+ const b=lin(t,...BREATH),pulse=Math.sin(b*Math.PI*2)*(1-lin(t,1.6,1.9));
+ halo($('#bg'),{r:mix(.62,.5,lin(t,0,1))+pulse*.08,hue:mix(0,1,eio(b)),cy:t<1.9?50:mix(50,30,eio(lin(t,1.9,2.6))),open:mix(.4,.12,lin(t,1.5,2.3))});
+ const a=eout(lin(t,...IN)),sc=mix(2.2,1,a)*(1-.12*Math.sin(Math.PI*b)*(t<1.8?1:0));
+ $('#nm').textContent=typed('Kettlewing',t,NAME,22);const nmw=$('#nm').scrollWidth+4,sh=eio(lin(t,...SHIFT));
+ S($('#nm'),{width:sh*nmw+'px',marginLeft:sh*18+'px',background:`linear-gradient(90deg,#fff ${lin(t,NAME+.4,NAME+1)*140-20}%,#9DEFF7 ${lin(t,NAME+.4,NAME+1)*140}%,#fff ${lin(t,NAME+.4,NAME+1)*140+20}%)`,WebkitBackgroundClip:'text',color:'transparent'});
+ S($('#mk'),{transform:`scale(${sc}) rotate(${(1-a)*-120}deg)`,filter:`blur(${(1-a)*14}px)`,opacity:clamp(lin(t,0,.15))});
+ const tg=typed('Win-back messages that write themselves',t,TAG,40);$('#tag').textContent=tg;
+ const u=eout(lin(t,URL,URL+.4));S($('#url'),{opacity:u,transform:`translateY(${(1-u)*10}px)`});$('#url').textContent='kettlewing.example'}
+</script>

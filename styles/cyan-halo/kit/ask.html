@@ -1,0 +1,49 @@
+<!DOCTYPE html><meta charset=utf8><script src="ch.js"></script><body><div id=s><div class=a id=bg style="inset:0"></div>
+<div class=a id=cam style="inset:0;transform-origin:0 0">
+ <div class=a id=box style="background:#fff;overflow:hidden;border-radius:18px;box-shadow:0 24px 60px rgba(6,5,29,.45),0 0 0 1px rgba(255,255,255,.6)">
+  <div class=a id=txt style="left:62px;top:28px;right:40px;font:500 21px IN;letter-spacing:-.01em;white-space:nowrap"></div>
+  <div class=a id=mic style="left:22px;top:26px;opacity:.55"></div>
+  <div class=a id=btn style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center"></div>
+ </div>
+ <div class=a id=bub style="border-radius:16px;background:linear-gradient(90deg,#5B57D9,#6E68EA);color:#fff;font:500 15px IN;white-space:nowrap;padding:12px 18px;opacity:0"></div>
+ <div class=a id=ans style="left:430px;top:430px;display:flex;flex-direction:row-reverse;align-items:center;gap:16px;opacity:0">
+  <div id=av style="width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#C9E9F7 55%,#9C95F0);display:grid;place-items:center;box-shadow:0 8px 24px rgba(34,211,224,.35)"></div>
+  <div id=atx style="background:#fff;border-radius:18px;padding:18px 26px;font:500 24px IN;letter-spacing:-.015em;white-space:nowrap;box-shadow:0 20px 50px rgba(6,5,29,.4)"></div>
+ </div>
+</div>
+<div class=a id=cur style="left:0;top:0"></div></div><script>
+// a question types huge, the camera jumps back to the whole box, a cursor presses send (camera pushes in on the button),
+// the box folds into a bubble that flies up, and an answer lands
+const Q='Who stopped climbing after week two?',CPS=17,T0=.12,CUT=1.05,CUR=[1.75,2.2],PUSH=[99,99.1],PRESS=2.32,FOLD=[2.5,2.95],ANS=2.42;
+const BX=330,BY=392,BW=620,BH=118,BTX=BX+BW-62,BTY=BY+BH-62;
+$('#mic').innerHTML=icon('mic',26,'#5B57D9',2);$('#cur').innerHTML=cursorSVG(52);
+$('#av').innerHTML=MARK(30,'#5B57D9');
+$('#atx').innerHTML='<span style="color:#14142B">312 members went quiet. </span><span class=g>Want them back?</span>';
+S($('#atx .g'),{background:`linear-gradient(90deg,${INDIGO},#2AA9D8)`,WebkitBackgroundClip:'text',color:'transparent'});
+let OX=0,OY=0;
+function SCENE(t){
+ halo($('#bg'),{r:.6,hue:mix(.15,.9,lin(t,0,4.6)),cy:mix(34,28,lin(t,0,4.6)),open:t<CUT?.55:mix(.35,.15,lin(t,CUT,4))});
+ // text: older part ink, the newest 9 characters in a cyan-to-indigo trail
+ const n=typed(Q,t,T0,CPS),k=Math.max(0,n.length-9);
+ $('#txt').innerHTML=`<span style="color:#1E1E3A">${n.slice(0,k)}</span><span style="background:linear-gradient(90deg,#1FB8C9,#6C5CE7);-webkit-background-clip:text;color:transparent">${n.slice(k)}</span><span style="display:inline-block;width:2px;height:24px;vertical-align:-5px;margin-left:2px;background:#6C5CE7;opacity:${n.length<Q.length||Math.floor(t*2.2)%2?1:0}"></span>`;
+ // camera: huge close-up on the start of the line until the cut, then a push onto the button, then back out
+ let sc=1,fx=0,fy=0;OX=0;OY=0;
+ if(t<CUT){sc=mix(3.1,2.85,lin(t,0,CUT));fx=BX+40;fy=BY+40;const ox=mix(60,40,lin(t,0,CUT)),oy=250;S($('#cam'),{transform:`translate(${ox}px,${oy}px) scale(${sc}) translate(${-fx}px,${-fy}px)`})}
+ else{const pu=eio(lin(t,...PUSH))*(1-eio(lin(t,FOLD[0]-.12,FOLD[0]+.22)));sc=mix(1,2.1,pu);const px=BTX+22,py=BTY+22;
+  OX=(640-px)*pu;OY=(330-py)*pu;S($('#cam'),{transform:`translate(${OX+px}px,${OY+py}px) scale(${sc}) translate(${-px}px,${-py}px)`,filter:`blur(${Math.sin(Math.PI*lin(t,...PUSH))*1.6}px)`})}
+ // box folds into a bubble that flies up and right
+ const f=eio(lin(t,...FOLD)),pr=lin(t,PRESS,PRESS+.12)-lin(t,PRESS+.12,PRESS+.3)*.6;
+ const w=BW,h=BH;
+ S($('#box'),{left:BX+'px',top:mix(BY,BY+170,f)+'px',width:w+'px',height:h+'px',opacity:1-f,filter:`blur(${f*10}px)`,transform:`scale(${mix(1,.9,f)})`});
+ S($('#btn'),{left:BW-62+'px',top:BH-62+'px',background:mixc('#5B57D9','#B9B5F5',clamp(pr*1.4)),transform:`scale(${1-.12*clamp(pr)})`});
+ $('#btn').innerHTML=icon('up',22,'#fff',2.4);
+ const bp=eout5(lin(t,FOLD[0]+.18,FOLD[1]+.1));
+ $('#bub').textContent=Q;S($('#bub'),{opacity:0,left:mix(BX+120,170,bp)+'px',top:mix(BY+30,150,bp)+'px',transform:`scale(${mix(.7,1,bp)}) rotate(${mix(-4,0,bp)}deg)`,filter:`blur(${(1-bp)*6}px)`});
+ const a=eout5(lin(t,ANS,ANS+.6));S($('#ans'),{opacity:clamp(lin(t,ANS,ANS+.12)),transformOrigin:'100% 50%',transform:`translate(${(1-a)*6}px,${(1-a)*11}px) scale(${mix(.08,1,a)})`,filter:`blur(${(1-a)*6}px)`});
+ // cursor flies in from bottom right, rests on the button, leaves
+ const c=eout(lin(t,...CUR)),cx=mix(1240,BTX+26,c),cy=mix(760,BTY+26,c)+(t>PRESS?ein(lin(t,PRESS+.2,PRESS+.6))*260:0);
+ let cs=1;if(t>=CUT){const pu=eio(lin(t,...PUSH))*(1-eio(lin(t,FOLD[0]-.12,FOLD[0]+.22)));cs=mix(1,1.7,pu)}
+ // cursor is drawn in screen space but follows the camera push
+ const px=BTX+22,py=BTY+22,sx=(cx-px)*sc+px+OX,sy=(cy-py)*sc+py+OY;
+ S($('#cur'),{opacity:t>CUR[0]?1-lin(t,PRESS+.3,PRESS+.5):0,transform:`translate(${t<CUT?-200:sx}px,${t<CUT?-200:sy}px) scale(${cs*(t>PRESS&&t<PRESS+.14?.9:1)})`})}
+</script>
