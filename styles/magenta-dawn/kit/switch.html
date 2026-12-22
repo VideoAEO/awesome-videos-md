@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf8><script src="md.js"></script><body><div id=s><canvas id=h class=a width=1920 height=1080 style="width:1280px;height:720px"></canvas>
+<div class=a id=card style="background:#fff;box-shadow:0 26px 60px rgba(236,28,142,.16),0 4px 12px rgba(120,20,90,.08)"></div>
+<div class=a id=row style="left:430px;top:222px;width:420px;height:276px"></div>
+<div class=a id=pill><div class=a id=face></div><div class=a id=lab style="left:0;right:0;top:0;bottom:0;display:grid;place-items:center;font-weight:700;font-size:40px;letter-spacing:-.04em;color:#8E8794;padding-left:120px">Slide to cover</div><div class=a id=knob></div></div>
+<div class=a id=cur></div></div><script>
+// a slider is dragged across; it turns lime, a ring of halftone dots spreads, and a shift card builds around it
+const RISE=[0,.5],GRAB=.72,DRAG=[.78,1.12],POP=1.12,SHRINK=[1.42,1.9];$('#cur').innerHTML=cursorSVG(66);
+$('#row').innerHTML=`<div class=a id=ti style="left:36px;top:36px">${tile('user','violet',88)}</div><div class=a id=a1 style="left:36px;top:142px"></div><div class=a id=a2 style="left:37px;top:206px;font-size:26px;font-weight:500;letter-spacing:-.02em;color:#8A8390">Maya has it</div>`;
+line($('#a1'),'Saturday, 7 am',48);
+function SCENE(t){$('#s').style.background=haze([[30,mix(110,96,lin(t,1.2,2)),640,'pink',.5],[100,mix(8,20,lin(t,1.2,2)),620,'lime',.5]]);
+ const r=eout5(lin(t,...RISE)),dr=eio(lin(t,...DRAG)),k=eio(lin(t,...SHRINK));
+ const w=mix(620,148,k),h=mix(156,72,k),cx=mix(640,735,k),cy=mix(360,302,k)+(1-r)*560,sc=mix(2.6,1,r);
+ S($('#pill'),{left:cx-w/2+'px',top:cy-h/2+'px',width:w+'px',height:h+'px',transform:`perspective(1100px) rotateX(${(1-r)*48}deg) rotateZ(${(1-r)*-14}deg) scale(${sc*(1+.03*Math.sin(Math.PI*lin(t,POP,POP+.26)))})`});
+ const on=lin(t,DRAG[0]+.08,DRAG[1]);const bev=(1-on)*10+4;
+ S($('#face'),{inset:0,borderRadius:'99px',overflow:'hidden',background:`linear-gradient(90deg,#A2E01E ${on*140-40}%,#D9F57C ${on*140-14}%,#E6E3EA ${on*140}%)`,boxShadow:`inset 0 5px 12px rgba(40,20,50,${mix(.2,.1,on)}),0 0 0 ${mix(9,5,k)}px ${on>.9?'#80C800':'#CFCBD6'},0 ${bev}px 0 ${mix(9,5,k)}px ${on>.9?'#6FAE00':'#B2ACBB'},0 26px 40px rgba(60,20,60,.2)`});
+ S($('#lab'),{opacity:1-lin(t,DRAG[0],DRAG[0]+.16)});
+ const kr=h-mix(22,12,k);S($('#knob'),{width:kr+'px',height:kr+'px',top:mix(11,6,k)+'px',left:mix(mix(11,6,k),w-kr-mix(11,6,k),dr)+'px',borderRadius:'50%',background:'linear-gradient(180deg,#fff,#EFECF2)',boxShadow:'0 6px 14px rgba(40,20,50,.28),inset 0 2px 2px #fff',display:'grid',placeItems:'center'});
+ if(!$('#knob').innerHTML)$('#knob').innerHTML=icon('arrow',58,'#B6AFBE',2.4)+`<div class=a id=ok>${icon('check',62,'#7CC400',3)}</div>`;
+ const kk=mix(1,.52,k);$('#knob').children[0].style.opacity=1-lin(t,DRAG[0],DRAG[1]);S($('#knob').children[0],{transform:`scale(${kk})`});draw($('#ok'),lin(t,POP,POP+.2));$('#ok').style.transform=`scale(${kk})`;
+ const cu=eio(lin(t,.36,GRAB)),lv=eio(lin(t,1.4,1.85)),kx=640-310+88+dr*(620-156);S($('#cur'),{left:mix(mix(1220,kx,cu),1330,lv)+'px',top:mix(mix(690,378,cu),640,lv)+'px',transform:`scale(${t>GRAB&&t<POP?.9:1})`});
+ halftone($('#h'),872,360,40+eout(lin(t,POP,1.95))*620,mix(70,130,lin(t,POP,1.8)),.95*lin(t,POP-.02,POP+.05)*(1-lin(t,1.45,1.95)));
+ const c=eout(lin(t,1.68,2.05));S($('#card'),{left:mix(610,430,c)+'px',top:mix(250,222,c)+'px',width:mix(250,420,c)+'px',height:mix(104,276,c)+'px',borderRadius:'48px',opacity:lin(t,1.68,1.76)});
+ const ti=back(lin(t,1.84,2.16));S($('#ti'),{transform:`scale(${Math.max(0,ti)})`,opacity:lin(t,1.82,1.92)});lineAt($('#a1'),t,1.94,.09,.3);S($('#a2'),{opacity:lin(t,2.2,2.45),transform:`translateY(${(1-eout(lin(t,2.2,2.45)))*12}px)`})}
+</script>

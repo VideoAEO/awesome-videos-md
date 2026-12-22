@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf8><script src="md.js"></script><body><div id=s style="background:#0B0714">
+<svg width=0 height=0 style="position:absolute"><filter id=smoke x="-40%" y="-120%" width="180%" height="340%"><feTurbulence type="fractalNoise" baseFrequency=".012 .03" numOctaves="4" seed="7" result="n"/><feDisplacementMap id=dm in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur id=gb stdDeviation="0"/></filter></svg>
+<div class=a id=world style="inset:0"><div class=a id=film style="inset:0"></div></div>
+<div class=a id=wd style="left:0;width:1280px;text-align:center;top:94px;font-weight:700;font-size:122px;letter-spacing:-.05em;line-height:150px;white-space:nowrap;filter:url(#smoke)"><span id=w1 style="display:inline-block;padding:0 .05em .3em;margin-bottom:-.3em">Fully</span> <span id=w2 style="display:inline-block;padding:0 .05em .3em;margin-bottom:-.3em">booked.</span></div>
+<canvas id=lid class=a width=1280 height=720 style="left:0;top:0"></canvas></div><script>
+// a line of light opens like an eyelid on to the sky; words land from huge; the boat (an AI video clip) sails under them and its wind blows them away
+const LINE=[.1,.42],LIDS=[.4,.98],W=[1.15,1.32],CLIP0=.4,CLIP=119,BLOW=[2.45,3.35];
+function lids(t){const g=$('#lid').getContext('2d');g.clearRect(0,0,1280,720);const o=ein(lin(t,...LIDS))*.35+eio(lin(t,...LIDS))*.65;if(o>=1)return;
+ const gap=o*560,cy=338,bow=o*190,ln=eio(lin(t,...LINE));
+ for(const d of[-1,1]){const y=cy+d*gap;g.beginPath();g.moveTo(-10,cy+d*(gap-bow)-0);g.quadraticCurveTo(640,y+d*bow,1290,cy+d*(gap-bow));g.lineTo(1290,d<0?-10:730);g.lineTo(-10,d<0?-10:730);g.closePath();
+  const L=g.createLinearGradient(0,cy+d*gap,0,cy+d*(gap+330));const k=lin(t,.3,.7);L.addColorStop(0,`rgb(${mix(40,255,k)},${mix(18,158,k)},${mix(30,140,k)})`);L.addColorStop(.35,`rgb(${mix(22,206,k)},${mix(12,92,k)},${mix(28,104,k)})`);L.addColorStop(1,`rgb(${mix(11,110,k)},${mix(7,38,k)},${mix(20,70,k)})`);g.fillStyle=L;g.fill();
+  g.save();g.shadowColor='#FF8A5C';g.shadowBlur=30;g.strokeStyle='#FFE3B0';g.lineWidth=3.5;g.beginPath();g.moveTo(-10,cy+d*(gap-bow));g.quadraticCurveTo(640,y+d*bow,1290,cy+d*(gap-bow));g.globalAlpha=k*.9;g.shadowBlur=60;g.stroke();g.shadowBlur=0;g.globalCompositeOperation='screen';g.strokeStyle='#FFB070';for(const [w,b,a] of[[70,30,.6],[24,10,.6]]){g.filter=`blur(${b}px)`;g.lineWidth=w;g.globalAlpha=k*a;g.stroke()}g.restore()}
+ if(o<.06){const hw=ln*760,a=1-lin(t,.46,.62),G=g.createRadialGradient(640,cy,0,640,cy,420);G.addColorStop(0,`rgba(255,190,130,${.6*a})`);G.addColorStop(.3,`rgba(255,150,105,${.24*a})`);G.addColorStop(.62,`rgba(255,130,95,${.07*a})`);G.addColorStop(1,'rgba(255,120,90,0)');g.fillStyle=G;g.fillRect(0,0,1280,720);
+  const H=g.createLinearGradient(640-hw,0,640+hw,0);H.addColorStop(0,'rgba(255,170,90,0)');H.addColorStop(.5,`rgba(255,246,225,${a})`);H.addColorStop(1,'rgba(255,170,90,0)');g.save();g.shadowColor='#FFA55C';g.shadowBlur=22;g.fillStyle=H;g.fillRect(640-hw,cy-2.2,2*hw,4.4);g.restore();
+  g.beginPath();g.fillStyle=`rgba(255,255,245,${a})`;g.ellipse(640,cy,7+6*ln,6,0,0,7);g.fill()}}
+film('img/v-dawn',CLIP);
+function SCENE(t){filmAt(t-CLIP0);S($('#world'),{transform:`scale(${mix(1.1,1.012,eout(lin(t,.4,1.6)))})`});
+ slam($('#w1'),t,W[0],{dur:.45,from:7,fx:200,fy:90});slam($('#w2'),t,W[1],{dur:.45,from:7,fx:-260,fy:90});
+ const b=lin(t,...BLOW);$('#dm').setAttribute('scale',ein(b)*30+b*b*260);$('#gb').setAttribute('stdDeviation',b*b*9);const wd=$('#wd');
+ S(wd,{filter:b>0?'url(#smoke)':'none',opacity:1-ein(lin(t,2.7,3.4)),transform:`translate(${eio(b)*190}px,${-eio(b)*70}px)`,visibility:t<W[0]||b>=1?'hidden':'visible'});lids(t)}
+</script>

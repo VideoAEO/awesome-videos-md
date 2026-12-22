@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf8><script src="md.js"></script><body><div id=s>
+<div class=a id=sky style="overflow:hidden"><img id=im class=a src="img/sky.jpg"></div>
+<div id=gs></div><div class=a id=logo style="left:0;width:1280px;text-align:center;font-weight:800;letter-spacing:-.055em;font-size:215px;line-height:250px"><span id=lw style="display:inline-block;padding:0 .06em .3em;margin-bottom:-.3em">Orlowick</span></div>
+<div class=a id=l1 style="left:0;width:1280px;text-align:center;top:392px"></div></div><script>
+// the name lands, the sky shrinks to a pill, glass tiles hang along its lower edge; then the sky pours into the O and the tiles shed their glass
+const SLAM=.05,CARD=[.12,.62],OPEN=[.85,1.3],POUR=[2.15,2.75],ROW=[2.2,2.8];
+const T=[['clock','amber','Shifts',210,392,7],['swap','violet','Swaps',436,424,2],['bell','pink','Reminders',666,424,-2],['cal','blue','Time off',892,392,-7]];
+$('#gs').innerHTML=T.map((q,i)=>`<div id=g${i} class=glass style="width:178px;height:178px;border-radius:44px"></div><div class=a id=n${i} style="width:178px;text-align:center;font-weight:600;font-size:25px;letter-spacing:-.03em;color:#131114">${q[2]}</div><div class=a id=i${i}>${tile(q[0],q[1],84)}</div>`).join('');
+line($('#l1'),'Every shift finds *someone.',62);
+function SCENE(t){$('#s').style.background=haze([[8,100,640,'pink',.55],[98,20,640,'lime',.5]]);
+ const c=eio(lin(t,...CARD)),o=eio(lin(t,1.3,2.0))*0,p=eio(lin(t,...POUR)),r=eio(lin(t,...ROW));
+ const ly=mix(mix(320,250,c),196,r),ls=mix(1,.94,p);
+ // O counter in page pixels (logo font 215 px)
+ const L=$('#lw');const slamS=mix(1,1,1);
+ S($('#logo'),{top:ly-110+'px'});
+ if(p<=0){slam(L,t,SLAM,{dur:.55,from:5.5,fy:330})}else{L.style.transform='none';L.style.filter='none';const g=lin(t,2.05,2.6),k=mix(-60,150,g);S(L,{background:`linear-gradient(90deg,#E8128A ${k-50}%,#FF5CC0 ${k}%,#fff ${k+30}%)`,webkitBackgroundClip:'text',color:'transparent'})}
+ const m=W0;const ox=m.x,oy=ly+m.dy,ow=m.w,oh=m.h;
+ const a={x:mix(0,60,c),y:mix(0,46,c),w:mix(1280,1160,c),h:mix(720,470,c),r:mix(0,235,c)};
+ const w=mix(a.w,ow,p),h=mix(a.h,oh,p),x=mix(a.x,ox-ow/2,p),y=mix(a.y,oy-oh/2,p);
+ S($('#sky'),{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:mix(a.r,Math.min(w,h)/2,p)+'px',boxShadow:`0 24px 60px rgba(120,30,90,${.22*c*(1-p)})`});
+ const iw=mix(1360,ow*2.3,p),ih=iw*9/16;S($('#im'),{width:iw+'px',height:ih+'px',left:(w-iw)/2+'px',top:(h-ih)/2-mix(0,4,p)+'px'});
+ T.forEach((q,i)=>{const t0=OPEN[0]+i*.07,b=back(lin(t,t0,t0+.45),1.1),X=mix(551,q[3],b),Y=mix(330,q[4],b),f=lin(t,2.05,2.4),d=back(lin(t,ROW[0]+i*.04,ROW[1]+i*.04),1),rx=640-2*118+59+i*118-42;
+  S($('#g'+i),{left:X+'px',top:Y+'px',transform:`rotate(${q[5]*b}deg) scale(${Math.max(.01,mix(.3,1,b)*(1+f*.12))})`,opacity:lin(t,t0,t0+.12)*(1-f),visibility:f<1?'visible':'hidden'});
+  S($('#n'+i),{left:X+'px',top:Y+190+'px',transform:`rotate(${q[5]*b*.6}deg)`,opacity:lin(t,t0+.25,t0+.42)*(1-lin(t,2.0,2.2))});
+  S($('#i'+i),{left:mix(X+47,rx,d)+'px',top:mix(Y+47,546,d)+'px',transform:`rotate(${q[5]*b*(1-d)}deg) scale(${mix(.3,1,b)})`,opacity:lin(t,t0,t0+.12)});draw($('#i'+i),eio(lin(t,t0+.1,t0+.6)))});
+ lineAt($('#l1'),t,2.72,.13,.34)}
+let W0={x:300,dy:10,w:90,h:110};
+window.INIT=()=>{ // find the hole in the O by drawing it
+ const c=document.createElement('canvas');c.width=400;c.height=400;const g=c.getContext('2d');g.font='800 215px PJS';g.textBaseline='alphabetic';g.fillText('O',60,300);const d=g.getImageData(0,0,400,400).data,al=(x,y)=>d[(y*400+x)*4+3];
+ const mt=g.measureText('O'),cx=Math.round(60+(mt.actualBoundingBoxRight-mt.actualBoundingBoxLeft)/2),cy=Math.round(300-(mt.actualBoundingBoxAscent-mt.actualBoundingBoxDescent)/2);let l=cx,r=cx,u=cy,b=cy;while(al(l,cy)<9)l--;while(al(r,cy)<9)r++;while(al(cx,u)<9)u--;while(al(cx,b)<9)b++;
+ const q=$('#lw').getBoundingClientRect();const R=document.createRange();const tn=$('#lw').firstChild;R.setStart(tn,0);R.setEnd(tn,1);$('#lw').style.transform='none';const z=R.getBoundingClientRect();
+ // baseline of the line box
+ const mk=document.createElement('span');mk.style.cssText='display:inline-block;width:0;height:0';$('#lw').appendChild(mk);const by=mk.getBoundingClientRect().bottom;mk.remove();const top=parseFloat($('#logo').style.top);
+ W0={x:z.left+(l+r)/2-60,dy:by-(300-(u+b)/2)-(top+110),w:r-l+5,h:b-u+5}}
+</script>
