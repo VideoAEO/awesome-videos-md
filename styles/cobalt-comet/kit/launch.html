@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="cc.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="bloom" class="a" style="left:-200px;top:160px;width:1680px;height:400px"></div>
+<svg id="rings" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"></svg>
+<div id="persp" class="a" style="inset:0;perspective:900px;perspective-origin:50% 45%"><div id="plane" class="a" style="left:640px;top:360px;transform-style:preserve-3d"></div></div>
+<div id="btn" class="a" style="left:530px;top:328px;width:220px;height:64px;border-radius:32px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:21px;font-weight:500;color:#fff;
+ background:radial-gradient(120px 50px at 50% 20%,#7FA6FF,#2F6BFF 60%,#1F4FE0);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 30px rgba(47,107,255,.8),0 0 90px rgba(47,107,255,.35)"></div>
+<div id="ph3" class="a" style="inset:0;perspective:1100px"><div id="phone" class="a" style="left:490px;top:40px;width:300px;height:640px;border-radius:44px;background:#05070D;
+ box-shadow:inset 0 0 0 2px rgba(140,175,255,.55),inset 0 0 0 9px #0B0F1A,0 0 40px rgba(47,107,255,.55),0 30px 80px rgba(0,0,0,.6);overflow:hidden">
+ <div id="scr" class="a" style="left:9px;top:9px;right:9px;bottom:9px;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#0C1222,#05070D 40%)"><div id="scroll" class="a" style="left:0;right:0;top:0"></div></div>
+ <div class="a" style="left:110px;top:18px;width:80px;height:22px;border-radius:11px;background:#000"></div></div></div>
+</div><script>
+const PRESS=.42, RING=[.5,1.35], OUT=[1.0,2.35], IN=[1.85,2.45], PH=[2.3,2.85], SCROLL=[3.4,4.5];
+const mini=i=>{const k=i%5;return k==0?card(150,96,`<div style="padding:10px">${bar(60,'#2F6BFF',5)}<div style="margin-top:9px">${bar(110)}</div><div style="margin-top:6px">${bar(80)}</div><div style="margin-top:12px;width:56px;height:16px;border-radius:8px;background:#2F6BFF"></div></div>`)
+ :k==1?card(120,120,`<div style="padding:10px">${ic('cal',14,'#9EC3FF')}<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px">${Array.from({length:12},(_,j)=>`<div style="height:12px;border-radius:3px;background:${j==5?'#2F6BFF':'#161C2B'}"></div>`).join('')}</div></div>`)
+ :k==2?card(170,80,`<div style="padding:10px" class="row"><div style="width:30px;height:30px;border-radius:15px;background:linear-gradient(135deg,#4A80FF,#1C3FD9)"></div><div>${bar(70,'#CFD6E4',5)}<div style="margin-top:6px">${bar(100)}</div></div></div>`)
+ :k==3?card(140,100,`<div style="padding:10px"><div class="lbl">Today</div><div style="font-size:20px;font-weight:600;margin-top:2px">£312</div><svg width="118" height="30"><path d="M0 25 L20 18 L40 21 L60 10 L80 14 L100 4 L118 8" fill="none" stroke="#2F6BFF" stroke-width="2"/></svg></div>`)
+ :card(130,70,`<div style="padding:10px" class="row">${ic('bell',14,'#9EC3FF')}<div>${bar(70,'#CFD6E4',5)}<div style="margin-top:6px">${bar(50)}</div></div></div>`)};
+const N=22,CP=Array.from({length:N},(_,i)=>{const a=i*2.399,r=150+Math.sqrt(i/N)*520;return [Math.cos(a)*r*1.25,Math.sin(a)*r*.9,(i%4)*30-40]});
+function INIT(){$('#btn').innerHTML=ic('up',22,'#fff',2.4)+'Publish';
+ $('#plane').innerHTML=CP.map((p,i)=>`<div class="mc a" style="left:0;top:0">${mini(i)}</div>`).join('');
+ const sv=(n,p)=>`<div class="row" style="padding:12px 14px;margin:8px 14px 0;border-radius:14px;background:#0F1526;box-shadow:inset 0 0 0 1px rgba(110,155,255,.25)"><div style="width:34px;height:34px;border-radius:10px;background:rgba(47,107,255,.18);display:grid;place-items:center">${ic('wrench',16,'#9EC3FF')}</div><div><div style="font-size:12.5px;font-weight:500">${n}</div><div class="lbl">From ${p}</div></div><div style="margin-left:auto;font-size:11px;color:#9EC3FF">Book</div></div>`;
+ $('#scroll').innerHTML=`<div style="height:46px"></div><div class="row" style="padding:0 18px;justify-content:space-between">${ic('bike',22,'#9EC3FF',1.8)}<span style="font-size:12.5px;font-weight:600">Spoke &amp; Mend</span><div style="width:26px;height:26px;border-radius:13px;background:#161C2B"></div></div>
+ <div style="padding:26px 18px 0;font-size:27px;font-weight:600;line-height:1.12;letter-spacing:-.015em">Book a repair<br>in <span style="color:#9EC3FF">30 seconds.</span></div>
+ <div class="lbl" style="padding:10px 18px 0;font-size:11.5px;line-height:1.5">Pick a slot, drop your bike off, and we'll text you when it's ready.</div>
+ <div style="margin:18px 18px 0;height:44px;border-radius:22px;background:linear-gradient(180deg,#4A80FF,#2F6BFF);display:grid;place-items:center;font-size:13.5px;font-weight:500;box-shadow:0 0 22px rgba(47,107,255,.7)">Find a time</div>
+ <div style="padding:26px 18px 2px;font-size:13px;font-weight:600">Popular repairs</div>${sv('Puncture fix','£12')}${sv('Gear tune-up','£35')}${sv('Brake service','£28')}${sv('Full service','£79')}
+ <div style="padding:22px 18px 2px;font-size:13px;font-weight:600">Next free slots</div><div class="row" style="padding:8px 18px;gap:8px">${['Tue 10:30','Tue 14:00','Wed 9:00'].map((x,i)=>`<div style="padding:8px 10px;border-radius:10px;font-size:11px;background:${i?'#0F1526':'#2F6BFF'};box-shadow:inset 0 0 0 1px rgba(110,155,255,.3)">${x}</div>`).join('')}</div>`}
+function SCENE(t){
+ const bl=Math.sin(Math.PI*lin(t,RING[0]-.05,RING[1]+.25));
+ const sl=eout(lin(t,PH[0],PH[1]+.4));$('#bg').style.background=bg([[50,50,500+300*bl,180+100*bl,.25+.4*bl,'b'],[50,108,900,260,.35,'b'],[30,55,260,520,.55*sl,'b'],[70,55,260,520,.55*sl,'b']]);
+ S($('#bloom'),{background:`radial-gradient(${900*bl+60}px ${190*bl+30}px at 50% 50%,rgba(245,248,255,${bl}),rgba(150,185,255,${.85*bl}) 25%,rgba(90,140,255,${.6*bl}) 45%,rgba(47,107,255,${.2*bl}) 65%,rgba(0,0,0,0))`});
+ // button: settles in, pressed, then rides the bloom away
+ const pi=eout(lin(t,0,.3)),pr=lin(t,PRESS,PRESS+.08)-lin(t,PRESS+.1,PRESS+.3),go=eio(lin(t,.95,1.25));
+ S($('#btn'),{opacity:pi*(1-go),transform:`scale(${mix(.85,1,pi)*(1-.08*clamp(pr))*mix(1,.6,go)})`,filter:`blur(${go*6}px) brightness(${1+bl*.5})`});
+ let R='';for(let k=0;k<3;k++){const p=lin(t,RING[0]+k*.13,RING[1]+k*.13);if(p<=0||p>=1)continue;const r=mix(40,520,eout(p));R+=`<ellipse cx="640" cy="360" rx="${r}" ry="${r*.62}" fill="none" stroke="rgba(170,200,255,${(1-p)*.7})" stroke-width="${mix(5,1,p)}"/>`}$('#rings').innerHTML=R;
+ // cards fan out over a tilted plane, then pour back into the phone
+ const po=eout(lin(t,OUT[0],OUT[1])),pin=ein(lin(t,IN[0],IN[1])),rz=mix(-18,-4,lin(t,OUT[0],IN[1]));
+ S($('#plane'),{transform:`rotateX(${mix(62,48,po)}deg) rotateZ(${rz}deg)`,opacity:t<OUT[0]?0:1});
+ $$('.mc').forEach((e,i)=>{const d=i/N*.35,p=eout(lin(t,OUT[0]+d,OUT[1]+d)),q=pin,[x,y,z]=CP[i],c=e.firstChild,w=parseFloat(c.style.width),h=parseFloat(c.style.height);
+  const X=x*p*(1-q),Y=y*p*(1-q),Z=z*p*(1-q);
+  S(e,{transform:`translate3d(${X-w/2}px,${Y-h/2}px,${Z}px) scale(${mix(.2,1,p)*mix(1,.3,q)})`,opacity:clamp(p*3)*(1-lin(q,.6,1))})});
+ const pp=eout(lin(t,PH[0],PH[1])),tilt=mix(-26,8,eio(lin(t,PH[0],4.8)));
+ S($('#phone'),{opacity:pp,filter:`blur(${(1-pp)*12}px)`,transform:`rotateY(${tilt}deg) rotateX(4deg) scale(${mix(.7,1,pp)})`});
+ $('#scroll').style.transform=`translateY(${-205*eio(lin(t,SCROLL[0],SCROLL[1]))}px)`;
+}
+</script></body></html>

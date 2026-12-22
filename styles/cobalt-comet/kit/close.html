@@ -1,0 +1,36 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="cc.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="l1" class="a" style="left:0;right:0;top:205px;text-align:center;font-size:122px;font-weight:600;letter-spacing:-.025em">One prompt.</div>
+<div id="l2" class="a" style="left:0;right:0;top:356px;text-align:center;font-size:122px;font-weight:600;letter-spacing:-.025em">A <span style="color:#9EC3FF">real</span> app.</div>
+<svg id="sv" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"></svg>
+<div id="nm" class="a" style="top:294px;font-size:112px;font-weight:600;letter-spacing:-.03em;white-space:nowrap">Brimloft</div>
+<div id="url" class="a" style="left:0;right:0;top:478px;text-align:center;font-size:22px;font-weight:400;color:#9EA8BE;letter-spacing:.02em">brimloft.example</div>
+</div><script>
+const L1=0, L2=.5, OUT=[1.3,1.6], ORBIT=[1.45,2.35], SLIDE=[2.45,3.0], NAME=[2.78,3.25], URL=3.2;
+const R0=92, R1=56, GAP=.22;   // ring radius big/small, gap as a share of the circle
+let P,PL;
+function INIT(){$('#sv').innerHTML=svgDefs+`<path id="ring" d="" fill="none" stroke="url(#rg)" stroke-linecap="round"/><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9EC3FF"/><stop offset=".5" stop-color="#2F6BFF"/><stop offset="1" stop-color="#1C3FD9"/></linearGradient><path id="op" fill="none" stroke="none"/>`}
+const arc=(cx,cy,r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a),cy+r*Math.sin(a)],[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0} ${y0} A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`};
+function SCENE(t){
+ const fl=eout(lin(t,1.4,2.6));
+ $('#bg').style.background=bg([[50,116,1400,360,.75+.7*fl,'b'],[50,103,900,110,.6*fl,'b'],[50,100,500,40,.5*fl,'b'],[50,-14,900,160,.25+.2*fl,'b'],[50,50,500,260,.1,'g']]);
+ const o=eio(lin(t,OUT[0],OUT[1]));
+ [[$('#l1'),L1],[$('#l2'),L2]].forEach(([e,a])=>{const p=eout(lin(t,a,a+.4));S(e,{opacity:p*(1-o),filter:`blur(${(1-p)*10+o*12}px)`,transform:`translateY(${(1-p)*40+o*(e.id=='l1'?60:-60)}px) scale(${mix(1,.8,o)})`,
+  background:'linear-gradient(180deg,#FFFFFF,#C9D8F5)',webkitBackgroundClip:'text',backgroundClip:'text',color:'transparent'});e.querySelector('span')&&(e.querySelector('span').style.webkitTextFillColor='#9EC3FF')});
+ // the comet draws a ring with a gap; its head stops in the gap as the logo's dot
+ const sl=eio(lin(t,SLIDE[0],SLIDE[1])),nmW=$('#nm').getBoundingClientRect().width,gapX=26,total=2*R1+gapX+nmW,cx=mix(640,640-total/2+R1,sl),cy=360,r=mix(R0,R1,sl),w=mix(14,10,sl);
+ const a0=-Math.PI/2+GAP*Math.PI,span=2*Math.PI*(1-GAP)*eio(lin(t,ORBIT[0],ORBIT[1])),A1=a0+span;
+ $('#op').setAttribute('d',span>0.001?arc(cx,cy,r,a0,A1):'');
+ const ring=$('#ring');ring.setAttribute('d',span>0.001?arc(cx,cy,r,a0,A1):'');ring.setAttribute('stroke-width',w);
+ const g=$('#sv').querySelector('.cm')||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','cm');$('#sv').appendChild(e);return e})();
+ if(t>=ORBIT[0]){const hx=cx+r*Math.cos(A1),hy=cy+r*Math.sin(A1),dr=mix(15,10,sl),halo=1-lin(t,ORBIT[1],ORBIT[1]+.5)*.6;
+  // the dot: sits just past the end of the ring, in the gap
+  const ad=A1+(t>ORBIT[1]?eout(lin(t,ORBIT[1],ORBIT[1]+.25))*GAP*Math.PI*.95:0),dx=cx+r*Math.cos(ad),dy=cy+r*Math.sin(ad);
+  g.innerHTML=`<circle cx="${dx}" cy="${dy}" r="${dr*3*halo}" fill="rgba(80,140,255,.5)" filter="url(#gl)"/><circle cx="${dx}" cy="${dy}" r="${dr}" fill="#EEF4FF"/>`;
+  if(t<ORBIT[1]&&span>0.001){comet($('#sv'),$('#op'),$('#op').getTotalLength(),0,220,4)}}else g.innerHTML='';
+ const np=eout(lin(t,NAME[0],NAME[1])),nx=640-total/2+2*R1+gapX;
+ S($('#nm'),{left:nx+'px',clipPath:`inset(-20% ${100-np*100}% -20% 0)`,transform:`translateX(${(1-np)*-30}px)`,opacity:np>0?1:0,
+  background:'linear-gradient(180deg,#FFFFFF 30%,#BFD2F7)',webkitBackgroundClip:'text',backgroundClip:'text',color:'transparent'});
+ const u=eout(lin(t,URL,URL+.35));S($('#url'),{opacity:u,transform:`translateY(${(1-u)*10}px)`});
+}
+</script></body></html>

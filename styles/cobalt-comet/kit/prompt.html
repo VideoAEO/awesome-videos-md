@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="cc.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="cam" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
+ <svg id="guides" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"></svg>
+ <div id="fill" class="a" style="left:190px;top:328px;width:900px;height:104px;border-radius:52px;background:linear-gradient(180deg,rgba(14,20,38,.92),rgba(4,6,12,.95));overflow:hidden">
+   <div id="sweep" class="a" style="top:-40px;width:420px;height:190px;background:radial-gradient(closest-side,rgba(47,107,255,.55),rgba(47,107,255,0))"></div></div>
+ <svg id="sv" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"></svg>
+ <div id="chip" class="a" style="left:214px;top:280px;height:30px;padding:0 14px 0 10px;border-radius:15px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:#CFE0FF;background:rgba(20,34,70,.7);box-shadow:inset 0 0 0 1px rgba(110,155,255,.6)"></div>
+ <div id="tx" class="a" style="left:236px;top:357px;font-size:33px;font-weight:400;white-space:nowrap;letter-spacing:-.005em"></div>
+</div></div><script>
+const TXT='Build a booking app for my bike repair shop', BLUEFROM=27;   // "bike repair shop" in ice blue
+const RISE=[.28,.46], RUN=[.46,1.32], FILL=[1.05,1.4], TYPE0=1.5, CPS=15.5, CAM=[1.6,4.3], GUIDE=2.55;
+let P,PL;
+function INIT(){const x0=242,x1=1038,y0=328,y1=432,r=52;
+ $('#sv').innerHTML=svgDefs+`<path id="pp" d="M640 ${y0} L${x1} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} L${x0} ${y1} A${r} ${r} 0 0 1 ${x0} ${y0} L640 ${y0}" fill="none" stroke="none"/><path id="rim" fill="none" stroke="#2F6BFF" stroke-width="1.6"/><path id="rimg" fill="none" stroke="rgba(47,107,255,.75)" stroke-width="9" filter="url(#gl2)"/><path id="sw" fill="none" stroke="rgba(40,140,255,.85)" stroke-width="34" filter="url(#gl)" stroke-linecap="round"/>`;
+ P=$('#pp');PL=P.getTotalLength();for(const id of['#rim','#rimg','#sw'])$(id).setAttribute('d',P.getAttribute('d'));
+ $('#chip').innerHTML=ic('send',14,'#9EC3FF',2)+'New app'}
+function SCENE(t){
+ $('#bg').style.background=bg([[50,118,900,330,.55,'b'],[50,-20,700,260,.12,'b']]);
+ const L=PL*eio(lin(t,RUN[0],RUN[1])),r=lin(t,RUN[0],RUN[0]+.01);
+ for(const id of['#rim','#rimg']){$(id).style.strokeDasharray=`${L} ${PL}`;$(id).style.opacity=t<RUN[0]?0:(id=='#rim'?.9:.8)}
+ {const sl=320,a=Math.max(0,L-sl);S($('#sw'),{strokeDasharray:`0 ${a} ${L-a} ${PL*2}`,opacity:t<RUN[0]?0:1-lin(t,RUN[1]-.05,RUN[1]+.5)})}
+ // the dot: grows, rises to the bar's top edge, then runs the outline as a comet
+ const g=$('#sv').querySelector('.cm');
+ if(t<RUN[0]){const k=eout(lin(t,0,.28)),y=mix(360,328,eio(lin(t,RISE[0],RISE[1]))),rr=mix(5,8,k);
+  (g||(()=>{const e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','cm');$('#sv').appendChild(e);return e})()).innerHTML=`<circle cx="640" cy="${y}" r="${rr*3}" fill="rgba(80,140,255,.4)" filter="url(#gl)"/><circle cx="640" cy="${y}" r="${rr}" fill="#EEF4FF"/>`}
+ else if(t<RUN[1]+.35){comet($('#sv'),P,Math.min(L,PL-1),PL,mix(120,320,clamp(lin(t,RUN[0],RUN[0]+.4))),4);if(t>RUN[1])g.style.opacity=1-lin(t,RUN[1],RUN[1]+.35);else g.style.opacity=1}
+ else g&&(g.style.opacity=0);
+ const f=eout(lin(t,FILL[0],FILL[1]));S($('#fill'),{opacity:f});S($('#sweep'),{left:mix(-420,1000,lin(t,FILL[0],FILL[0]+1.6))+'px',opacity:1-lin(t,2.4,2.8)*.6});
+ const c=eout(lin(t,1.25,1.5));S($('#chip'),{opacity:c,transform:`translateY(${(1-c)*8}px)`});
+ // typing
+ const n=Math.floor(clamp((t-TYPE0)*CPS,0,TXT.length)),on=t<TYPE0||n<TXT.length||Math.floor(t*2.2)%2==0;
+ $('#tx').innerHTML=`<span>${TXT.slice(0,Math.min(n,BLUEFROM))}</span><span style="color:#9EC3FF">${n>BLUEFROM?TXT.slice(BLUEFROM,n):''}</span><span id="car" style="display:inline-block;width:2px;height:36px;margin-left:3px;vertical-align:-6px;background:#EAF2FF;opacity:${t>FILL[0]+.2&&on?1:0}"></span>`;
+ // guides
+ const gd=eout(lin(t,GUIDE,GUIDE+.5));$('#guides').innerHTML=gd>0?[[0,328,1280,328],[0,432,1280,432],[236,200,236,560]].map(([a,b,c2,d])=>`<line x1="${a}" y1="${b}" x2="${mix(a,c2,gd)}" y2="${mix(b,d,gd)}" stroke="rgba(120,140,180,.28)" stroke-width="1" stroke-dasharray="3 5"/>`).join(''):'';
+ // camera pushes in and follows the caret
+ const k=eio(lin(t,CAM[0],CAM[1])),cr=$('#car').getBoundingClientRect(),cm=$('#cam'),s=mix(1,1.34,k);
+ const cx=cm._cx==null?640:cm._cx; // caret x in world space
+ const st=cm.style.transform;cm.style.transform='none';const cw=$('#car').getBoundingClientRect().left;cm.style.transform=st;
+ const fx=mix(640,cw,k),sx=mix(640,930,k),fy=380,sy=mix(380,372,k);cm.style.transform=`translate(${sx-fx*s}px,${sy-fy*s}px) scale(${s})`;
+}
+</script></body></html>

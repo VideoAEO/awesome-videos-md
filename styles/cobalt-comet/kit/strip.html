@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="cc.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="cards"></div>
+<div id="line" class="a" style="top:520px;left:0;white-space:nowrap;font-size:40px;font-weight:400;letter-spacing:-.005em"></div>
+</div><script>
+const PH=['a repair calendar,','text reminders,','a parts tracker,','and card payments'], STEP=[0,1.15,2.3,3.45], SLIDE=.42, GAP=64;
+const slot=(on,b)=>`<div style="height:22px;border-radius:5px;background:${b?'#2F6BFF':on?'rgba(47,107,255,.28)':'#161C2B'};${b?'box-shadow:0 0 12px rgba(47,107,255,.9)':''}"></div>`;
+const C=[
+ card(430,230,`<div style="padding:16px 18px"><div class="row" style="justify-content:space-between"><div class="row">${ic('cal',16,'#9EC3FF')}<b style="font-weight:600;font-size:13px">Book a repair</b></div><span class="lbl">Spoke &amp; Mend</span></div>
+  <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px;font-size:10px;color:#8C94A6;text-align:center">${['Mon','Tue','Wed','Thu','Fri'].map(d=>`<div>${d}</div>`).join('')}
+  ${[0,1,0,1,0, 1,2,0,0,1, 0,1,1,0,0, 1,0,0,1,1].map(v=>slot(v==1,v==2)).join('')}</div>
+  <div class="row" style="margin-top:12px;justify-content:space-between"><span style="font-size:11px;color:#CFE0FF">Tue, 10:30 · Gear tune-up</span><span style="font-size:10px;padding:3px 9px;border-radius:9px;background:#2F6BFF;color:#fff">Confirm</span></div></div>`),
+ card(380,200,`<div style="padding:16px 18px"><div class="row">${ic('bell',16,'#9EC3FF')}<b style="font-weight:600;font-size:13px">Messages</b><span class="lbl" style="margin-left:auto">Auto-send on</span>
+  <div style="width:30px;height:16px;border-radius:8px;background:#2F6BFF;position:relative"><div style="position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:6px;background:#fff"></div></div></div>
+  <div style="margin-top:14px;display:flex;flex-direction:column;gap:9px">
+  <div style="align-self:flex-start;max-width:250px;padding:8px 11px;border-radius:12px 12px 12px 3px;background:#18203A;font-size:11px">Hi Priya, your bike is ready to collect.</div>
+  <div style="align-self:flex-end;max-width:200px;padding:8px 11px;border-radius:12px 12px 3px 12px;background:#2F6BFF;color:#fff;font-size:11px">Great, see you at 5!</div>
+  <div style="align-self:flex-start;max-width:260px;padding:8px 11px;border-radius:12px 12px 12px 3px;background:#18203A;font-size:11px">Reminder: service on Friday, 9:00</div></div></div>`),
+ card(400,230,`<div style="padding:16px 18px"><div class="row">${ic('wrench',16,'#9EC3FF')}<b style="font-weight:600;font-size:13px">Parts in stock</b><span class="lbl" style="margin-left:auto">This week</span></div>
+  ${[['Brake pads',24,.62],['Inner tubes',38,.9],['Chains',5,.14,1],['Cables',17,.45]].map(([n,v,p,lo])=>`<div class="row" style="margin-top:13px"><span style="width:84px;font-size:11px">${n}</span><div style="flex:1;height:7px;border-radius:4px;background:#161C2B"><div style="width:${p*100}%;height:7px;border-radius:4px;background:${lo?'#9EC3FF':'#2F6BFF'};${lo?'box-shadow:0 0 10px #9EC3FF':''}"></div></div><span style="width:44px;text-align:right;font-size:11px;color:${lo?'#9EC3FF':'#CFD6E4'}">${v}${lo?' low':''}</span></div>`).join('')}</div>`),
+ card(330,230,`<div style="padding:16px 18px"><div class="row">${ic('card',16,'#9EC3FF')}<b style="font-weight:600;font-size:13px">Checkout</b></div>
+  <div class="lbl" style="margin-top:14px">Gear tune-up + chain</div><div style="font-size:30px;font-weight:600;margin-top:2px;letter-spacing:-.01em">£48.00</div>
+  <div style="margin-top:10px;height:30px;border-radius:7px;background:#161C2B;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:11px;color:#8C94A6">${ic('lock',12,'#8C94A6')}•••• 4417</div>
+  <div style="margin-top:12px;height:34px;border-radius:17px;background:linear-gradient(180deg,#4A80FF,#2F6BFF);display:grid;place-items:center;font-size:12px;font-weight:500;color:#fff;box-shadow:0 0 16px rgba(47,107,255,.8)">Pay now</div></div>`)];
+let XS=[],WS=[];
+function INIT(){$('#line').innerHTML=PH.map(p=>`<span class="ph" style="position:absolute;top:0">${p}</span>`).join('');let x=0;$$('.ph').forEach(s=>{const w=s.getBoundingClientRect().width;XS.push(x+w/2);WS.push(w);x+=w+GAP});
+ $('#cards').innerHTML=C.map(c=>`<div class="cw a" style="left:640px;top:265px">${c}</div>`).join('')}
+function SCENE(t){
+ $('#bg').style.background=bg([[50,30,780,300,.62,'b'],[50,-10,1000,200,.35,'b'],[50,70,500,140,.12,'b']]);
+ // which phrase is centred: a float index that eases between steps (first one slides in from the right)
+ let f=-.6+.6*eio(lin(t,0,SLIDE));for(let i=1;i<STEP.length;i++)f+=eio(lin(t,STEP[i],STEP[i]+SLIDE));
+ const i0=Math.floor(f),fr=f-i0,cx=i0<0?XS[0]+(XS[0]-XS[0]+WS[0]/2+GAP+200)*-f:mix(XS[i0],XS[Math.min(i0+1,3)],fr);
+ S($('#line'),{left:640-cx+'px'});
+ $$('.ph').forEach((s,i)=>{const d=Math.abs(i-f),w=clamp(1-d);s.style.left=XS[i]-WS[i]/2+'px';s.style.color=`rgb(${Math.round(mix(58,244,w))},${Math.round(mix(61,246,w))},${Math.round(mix(69,250,w))})`});
+ $$('.cw').forEach((c,i)=>{const a=STEP[i]+.08,p=eout(lin(t,a,a+.32)),o=i<3?lin(t,STEP[i+1],STEP[i+1]+.22):0,r=c.firstChild.getBoundingClientRect?null:null;
+  const w=parseFloat(c.firstChild.style.width),h=parseFloat(c.firstChild.style.height);
+  S(c,{left:640-w/2+'px',top:255-h/2+'px',opacity:p*(1-o),filter:`blur(${(1-p)*10+o*10}px)`,transform:`translateY(${(1-p)*18-o*24}px) scale(${1.32*mix(.9,1,p)*mix(1,1.04,o)})`})});
+}
+</script></body></html>
