@@ -31,7 +31,7 @@ This video was made with the [Candy Gradient](https://videoaeo.com/awesome-video
 
 ## How to use
 
-Paste one line into Claude Code (or Codex, or Cursor):
+Paste one line into Codex, Claude Code or other LLMs:
 
 ```
 Make a Candy Gradient video with https://github.com/VideoAEO/awesome-videos-md
