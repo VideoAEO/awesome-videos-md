@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><style>
+.card{position:absolute;left:-100px;top:-134px;width:200px;height:268px;border-radius:18px;overflow:hidden;backface-visibility:hidden}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lab{position:absolute;left:16px;bottom:14px;color:#fff;font-size:17px;font-weight:500;line-height:1.15;letter-spacing:-.01em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.blank{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.75)}
+.ui{position:absolute;inset:0;background:linear-gradient(180deg,#FBFBFF,#ECEEFB);padding:16px}
+</style><body><div id=s><div class=a id=stage style="left:640px;top:330px;perspective:1300px"><div id=rot style="transform-style:preserve-3d"></div></div>
+<div class=a id=dots style="left:0;right:0;top:618px;display:flex;justify-content:center;gap:9px"></div></div><script>
+// frosted blanks rise into a 3D ring, fill with photos and screens, then the ring turns one card at a time
+const POP=[.05,.75], FILL=[.35,1.0], STEPS=[1.05,1.65,2.25,2.85], STEP=.42, N=8, R=300;
+const UI1=`<div class=ui><div style="font-size:11px;font-weight:600;color:#16152B;margin-bottom:10px">This week</div>${[0,1,2,3,4].map(r=>`<div style="display:flex;gap:5px;margin-bottom:6px">${[0,1,2,3].map(c=>`<div style="flex:1;height:22px;border-radius:5px;background:${(r*3+c)%5==1?'#8A5CF6':(r+c)%4==0?'#C9D6FF':'#E4E6F5'}"></div>`).join('')}</div>`).join('')}</div>`;
+const UI2=`<div class=ui style="background:linear-gradient(180deg,#24234A,#3B3480)"><div style="width:120px;margin:4px auto 0;border-radius:16px;background:#fff;padding:12px 10px;box-shadow:0 10px 24px rgba(0,0,0,.3)">
+ <div style="font-size:9px;color:#8A88A8">Spring term</div><div style="font-size:18px;font-weight:600;color:#16152B;margin:2px 0 8px">£240</div>
+ ${['Piano · 10 wks','Theory add-on','Sibling −10%'].map(x=>`<div style="font-size:8.5px;color:#4A4868;padding:4px 0;border-top:1px solid #EEE">${x}</div>`).join('')}
+ <div style="margin-top:8px;border-radius:99px;background:#E7F8EE;color:#1E9E57;font-size:9px;font-weight:600;text-align:center;padding:4px">✓ Paid</div></div></div>`;
+const UI3=`<div class=ui style="background:linear-gradient(180deg,#F4F1FF,#E2DDFB)">${['Lesson in 1 hr','Bring book 2','Practise scales'].map((x,i)=>`<div style="background:#fff;border-radius:10px;padding:8px 9px;margin-bottom:7px;box-shadow:0 4px 10px rgba(80,60,160,.12);font-size:9.5px;color:#16152B;display:flex;gap:7px;align-items:center"><div style="width:16px;height:16px;border-radius:5px;background:${['#8A5CF6','#3A6BFF','#C07CF5'][i]}"></div>${x}</div>`).join('')}</div>`;
+const UI4=`<div class=ui><div style="font-size:11px;font-weight:600;color:#16152B;margin-bottom:10px">Waitlist</div>${['#F3B7D3','#B9C8FF','#CDB8FF','#FFD9A8','#BDE8D2'].map((c,i)=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div style="width:20px;height:20px;border-radius:50%;background:${c}"></div><div style="height:6px;border-radius:4px;background:#DADCEF;width:${[70,52,88,60,44][i]}px"></div></div>`).join('')}</div>`;
+const C=[['img/c1.jpg','Trial<br>lessons'],[UI1,'Room<br>booking'],['img/c2.jpg','Teacher<br>match'],['img/c4.jpg','Practice<br>nudges'],[UI2,'Term<br>fees'],['img/c3.jpg','Recital<br>tickets'],[UI3,'Lesson<br>reminders'],[UI4,'Smart<br>waitlist']];
+$('#rot').innerHTML=C.map(([c,l],i)=>`<div class=card id=k${i}>${c.startsWith('img')?`<img src="${c}">`:c}<div class=blank></div><div class=lab style="${(c==UI1||c==UI3||c==UI4)?'color:#16152B;text-shadow:none':''}">${l}</div></div>`).join('');
+$('#dots').innerHTML=C.map((_,i)=>`<div class=dt id=d${i} style="height:7px;border-radius:9px;background:#fff"></div>`).join('');
+function SCENE(t){$('#s').style.background=aurora(.25+t*.08);
+ let a=0,blur=0;STEPS.forEach(s=>{const p=eio(lin(t,s,s+STEP));a+=p;blur+=Math.sin(Math.PI*clamp((t-s)/STEP))});
+ S($('#rot'),{transform:`rotateX(-6deg) rotateY(${-a*360/N}deg)`});
+ C.forEach((_,i)=>{const pp=back(lin(t,POP[0]+Math.abs(i-0)*.06,POP[0]+Math.abs(i)*.06+.5),1.3),k=$('#k'+i);
+  const ang=((i-a)*360/N%360+540)%360-180, front=Math.cos(ang*Math.PI/180);
+  S(k,{transform:`rotateY(${i*360/N}deg) translateZ(${R}px) scale(${mix(.4,1,pp)*mix(.8,1.22,clamp(front)**3)}) translateY(${(1-pp)*80}px)`,opacity:clamp(pp*1.4)*clamp((front+.2)*2.5),filter:`blur(${blur*2.4}px)`,
+   boxShadow:`0 ${18*front}px 40px rgba(40,20,120,${.25*clamp(front)})`});
+  k.querySelector('.blank').style.opacity=1-eout(lin(t,FILL[0]+i*.07,FILL[0]+i*.07+.35))*.9-(.1*lin(t,FILL[1],FILL[1]+.3));
+  k.querySelector('.lab').style.opacity=lin(t,FILL[0]+i*.07+.2,FILL[0]+i*.07+.5);
+ });
+ const cur=Math.round(a)%N;C.forEach((_,i)=>{const on=i==cur;S($('#d'+i),{width:on?'24px':'7px',opacity:on?1:.55})});
+ $('#dots').style.opacity=lin(t,.4,.8);
+}
+</script>

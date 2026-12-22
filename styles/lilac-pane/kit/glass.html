@@ -1,0 +1,68 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><style>
+.bg{position:absolute;inset:-40px;background-size:cover;background-position:center}
+.tab{position:absolute;top:0;height:40px;line-height:40px;width:110px;text-align:center;font-size:17px;font-weight:500;color:rgba(255,255,255,.95);text-shadow:0 1px 10px rgba(40,25,10,.45)}
+.bub{position:absolute;border-radius:16px;padding:13px 16px;font-size:16px;line-height:1.45;color:#16152B}
+.nt{position:absolute;left:30px;right:30px;height:66px;border-radius:16px;${''}background:rgba(255,255,255,.72);box-shadow:0 10px 24px rgba(40,30,90,.12);display:flex;align-items:center;gap:13px;padding:0 16px}
+</style><body><div id=s>
+<div class=bg id=bg1 style="background-image:url(img/bg1.jpg)"></div><div class=bg id=bg2 style="background-image:url(img/bg2.jpg)"></div>
+<div class=a style="inset:0;background:linear-gradient(180deg,rgba(50,35,20,.22),rgba(50,35,20,.05) 60%)"></div><div class=a id=tint style="inset:0"></div>
+<div class=a id=cam style="inset:0">
+<div class=a id=tabs style="left:470px;top:120px;width:340px;height:40px;border-radius:99px;background:rgba(30,20,60,.32);backdrop-filter:blur(10px)"><div class=a id=tp style="top:0;height:40px;width:110px;border-radius:99px;background:#fff;box-shadow:0 6px 16px rgba(30,20,80,.18)"></div>
+ <div class=tab id=t0 style="left:0">Chat</div><div class=tab id=t1 style="left:115px">Calendar</div><div class=tab id=t2 style="left:230px">Text</div></div>
+<div class=a id=pan style="left:350px;top:182px;width:580px;height:370px;border-radius:26px;overflow:hidden">
+ <div class=a id=flash style="inset:0"></div>
+ <div class=a id=chat style="inset:0">
+  <div class=a style="left:22px;top:18px;display:flex;gap:10px;align-items:center"><div id=av style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3A6BFF,#B068F2);display:grid;place-items:center"></div>
+   <div><div style="font-size:16px;font-weight:600;color:#16152B">Tunebrook</div><div style="font-size:13px;color:#6E6C88">Brightwater Music · replies in seconds</div></div></div>
+  <div class=bub id=q style="left:22px;top:76px;width:360px;background:rgba(255,255,255,.75)">Hi! My daughter is 9 and wants to try <span style="color:#3A6BFF">piano</span>. Any <span style="color:#8A5CF6">Saturday trial</span> slots in March?</div>
+  <div class=bub id=r style="right:22px;top:170px;width:380px;background:rgba(168,140,255,.34);border:1px solid rgba(255,255,255,.6)"></div>
+  <div class=a id=yes style="left:22px;top:310px;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.85);font-size:15px;font-weight:500;color:#16152B">Yes please!</div></div>
+ <div class=a id=cal style="inset:0">
+  <div class=a style="left:34px;top:34px;width:92px;height:100px;border-radius:18px;background:#fff;box-shadow:0 8px 20px rgba(40,30,90,.12);text-align:center;overflow:hidden">
+   <div style="background:linear-gradient(90deg,#3A6BFF,#8A5CF6);color:#fff;font-size:13px;font-weight:600;padding:6px 0">SAT</div><div style="font-size:40px;font-weight:500;color:#16152B;line-height:52px">8</div><div style="font-size:12px;color:#6E6C88">March</div></div>
+  <div class=a id=ct style="left:150px;top:38px;right:30px"><div style="font-size:24px;font-weight:500;color:#16152B;letter-spacing:-.01em">Trial piano lesson</div>
+   <div style="font-size:15px;color:#6E6C88;margin-top:6px">10:30 to 11:00 · Room 2 · Ms Okafor</div></div>
+  <div class=a id=crow style="left:34px;right:34px;top:170px"></div>
+  <div class=a id=cadd style="left:34px;top:300px;display:flex;align-items:center;gap:10px;font-size:14px;color:#16152B"><div style="display:flex"><div style="width:26px;height:26px;border-radius:50%;background:#F3B7D3;border:2px solid #fff"></div><div style="width:26px;height:26px;border-radius:50%;background:#B9C8FF;border:2px solid #fff;margin-left:-8px"></div></div>Added to the family and teacher calendars</div></div>
+ <div class=a id=txt style="inset:0">
+  <div class=a style="left:0;right:0;top:30px;text-align:center;font-size:16px;font-weight:500;color:#16152B">New messages</div>
+  <div class=nt id=n0></div><div class=nt id=n1></div><div class=nt id=n2></div></div>
+</div></div></div><script>
+// frosted panel over warm room photos; a white pill slides between three channels; each channel's card builds inside the glass
+const TINT=[0,.5], RISE=[.25,.7], CH1=.5, SW1=2.15, SW2=3.6, END=5.2;
+const REP=[["Hi! Yes, we have ",null],["3 Saturday trials",BLUE],[" in March. ",null],["Ms Okafor",VIO],[" loves beginners and has ",null],["10:30 on the 8th",BLUE],[". Shall I hold it?",null]];
+const RL=nchars(REP);$('#av').innerHTML=star(18,'#fff');$('#pan').style.cssText+=';'+GLASS;
+const ROWS=[['Reminder to the family','Friday, 6 pm'],['Room 2 held','10:15 to 11:15'],['Teacher notified','Ms Okafor']];
+$('#crow').innerHTML=ROWS.map(([a,b],i)=>`<div id=cr${i} style="display:flex;justify-content:space-between;font-size:15px;padding:11px 0;border-top:1px solid rgba(22,21,43,.08)"><span style="color:#16152B">${a}</span><span style="color:#6E6C88">${b}</span></div>`).join('');
+const NT=[['Tunebrook','See you Saturday! Room 2 is on the left.','now'],['Tunebrook','Reminder: trial lesson tomorrow at 10:30','1m'],['Tunebrook','Trial booked for Sat 8 March','2m']];
+NT.forEach(([a,b,c],i)=>$('#n'+i).innerHTML=`<div style="width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#3A6BFF,#B068F2);display:grid;place-items:center;flex:none">${star(16,'#fff')}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600;color:#16152B">${a}</div><div style="font-size:15px;color:#3D3B5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b}</div></div><div style="font-size:11px;color:#6E6C88">${c}</div>`);
+function SCENE(t){
+ const sw=eio(lin(t,SW1-.1,SW1+.3));
+ S($('#bg1'),{transform:`scale(${1.06+t*.012})`,opacity:1});S($('#bg2'),{transform:`scale(${1.12-t*.01}) translateX(${(1-sw)*30}px)`,opacity:sw});
+ const ti=eout(lin(t,...TINT));S($('#tint'),{background:`linear-gradient(135deg,rgba(138,92,246,${(1-ti)*.85}),rgba(90,80,240,${(1-ti)*.7}))`,backdropFilter:`blur(${(1-ti)*14}px)`});
+ const r=eout5(lin(t,...RISE));
+ S($('#pan'),{opacity:clamp(r*1.5),transform:`translateY(${(1-r)*60}px) scale(${mix(.88,1,r)})`});
+ S($('#flash'),{background:'linear-gradient(135deg,rgba(120,100,255,.95),rgba(255,255,255,.2))',opacity:(1-eout(lin(t,RISE[0]+.15,RISE[1]+.25)))*clamp(r*3)});
+ // tabs: pill slides
+ const tt=lin(t,RISE[0]+.1,RISE[1]);S($('#tabs'),{opacity:tt,transform:`translateY(${(1-tt)*-12}px)`});
+ const pos=eio(lin(t,SW1-.12,SW1+.22))+eio(lin(t,SW2-.12,SW2+.22));S($('#tp'),{left:pos*115+'px'});
+ [0,1,2].forEach(i=>{const on=Math.abs(pos-i)<.5;S($('#t'+i),{color:on?'#16152B':'rgba(255,255,255,.95)',textShadow:on?'none':''})});
+ // channel visibility, with a light sweep between
+ const v=[1-lin(t,SW1-.12,SW1+.06),lin(t,SW1-.04,SW1+.14)*(1-lin(t,SW2-.12,SW2+.06)),lin(t,SW2-.04,SW2+.14)];
+ ['chat','cal','txt'].forEach((id,i)=>S($('#'+id),{opacity:v[i],filter:`blur(${(1-v[i])*8}px)`}));
+ // chat
+ const q=eout(lin(t,CH1,CH1+.3));S($('#q'),{opacity:q,transform:`translateY(${(1-q)*14}px)`});
+ const rr=eout(lin(t,CH1+.4,CH1+.65));S($('#r'),{opacity:rr,transform:`translateY(${(1-rr)*14}px)`});
+ $('#r').innerHTML=typed(REP,Math.floor(lin(t,CH1+.5,SW1-.25)*(RL+6)),6);
+ const y=back(lin(t,SW1-.35,SW1-.15),2);S($('#yes'),{opacity:clamp(y),transform:`scale(${y})`});
+ const zc=eio(lin(t,CH1+.3,SW1))*(1-eio(lin(t,SW1-.1,SW1+.3)));S($('#cam'),{transform:`scale(${1+.1*zc}) translateY(${zc*-10}px)`});
+ // calendar
+ const c0=eout(lin(t,SW1-.02,SW1+.28));S($('#ct'),{opacity:c0,transform:`translateX(${(1-c0)*20}px)`});
+ ROWS.forEach((_,i)=>{const p=eout(lin(t,SW1+.18+i*.14,SW1+.48+i*.14));S($('#cr'+i),{opacity:p,transform:`translateY(${(1-p)*10}px)`})});
+ const ca=eout(lin(t,SW1+.95,SW1+1.2));S($('#cadd'),{opacity:ca});
+ // text: notes drop in from the top of the stack and push older ones down
+ NT.forEach((_,i)=>{const k=2-i,st=SW2+.02+k*.32;const p=back(lin(t,st,st+.35),1.4);
+  let below=0;for(let j=k+1;j<3;j++)below+=eio(lin(t,SW2+.02+j*.32,SW2+.02+j*.32+.3));
+  S($('#n'+i),{top:mix(40,74,p)+below*78+'px',opacity:clamp(p*1.6),transform:`scale(${mix(.9,1,clamp(p))*Math.pow(.97,below)})`,zIndex:5+k})});
+}
+</script>

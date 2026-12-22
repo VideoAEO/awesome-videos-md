@@ -1,0 +1,44 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><style>
+.cd{position:absolute;left:270px;top:318px;width:740px;height:164px;border-radius:26px;background:#fff;box-shadow:0 18px 44px rgba(70,70,160,.12),0 0 0 1px #ECEDF7;padding:28px 30px 0 108px}
+.ic{position:absolute;left:30px;top:28px;width:54px;height:54px;border-radius:16px;background:#EFEAFE;display:grid;place-items:center}
+.tt{font-size:27px;font-weight:500;color:#16152B;letter-spacing:-.01em}
+.ln{font-size:17px;color:#6E6C88;margin-top:9px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.ln i{width:6px;height:6px;border-radius:50%;background:#8A5CF6;display:block;flex:none}
+.ok{position:absolute;right:28px;top:30px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#3A6BFF,#8A5CF6);display:grid;place-items:center}
+</style><body><div id=s>
+<div class=a style="left:270px;top:176px;width:740px"><div style="display:flex;justify-content:space-between;font-size:23px;font-weight:500;color:#4A4868;margin-bottom:12px"><span>Tunebrook is on it</span><span id=cnt></span></div>
+<div style="height:10px;border-radius:9px;background:#E3E4F3;overflow:hidden"><div id=bar style="height:100%;border-radius:9px;background:linear-gradient(90deg,#3A6BFF,#8A5CF6)"></div></div></div>
+<div id=deck></div><canvas class=a id=px width=1280 height=720 style="left:0;top:0;z-index:100"></canvas></div><script>
+// each job lands as a card on top of a deck, its lines type in, a check pops, and it slides up into the stack; violet pixels close the scene
+const T0=.12, GAP=.72, DISS=[3.72,4.2];
+const IP={find:'M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l4 4',user:'M12 4.5a3.7 3.7 0 1 0 0 7.4a3.7 3.7 0 1 0 0-7.4M5 19.5c.6-3.6 3.4-5 7-5s6.4 1.4 7 5',
+ cal:'M5 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM5 10h14M9 3.5v3M15 3.5v3',send:'M4 11.5L20 4l-6.5 16l-2.5-6.5z',list:'M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01'};
+const ST=[['find','Checks teacher diaries','Looking at Saturdays in March…','6 open slots found'],
+ ['user','Picks a patient teacher','Matching beginner-friendly teachers…','Ms Okafor, rated 4.9 by parents'],
+ ['cal','Books the trial','Holding Sat 8 Mar, 10:30, Room 2…','Booked and added to her diary'],
+ ['send','Sends a welcome','Writing to the parent by email and text…','Delivered to both'],
+ ['list','Updates the roster','Adding the student to the spring list…','Done, nothing left to do']];
+$('#deck').innerHTML=ST.map(([ic,tt],i)=>`<div class=cd id=d${i}><div class=ic><svg width=28 height=28 viewBox="0 0 24 24" fill=none stroke="#7B4FF0" stroke-width=1.9 stroke-linecap=round stroke-linejoin=round><path d="${IP[ic]}"/></svg></div>
+ <div class=tt>${tt}</div><div class=ln id=a${i}><i></i><span></span></div><div class=ln id=b${i}><i></i><span></span></div>
+ <div class=ok id=k${i}><svg width=17 height=17 viewBox="0 0 24 24" fill=none stroke="#fff" stroke-width=3.2 stroke-linecap=round stroke-linejoin=round><path d="M5.5 12.5l4.2 4.2L18.5 8"/></svg></div></div>`).join('');
+const cx=$('#px').getContext('2d');
+function SCENE(t){$('#s').style.background=pale(t/4.2*.6);
+ let done=0;
+ ST.forEach((st,i)=>{const s=T0+i*GAP,e=$('#d'+i);const inn=eout5(lin(t,s,s+.3));
+  // how many cards have landed on top of this one (smoothly)
+  let above=0;for(let j=i+1;j<ST.length;j++)above+=eio(lin(t,T0+j*GAP,T0+j*GAP+.32));
+  S(e,{opacity:inn*Math.pow(.55,above)*(above>2.6?clamp(3.6-above):1),filter:`blur(${(1-inn)*10}px)`,zIndex:10+i,
+   transform:`translateY(${(1-inn)*90-above*38}px) scale(${Math.pow(.94,above)})`});
+  [...e.children].forEach(c=>c.style.opacity=1-clamp(above*2.5));
+  const a=st[2],b=st[3];$('#a'+i).querySelector('span').innerHTML=typed([[a,null]],Math.floor(lin(t,s+.12,s+.42)*(a.length+5)),5).replace(/#16152B/g,'#6E6C88');
+  $('#a'+i).style.opacity=lin(t,s+.1,s+.14);
+  const bb=lin(t,s+.44,s+.56);$('#b'+i).style.opacity=bb;$('#b'+i).querySelector('span').innerHTML=`<span style="color:#16152B">${b}</span>`;
+  const k=back(lin(t,s+.52,s+.68),2.4);S($('#k'+i),{transform:`scale(${k})`,opacity:clamp(k)});
+  if(t>s+.6)done++;});
+ $('#cnt').textContent=`${done} of ${ST.length} done`;$('#bar').style.width=(6+94*eio(lin(t,T0,T0+GAP*ST.length))) +'%';
+ // violet pixel squares grow in from the lower right
+ cx.clearRect(0,0,1280,720);const p=lin(t,...DISS);if(p>0){for(let gx=0;gx<1280;gx+=40)for(let gy=0;gy<720;gy+=40){
+  const h=Math.abs(Math.sin(gx*12.9898+gy*78.233)*43758.5453)%1;const th=(1-gx/1280)*.45+(1-gy/720)*.25+h*.3;const q=clamp((p-th*.75)/.25);
+  if(q>0){cx.fillStyle=`rgba(${mix(200,138,q)},${mix(185,92,q)},255,${q})`;const z=40*q;cx.fillRect(gx+(40-z)/2,gy+(40-z)/2,z,z)}}}
+}
+</script>

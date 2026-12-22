@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><style>
+.wm{position:absolute;left:0;right:0;top:262px;text-align:center;font-family:OF;font-weight:300;font-size:104px;letter-spacing:-.02em;color:#fff;line-height:120px}
+</style><body><div id=s><div id=strips></div><div class=a id=sp></div>
+<div class=a id=tag style="left:0;right:0;top:420px;text-align:center;font-size:26px;font-weight:400;letter-spacing:-.01em;color:rgba(235,232,255,.86)"></div></div><script>
+// the name assembles from sliced strips that slide into line, a sparkle lands on it, a short promise blurs in under it and a glow passes over the name
+const NS=6, BUILD=[.05,.85], SPK=1.0, TAG=[1.3,1.5,1.7,1.9,2.1,2.3], SWEEP=[2.2,3.0];
+$('#strips').innerHTML=[...Array(NS)].map((_,i)=>`<div class=wm id=w${i} style="clip-path:inset(${i*120/NS}px 0 ${120-(i+1)*120/NS}px 0)">tunebrook</div>`).join('');
+$('#sp').innerHTML=star(30,'url(#sg)');setWords($('#tag'),'The front desk that never closes.');
+const OFF=[-90,60,-40,110,-70,30], DL=[.0,.12,.05,.18,.08,.14];
+function SCENE(t){
+ $('#s').style.background=`radial-gradient(ellipse 760px 260px at 50% 108%,rgba(110,70,255,${.55+.1*Math.sin(t*2)}),rgba(60,30,200,.12) 60%,rgba(0,0,0,0) 100%),radial-gradient(circle 900px at 50% 40%,#0E0C36,#05041A)`;
+ for(let i=0;i<NS;i++){const p=eout5(lin(t,BUILD[0]+DL[i]*2,BUILD[0]+DL[i]*2+.55));const step=Math.round(p*6)/6; // stepped, like a glitch
+  const rv=lin(t,BUILD[0]+DL[i]*.6,BUILD[1]);
+  S($('#w'+i),{transform:`translateX(${OFF[i]*(1-step)}px)`,opacity:p>0?1:0,WebkitMaskImage:`linear-gradient(90deg,#000 ${rv*100}%,transparent ${rv*100+4}%)`})}
+ const sp=back(lin(t,SPK,SPK+.3),2.6);S($('#sp'),{left:'862px',top:'266px',transform:`scale(${sp}) rotate(${(1-sp)*-90}deg)`,opacity:clamp(sp)});
+ blurWords($('#tag'),t,TAG,.36);
+ const sw=clamp(lin(t,...SWEEP));
+ S($('#strips'),{filter:`drop-shadow(0 0 ${14*Math.sin(Math.PI*sw)}px rgba(170,150,255,.85))`});
+}
+</script>

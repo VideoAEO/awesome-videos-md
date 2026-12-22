@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><body><div id=s>
+<div class=a id=A style="inset:0"><div class=a id=l1 style="left:0;right:0;top:322px;text-align:center;font-size:62px;font-weight:400;letter-spacing:-.02em;color:#E9E8FF"></div>
+<svg class=a id=tr width=1280 height=720 style="left:0;top:0"></svg><div class=a id=sp></div></div>
+<div class=a id=B style="inset:0"><div class=a id=b1 style="left:0;right:0;top:308px;text-align:center;font-size:64px;font-weight:400;letter-spacing:-.025em;color:#fff"></div>
+<div class=a id=b2 style="display:none"></div></div>
+</div><script>
+// dark intro: a name types in while a sparkle loops over it; fast blurred slide (whip) into lilac; one line blurs in word by word
+const HI=[.08,.3], NAME=[.36,.8], WHIP=[1.86,2.06], L1=[2.22,2.4,2.58,2.9,3.08], L2=[], OUT=[3.86,4.12];
+$('#sp').innerHTML=star(26,'#fff',8);
+setWords($('#b1'),'Lessons booked while you teach.');setWords($('#b2'),'');
+const NM='Tunebrook';
+// sparkle path: starts low left, climbs over the words, curls down on the right
+function P(u){u=clamp(u);const a=mix(Math.PI*.95,Math.PI*-.35,u);return [640+Math.cos(a)*mix(330,250,u),352-Math.sin(a)*mix(120,95,u)+u*40]}
+function SCENE(t){
+ const w=eio(lin(t,...WHIP)), inB=t>=WHIP[0]+.1;
+ $('#s').style.background=inB?aurora(lin(t,2,4.2)):aurora(.2+t*.05,1);
+ S($('#A'),{display:inB?'none':'block',transform:`translateX(${-w*260}px)`,filter:`blur(${w*24}px)`});
+ S($('#B'),{display:inB?'block':'none'});
+ // line one
+ const hi=eout(lin(t,...HI)), n=Math.floor(lin(t,...NAME)*NM.length+.001);
+ let nm='';for(let i=0;i<NM.length;i++){const age=(t-NAME[0])/(NAME[1]-NAME[0])*NM.length-i;if(i>=n)break;
+  nm+=`<span style="color:color-mix(in srgb,#4B7BFF ${Math.round(clamp(1-age/4)*100)}%,#ECEBFF)">${NM[i]}</span>`}
+ $('#l1').innerHTML=`<span style="opacity:${hi};filter:blur(${(1-hi)*10}px);display:inline-block">Say hi to</span> ${nm}<span style="opacity:0">${NM.slice(n)}</span>`;
+ // sparkle + trail
+ const u=eio(lin(t,0,1.85)), [x,y]=P(u);
+ S($('#sp'),{left:x-13+'px',top:y-13+'px',transform:`rotate(${t*140}deg) scale(${.8+.25*Math.sin(t*9)})`,opacity:lin(t,0,.12)});
+ let d='';for(let i=0;i<=24;i++){const q=Math.max(0,u-.32*(i/24));const [a,b]=P(q);d+=(i?'L':'M')+a.toFixed(1)+' '+b.toFixed(1)}
+ $('#tr').innerHTML=`<defs><linearGradient id=tg gradientUnits=userSpaceOnUse x1="${x}" y1="${y}" x2="${P(Math.max(0,u-.32))[0]}" y2="${P(Math.max(0,u-.32))[1]}"><stop offset=0 stop-color="#fff" stop-opacity=".8"/><stop offset=1 stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${d}" fill=none stroke="url(#tg)" stroke-width="1.4" stroke-linecap=round/>`;
+ // lilac lines (whip in from the right)
+ const wi=1-eout(lin(t,WHIP[1],WHIP[1]+.2));S($('#B'),{transform:`translateX(${wi*220}px)`,filter:`blur(${wi*20}px)`});
+ blurWords($('#b1'),t,L1,.34,OUT);blurWords($('#b2'),t,L2,.34,[OUT[0]+.06,OUT[1]+.06]);
+}
+</script>

@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><style>
+.cardw{left:330px;top:70px;width:620px;height:580px;border-radius:30px;background:rgba(255,255,255,.82);box-shadow:0 30px 70px rgba(70,80,170,.16),0 0 0 1px #E6E8F6;overflow:hidden}
+</style><body><div id=s><div class=a id=cam style="inset:0">
+<div class="a cardw">
+ <div class=a style="left:0;right:0;top:0;height:76px;border-bottom:1px solid #ECEDF7;display:flex;align-items:center;gap:12px;padding:0 24px">
+  <div id=av style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#3A6BFF,#B068F2);display:grid;place-items:center"></div>
+  <div><div style="font-size:18px;font-weight:600;color:#16152B">Brightwater Music</div><div style="font-size:14px;color:#6E6C88">Ask Tunebrook · online</div></div></div>
+ <div class=a id=hi style="left:24px;top:100px;max-width:380px;padding:14px 18px;border-radius:20px 20px 20px 6px;background:#F1EEFD;font-size:19px;line-height:1.45;color:#16152B">Hello! Ask me about lessons, prices or rooms.</div>
+ <div class=a id=me style="right:24px;top:196px;width:430px;padding:16px 20px;border-radius:20px 20px 6px 20px;background:linear-gradient(135deg,#3A6BFF,#8A5CF6);font-size:19px;line-height:1.45;color:#fff"></div>
+ <div class=a id=dots style="left:24px;top:352px;padding:16px 20px;border-radius:20px 20px 20px 6px;background:#F1EEFD;display:flex;gap:7px"><i></i><i></i><i></i></div>
+ <div class=a id=bar style="left:20px;right:20px;bottom:20px;height:132px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px #E3E5F4,0 8px 20px rgba(70,80,170,.08)">
+  <div class=a id=tx style="left:20px;top:16px;right:120px;font-size:20px;line-height:1.45;letter-spacing:-.01em"></div>
+  <div class=a id=ph style="left:20px;top:16px;font-size:20px;color:#A3A2BC">Type a message…</div>
+  <div class=a id=btn style="right:14px;bottom:14px;height:44px;padding:0 20px;border-radius:99px;font-size:17px;font-weight:600;color:#fff;line-height:44px">Send</div>
+ </div></div></div></div><script>
+// wide shot: a parent types in the chat bar, key words land in colour, Send glows, the message lifts into the thread and the reply dots start
+const TYPE=[.3,2.45], SEND=2.62, LIFT=[2.68,3.05], DOTS=3.25, END=4.2;
+const SEG=[["Hi! My daughter is 9 and wants to try ",null],["piano",BLUE],[". Any ",null],["Saturday trial",VIO],[" slots in March? She's a ",null],["beginner",VIO],[".",null]];
+const L=nchars(SEG);$('#av').innerHTML=star(18,'#fff');
+$$('#dots i').forEach(e=>S(e,{width:'10px',height:'10px',borderRadius:'50%',background:'#8A5CF6',display:'block'}));
+const plain=SEG.map(([s,c])=>c?`<b style="font-weight:600">${s}</b>`:s).join('');
+function SCENE(t){$('#s').style.background=pale(t/END);
+ const sent=t>=LIFT[0];
+ $('#tx').innerHTML=sent?'':typed(SEG,Math.floor(lin(t,...TYPE)*(L+6)),6);
+ $('#ph').style.opacity=t<TYPE[0]?1:0;
+ const g=lin(t,TYPE[1]-.1,SEND), pr=Math.sin(Math.PI*lin(t,SEND-.05,SEND+.12));
+ S($('#btn'),{background:g>0?`linear-gradient(135deg,${BLUE},${VIO})`:'#C9CBE6',transform:`scale(${1-.08*pr})`,boxShadow:`0 6px ${14+20*pr}px rgba(90,80,255,${.2+.4*pr})`});
+ // the message rises from the bar into the thread
+ const l=eout5(lin(t,...LIFT));$('#me').innerHTML=plain;
+ S($('#me'),{opacity:sent?clamp(l*2):0,transform:`translateY(${(1-l)*260}px) scale(${mix(.9,1,l)})`,filter:`blur(${(1-l)*8}px)`});
+ const d=eout(lin(t,DOTS,DOTS+.25));S($('#dots'),{opacity:d,transform:`translateY(${(1-d)*12}px)`});
+ $$('#dots i').forEach((e,i)=>e.style.transform=`translateY(${-5*Math.max(0,Math.sin((t-DOTS)*9-i*.9))}px)`);
+ const h=eout(lin(t,0,.3));S($('#hi'),{opacity:h});
+ const sc=mix(1,1.05,eio(lin(t,0,END)));S($('#cam'),{transform:`scale(${sc})`,transformOrigin:'640px 400px'});
+}
+</script>

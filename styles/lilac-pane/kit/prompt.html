@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><style>
+.chip{position:absolute;white-space:nowrap;padding:9px 17px;border-radius:99px;background:rgba(255,255,255,.88);border:1px solid #E1E4F6;font-size:15px;font-weight:500;color:#3D3B5C;box-shadow:0 6px 16px rgba(80,90,180,.10)}
+</style><body><div id=s>
+<div class=a id=wipe style="border-radius:50%;background:radial-gradient(circle,#F7F8FD 60%,#EEF0FC)"></div>
+<div class=a id=pale style="inset:0"></div>
+<div class=a id=blob style="left:440px;top:120px;width:400px;height:400px;border-radius:50%;filter:blur(40px)"></div>
+<div class=a id=dots style="inset:0;background-image:radial-gradient(rgba(170,120,240,.5) 1.2px,transparent 1.6px);background-size:9px 9px"></div>
+<div class=a id=pill style="height:70px;border-radius:99px;background:#fff;box-shadow:0 14px 34px rgba(70,80,170,.14),0 0 0 1px #E8EAF7;overflow:hidden"><div class=a id=ph style="left:64px;top:0;line-height:70px;font-size:20px;color:#3B3A55;white-space:nowrap"></div></div>
+<div class=a id=st></div>
+<div class=a id=ask style="left:0;right:0;top:404px;text-align:center;font-size:16px;color:#4A4868"></div>
+<div class=a id=chips style="left:0;top:0"></div>
+</div><script>
+// a pale disc swallows the lilac, a huge gradient sparkle spins down into a prompt bar, the question types, chips pop in
+const WIPE=[0,.4], SPK=[.08,.78], DOCK=[.72,1.02], TYPE=[1.0,1.7], ASK=[1.55,1.85], CHIP0=1.75, CHIPGAP=.06;
+const Q='What should I set up for you?';
+$('#ask').innerHTML=`<span style="display:inline-flex;align-items:center;gap:7px">${star(13)}Ask <span style="color:${BLUE}">Tunebrook</span></span>`;
+const CH=['Trial lesson','Prices','Teachers','Room hire','Holidays','Waitlist','+ more'];
+// chips sit on a gentle smile-shaped arc
+let CX=null;const CY=CH.map(()=>452);
+$('#chips').innerHTML=CH.map((c,i)=>`<div class=chip id=c${i}>${c}</div>`).join('');
+function SCENE(t){
+ $('#s').style.background=aurora(.6);
+ const w=eio(lin(t,...WIPE)),r=w*1500;S($('#wipe'),{left:120-r+'px',top:700-r+'px',width:2*r+'px',height:2*r+'px'});
+ S($('#pale'),{background:pale(lin(t,.4,3.4)),opacity:lin(t,.36,.42)});
+ const bl=eout(lin(t,.9,1.6));S($('#blob'),{background:'radial-gradient(circle at 40% 35%,rgba(255,170,215,.75),rgba(255,170,215,0) 60%),radial-gradient(circle at 62% 66%,rgba(130,165,255,.8),rgba(130,165,255,0) 62%)',opacity:bl*.85,transform:`scale(${mix(.6,1,bl)+.04*Math.sin(t*2.4)}) rotate(${t*30}deg)`});
+ S($('#dots'),{opacity:Math.sin(Math.PI*lin(t,.45,1.15))*.55,WebkitMaskImage:`radial-gradient(circle ${mix(200,900,lin(t,.45,1.15))}px at 50% 48%,transparent 40%,#000 70%,transparent 100%)`});
+ // star: huge from top-left, spins and shrinks to centre, then docks as the bar's icon
+ const k=eout(lin(t,...SPK)),d=eio(lin(t,...DOCK));
+ const pw=mix(0,540,eout(lin(t,DOCK[0],DOCK[1]+.08)));
+ const size=mix(mix(1300,150,k),26,d), sx=mix(mix(150,640,k),640-pw/2+34,d), sy=mix(mix(-120,340,k),340,d);
+ $('#st').innerHTML=star(size);S($('#st'),{left:sx-size/2+'px',top:sy-size/2+'px',transform:`rotate(${mix(-70,0,k)}deg)`,opacity:lin(t,SPK[0],SPK[0]+.04)});
+ S($('#pill'),{left:640-pw/2+'px',top:'305px',width:pw+'px',opacity:pw>8?1:0});
+ const n=Math.floor(lin(t,...TYPE)*(Q.length+5));$('#ph').innerHTML=typed([[Q,null]],n,5).replace(/color:#16152B/g,'color:#3B3A55');
+ const a=eout(lin(t,...ASK));S($('#ask'),{opacity:a,transform:`translateY(${(1-a)*8}px)`});
+ if(!CX){const ws=CH.map((_,i)=>$('#c'+i).offsetWidth),tot=ws.reduce((a,b)=>a+b,0)+10*(CH.length-1);let x=640-tot/2;CX=ws.map(w=>{const c=x+w/2;x+=w+10;return c})}
+ CH.forEach((_,i)=>{const p=back(lin(t,CHIP0+i*CHIPGAP,CHIP0+i*CHIPGAP+.34),2.2),e=$('#c'+i);const wd=e.offsetWidth;
+  S(e,{left:CX[i]-wd/2+'px',top:CY[i]+'px',opacity:clamp(p*2),transform:`translateY(${(1-p)*16}px) scale(${mix(.5,1,p)})`})});
+}
+</script>
