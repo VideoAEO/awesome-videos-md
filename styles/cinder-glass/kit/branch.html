@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf8><script src="cg.js"></script><body><div id=s></div><script>
+// redesigned: one hub on a tilted floor; lit threads burst out in a ring to areas, then to drones, while the camera turns and pulls back
+const HUB=[.1,.45],R1=[.45,.25],R2=[.95,.12],SPIN=[-14,10],PULL=[0,3.4];
+const A=[['Harbour',-150],['North',-30],['Old Town',90]],D=[['Wren 02',-185],['Wren 04',-150],['Kite 11',-115],['Wren 07',-55],['Kite 03',-10],['Wren 09',30],['Kite 05',70],['Wren 12',110],['Kite 08',150]];
+const r1=220,r2=400,P=(r,d)=>[r*Math.cos(d*Math.PI/180),r*Math.sin(d*Math.PI/180)];
+let h=`<div class=a id=floor style="left:640px;top:330px;width:0;height:0;transform-style:preserve-3d"><svg class=a style="left:-700px;top:-700px;overflow:visible" width=1400 height=1400 viewBox="-700 -700 1400 1400" id=th>`;
+A.forEach(([n,d],i)=>{const [x,y]=P(r1,d);h+=`<path id=p${i} d="M0 0 Q ${x*.5+y*.15} ${y*.5-x*.15} ${x} ${y}" pathLength=1 stroke="${EMB2}" stroke-width=2.6 fill=none style="filter:drop-shadow(0 0 4px ${EMB})"/>`});
+D.forEach(([n,d],i)=>{const a=A[Math.min(2,Math.floor(i/3))],[x0,y0]=P(r1,a[1]),[x,y]=P(r2,d);h+=`<path id=q${i} d="M${x0} ${y0} C ${x0*1.25} ${y0*1.25} ${x*.8} ${y*.8} ${x} ${y}" pathLength=1 stroke="${EMB2}" stroke-width=2.2 fill=none opacity=.95 style="filter:drop-shadow(0 0 3px ${EMB})"/>`});
+h+='</svg>';
+const card=(id,x,y,n,ic,w,fs)=>`<div class=a id=${id} style="left:${x-w/2}px;top:${y-28}px">${chip(n,{w,h:56,ic,fs})}</div>`;
+h+=card('hub',0,0,'Brayloft','drone',230,23);A.forEach(([n,d],i)=>{const [x,y]=P(r1,d);h+=card('a'+i,x,y,n,'map',200,21)});D.forEach(([n,d],i)=>{const [x,y]=P(r2,d);h+=card('d'+i,x,y,n,'send',180,20)});
+$('#s').innerHTML=h+'</div>';$('#s').style.perspective='1000px';
+function SCENE(t){$('#s').style.background=pools([[30,18,620,'navy',.85],[74,100,620,'ember',.8],[10,100,420,'deep',.5]]);
+ const pull=eout(lin(t,...PULL)),spin=mix(...SPIN,eio(lin(t,0,3.4)));
+ S($('#floor'),{transform:`translateY(${mix(40,0,pull)}px) rotateX(${mix(58,50,pull)}deg) rotateZ(${spin}deg) scale(${mix(1.7,.92,pull)})`});
+ const ph=eout(lin(t,...HUB));S($('#hub'),{opacity:ph,transform:`rotateZ(${-spin*.6}deg)`,filter:ph<1?`blur(${(1-ph)*8}px)`:'none'});chipAt($('#hub').firstChild,lin(t,.2,1.2),Math.sin(Math.PI*lin(t,.15,1.3)));
+ const pop=(id,pp,t0,flat,far=0)=>{const q=eout(pp),e=$('#'+id);S(e,{opacity:pp,transform:`rotateZ(${-spin*.6}deg) scale(${mix(.7,1,q)})`,filter:`blur(${(1-q)*6+far}px)`});chipAt(e.firstChild,lin(t,t0,t0+.9),Math.sin(Math.PI*lin(t,t0,t0+1))*.8)};
+ A.forEach((a,i)=>{const t0=R1[0]+i*.06,pl=lin(t,t0,t0+R1[1]);$('#p'+i).style.strokeDasharray=`${eout(pl)} 1`;pop('a'+i,lin(t,t0+R1[1]*.7,t0+R1[1]+.2),t0+.2,-mix(58,50,pull))});
+ D.forEach((d,i)=>{const t0=R2[0]+i*.07,pl=lin(t,t0,t0+R2[1]+.1);$('#q'+i).style.strokeDasharray=`${eout(pl)} 1`;pop('d'+i,lin(t,t0+R2[1],t0+R2[1]+.2),t0+.2,0,P(r2,d[1])[1]<-150?1.4:P(r2,d[1])[1]>150?.8:0)})}
+</script>

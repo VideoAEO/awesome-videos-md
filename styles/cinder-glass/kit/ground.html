@@ -1,0 +1,38 @@
+<!DOCTYPE html><meta charset=utf8><script src="cg.js"></script><body><div id=s></div><script>
+// redesigned: a row of ember glass fins runs back into the dark and rolls like a wave; a line lands with a frosted pill;
+// a light slider card rises, the cursor drags the limit down and the fins settle and cool
+const L1=[.25,.3],PILL=[.75,1.05],WORD=[.95,.24],UP=[1.8,2.4],CARD=[2.0,2.65],CUR=[2.55,3.0],DRAG=[3.05,3.85],CALM=[3.1,4.2];
+const g=mkCanvas();
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=hd style="left:0;width:1280px;top:150px;display:flex;justify-content:center;align-items:center;gap:16px;font-size:50px;font-weight:500;letter-spacing:-.02em">
+ <span id=l1></span><span id=pl style="position:relative;display:inline-block;padding:6px 26px 10px;border-radius:99px"><span id=pb class=a style="inset:0;border-radius:99px;background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 0 0 1.4px rgba(255,255,255,.45),inset 0 1px 2px rgba(255,255,255,.5);backdrop-filter:blur(10px)"></span><span id=l2 style="position:relative"></span></span></div>
+<div class=a id=card style="left:380px;top:262px;width:520px;height:190px;border-radius:18px;background:linear-gradient(170deg,rgba(255,255,255,.97),rgba(248,242,237,.95));box-shadow:0 0 0 1px rgba(255,255,255,.7),0 30px 60px rgba(0,0,0,.45);color:#1B1512;padding:24px 30px">
+ <div style="display:flex;align-items:baseline"><div style="font-size:19px;font-weight:650">Wind limit</div><div id=val style="margin-left:auto;font-size:30px;font-weight:650;letter-spacing:-.02em;color:${EMB2};font-variant-numeric:tabular-nums">40 km/h</div></div>
+ <div style="font-size:13.5px;color:#8A7F79;margin-top:2px">Every drone heads home above this</div>
+ <div style="position:relative;height:30px;margin-top:30px"><div class=a style="left:0;right:0;top:12px;height:6px;border-radius:3px;background:#EFE5DE"></div>
+  <div class=a id=fill style="left:0;top:12px;height:6px;border-radius:3px;background:linear-gradient(90deg,#FFB385,${EMB2})"></div>
+  <div class=a id=knob style="top:2px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #E3D7CF,0 4px 10px rgba(120,40,10,.25)"></div></div></div>
+<div class=a id=cur style="left:0;top:0">${cursorSVG(30)}</div>`);
+words($('#l1'),'Set the rules',50);words($('#l2'),'*once',50);
+const N=24,TW=460;   // track width in px
+function fins(t,amp,heat){let x=-30;for(let i=0;i<N;i++){const z=i/(N-1),sw=mix(78,22,z),hs=mix(1.25,.55,z),base=mix(760,560,Math.pow(z,.8)),ph=t*2.4-i*.42;
+  const hh=(150+110*(.5+.5*Math.sin(ph)))*hs*mix(.55,1,amp),top=base-hh,hot=.5+.5*Math.sin(ph+1.2);
+  const lg=g.createLinearGradient(x,0,x+sw,0);
+  lg.addColorStop(0,`rgba(${Math.round(mix(120,200,heat))},${Math.round(mix(40,24,heat))},${Math.round(mix(40,4,heat))},.85)`);lg.addColorStop(.18,`rgba(${Math.round(mix(60,90,heat))},8,${Math.round(mix(20,0,heat))},.55)`);
+  lg.addColorStop(.55,`rgba(255,${Math.round(mix(60,48,heat))},${Math.round(mix(40,6,heat))},${mix(.6,.92,heat)})`);lg.addColorStop(.7,`rgba(255,${Math.round(mix(150,200,hot*heat))},${Math.round(mix(150,130,hot))},1)`);
+  lg.addColorStop(.78,`rgba(255,${Math.round(mix(80,58,heat))},${Math.round(mix(40,8,heat))},.95)`);lg.addColorStop(1,'rgba(30,3,0,.95)');
+  g.fillStyle=lg;g.beginPath();g.roundRect(x,top,sw,base-top+60,[sw*.45,sw*.45,0,0]);g.fill();
+  g.fillStyle=`rgba(${Math.round(mix(150,120,heat))},${Math.round(mix(220,200,heat))},255,${mix(.75,.4,heat)})`;g.fillRect(x+1,top+sw*.3,1.3,base-top);   // cold rim on the left edge
+  const cap=g.createLinearGradient(0,top,0,top+28);cap.addColorStop(0,`rgba(255,225,200,${.6*heat+.15})`);cap.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=cap;g.beginPath();g.roundRect(x+2,top+1,sw-4,28,[sw*.4,sw*.4,4,4]);g.fill();
+  x+=sw+mix(7,3,z)}
+ const v=g.createLinearGradient(0,420,0,720);v.addColorStop(0,'rgba(2,3,6,0)');v.addColorStop(1,'rgba(2,3,6,.3)');g.fillStyle=v;g.fillRect(0,420,1280,300)}
+function SCENE(t){$('#s').style.background=pools([[60,-10,680,'navy',.85],[20,110,640,'deep',.45]]);clear(g);
+ const calm=eio(lin(t,...CALM)),up=eio(lin(t,...UP)),T=t*(1-calm*.8)+calm*1.5,AMP=1-calm*.8,HT=mix(1,.35,calm);
+ g.save();g.filter=`blur(${up*3}px)`;fins(T,AMP,HT);g.globalCompositeOperation='lighter';g.globalAlpha=.3*HT+.08;g.filter=`blur(${22+up*3}px)`;fins(T,AMP,HT);g.restore();
+ wordsAt($('#l1'),t,...L1);const pp=eout5(lin(t,...PILL));S($('#pb'),{opacity:pp,transform:`scaleX(${mix(.2,1,pp)}) scaleY(${mix(.08,1,eout(lin(t,PILL[0]+.08,PILL[1])))})`});wordsAt($('#l2'),t,...WORD);
+ S($('#hd'),{transform:`translateY(${-up*70}px) scale(${mix(1,.8,up)})`});
+ const cp=eout5(lin(t,...CARD));S($('#card'),{opacity:lin(t,CARD[0],CARD[0]+.2),transform:`perspective(900px) translateY(${mix(240,30,cp)}px) rotateX(${mix(34,0,cp)}deg) scale(${mix(.9,1,cp)})`,filter:cp<.98?`blur(${(1-cp)*10}px)`:'none'});
+ const dg=eio(lin(t,...DRAG)),v=Math.round(mix(40,25,dg)),f=mix(40,25,dg)/60;$('#val').textContent=v+' km/h';S($('#fill'),{width:(f*TW)+'px'});S($('#knob'),{left:(f*TW-13)+'px',transform:`scale(${1+.12*Math.sin(Math.PI*lin(t,DRAG[0]-.1,DRAG[1]+.1))})`});
+ // knob centre in page space: card left 380 + pad 30 + f*TW, card top 262+30(after rise) + 24 + ... ~ 262+30+129
+ const kx=380+30+f*TW,ky=262+30+128,cc=eio(lin(t,...CUR));
+ S($('#cur'),{opacity:lin(t,CUR[0],CUR[0]+.15)*(1-lin(t,4.1,4.35)),transform:`translate(${t<DRAG[0]?mix(1080,kx-4,cc):kx-4}px,${t<DRAG[0]?mix(690,ky,cc):ky}px) scale(${t>DRAG[0]-.05&&t<DRAG[1]+.05?.9:1})`})}
+</script>

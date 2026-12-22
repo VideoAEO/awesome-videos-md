@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><script src="cg.js"></script><body><div id=s></div><script>
+// a big glass ring turns its light; two lines blur in word by word; the ring tips flat and sinks
+const L1=[.3,.3],L2=[1.25,.27],TIP=[2.45,3.4];
+const g=mkCanvas();$('#s').insertAdjacentHTML('beforeend','<div class=a id=l1 style="left:0;width:1280px;text-align:center;top:290px"></div><div class=a id=l2 style="left:0;width:1280px;text-align:center;top:362px"></div>');
+words($('#l1'),'Half the fleet',56);words($('#l2'),'stays *grounded',56);
+function SCENE(t){$('#s').style.background=pools([[12,20,520,'navy',.55],[mix(70,62,t/3.4),110,620,'ember',.35]]);clear(g);
+ const tip=eio(lin(t,...TIP)),R=mix(640,540,eout(lin(t,0,2.4)))*mix(1,.8,tip),cy=mix(370,500,tip);
+ ring(g,660,cy,R,mix(130,70,tip),-.9+t*.55,{sy:mix(1,.32,tip),heat:mix(.85,1.05,t/3.4),a:.72});
+ wordsAt($('#l1'),t,...L1);wordsAt($('#l2'),t,...L2);
+ for(const id of['l1','l2'])S($('#'+id),{transform:`translateY(${-tip*120}px)`,opacity:1-tip*.15})}
+</script>

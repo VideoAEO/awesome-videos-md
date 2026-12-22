@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf8><script src="cg.js"></script><body><div id=s></div><script>
+// the glass orb sits left and watches; steps land one under another on the right, joined by lit threads
+const LAND=[.45,1.2,1.95,2.7],DUR=.3,BLINK=[.95,2.45,3.55],ST=[['Charge','bolt'],['Load','box'],['Fly','send'],['Drop','pin']];
+const X=720,Y0=175,GAP=106;
+const g=mkCanvas();
+$('#s').insertAdjacentHTML('beforeend','<div class=a id=cam style="left:0;top:0;width:1280px;height:720px"></div>');
+$('#cam').innerHTML=ST.map((s,i)=>`<div class=a id=k${i} style="left:${X}px;top:${Y0+i*GAP}px">${chip(s[0],{w:214,h:54,ic:s[1],fs:18})}</div>`).join('')+
+ ST.slice(1).map((s,i)=>`<div class=a id=j${i} style="left:${X+106}px;top:${Y0+i*GAP+54}px;width:2px;height:${GAP-54}px;background:linear-gradient(${EMB2},#ff9a5a);box-shadow:0 0 8px ${EMB}"></div>`).join('');
+function SCENE(t){$('#s').style.background=pools([[18,28,560,'navy',.75],[mix(92,86,t/4),mix(100,92,t/4),540,'ember',.7],[100,108,300,'deep',.6]]);clear(g);
+ const cam=mix(0,-120,eio(lin(t,1.6,3.4)));S($('#cam'),{transform:`translateY(${cam}px)`});
+ ST.forEach((s,i)=>{const p=lin(t,LAND[i],LAND[i]+DUR),q=eout(p),e=$('#k'+i);
+  S(e,{opacity:p,transform:`translateY(${(1-q)*18}px) scale(${mix(1.08,1,q)})`,filter:p<1?`blur(${(1-q)*8}px)`:'none'});
+  chipAt(e.firstChild,lin(t,LAND[i]+.1,LAND[i]+1.0),Math.sin(Math.PI*lin(t,LAND[i]+.05,LAND[i]+1.1))*.95);
+  if(i){const j=$('#j'+(i-1)),pj=eout(lin(t,LAND[i]-.12,LAND[i]+.12));S(j,{transform:`scaleY(${pj})`,transformOrigin:'top',opacity:pj})}});
+ // newest landed chip the orb looks at
+ let n=0;LAND.forEach((l,i)=>{if(t>l)n=i});const ty=Y0+n*GAP+27+cam,oy=mix(330,300,eio(lin(t,1.6,3.4)));
+ const bl=Math.max(...BLINK.map(b=>Math.sin(Math.PI*lin(t,b,b+.18))));
+ orb(g,440,oy+Math.sin(t*2.2)*5,118,-1.1+t*.5,{blink:bl,lx:16,ly:clamp((ty-oy)*.06,-12,12)})}
+</script>

@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf8><script src="cg.js"></script><body><div id=s></div><script>
+// end card: the orb comes back, blinks, then shrinks into the mark; the name writes on as a band of cold-to-ember light runs through it; the address rises in a pill
+const ORB=[0,.45],BL=.75,SHRINK=[1.0,1.7],NAME=[1.45,.06],SWEEP=[1.45,2.6],PILL=[2.55,2.95];
+const g=mkCanvas();
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=nm style="left:500px;top:280px;font-size:96px;font-weight:600;letter-spacing:-.035em;line-height:1.1">${[...'Brayloft'].map(c=>`<span class=nl style="display:inline-block">${c}</span>`).join('')}</div>
+<div class=a id=pl style="left:0;width:1280px;top:430px;display:flex;justify-content:center"><div style="padding:12px 26px;border-radius:99px;font-size:22px;font-weight:500;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1.3px rgba(255,255,255,.35)">brayloft.example</div></div>`);
+const K=[[.34,[38,48,62]],[.14,[72,196,255]],[0,[244,250,255]],[-.13,[255,178,122]],[-.27,[255,106,26]],[-.6,[234,242,248]]];
+const col=d=>{if(d>=K[0][0])return K[0][1];for(let k=1;k<K.length;k++)if(d>=K[k][0]){const p=(d-K[k][0])/(K[k-1][0]-K[k][0]);return K[k][1].map((v,j)=>Math.round(mix(v,K[k-1][1][j],p)))}return K[K.length-1][1]};
+function SCENE(t){$('#s').style.background=pools([[15,15,560,'navy',.85],[mix(96,90,t/4),mix(104,96,t/4),520,'ember',.8]]);clear(g);
+ const o=eout5(lin(t,...ORB)),sh=eio(lin(t,...SHRINK)),R=mix(150,46,sh)*mix(.6,1,o),cx=mix(640,436,sh),cy=mix(360,334,sh);
+ const bl=Math.sin(Math.PI*lin(t,BL,BL+.2));g.save();g.globalAlpha=o;g.filter=o<1?`blur(${(1-o)*10}px)`:'none';orb(g,cx,cy+Math.sin(t*2)*3*(1-sh),R,-1.2+t*.7,{blink:bl,lx:R*.12*sh});g.restore();
+ const b=mix(-.35,1.9,eio(lin(t,...SWEEP)));
+ $$('.nl').forEach((e,i)=>{const p=eout(lin(t,NAME[0]+i*NAME[1],NAME[0]+i*NAME[1]+.25)),x=(i+.5)/8,d=x-b,c1=col(d+.05),c2=col(d-.05);
+  S(e,{opacity:p,filter:p<1?`blur(${(1-p)*8}px)`:'none',transform:`translateX(${(1-p)*10}px)`,background:`linear-gradient(100deg,rgb(${c1}),rgb(${c2}))`,webkitBackgroundClip:'text',color:'transparent'})});
+ const pp=eout5(lin(t,...PILL));S($('#pl'),{opacity:pp,transform:`translateY(${(1-pp)*14}px)`,filter:pp<1?`blur(${(1-pp)*6}px)`:'none'})}
+</script>
