@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf8><script src="nr.js"></script><body><div id=s></div><script>
+// the answer: a summary line types, six empty glass cards rise, a light runs round each border, then each one fills
+const LINE=[0,.7],RISE=[.55,1.25],RUN=[.85,1.65],FILLT=[1.7,2.5],CAM=[0,3.4];
+const G=[['Missing','#FF6B6B','Refunds after 30 days','"Can I still get my money back?"'],['Outdated','#FFB547','Old checkout screens','Steps show last year\'s layout'],['Unclear','#B58CFF','Partial refunds','Three articles disagree'],['Missing','#FF6B6B','Gift card refunds','Asked 38 times this month'],['Missing','#FF6B6B','Refund to a new card','Asked 22 times this month'],['Unclear','#B58CFF','Store credit','No example in the article']];
+$('#s').innerHTML=`${bgHTML()}<div class=a id=cam style="inset:0;perspective:1200px"><div class=a id=w style="inset:0">
+ <div class=a id=ln style="left:180px;top:150px;font-size:21px;color:#B9CCE6;white-space:nowrap"></div>
+ 
+ ${G.map((g,i)=>`<div class="a gc" style="left:${180+(i%3)*312}px;top:${200+Math.floor(i/3)*150}px;width:296px;height:132px;box-sizing:border-box;border-radius:14px;background:linear-gradient(170deg,rgba(24,58,108,.55),rgba(8,24,50,.75));border:1px solid rgba(110,160,230,.22);padding:16px 18px">
+  <svg class=a style="inset:-1px;width:296px;height:132px;overflow:visible;filter:drop-shadow(0 0 5px #7CC0FF) drop-shadow(0 0 14px #2F8CFF)"><rect class=run x=1 y=1 width=294 height=130 rx=14 fill=none stroke="#DDF0FF" stroke-width=3 pathLength=1 stroke-dasharray="0.22 0.78"/></svg>
+  <div class=sk>${[42,84,66].map((w,k)=>`<div style="height:${k?8:12}px;width:${w}%;border-radius:5px;background:rgba(120,165,230,.2);margin-top:${k?12:0}px"></div>`).join('')}</div>
+  <div class="a fl" style="inset:16px 18px"><div class=a style="left:-18px;top:-16px;bottom:-16px;width:4px;border-radius:0 4px 4px 0;background:${g[1]};box-shadow:0 0 12px ${g[1]}"></div>
+   <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-weight:600;font-size:19px;color:#F1F6FF">${g[2]}</div><div style="font-size:12px;font-weight:600;color:${g[1]}">${g[0]}</div></div><div style="font-size:14px;color:#8FA9CC;margin-top:8px">${g[3]}</div>
+   <div style="margin-top:14px;height:6px;border-radius:4px;background:rgba(120,165,230,.15)"><div style="height:100%;width:${[82,54,47,66,38,29][i]}%;border-radius:4px;background:linear-gradient(90deg,#3A9BFF,#8CC8FF)"></div></div></div></div>`).join('')}
+</div></div>`;
+sparks('bg',14,61);
+const L='Read <b style="color:#fff">214 tickets</b>, found <b style="color:#7CC0FF">6 gaps</b> in the help centre.',LT=L.replace(/<[^>]+>/g,'');
+function typed(n){let out='',c=0;for(const m of L.matchAll(/<[^>]+>|[^<]/g)){if(m[0][0]=='<'){out+=m[0];continue}if(c++>=n)break;out+=m[0]}return out.replace(/<b[^>]*>(?![\s\S]*<\/b>)/,s=>s)+(n<LT.length?'':'')}
+function SCENE(t){
+ const n=Math.floor(LT.length*lin(t,...LINE));let h=typed(n);if((h.match(/<b/g)||[]).length>(h.match(/<\/b>/g)||[]).length)h+='</b>';$('#ln').innerHTML=h;
+  const c=eio(lin(t,...CAM));S($('#w'),{transform:`scale(${mix(1.08,1.14,c)}) rotateX(${mix(10,3,c)}deg) rotateY(${mix(-6,4,c)}deg) translateY(${mix(70,46,c)}px)`});sparkT(t,.5);
+ $$('.gc').forEach((e,i)=>{const d=i*.08,q=eout5(lin(t,RISE[0]+d,RISE[1]+d));S(e,{transform:`translateY(${(1-q)*40}px)`,opacity:q});
+  const r=lin(t,RUN[0]+d,RUN[1]+d),run=e.querySelector('.run');S(run,{strokeDashoffset:-mix(.62,1.62,eio(r)),opacity:Math.sin(Math.PI*r)});
+  const f=eout(lin(t,FILLT[0]+i*.1,FILLT[0]+i*.1+.35));e.querySelector('.sk').style.opacity=1-f;S(e.querySelector('.fl'),{opacity:f,transform:`translateY(${(1-f)*8}px)`});
+  e.style.borderColor=`rgba(110,170,240,${.22+.25*Math.sin(Math.PI*r)})`});
+}
+</script>

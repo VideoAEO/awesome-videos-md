@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf8><script src="nr.js"></script><body><div id=s></div><script>
+// a glowing ask bar in 3D: it slides in, the question types, a glossy cursor presses the send button and rings spread out
+const IN=[0,.55],CHIP=[.25,.6],TYPE=[.6,2.0],CAMT=[0,2.6],CUR=[1.95,2.45],GROW=[2.28,2.52],PRESS=2.72,RINGS=[2.76,3.5];
+const Q='Which help articles answer refund questions?';
+$('#s').innerHTML=bgHTML()+`<div class=a id=cam style="inset:0;perspective:1000px"><div class=a id=w style="inset:0;transform-style:preserve-3d">
+ <div class=a id=chip style="left:248px;top:256px;display:flex;align-items:center;gap:9px;padding:8px 16px 8px 9px;border-radius:30px;background:rgba(20,50,95,.75);border:1px solid rgba(130,185,255,.35);color:#CFE4FF;font-size:16px;font-weight:500">${mark(26)}Ask Vantrell</div>
+ <div class=a id=pill style="left:240px;top:310px;width:800px;height:92px;box-sizing:border-box;border-radius:46px;background:linear-gradient(180deg,rgba(18,48,96,.85),rgba(6,22,46,.92));border:1.6px solid #5FA8FF;box-shadow:0 0 26px rgba(58,155,255,.55),0 0 80px rgba(40,120,255,.35),inset 0 1px 0 rgba(255,255,255,.25)">
+  <div class=a id=streak style="left:0;top:-2px;width:220px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#EAF6FF,transparent);filter:drop-shadow(0 0 8px #7CC0FF)"></div>
+  <div class=a id=txt style="left:40px;top:30px;font-size:26px;color:#E6F1FF;letter-spacing:-.01em;white-space:nowrap"></div>
+  <div class=a id=btn style="left:742px;top:46px;width:0;height:0">
+   <div class=a id=rg style="left:0;top:0"></div>
+   <div class=a id=bb style="left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#7CC4FF,#2E8BF5 70%);box-shadow:0 0 24px rgba(58,155,255,.8);display:grid;place-items:center"><svg width=24 height=24 viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=2.6 stroke-linecap=round stroke-linejoin=round><path d="M12 19V5M6 11l6-6 6 6"/></svg></div></div>
+ </div>
+ <div class=a id=cur style="left:0;top:0;z-index:9">${CURSOR}</div>
+</div></div>`;
+$('#rg').innerHTML=[0,1].map(i=>`<div class="a ring" style="left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:2px solid #7CC0FF;box-shadow:0 0 18px #3A9BFF,inset 0 0 18px rgba(58,155,255,.5)"></div>`).join('');
+sparks('bg',16,31);
+function SCENE(t){
+ const c=eio(lin(t,...CAMT));S($('#w'),{transform:`rotateX(${mix(22,6,c)}deg) rotateY(${mix(-24,-4,c)}deg) translateZ(${mix(-120,80,c)}px) translateX(${mix(60,-40,eio(lin(t,1.6,3.6)))}px)`});
+ const i=eout5(lin(t,...IN));S($('#pill'),{transform:`translateX(${(1-i)*700}px)`,opacity:lin(t,0,.15),filter:`blur(${(1-i)*12}px)`});
+ S($('#streak'),{left:mix(-200,800,eio(lin(t,.25,1.2)))+'px',opacity:Math.sin(Math.PI*lin(t,.25,1.2))});
+ const ch=eout5(lin(t,...CHIP));S($('#chip'),{transform:`translateY(${(1-ch)*20}px)`,opacity:ch});
+ const n=Math.floor(Q.length*lin(t,...TYPE));$('#txt').innerHTML=Q.slice(0,n)+(t<2.3&&Math.floor(t*4)%2==0?'<span style="color:#7CC0FF">|</span>':'');
+ const g=back(lin(t,...GROW),1.6),pr=Math.exp(-Math.pow((t-PRESS)/.05,2));
+ S($('#bb'),{transform:`scale(${mix(1,1.55,g)*(1-.12*pr)})`,filter:`brightness(${1+.9*pr})`,boxShadow:`0 0 ${24+40*pr}px rgba(90,170,255,${.8+.2*pr})`});
+ $$('.ring').forEach((e,k)=>{const r=lin(t,RINGS[0]+k*.12,RINGS[1]+k*.12);S(e,{transform:`scale(${mix(1,2.3+k*.6,eout(r))})`,opacity:r>0?(1-r)*.95:0})});
+ // cursor comes up from below left, eases onto the button, dips on the press
+ const p=$('#bb').getBoundingClientRect(),bx=p.x+p.width/2,by=p.y+p.height/2,cu=eout5(lin(t,...CUR)),dip=Math.exp(-Math.pow((t-PRESS+.03)/.07,2));
+ S($('#cur'),{left:mix(bx-260,bx-2,cu)+'px',top:mix(by+260,by+4,cu)+dip*6+'px',opacity:lin(t,CUR[0],CUR[0]+.1),transform:`scale(${1-.12*dip})`});
+ sparkT(t,.7);
+}
+</script>

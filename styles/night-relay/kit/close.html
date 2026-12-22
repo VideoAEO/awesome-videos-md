@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf8><script src="nr.js"></script><body><div id=s></div><script>
+// closing lockup: tile lands, the name wipes out of it, the ring passes behind, then the web address
+const TILE=[0,.5],NAME=[.32,.85],RINGIN=[.15,.95],URL=[1.05,1.4],PUSH=[0,3.2];
+const CH='linear-gradient(180deg,#FFFFFF 0%,#EEF4FC 42%,#9FB5D3 58%,#F4F8FF 100%)';
+$('#s').innerHTML=bgHTML()+`<div class=a id=cam style="inset:0">${ringHTML('r',1,6)}
+ <div class=a style="left:0;right:0;top:296px;display:flex;justify-content:center;align-items:center;gap:24px;z-index:3">
+  <div id=tl>${mark(104)}</div>
+  <div id=nm class=mont style="font-weight:800;font-size:86px;letter-spacing:-.03em;line-height:1;white-space:nowrap;filter:drop-shadow(0 0 12px rgba(140,190,255,.5))"><span style="background:${CH};-webkit-background-clip:text;background-clip:text;color:transparent">Vantrell </span><span style="background:${TWO};-webkit-background-clip:text;background-clip:text;color:transparent">Bridge</span></div></div>
+ <div class=a id=url style="left:0;right:0;top:432px;text-align:center;font-size:24px;color:#A9C7EE;letter-spacing:.02em;z-index:3">vantrell.example/bridge</div>
+</div>`;
+sparks('bg',28,53);
+const RO={cx:640,cy:350,rx:520,ry:140,rot:-5,w:5.5};
+function SCENE(t){
+ S($('#cam'),{transform:`scale(${mix(1.05,1,eout(lin(t,...PUSH)))})`});
+ const a=eout5(lin(t,...TILE));S($('#tl'),{transform:`scale(${mix(2.2,1,a)}) rotate(${(1-a)*-30}deg)`,opacity:lin(t,0,.12),filter:`blur(${(1-a)*10}px)`});
+ const n=eout5(lin(t,...NAME));S($('#nm'),{clipPath:`inset(-20px ${(1-n)*100}% -20px 0)`,transform:`translateX(${(1-n)*-40}px)`});
+ const ri=eout5(lin(t,...RINGIN));ring('r',{...RO,head:mix(-.5,2.85*Math.PI,ri)+.2*Math.max(0,t-RINGIN[1]),len:mix(.2,1.7*Math.PI,ri),alpha:lin(t,RINGIN[0],RINGIN[0]+.1)});
+ const u=eout(lin(t,...URL));S($('#url'),{opacity:u,transform:`translateY(${(1-u)*14}px)`});
+ sparkT(t,lin(t,.3,.9));
+}
+</script>

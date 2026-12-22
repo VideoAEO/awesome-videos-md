@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf8><script src="nr.js"></script><body><div id=s></div><script>
+// redesigned hub: one core tile, two rings; three glass cards fly out of the depth and dock, then light runs from each card into the core
+const DOCK=[[.25,1.05],[.5,1.3],[.75,1.55]],FLOW=[1.7,2.7],PULSE=2.62,CAM=[0,4];
+const CX=640,CY=360;
+const CARDS=[
+ {x:-390,y:-150,r:10,t:'Help centre',ic:'#3A9BFF',body:`${[78,92,64,86].map((w,i)=>`<div style="display:flex;gap:8px;align-items:center;margin-top:9px"><div style="width:8px;height:8px;border-radius:2px;background:${i?'#2D5C96':'#7CC0FF'}"></div><div style="height:7px;width:${w}%;border-radius:4px;background:rgba(170,205,255,${i?.25:.55})"></div></div>`).join('')}`},
+ {x:385,y:-135,r:-10,t:'Tickets',ic:'#FF8A5B',body:`<div style="display:flex;gap:12px;margin-top:10px">${[['128','open'],['41','today'],['6m','reply']].map(([n,l])=>`<div style="flex:1;background:rgba(10,30,60,.6);border-radius:9px;padding:8px 9px"><div class=mont style="font-weight:700;font-size:21px;color:#fff">${n}</div><div style="font-size:11px;color:#8FB3DE;margin-top:2px">${l}</div></div>`).join('')}</div>`},
+ {x:20,y:205,r:0,t:'Service status',ic:'#5CE0A0',body:`<div style="display:flex;align-items:flex-end;gap:5px;height:44px;margin-top:12px">${[40,62,55,80,72,90,66,85,94,78,88,96].map(h=>`<div style="flex:1;height:${h}%;border-radius:3px 3px 1px 1px;background:linear-gradient(#7CC0FF,#2F6FD0)"></div>`).join('')}</div>`}];
+$('#s').innerHTML=bgHTML()+`<div class=a id=cam style="inset:0;perspective:1100px"><div class=a id=w style="inset:0;transform-style:preserve-3d">
+ ${ringHTML('ra',1,6)}${ringHTML('rb',1,6)}
+ <div class=a id=core style="left:${CX-56}px;top:${CY-56}px;z-index:4">${mark(112)}</div>
+ <div class=a id=wave style="left:${CX}px;top:${CY}px;z-index:3"></div>
+ <svg class=a id=flow style="inset:0;width:1280px;height:720px;z-index:5;overflow:visible;filter:drop-shadow(0 0 6px #7CC0FF) drop-shadow(0 0 14px #2F8CFF)"></svg>
+ ${CARDS.map((c,i)=>`<div class="a glass card" style="left:${CX+c.x-130}px;top:${CY+c.y-78}px;width:260px;height:156px;box-sizing:border-box;padding:16px 18px;z-index:7">
+  <div style="display:flex;align-items:center;gap:10px"><div style="width:26px;height:26px;border-radius:8px;background:${c.ic};box-shadow:0 0 14px ${c.ic}"></div><div style="font-weight:600;font-size:16px;color:#EAF3FF">${c.t}</div></div>${c.body}</div>`).join('')}
+</div></div>`;
+$('#wave').innerHTML=`<div class=a id=wv style="left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;border:2px solid #8CC8FF;box-shadow:0 0 30px #3A9BFF,inset 0 0 30px #3A9BFF"></div>`;
+sparks('bg',22,23);
+const RA={cx:CX,cy:CY,rx:450,ry:132,rot:-7,w:4.5},RB={cx:CX,cy:CY+6,rx:300,ry:84,rot:12,w:3};
+function SCENE(t){
+ const c=eio(lin(t,...CAM));S($('#w'),{transform:`rotateX(${mix(14,6,c)}deg) rotateY(${mix(-10,6,c)}deg) scale(${mix(1.08,1,c)})`});
+ ring('ra',{...RA,head:1.2+t*1.15,len:1.7*Math.PI,alpha:lin(t,0,.4),full:.18});
+ ring('rb',{...RB,head:-t*1.5+4,len:1.2*Math.PI,alpha:.7*lin(t,.2,.6),full:.12});
+ const cp=eout5(lin(t,0,.6)),pu=Math.exp(-Math.pow((t-PULSE)/.12,2));
+ S($('#core'),{transform:`scale(${mix(.4,1,cp)*(1+.12*pu)})`,opacity:cp,filter:`brightness(${1+1.2*pu})`});
+ const wv=lin(t,PULSE,PULSE+.7);S($('#wv'),{transform:`scale(${mix(.6,4.2,eout(wv))})`,opacity:wv>0?(1-wv)*.9:0});
+ $$('.card').forEach((e,i)=>{const [a,b]=DOCK[i],q=eout5(lin(t,a,b)),C=CARDS[i];
+  S(e,{transform:`translate3d(${(1-q)*-C.x*.7}px,${(1-q)*(-C.y*.7+60)}px,${(1-q)*-1400}px) rotateY(${C.r+(1-q)*(i%2?40:-40)}deg) rotateX(${(1-q)*20}deg)`,filter:`blur(${(1-q)*14}px)`,opacity:lin(t,a,a+.2)})});
+ // light runs card -> core along a soft curve, three dots per card
+ let svg='';CARDS.forEach((C,i)=>{for(let k=0;k<3;k++){const p=lin(t,FLOW[0]+i*.12+k*.16,FLOW[0]+i*.12+k*.16+.62);if(p<=0||p>=1)continue;const e=eio(p);
+   const x0=CX+C.x*.78,y0=CY+C.y*.78,mx=CX+C.x*.35+(C.y>0?120:0),my=CY+C.y*.2-90,x=(1-e)*(1-e)*x0+2*(1-e)*e*mx+e*e*CX,y=(1-e)*(1-e)*y0+2*(1-e)*e*my+e*e*CY;
+   svg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(6.5-1.5*k).toFixed(1)}" fill="#EAF6FF" opacity="${Math.sin(Math.PI*p).toFixed(2)}"/>`}});
+ $('#flow').innerHTML=svg;
+ sparkT(t,lin(t,.3,1));
+}
+</script>

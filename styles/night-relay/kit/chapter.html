@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf8><script src="nr.js"></script><body><div id=s></div><script>
+// light chapter card: a dark number tile drops and flips, lands left of the title; the title colour sweeps from blue to pink-blue
+const DROP=[0,.72],FLIP=[.78,1.22],W=[.42,.86],SWEEP=[.9,1.8],SUB=[.62,1.02],DRIFT=[0,2.8];
+$('#s').innerHTML=`<div class=a style="inset:0;background:#F3F6FB"></div>
+<div class=a style="left:-260px;top:-300px;width:900px;height:760px;border-radius:50%;background:radial-gradient(circle,rgba(250,214,222,.85),transparent 65%);filter:blur(20px)"></div>
+<div class=a id=hz style="left:760px;top:380px;width:900px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(92,160,245,.55),transparent 65%);filter:blur(24px)"></div>
+<div class=a id=dc style="left:360px;top:342px"></div>
+<div class=a id=cam style="inset:0">
+ <div class=a style="left:0;top:0;width:1280px;height:720px;perspective:700px"><div class=a id=tile style="left:300px;top:282px;width:120px;height:120px;transform-style:preserve-3d">
+  <div class=a style="inset:0;backface-visibility:hidden">${mark(120,'linear-gradient(160deg,#1A4A86,#06142A)').replace('<svg','<svg style="display:none"')}<div class="a mont" style="inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:58px">1</div></div>
+  <div class=a style="inset:0;backface-visibility:hidden;transform:rotateY(180deg)">${mark(120,'linear-gradient(160deg,#1A4A86,#06142A)')}</div></div></div>
+ <div class="a mont" style="left:458px;top:262px">
+  <div id=t1 style="font-weight:700;font-size:74px;letter-spacing:-.025em;line-height:1.1;white-space:nowrap">${'Help centre'.split(' ').map(w=>`<span class=w1 style="display:inline-block;margin-right:.22em;background:linear-gradient(90deg,#F5A3A8 0%,#C9A8D8 16%,#3E8BF0 34%,#3E8BF0 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">${w}</span>`).join('')}</div>
+  <div id=t2 style="font-weight:700;font-size:50px;letter-spacing:-.02em;color:#0B1628;margin-top:2px;white-space:nowrap">for any AI assistant</div></div>
+</div>`;
+$('#dc').innerHTML=[230,390].map(r=>`<div class="a dcr" style="left:${-r}px;top:${-r}px;width:${2*r}px;height:${2*r}px;border-radius:50%;border:2px dashed rgba(80,130,215,.75)"></div>`).join('');
+function SCENE(t){
+ const dr=lin(t,...DROP),de=back(dr,1.3);
+ const fl=eio(lin(t,...FLIP));
+ S($('#tile'),{transform:`translate(${(1-eout(dr))*-260}px,${(1-de)*-520}px) rotateZ(${(1-eout(dr))*-140}deg) rotateX(${(1-eout(dr))*70}deg) rotateY(${180+fl*180}deg) scale(${1+.08*Math.sin(Math.PI*fl)})`,opacity:lin(t,0,.08),filter:`blur(${(1-eout5(dr))*8}px) drop-shadow(0 ${mix(40,14,eout(dr))}px ${mix(40,18,eout(dr))}px rgba(20,60,120,.35))`});
+ $$('.w1').forEach((e,i)=>{const q=eout5(lin(t,W[0]+i*.09,W[1]+i*.09));S(e,{transform:`translateY(${(1-q)*46}px)`,filter:`blur(${(1-q)*8}px)`,opacity:q,backgroundPosition:`${mix(100,0,eio(lin(t,SWEEP[0]+i*.12,SWEEP[1]+i*.12)))}% 0`})});
+ const s=eout5(lin(t,...SUB));S($('#t2'),{transform:`translateY(${(1-s)*30}px)`,opacity:s,filter:`blur(${(1-s)*6}px)`});
+ const d=eio(lin(t,...DRIFT));S($('#cam'),{transform:`scale(${mix(1.0,1.04,d)})`});
+ $$('.dcr').forEach((e,i)=>S(e,{transform:`scale(${mix(.86,1.04,d)+i*.02}) rotate(${t*(i?6:-9)}deg)`}));
+ S($('#hz'),{transform:`translate(${-40*d}px,${-30*d}px)`});
+}
+</script>
