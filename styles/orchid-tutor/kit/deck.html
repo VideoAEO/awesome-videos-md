@@ -1,0 +1,26 @@
+<!DOCTYPE html><meta charset=utf8><script src="ot.js"></script><body><div id=s></div><script>
+// white fog stage: a heading builds word by word, then a drum of five frosted glass bars turns one step in depth;
+// the bar that reaches the front lifts toward camera and tints teal while the rest fall out of focus
+const HEAD=[.15,.1], ROT=[0.9,1.9], LIFT=[1.75,2.35], STEP=15;
+bg('fog');
+add(`<div class=a id=hd style="left:90px;top:96px;width:520px;white-space:normal"></div><div class=a id=sub style="left:90px;top:218px;font-size:19px;font-weight:500;color:rgba(27,20,56,.55)"></div>`);
+words($('#hd'),'Five steps to a / report that writes itself',{size:42,w:700,col:INK,dim:'rgba(27,20,56,.22)',shadow:false});
+words($('#sub'),'Chapter 2 of 5',{size:19,w:600,col:'rgba(27,20,56,.6)',dim:'rgba(27,20,56,.15)',shadow:false});
+const CH=['Pick one report','Write the rules','Hand over the data','Check the first run','Let it repeat'], IK=['sheet','rule','data','eye','repeat'];
+add(`<div class=a id=drum style="left:610px;top:330px;width:560px;height:66px;transform-style:preserve-3d;perspective:none"></div>`);
+add(`<div class=a style="left:0;top:0;width:0;height:0" id=pers></div>`);
+CH.forEach((c,i)=>add(`<div class="a bar" id=b${i} style="left:0;top:0;width:560px;height:66px;border-radius:14px;display:flex;align-items:center;gap:16px;padding:0 22px;font-size:22px;font-weight:600;color:${INK};
+ background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(236,232,244,.75));border:1.5px solid rgba(255,255,255,.95);box-shadow:0 14px 30px rgba(70,50,120,.16),inset 0 -6px 12px rgba(200,190,225,.35)">
+ <div class=ik style="width:42px;height:42px;border-radius:12px;border:1.5px solid rgba(27,20,56,.25);display:flex;align-items:center;justify-content:center">${icon(IK[i],22,'#4B3F78',1.8)}</div><span style="flex:1">${c}</span>${icon('arrow',20,'#4B3F78',1.8)}</div>`,'#drum'));
+S($('#s'),{perspective:'1400px',perspectiveOrigin:'900px 320px'});
+function SCENE(t){streakAt(t,-30,10,4);
+ wordsAt($('#hd'),t,...HEAD);wordsAt($('#sub'),t,1.15,.1);
+ const r=eio(lin(t,...ROT)), lift=eout(lin(t,...LIFT)), R=300;
+ S($('#drum'),{transform:`rotateY(-18deg) rotateZ(-3deg) translateZ(0px)`,opacity:clamp(lin(t,0,.4)),filter:t<.4?`blur(${(1-lin(t,0,.4))*8}px)`:'none'});
+ CH.forEach((c,i)=>{const a=(i-r)*STEP, rad=a*Math.PI/180, front=i==1, d=Math.abs(i-r);
+  const e=$('#b'+i), z=front?lift*70:0, x=front?-lift*34:0;
+  e.style.transform=`translateY(${Math.sin(rad)*R}px) translateZ(${Math.cos(rad)*R-R+z}px) rotateX(${-a}deg) translateX(${x}px)`;
+  e.style.filter=d<.5?'none':`blur(${Math.min(3,(d-.3)*1.4)}px)`;e.style.opacity=clamp(1.15-d*.16);
+  if(front){e.style.background=`linear-gradient(180deg,rgba(${mix(255,215,lift)},${mix(255,250,lift)},${mix(255,246,lift)},.95),rgba(${mix(236,170,lift)},${mix(232,235,lift)},${mix(244,232,lift)},.85))`;
+   e.style.boxShadow=`0 ${14+20*lift}px ${30+30*lift}px rgba(40,140,150,${.16+.18*lift}),inset 0 -6px 12px rgba(160,230,225,${.35*lift})`}})}
+</script>

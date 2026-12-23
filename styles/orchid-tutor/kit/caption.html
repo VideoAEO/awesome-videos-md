@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><script src="ot.js"></script><body><div id=s></div><script>
+// presenter; the caption builds word by word at the bottom centre, each word lands soft then sets in dark ink (bright room), line 2 replaces line 1
+const L1=[.25,.11], SWAP=1.85, L2=[2.0,.11], PUSH=[0,3.6,1,1.035];
+add(`<div class=a id=c1 style="left:0;right:0;top:612px;text-align:center"></div><div class=a id=c2 style="left:0;right:0;top:612px;text-align:center"></div>`);
+const o={size:38,w:700,col:'#1B1438',dim:'rgba(27,20,56,.28)',shadow:false};
+words($('#c1'),'Most reports get written twice.',o);words($('#c2'),'Once by you. Then by the tool.',o);
+$$('#c1,#c2').forEach(e=>e.style.textShadow='0 0 18px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.9)');
+function SCENE(t){faceAt('a',t,{s:mix(PUSH[2],PUSH[3],eio(lin(t,PUSH[0],PUSH[1])))});
+ wordsAt($('#c1'),t,...L1);$('#c1').style.display=t<SWAP?'block':'none';
+ wordsAt($('#c2'),t,...L2);$('#c2').style.display=t>=SWAP?'block':'none'}
+</script>

@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf8><script src="ot.js"></script><body><div id=s></div><script>
+// sky stage: a caret line grows into a glass prompt box, an agent tag and Run button fade in, the job types out line by line and the box grows; a "Runs weekly" chip pops by the send button
+const LINE=[0,.18], GROW=[.18,.95], BAR=[.85,1.15], TYPE=1.2, CPS=46, CHIP=[3.85,4.2];
+const TXT='Every Friday at 4pm:\n- Pull the week\u2019s sales from the sheet.\n- Compare them with last week.\n- Write three lines on what moved.';
+bg('sky');
+add(`<div class="a gt" id=box style="left:640px;top:360px;width:0;height:0;border-radius:22px;display:block;overflow:hidden">
+<div class=a id=tx style="left:26px;top:22px;right:26px;font-size:22px;font-weight:500;line-height:1.5;color:#fff"></div>
+<div class=a id=bar style="left:20px;right:20px;bottom:16px;height:34px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:rgba(255,255,255,.9)">
+ <div style="display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:14px;background:rgba(255,255,255,.2)"><div style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#fff,#BFE6FF)"></div>Tallyo agent</div>
+ <div style="flex:1"></div><div id=chip style="padding:5px 12px;border-radius:12px;background:${TEAL};color:#073B44;font-weight:700;display:flex;gap:6px;align-items:center">${icon('repeat',15,'#073B44',2.4)}Runs weekly</div>
+ <div id=snd style="height:32px;padding:0 14px;border-radius:16px;background:#fff;display:flex;align-items:center;gap:6px;color:#1E9BEF;font-weight:700">Run${icon('arrow',15,'#1E9BEF',2.6)}</div></div></div></div>`);
+function SCENE(t){streakAt(t,10,60,4.8);
+ const l=eout(lin(t,...LINE)),g=eio(lin(t,...GROW));
+ const nl=(TXT.slice(0,Math.floor(Math.max(0,t-TYPE)*CPS)).match(/\n/g)||[]).length;
+ const W=t<GROW[0]?3:mix(60,700,g), H0=t<GROW[0]?mix(0,56,l):mix(56,150,eout(lin(t,GROW[0],GROW[0]+.4)));
+ const H=H0+nl*33*eout(clamp((t-TYPE)*2));
+ S($('#box'),{left:(640-W/2)+'px',top:(360-H/2)+'px',width:W+'px',height:H+'px',borderRadius:(t<GROW[0]?2:22)+'px',filter:t<.6?`blur(${(1-eout(lin(t,0,.6)))*5}px)`:'none'});
+ S($('#bar'),{opacity:lin(t,...BAR)});
+ if(t>=TYPE)typeAt($('#tx'),TXT,t,TYPE,CPS);else $('#tx').innerHTML='';
+ const c=lin(t,...CHIP);S($('#chip'),{opacity:clamp(c*2),transform:`scale(${t<CHIP[0]?.6:back(c,2)})`});
+ const s=lin(t,CHIP[0]+.1,CHIP[0]+.5);S($('#snd'),{transform:`scale(${1+.18*Math.sin(Math.PI*s)})`,boxShadow:`0 0 ${24*Math.sin(Math.PI*s)}px #fff`})}
+</script>

@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf8><script src="ot.js"></script><body><div id=s></div><script>
+// dusk stage (violet to teal): a glass note rises to the top, dashes drop to three dim tiles, a bead of light runs down
+// each dash and lights its tile, labels build under them, and a check sticker pops on each in turn
+const BARIN=[0,.5], DROP=[.55,.4], TILES=[.85,1.0,1.15], MORPH=[1.4,.35], LB=[[2.0,.1],[2.2,.1],[2.4,.1]], CHK=[3.0,3.25,3.5];
+bg('dusk');
+const W=130, X=[640-W/2-260,640-W/2,640-W/2+260], Y=330;
+add(`<div class="a gt" id=bar style="left:390px;top:150px;width:500px;height:60px;border-radius:16px;justify-content:flex-start;padding:0 22px;gap:12px;font-size:21px;font-weight:600">
+ <span style="flex:1">What Tallyo needs first</span>${icon('rule',20,'#fff',2)}</div>`);
+add(`<div class=a id=dz style="left:${X[0]+W/2}px;top:236px;width:${X[2]-X[0]}px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.75) 0 6px,transparent 6px 11px)"></div>`);
+X.forEach((x,i)=>{add(dash('v'+i,x+W/2-1,212+(i==1?0:24),i==1?104:80,{vert:true}));
+ add(tile('t'+i,`<div class=a id=ic${i}>${icon(['user','data','rule'][i],56,'#fff',1.8)}</div>`,{x,y:Y,w:W,h:W,r:28}));
+ add(`<div class="a lbl" id=l${i} style="left:${x-60}px;width:${W+120}px;top:${Y+W+20}px"></div>`);words($('#l'+i),['Owner','Data','Rule'][i],{size:26,w:600});
+ add(`<div class=a id=bead${i} style="left:${x+W/2-7}px;top:0;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 14px 4px rgba(46,230,214,.9);opacity:0"></div>`);
+ add(`<div class=a id=k${i} style="z-index:5;left:${x+W-30}px;top:${Y-22}px">${badge(52)}</div>`)});
+function SCENE(t){streakAt(t,-20,50,4.6);
+ const b=eout(lin(t,...BARIN));S($('#bar'),{opacity:b,transform:`translateY(${(1-b)*60}px)`,filter:b<1?`blur(${(1-b)*8}px)`:'none'});
+ dashAt($('#v1'),t,DROP[0],DROP[1],true);S($('#dz'),{clipPath:`inset(0 ${50-50*eout(lin(t,DROP[0]+.2,DROP[0]+.55))}% 0 ${50-50*eout(lin(t,DROP[0]+.2,DROP[0]+.55))}%)`});
+ dashAt($('#v0'),t,DROP[0]+.5,.25,true);dashAt($('#v2'),t,DROP[0]+.5,.25,true);
+ X.forEach((x,i)=>{popIn($('#t'+i),t,TILES[i],.4,{from:.8,blur:12});
+  const b0=MORPH[0]+i*.2,bp=lin(t,b0,b0+MORPH[1]),y0=212+(i==1?0:24);S($('#bead'+i),{opacity:bp>0&&bp<1?1:0,top:(mix(y0,Y-8,eio(bp)))+'px'});
+  const m=eout(lin(t,b0+MORPH[1]-.05,b0+MORPH[1]+.3)),e=$('#t'+i);e.style.background=`linear-gradient(150deg,rgba(255,255,255,${.12+.3*m}),rgba(${mix(255,46,m)},${mix(255,230,m)},${mix(255,214,m)},${.06+.3*m}))`;
+  e.style.boxShadow=`0 0 ${30*m}px rgba(46,230,214,${.45*m}),0 10px 30px rgba(40,10,80,.22),inset 0 1px 0 rgba(255,255,255,.6)`;S($('#ic'+i),{opacity:.35+.65*m});
+  wordsAt($('#l'+i),t,...LB[i]);
+  const k=lin(t,CHK[i],CHK[i]+.3);S($('#k'+i),{opacity:clamp(k*2),transform:`scale(${back(k,2.2)}) rotate(${(1-k)*-40}deg)`})})}
+</script>

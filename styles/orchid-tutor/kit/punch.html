@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf8><script src="ot.js"></script><body><div id=s></div><script>
+// presenter wide, then a hard punch-in cut; a glass stat pill rises beside his shoulder, its number counts up and a short line builds under it
+const CUT=1.1, ZOOM=1.22, PILL=[1.3,1.75], COUNT=[1.55,2.6], LINE=[2.45,.14];
+add(`<div class="a gt" id=pl style="left:830px;top:300px;width:330px;height:96px;border-radius:24px;justify-content:flex-start;gap:16px;padding:0 22px;background:linear-gradient(150deg,rgba(60,40,110,.72),rgba(40,26,80,.6));border-color:rgba(214,196,255,.6)">
+ <div style="width:52px;height:52px;border-radius:15px;background:${TEAL};display:flex;align-items:center;justify-content:center">${icon('clock',28,'#073B44',2.2)}</div>
+ <div><div id=n style="font-size:40px;font-weight:800;line-height:1">0 h</div><div style="font-size:16px;font-weight:600;opacity:.8;margin-top:4px">a week on the report</div></div></div>
+ <div class=a id=ln style="left:834px;top:414px"></div>`);
+words($('#ln'),'All of it by hand.',{size:30,w:700,col:'#1B1438',dim:'rgba(27,20,56,.25)',shadow:false});$('#ln').style.textShadow='0 0 18px rgba(255,255,255,.95)';
+function SCENE(t){const z=t<CUT?1:ZOOM;faceAt('b',t,{s:z,dx:t<CUT?0:-140,dy:t<CUT?0:60});
+ const p=lin(t,...PILL);S($('#pl'),{opacity:clamp(p*1.5),transform:`translateY(${(1-back(p,1.4))*50}px)`,filter:p<1?`blur(${(1-eout(p))*10}px)`:'none'});
+ const c=eout(lin(t,...COUNT));$('#n').textContent=(Math.round(c*30)/10).toFixed(1)+' h';
+ wordsAt($('#ln'),t,...LINE)}
+</script>

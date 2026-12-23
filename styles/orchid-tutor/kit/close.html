@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><script src="ot.js"></script><body><div id=s></div><script>
+// end card: a teal glass tile pops above a two-line sign-off that builds word by word
+const TILE=[.1,.45], L=[.5,.13];
+bg('lilac');
+add(tile('tk',icon('repeat',58,'#fff',2),{x:575,y:200,w:130,h:130,r:30}));
+add(`<div class=a id=ln style="left:0;right:0;top:372px;text-align:center"></div>`);
+words($('#ln'),'Write it once. / Let it run.',{size:54,w:700});
+function SCENE(t){streakAt(t,-10,30,2.6);popIn($('#tk'),t,...TILE,{from:.6,blur:14});
+ const e=$('#tk');e.style.background='linear-gradient(150deg,rgba(46,230,214,.8),rgba(30,170,200,.6))';e.style.boxShadow='0 0 40px rgba(46,230,214,.6),inset 0 1px 0 rgba(255,255,255,.6)';
+ wordsAt($('#ln'),t,L[0],L[1])}
+</script>
