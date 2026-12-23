@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><body><div id=s></div><script>
+// our end card: the mark draws in on the glow, the name and one line follow
+$('#s').innerHTML=`<div class=a style="inset:0;background:#FAFBFC"></div><div class="a glow" style="left:240px;top:120px;width:800px;height:480px;background:radial-gradient(closest-side,rgba(70,130,255,.7),rgba(150,160,255,.35) 50%,rgba(185,166,255,0))"></div>
+<div class=a id=c style="left:0;right:0;top:250px;text-align:center"><div id=mk style="display:inline-block">${MARK(110)}</div><div id=nm style="font-size:64px;font-weight:600;letter-spacing:-1px;margin-top:10px">Penrow</div><div id=tl style="font-size:22px;color:${MUTE};margin-top:6px">admin help for small teams</div></div>`;
+function SCENE(t){const m=lin(t,.1,.5),n=eout(lin(t,.35,.75)),l=eout(lin(t,.6,1));S($('#mk'),{opacity:m,transform:`scale(${.6+.4*back(m,2)}) rotate(${(1-eout(m))*-90}deg)`});
+ S($('#nm'),{opacity:n,transform:`translateY(${(1-n)*16}px)`});S($('#tl'),{opacity:l,transform:`translateY(${(1-l)*12}px)`})}
+</script>
