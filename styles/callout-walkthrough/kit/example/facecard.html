@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// A screen step that runs while the presenter rides along in a face card (ours: Mosswick writing a report).
+// The face card slides in from the right edge in 0.35 s; the wait is sped up under a big solid fast-forward mark that pops in 0.15 s with a little overshoot (measured) and leaves when the job is done.
+FACE.top=true;
+const WX=70,WY=46,WW=1060,WH=628,FC=[1104,198,154,224];
+const ST=['Found 312 trip photos','Read the date on each one','Renamed them by date','Set aside 4 duplicates','Made 6 albums, one a day','Saved a list of every change'];
+const CARD=[.15,.5],FF=[.75,2.85],RUN=[.9,2.8];
+$('#s').style.background=STAGE_BG;
+$('#s').insertAdjacentHTML('beforeend',plusses(16,5)+`<div class=a style="left:${WX}px;top:${WY}px;width:${WW}px;height:${WH}px;border-radius:18px;background:#FBFAF7;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden">
+<div style="height:40px;border-bottom:1px solid #E7E3DC;display:flex;align-items:center;gap:8px;padding-left:16px">${['#E86A5E','#E8BE4F','#5FC066'].map(c=>`<i style="width:12px;height:12px;border-radius:50%;background:${c}"></i>`).join('')}<div style="margin:auto;font:500 14px Inter;color:#8A857C">Mosswick</div></div>
+<div style="position:absolute;left:250px;top:74px;width:520px;background:#EFEBE3;border-radius:14px;padding:14px 18px;font:400 17px Inter;color:#2B2924;margin-left:auto">Rename my trip photos by the day they were taken and sort them into albums.</div>
+<div style="position:absolute;left:250px;top:170px;display:flex;gap:10px;align-items:center;font:500 15px Inter;color:#6B665C">${MARK(24)}<span id=st>Working on it</span></div>
+<div style="position:absolute;left:250px;top:214px;width:560px">${ST.map((s,i)=>`<div id=r${i} style="display:flex;gap:12px;align-items:center;height:40px;font:400 16px Inter;color:#3B3832"><span id=k${i} style="width:22px;height:22px;border-radius:50%;border:1.6px solid #CFC9BD;display:flex;align-items:center;justify-content:center"></span>${s}</div>`).join('')}</div>
+<div style="position:absolute;left:250px;top:470px;width:560px;height:8px;border-radius:4px;background:#E7E2D9"><div id=bar style="height:8px;border-radius:4px;background:#2F7D5B;width:0"></div></div>
+<div id=cnt style="position:absolute;left:250px;top:490px;font:500 14px JBM;color:#8A857C">0 / 312 photos</div>
+<div id=done style="position:absolute;left:250px;top:528px;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #E1DCD2;border-radius:12px;padding:10px 16px;font:500 16px Inter;color:#222">${icon('folder',22,'#2F7D5B',1.8)}Trip albums<span style="color:#9A958B;font-weight:400">6 folders</span></div></div>
+<div class=a id=ff style="left:950px;top:300px;transform:translate(-50%,-50%)"><svg width=250 height=152 viewBox="0 0 330 200"><path d="M10 10L160 100L10 190z M165 10L315 100L165 190z" fill=#0A0A0A stroke=#0A0A0A stroke-width=10 stroke-linejoin=round /></svg>
+<div class=mono style="position:absolute;left:50%;top:212px;transform:translateX(-50%);background:#0A0A0A;color:#fff;font-size:18px;padding:5px 12px;border-radius:7px;letter-spacing:.15em">4x</div></div>`);
+function SCENE(t){const c=eout(lin(t,...CARD));faceAt(13.5,t,[mix(1290,FC[0],c),FC[1],FC[2],FC[3]],[425,120,350,507],14,true);
+ const r=lin(t,...RUN);ST.forEach((_,i)=>{const a=i/ST.length,p=lin(r,a,a+.06);$('#k'+i).innerHTML=p>0?icon('check',14,'#fff',3):'';S($('#k'+i),{background:p>0?'#2F7D5B':'transparent',borderColor:p>0?'#2F7D5B':'#CFC9BD',transform:`scale(${p>0?back(p,2):1})`});$('#r'+i).style.opacity=.35+.65*lin(r,a-.05,a)});
+ $('#bar').style.width=(r*100)+'%';$('#cnt').textContent=`${Math.round(312*r)} / 312 photos`;$('#st').textContent=r<1?'Working on it':'Done in 3 min';
+ const d=lin(t,2.9,3.15);S($('#done'),{opacity:d,transform:`translateY(${(1-eout(d))*10}px)`});
+ const f=lin(t,FF[0],FF[0]+.15),o=t>FF[1]?0:1;S($('#ff'),{opacity:f>0?o:0,transform:`translate(-50%,-50%) scale(${back(f,2.2)})`})}
+</script>

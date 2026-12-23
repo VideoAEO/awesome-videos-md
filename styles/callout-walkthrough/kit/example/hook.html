@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// Split-screen hook, our framing: presenter on the LEFT, options on a warm panel on the RIGHT.
+// Each option lifts into a white pill, a tick or cross pops ~0.9 s later (measured), the last one grows and gets a hand-drawn coral ring.
+const W=[['Ask',196],['Sort',306],['Plan',416],['Build',526]];
+const LIFT=[[1.2,2.0],[2.85,9],[.3,1.2],[2.0,2.85]], MARK_T=[[1.0,'x',RED,2],[1.85,'check',GRN,0],[2.7,'x',RED,3]];
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=pn style="left:640px;top:0;width:640px;height:720px;background:${WARM}"></div>
+<div class=a style="right:26px;top:22px">${MARK(40)}</div>`+W.map(([w,y],i)=>`<div class=a id=w${i} style="left:960px;top:${y}px;transform:translate(-50%,-50%)"><div id=b${i} style="padding:10px 26px;border-radius:12px;font:400 45px Inter;color:#7F8494;white-space:nowrap">${w}</div></div>`).join('')
++MARK_T.map(([_,n,c,w],i)=>`<div class=a id=m${i} style="left:${[1040,1040,1040,1052][w]}px;top:${W[w][1]-19}px;width:38px;height:38px;border-radius:50%;background:${c};display:flex;align-items:center;justify-content:center">${icon(n,22,'#fff',3)}</div>`).join('')
++`<svg class=a style="left:820px;top:228px" width=290 height=160 viewBox="0 0 290 160"><path id=ring d="M150 18C230 14 278 44 272 82C266 124 196 146 128 142C58 138 14 112 18 76C22 40 80 16 160 22C210 26 246 40 258 58" fill=none stroke=${CORAL} stroke-width=4.5 stroke-linecap=round /></svg>
+<div class=a id=tag style="left:1086px;top:214px;background:${CORAL};color:#fff;font:600 26px Inter;padding:7px 15px;border-radius:8px">which one?</div>`);
+const ring=$('#ring'),L=ring.getTotalLength();ring.style.strokeDasharray=L;
+function SCENE(t){faceAt(4.0,t,[0,0,640,720],[320,40,560,630]);
+ W.forEach((_,i)=>{const [a,b]=LIFT[i],up=eout(lin(t,a,a+.25))*(1-eout(lin(t,b,b+.15))),big=i==1?back(lin(t,3.0,3.28),1.2):0,e=$('#b'+i);
+  S(e,{background:`rgba(250,248,244,${up})`,color:up>.5?'#111':'#7F8494',boxShadow:`0 3px 10px rgba(0,0,0,${.08*up})`});S($('#w'+i),{transform:`translate(-50%,-50%) scale(${1+.06*up+.24*big})`})});
+ MARK_T.forEach(([a],i)=>{const p=lin(t,a,a+.14);S($('#m'+i),{opacity:p>0?1:0,transform:`scale(${back(p,2.2)})`})});
+ ring.style.strokeDashoffset=L*(1-eio(lin(t,3.4,3.9)));const g=lin(t,3.95,4.1);S($('#tag'),{opacity:g,transform:`scale(${back(g,2)}) rotate(4deg)`})}
+</script>

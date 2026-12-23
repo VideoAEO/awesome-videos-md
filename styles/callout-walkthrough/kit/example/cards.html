@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// Numbered-cards title card, our layout: a 3 x 2 grid of labelled cards (the original uses placeholder lines in a 4 + 3 grid).
+// Cards rise and fade in 0.35 s, one every 0.33 s (measured); each edge flares orange as it lands; the one the video is about lifts at the end.
+const C=[['01','Sort files','folder'],['02','Read PDFs','doc'],['03','Fill sheets','sheet'],['04','Remember you','brain'],['05','Run on a timer','clock'],['06','Write the report','file']];
+const T0=.45,GAP=.33,PICK=3.0;
+$('#s').style.background=STAGE_BG;
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=tt style="left:0;right:0;top:118px;display:flex;justify-content:center;align-items:center;gap:14px"><div class=mono style="font-size:24px;color:#EDEDED">Six jobs, one assistant</div></div>`
++C.map(([n,l,ic],i)=>`<div class=a id=c${i} style="left:${172+(i%3)*318}px;top:${232+Math.floor(i/3)*170}px;width:300px;height:150px;border-radius:12px;background:#181818;border:1.5px solid #2C2C2C;padding:20px 22px">
+<div style="display:flex;justify-content:space-between"><div class=mono style="font-size:20px;color:${ORA};letter-spacing:.08em">${n}</div>${icon(ic,22,'#5A5A5A',1.8)}</div>
+<div class=mono style="font-size:21px;color:#C9C9C9;letter-spacing:.08em;margin-top:40px;font-weight:600">${l}</div></div>`).join(''));
+function SCENE(t){const tt=lin(t,.05,.35);S($('#tt'),{opacity:tt,transform:`translateY(${(1-eout(tt))*8}px)`});
+ C.forEach((_,i)=>{const a=T0+i*GAP,p=eout(lin(t,a,a+.35)),fl=lin(t,a+.2,a+.35)*(1-lin(t,a+.45,a+.95)),pk=i==0?eout(lin(t,PICK,PICK+.3)):0,dim=i!=0?lin(t,PICK,PICK+.3):0;
+  S($('#c'+i),{opacity:p*(1-.55*dim),transform:`translateY(${(1-p)*16-pk*10}px) scale(${1+pk*.04})`,borderColor:`rgba(200,138,45,${.18*p+.75*fl+.8*pk})`,boxShadow:`0 0 ${24*(fl+pk)}px rgba(200,138,45,${.35*(fl+pk)})`})})}
+</script>

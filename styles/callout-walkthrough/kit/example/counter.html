@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// Counter title card, our take: a track of 12 rounded squares (the original counts circles 1 to 10). Each fills orange in 0.2 s, in time with a voice counting, ~0.4 s apart (measured); the counter ticks with it and stops at 9.
+const N=12,TO=9,T0=.55,GAP=.38;
+$('#s').style.background=STAGE_BG;
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=tt class=mono style="left:0;right:0;top:236px;text-align:center"></div>
+<div class=a style="left:${640-(N*64+(N-1)*16)/2}px;top:350px;display:flex;gap:16px">${Array.from({length:N},(_,i)=>`<div id=q${i} style="width:64px;height:64px;border-radius:14px;border:2px solid #3A3A3A;display:flex;align-items:center;justify-content:center;font:700 17px JBM;color:#555">${i+1}</div>`).join('')}</div>
+<div class=a id=ct style="left:0;right:0;top:478px;display:flex;justify-content:center;gap:26px;font:700 25px JBM;letter-spacing:.2em;color:${ORA}"><span>HOURS</span><span id=n>0 / 12</span></div>`);
+$('#tt').innerHTML=`<span style="font:700 30px JBM;letter-spacing:.22em;color:#EDEDED">TIME BACK EACH WEEK</span>`;
+function SCENE(t){S($('#tt'),{opacity:lin(t,0,.3)});let k=0;
+ for(let i=0;i<N;i++){const a=T0+i*GAP,p=i<TO?lin(t,a,a+.2):0,e=$('#q'+i);if(p>=1)k=i+1;
+  S(e,{borderColor:p>0?ORA:'#3A3A3A',background:`rgba(200,138,45,${.22*p})`,color:p>.5?'#F4D9A8':'#555',transform:`scale(${p>0&&p<1?1+.12*Math.sin(p*Math.PI):1})`,boxShadow:p>0?`0 0 ${16*p}px rgba(200,138,45,.35)`:'none'})}
+ $('#n').textContent=`${k} / 12`;S($('#ct'),{opacity:lin(t,.2,.5)})}
+</script>

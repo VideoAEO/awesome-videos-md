@@ -12,7 +12,7 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-46-0b5cff)
+![Styles](https://img.shields.io/badge/styles-47-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [**Browse the styles →**](https://videoaeo.com/awesome-videos-md/) · [Request a style](../../issues/new/choose)
@@ -51,7 +51,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 ## Collection
 
 > [!TIP]
-> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 46 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
+> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 47 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
 
 ### Featured styles
 
@@ -95,7 +95,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 </table>
 
 <details>
-<summary><b>Browse all 46 styles (with GIFs & prompts)</b></summary>
+<summary><b>Browse all 47 styles (with GIFs & prompts)</b></summary>
 
 <br>
 
@@ -529,6 +529,16 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Cyan Halo video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
+- [**Callout Walkthrough**](https://videoaeo.com/awesome-videos-md/callout-walkthrough/) - A software tutorial led by a presenter: the person talks to camera, then screens sit as rounded windows on a near-black stage, and a yellow callout box, a short caption and small pills always show where to look. Chapter openers wipe in with an outlined title, numbered cards and counters build, and a small face card rides along on screen steps, 16:9. Types: product demo, explainer, promo. Assets you send: a screen recording of every step for a demo; a talking-head clip if you want a face. Needs: Claude only (HeyGen optional for the face). Professional: no. Sound effects and music included.
+
+  Good for: Software tutorials, product demos and how-to walkthroughs, 5 to 25 minutes, with chapters. Not good for: Short punchy promos, brand films, and talks with no screen to show.
+
+  <a href="https://videoaeo.com/awesome-videos-md/callout-walkthrough/"><img src="styles/callout-walkthrough/examples/preview.gif" width="420" alt="Callout Walkthrough style (our own example)"></a>
+
+  ```
+  Make a Callout Walkthrough video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
 - [**Clay Paper**](https://videoaeo.com/awesome-videos-md/clay-paper/) - A calm explainer led by a presenter: a person talks to camera in a bright room, and the film cuts to warm paper for thin-line diagrams with one sage diamond, lists that sort themselves and serif chapter titles, and to a dusty mint stage where a product window is pushed in on one control, 16:9. Types: explainer, product demo, thought leadership. Assets you send: the script or steps, and a talking-head clip if you want a face. Needs: Claude only (HeyGen optional for the face). Professional: no. Voice only, no music.
 
   Good for: Explaining how a product, setting or process works, 3 to 10 minute YouTube explainers. Not good for: Loud launch promos and fast social cuts.
@@ -568,7 +578,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 
 | Primary type | Styles |
 | --- | --- |
-| Product demo (15) | [Neon UI](https://videoaeo.com/awesome-videos-md/neon-ui/), [Orb Showcase](https://videoaeo.com/awesome-videos-md/orb-showcase/), [Daylight Desktop](https://videoaeo.com/awesome-videos-md/daylight-desktop/), [Marble Flow](https://videoaeo.com/awesome-videos-md/marble-flow/), [Ripple Pill](https://videoaeo.com/awesome-videos-md/ripple-pill/), [Aurora Prompt](https://videoaeo.com/awesome-videos-md/aurora-prompt/), [Linen Focus](https://videoaeo.com/awesome-videos-md/linen-focus/), [Bento Pop](https://videoaeo.com/awesome-videos-md/bento-pop/), [Blush Glass](https://videoaeo.com/awesome-videos-md/blush-glass/), [Haze Canvas](https://videoaeo.com/awesome-videos-md/haze-canvas/), [Icon Deck](https://videoaeo.com/awesome-videos-md/icon-deck/), [Wireframe Line](https://videoaeo.com/awesome-videos-md/wireframe-line/), [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/), [Ivory Player](https://videoaeo.com/awesome-videos-md/ivory-player/), [Lamplight](https://videoaeo.com/awesome-videos-md/lamplight/) |
+| Product demo (16) | [Neon UI](https://videoaeo.com/awesome-videos-md/neon-ui/), [Orb Showcase](https://videoaeo.com/awesome-videos-md/orb-showcase/), [Daylight Desktop](https://videoaeo.com/awesome-videos-md/daylight-desktop/), [Marble Flow](https://videoaeo.com/awesome-videos-md/marble-flow/), [Ripple Pill](https://videoaeo.com/awesome-videos-md/ripple-pill/), [Aurora Prompt](https://videoaeo.com/awesome-videos-md/aurora-prompt/), [Linen Focus](https://videoaeo.com/awesome-videos-md/linen-focus/), [Bento Pop](https://videoaeo.com/awesome-videos-md/bento-pop/), [Blush Glass](https://videoaeo.com/awesome-videos-md/blush-glass/), [Haze Canvas](https://videoaeo.com/awesome-videos-md/haze-canvas/), [Icon Deck](https://videoaeo.com/awesome-videos-md/icon-deck/), [Wireframe Line](https://videoaeo.com/awesome-videos-md/wireframe-line/), [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/), [Ivory Player](https://videoaeo.com/awesome-videos-md/ivory-player/), [Lamplight](https://videoaeo.com/awesome-videos-md/lamplight/), [Callout Walkthrough](https://videoaeo.com/awesome-videos-md/callout-walkthrough/) |
 | Promo (21) | [Cyan Halo](https://videoaeo.com/awesome-videos-md/cyan-halo/), [Frosted Icon](https://videoaeo.com/awesome-videos-md/frosted-icon/), [Horizon Beam](https://videoaeo.com/awesome-videos-md/horizon-beam/), [Plum Frost](https://videoaeo.com/awesome-videos-md/plum-frost/), [Bounce Tiles](https://videoaeo.com/awesome-videos-md/bounce-tiles/), [Sunset Grain](https://videoaeo.com/awesome-videos-md/sunset-grain/), [Glyph Trail](https://videoaeo.com/awesome-videos-md/glyph-trail/), [Spectrum Edge](https://videoaeo.com/awesome-videos-md/spectrum-edge/), [Morph Type](https://videoaeo.com/awesome-videos-md/morph-type/), [Sky Hero](https://videoaeo.com/awesome-videos-md/sky-hero/), [Ember Cloud](https://videoaeo.com/awesome-videos-md/ember-cloud/), [Black Silk](https://videoaeo.com/awesome-videos-md/black-silk/), [White Studio](https://videoaeo.com/awesome-videos-md/white-studio/), [Primary Pop](https://videoaeo.com/awesome-videos-md/primary-pop/), [Doodle Mascot](https://videoaeo.com/awesome-videos-md/doodle-mascot/), [Living Sketchbook](https://videoaeo.com/awesome-videos-md/living-sketchbook/), [Magenta Dawn](https://videoaeo.com/awesome-videos-md/magenta-dawn/), [Lilac Pane](https://videoaeo.com/awesome-videos-md/lilac-pane/), [Cobalt Comet](https://videoaeo.com/awesome-videos-md/cobalt-comet/), [Night Relay](https://videoaeo.com/awesome-videos-md/night-relay/), [Cinder Glass](https://videoaeo.com/awesome-videos-md/cinder-glass/) |
 | Social short (5) | [Mono Collage](https://videoaeo.com/awesome-videos-md/mono-collage/), [Violet Glow](https://videoaeo.com/awesome-videos-md/violet-glow/), [Red Dot Poster](https://videoaeo.com/awesome-videos-md/red-dot-poster/), [Kinetic Swiss](https://videoaeo.com/awesome-videos-md/kinetic-swiss/), [Acid Tablet](https://videoaeo.com/awesome-videos-md/acid-tablet/) |
 | Explainer (3) | [Glass 3D](https://videoaeo.com/awesome-videos-md/glass-3d/), [Grid Noir](https://videoaeo.com/awesome-videos-md/grid-noir/), [Clay Paper](https://videoaeo.com/awesome-videos-md/clay-paper/) |

@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// Chapter opener. Zig-zag wedge wipe (ours runs left to right; black teeth, then white, then the stage), 0.55 s.
+// The outlined title sweeps in from the right at 2x and tilted, settles in 0.3 s, fills white at 0.85 s, a thin blue slash passes, the sub-line rises at 1.0 s (measured).
+const PRE=WARM;window.INIT=async()=>{if(!window.PREV)return;window.PIMG=new Image();PIMG.src=PREV;await PIMG.decode()};
+$('#s').style.background=STAGE_BG;
+$('#s').insertAdjacentHTML('beforeend',plusses(20,7)+`<div class=a id=ix class=mono style="left:46px;top:40px;font:700 22px JBM;letter-spacing:.2em;color:#9A9A9A">01 / 06</div>
+<div class=a id=tw style="left:640px;top:330px"><div id=tl style="font:700 66px Oswald;letter-spacing:.02em;white-space:nowrap;transform:translate(-50%,-50%);-webkit-text-stroke:2px #fff;color:transparent">AUTO-SORT</div></div>
+<div class=a id=sl style="left:520px;top:246px;width:2px;height:170px;background:${BLU};box-shadow:0 0 8px ${BLU};transform-origin:50% 50%"></div>
+<div class=a id=sub style="left:0;right:0;top:384px;text-align:center;font:600 27px Oswald;letter-spacing:.06em;color:${BLU}">PART ONE · SORTING</div>`);
+const [c,g]=(()=>{const c=document.createElement('canvas');c.width=1920;c.height=1080;$('#s').appendChild(c);const g=c.getContext('2d');g.scale(1.5,1.5);return [c,g]})();
+const zz=y=>Math.abs(((y/90)%2+2)%2-1)*90; // triangle wave, teeth 180 px tall, 90 px deep
+function band(x0,x1,col){if(x1<=-200)return;g.fillStyle=col;g.beginPath();g.moveTo(x0-zz(0),0);for(let y=0;y<=720;y+=15)g.lineTo(x1+zz(y),y);for(let y=720;y>=0;y-=15)g.lineTo(x0+zz(y),y);g.closePath();g.fill()}
+function SCENE(t){g.clearRect(0,0,1280,720);
+ const e=d=>mix(-120,1480,eio(lin(t,d,d+.42)));const eK=e(0),eW=e(.07),eB=e(.14);
+ // prior scene still showing right of the leading edge
+ g.save();g.beginPath();g.moveTo(eK+zz(0),0);for(let y=0;y<=720;y+=15)g.lineTo(eK+zz(y),y);g.lineTo(1500,720);g.lineTo(1500,0);g.closePath();if(window.PIMG){g.clip();g.drawImage(PIMG,0,0,1280,720)}else{g.fillStyle=PRE;g.fill()}g.restore();
+ band(eW,eK,'#050505');band(eB,eW,'#F4F4F4');
+ const p=lin(t,.55,.85),q=eout(p);S($('#tl'),{transform:`translate(-50%,-50%) translateX(${(1-q)*520}px) scale(${mix(2,1,q)*(1+.035*eio(lin(t,1.0,2.8)))}) rotate(${mix(-9,0,q)}deg)`,opacity:p>0?1:0,color:`rgba(255,255,255,${eout(lin(t,.85,1.0))})`});
+ const s=lin(t,.9,1.2);S($('#sl'),{opacity:s>0&&s<1?1:0,transform:`translateX(${s*250}px) rotate(28deg)`});
+ const u=lin(t,1.0,1.25);S($('#sub'),{opacity:u,transform:`translateY(${(1-eout(u))*14}px)`,letterSpacing:`${.06+.05*eio(lin(t,1.1,2.8))}em`});S($('#ix'),{opacity:lin(t,1.1,1.4)})}
+</script>

@@ -1,0 +1,34 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// The signature callout on a made-up light-mode app (ours; the original's screen is a dark file browser).
+// Pills slide up 0.35 s; the yellow box traces in 0.25 s; the rest dims and softens; the caption card wipes open ABOVE the target (ours) and types ~55 letters a second; then the dot and line join them (measured order). A slow push-in runs throughout.
+const WX=110,WY=32,WW=1060,WH=596, BX=[836,58,196,42], CAP=[330,120,440,46], TXT='Turn it on once and it tidies every night';
+const P=[.3],BOX=[.9,1.15],DIM=[1.1,1.5],WIPE=[1.2,1.4],TYPE=1.42,LINE=[2.15,2.35];
+const rows=[['Invoices','214 files','Today, 09:12'],['Contracts','38 files','Yesterday'],['Receipts 2026','611 files','2 Dec'],['Team photos','1,204 files','28 Nov'],['Old notes','17 files','3 Oct'],['Exports','96 files','1 Oct']];
+const win=()=>`<div style="position:absolute;inset:0;border-radius:18px;background:#FBFAF7;overflow:hidden;font-family:Inter">
+<div style="height:40px;border-bottom:1px solid #E7E3DC;display:flex;align-items:center;gap:8px;padding-left:16px">${['#E86A5E','#E8BE4F','#5FC066'].map(c=>`<i style="width:12px;height:12px;border-radius:50%;background:${c}"></i>`).join('')}<div style="margin-left:auto;margin-right:auto;font:500 14px Inter;color:#8A857C">Mosswick</div></div>
+<div style="position:absolute;left:0;top:40px;bottom:0;width:210px;background:#F3F0EA;border-right:1px solid #E7E3DC;padding:18px 16px;font:500 15px Inter;color:#5E5A52">
+<div style="display:flex;gap:10px;align-items:center;margin-bottom:22px">${MARK(26)}<b style="color:#222">My desk</b></div>${['Inbox','Folders','Reports','Schedules','Memory'].map((x,i)=>`<div style="padding:8px 10px;border-radius:8px;margin-bottom:4px;${i==1?'background:#E6E1D7;color:#222':''}">${x}</div>`).join('')}</div>
+<div style="position:absolute;left:236px;top:64px;font:600 22px Inter;color:#222">Folders</div><div style="position:absolute;left:842px;top:63px;width:184px;height:32px;border-radius:9px;border:1px solid #DDD7CC;background:#fff;display:flex;align-items:center;gap:10px;padding:0 12px;font:500 15px Inter;color:#2B2924"><span style="width:30px;height:18px;border-radius:9px;background:#D9D4CA;position:relative"><i style="position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff"></i></span>Nightly tidy</div><div style="position:absolute;left:236px;top:98px;font:400 14px Inter;color:#9A958B">Watching 6 folders on this computer</div>
+<div style="position:absolute;left:236px;right:26px;top:136px;font:500 12px Inter;color:#A39E94;display:flex;padding:0 16px;letter-spacing:.04em"><span style="width:300px">NAME</span><span style="width:220px">SIZE</span><span>CHANGED</span></div>
+${rows.map((r,i)=>`<div style="position:absolute;left:236px;right:26px;top:${158+i*58}px;height:50px;border-radius:10px;${i%2?'':'background:#F4F1EB'};display:flex;align-items:center;padding:0 16px;font:400 16px Inter;color:#3B3832"><span style="width:300px;display:flex;align-items:center;gap:10px">${icon('folder',20,'#C2A15A',1.8)}<b style="font-weight:500;color:#222">${r[0]}</b></span><span style="width:220px">${r[1]}</span><span>${r[2]}</span></div>`).join('')}
+<div style="position:absolute;left:236px;right:26px;bottom:20px;height:48px;border-radius:12px;border:1px solid #E1DCD2;background:#fff;display:flex;align-items:center;padding:0 16px;font:400 15px Inter;color:#A39E94">Tell Mosswick what to tidy...<span style="margin-left:auto">${icon('send',18,'#B0AA9F')}</span></div></div>`;
+$('#s').style.background=STAGE_BG;
+$('#s').insertAdjacentHTML('beforeend',plusses(16,11)+`<div class=a id=cam style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0">
+<div class=a id=w1 style="left:${WX}px;top:${WY}px;width:${WW}px;height:${WH}px;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.55)">${win()}</div>
+<div class=a id=dm style="left:${WX}px;top:${WY}px;width:${WW}px;height:${WH}px;border-radius:18px;background:rgba(0,0,0,.5)"></div>
+<div class=a id=w2 style="left:${WX}px;top:${WY}px;width:${WW}px;height:${WH}px">${win()}</div>
+<svg class=a style="left:${WX}px;top:${WY}px;overflow:visible" width=${WW} height=${WH}><rect id=bx x=${BX[0]} y=${BX[1]} width=${BX[2]} height=${BX[3]} rx=9 fill=none stroke=${YEL} stroke-width=3.2 />
+<line id=ln x1=${BX[0]} y1=${BX[1]+BX[3]} x2=${CAP[0]+CAP[2]} y2=${CAP[1]+CAP[3]/2} stroke=${YEL} stroke-width=1.8 /><circle id=dt cx=${BX[0]} cy=${BX[1]+BX[3]} r=6 fill=${YEL} /></svg>
+<div class=a id=cp style="left:${WX+CAP[0]}px;top:${WY+CAP[1]}px;width:${CAP[2]}px;height:${CAP[3]}px;background:#fff;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 18px;font:400 20px Inter;color:#1A1A1A;white-space:nowrap;overflow:hidden"><span id=tx></span></div></div>
+<div class=a id=p0 style="left:40px;top:650px"></div><div class=a id=p1 style="left:40px;top:650px;display:none"></div>`);
+$('#p0').className='a pill';$('#p0').innerHTML='<b style="font-weight:600">1 of 3</b>&nbsp;&nbsp;·&nbsp;&nbsp;Nightly tidy';
+const bx=$('#bx'),BL=bx.getTotalLength();bx.style.strokeDasharray=BL;const ln=$('#ln'),LL=ln.getTotalLength();ln.style.strokeDasharray=LL;
+const cx=WX+BX[0]-60,cy=WY+BX[1]+60;
+function SCENE(t){const z=mix(1,1.14,eio(lin(t,0,4.6)));S($('#cam'),{transform:`translate(${cx*(1-z)}px,${cy*(1-z)}px) scale(${z})`});
+ P.forEach((a,i)=>{const p=eout(lin(t,a,a+.35));S($('#p'+i),{transform:`translateY(${(1-p)*90}px)`})});
+ const d=eout(lin(t,...DIM));S($('#w1'),{filter:d>0?`blur(${d*2.6}px)`:'none'});$('#dm').style.opacity=d;
+ $('#w2').style.clipPath=`inset(${BX[1]-4}px ${WW-BX[0]-BX[2]-4}px ${WH-BX[1]-BX[3]-4}px ${BX[0]-4}px round 9px)`;$('#w2').style.opacity=d>0?1:0;
+ bx.style.strokeDashoffset=BL*(1-eio(lin(t,...BOX)));bx.style.opacity=t>=BOX[0]?1:0;
+ const w=eout(lin(t,...WIPE));S($('#cp'),{clipPath:`inset(0 ${(1-w)*100}% 0 0 round 8px)`,opacity:w>0?1:0});typed($('#tx'),TXT,Math.max(0,(t-TYPE)*55));
+ const l=lin(t,...LINE);ln.style.strokeDashoffset=LL*(1-eout(l));ln.style.opacity=l>0?1:0;S($('#dt'),{opacity:l>0?1:0,transform:`scale(${back(lin(t,LINE[0],LINE[0]+.15),2)})`,transformOrigin:`${BX[0]}px ${BX[1]+BX[3]}px`})}
+</script>

@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf8><script src="cw.js"></script><body><div id=s></div><script>
+// Presenter close: Andy's HeyGen twin full frame, with one slanted black lower third (used once or twice a video).
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=lt style="left:640px;top:604px"><div style="transform:translateX(-50%) skewX(-12deg);background:#0A0A0A;padding:10px 34px;box-shadow:0 8px 22px rgba(0,0,0,.35)"><div style="transform:skewX(12deg);font:600 32px Oswald;letter-spacing:.06em;color:#fff;white-space:nowrap">STEPS IN THE NOTES</div></div></div>`);
+function SCENE(t){faceAt(20.0,t,[0,0,1280,720],[140,110,940,529]);const p=lin(t,.5,.8);S($('#lt'),{opacity:p>0?1:0,transform:`translateY(${(1-back(p,1.4))*120}px)`})}
+</script>
