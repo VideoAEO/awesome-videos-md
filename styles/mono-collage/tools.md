@@ -22,8 +22,6 @@ Optional paid extra: ElevenLabs, for a voice-over. It has a free plan to try. Sk
 Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
 <!-- glance:end -->
 
-
-
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Claude, an image tool and the free tools are required. The other paid tools give the best result, and each has a free fallback.
