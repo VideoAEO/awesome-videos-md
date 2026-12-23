@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// presenter card on the left; a plain label pill and a total on the right; a line-drawn laptop draws itself,
+// three flat bands fill it left to right and each band gets a label on a short leader line below
+const SRC=20.0, PILL=[.05,.3], DRAW=[.3,1.1], SEG=[[1.2,1.9],[1.9,2.7],[2.7,3.3]], TOT=[3.2,3.7];
+const X0=560,W=520,Y0=200,H=250, CUT=[0,.42,.78,1], COL=[GR,YE,RO], LAB=['Plan $490','Add-ons','Renewal'];
+board();const fc=card('pc',64,150,300,400);
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=pl style="left:${X0}px;top:92px;border:2px solid #111;border-radius:12px;padding:3px"><div class=pill style="padding:10px 22px;font-size:24px;min-width:40px;min-height:52px" id=pt></div></div>
+<div class=a id=tot style="right:${1280-X0-W}px;top:84px;text-align:right"><div style="font-size:15px;font-weight:600;color:#666">Year one</div><div id=tn style="font-size:44px;font-weight:700;line-height:1.05">$0</div></div>
+${LAB.map((l,i)=>`<div class=a id=l${i} style="left:${X0+W*(CUT[i]+CUT[i+1])/2-80}px;width:160px;top:${Y0+H+8}px;text-align:center"><div style="width:2px;height:22px;background:#111;margin:0 auto 6px"></div><div class=lab>${l}</div></div>`).join('')}
+<div class=a style="left:${X0}px;top:${Y0}px;width:${W}px;height:${H}px">${COL.map((c,i)=>`<div class=a id=g${i} style="left:${W*CUT[i]}px;top:0;height:${H}px;background:${c}"></div>`).join('')}</div>
+<svg class=a style="left:${X0}px;top:${Y0}px" width=${W} height=${H} viewBox="0 0 ${W} ${H}" fill=none stroke="#111" stroke-width=5 stroke-linejoin=round stroke-linecap=round>
+ <path id=lp pathLength=1 d="M92 26 H428 a14 14 0 0 1 14 14 V196 H78 V40 a14 14 0 0 1 14 -14 Z M112 52 H408 V172 H112 Z M30 206 H490 l-18 22 H48 Z M226 206 v8 h68 v-8"/></svg>`);
+function SCENE(t){faceInto(fc,SRC+t);const p=eout(lin(t,...PILL));S($('#pl'),{opacity:p,transform:`translateY(${(1-p)*-6}px)`});$('#pt').style.background=`color-mix(in srgb,#aaa ${(1-p)*100}%,#111)`;typeAt($('#pt'),'Yearly plan',t,.3,20);
+ $('#lp').style.strokeDasharray=1;$('#lp').style.strokeDashoffset=1-eio(lin(t,...DRAW));
+ SEG.forEach((s,i)=>{const q=eio(lin(t,...s));$('#g'+i).style.width=(W*(CUT[i+1]-CUT[i])*q)+'px';const l=lin(t,s[0]+.2,s[0]+.5);S($('#l'+i),{opacity:l,transform:`translateY(${(1-eout(l))*-6}px)`})});
+ const a=eout(lin(t,...TOT));S($('#tot'),{opacity:Math.min(1,lin(t,1.1,1.4))});$('#tn').textContent=fmt(612*eout(lin(t,1.2,3.6)))}
+</script>

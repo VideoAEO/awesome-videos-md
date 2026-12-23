@@ -1,6 +1,6 @@
 # Sounds for Cinder Glass
 
-All public domain (CC0): free to use, change and share, no credit needed (credit given below anyway). Picked by description and measurement, so swap any that sound wrong. The whoosh is also used by Mono Collage; the music and tick are not used by another style.
+All public domain (CC0): free to use, change and share, no credit needed (credit given below anyway). Picked by description and measurement, so swap any that sound wrong. The whoosh is also used by Mono Collage; all three are also used by Oat Board.
 
 | File | Use it for | Source |
 |------|------------|--------|

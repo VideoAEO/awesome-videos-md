@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// end card: oat panel, app tile pops, name and line wipe in grey to ink
+board();
+$('#s').insertAdjacentHTML('beforeend',`<div class="a oat" id=pn style="left:290px;top:170px;width:700px;height:380px"></div>
+<div class=a style="left:290px;top:170px;width:700px;height:380px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+ <div id=tile style="width:96px;height:96px;border-radius:26px;background:${OR};display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.18)">${FLAG(54,'#111')}</div>
+ <div id=nm style="font-size:46px;font-weight:700;letter-spacing:-.01em"></div><div id=ln style="font-size:22px;font-weight:600;color:#4a3a28"></div>
+ <div id=url class=pill style="font-size:16px;padding:8px 16px">pennant.example</div></div>`);
+words($('#nm'),'Pennant');words($('#ln'),'Pay for the plan you actually use.');
+function SCENE(t){const p=eout(lin(t,0,.35));S($('#pn'),{opacity:p,transform:`scale(${.96+.04*p})`});S($('#tile'),{transform:`scale(${back(lin(t,.25,.55))})`});
+ wordsAt($('#nm'),t,.55,{from:'#a99'});wordsAt($('#ln'),t,.85,{step:.07,from:'#b9a'});const u=eout(lin(t,1.5,1.8));S($('#url'),{opacity:u,transform:`translateY(${(1-u)*-6}px)`})}
+</script>

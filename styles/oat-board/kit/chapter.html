@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// The presenter talks, then a cream gradient card pushes in from the right; the title settles grey to ink and an orange swoosh draws under it
+const SRC=28.0, PUSH=[.55,1.0], TITLE=1.15, SW=[1.75,2.25];
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=cd style="inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,#fff 0%,#fff 35%,#FDEBD0 75%,#F9D49E 100%)">
+ <div class=a id=tt style="left:0;right:0;top:318px;text-align:center;font-size:52px;font-weight:700;letter-spacing:-.01em"></div>
+ <svg class=a style="left:440px;top:392px" width=400 height=40 viewBox="0 0 400 40" fill=none stroke="${OR}" stroke-linecap=round><path id=s1 pathLength=1 stroke-width=7 d="M12 26 C110 12 260 10 388 18"/><path id=s2 pathLength=1 stroke-width=4 d="M60 34 C150 26 250 25 340 29"/></svg></div>`);
+words($('#tt'),'Before you pick a plan');
+function SCENE(t){faceFull(SRC+t);const p=eio(lin(t,...PUSH));S($('#cd'),{transform:`translateX(${(1-p)*1300}px)`});
+ wordsAt($('#tt'),t,TITLE,{step:.09,dur:.2,from:'#b9b9b9'});const s=eio(lin(t,...SW)),s2=eio(lin(t,SW[0]+.15,SW[1]+.1));
+ S($('#s1'),{strokeDasharray:1,strokeDashoffset:1-s,opacity:s>0?1:0});S($('#s2'),{strokeDasharray:1,strokeDashoffset:1-s2,opacity:s2>0?1:0})}
+</script>

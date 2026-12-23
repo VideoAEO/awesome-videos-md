@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// hard cut to the board: presenter card on the left, oat panel on the right; title wipes in grey-to-ink, dark rows drop in and type
+const SRC=0.4, TITLE=.15, ROWS=[.85,1.25,1.65,2.05], ITEMS=['Monthly plan','Yearly plan','Lifetime licence','Free tier'];
+board();const fc=card('pc',64,150,300,400);
+$('#s').insertAdjacentHTML('beforeend',`<div class="a oat" style="left:420px;top:92px;width:800px;height:500px"></div>
+<div class=a id=tt style="left:478px;top:140px;font-size:28px;font-weight:700"></div>
+${ITEMS.map((x,i)=>`<div class="a pill" id=p${i} style="left:478px;top:${218+i*82}px;width:560px;height:60px;padding:0 20px;gap:16px;font-size:20px"><span style="width:12px;height:12px;border-radius:50%;background:${OR};flex:none"></span><span id=x${i}></span>${i==3?`<span id=tag style="margin-left:auto;background:${OR};color:#111;font-size:13px;font-weight:700;padding:4px 10px;border-radius:7px">SOON</span>`:''}</div>`).join('')}`);
+words($('#tt'),'Which plan fits you?');
+function SCENE(t){faceInto(fc,SRC+t);wordsAt($('#tt'),t,TITLE,{step:.1,from:'#9a9a9a'});
+ ROWS.forEach((r,i)=>{const p=eout(lin(t,r,r+.25));S($('#p'+i),{opacity:p,transform:`translateY(${(1-p)*-8}px)`,background:`color-mix(in srgb,#b5a58f ${(1-p)*100}%,#1a1a1a)`});typeAt($('#x'+i),ITEMS[i],t,r+.15,22)});
+ const g=lin(t,2.6,2.85);S($('#tag'),{opacity:g,transform:`scale(${back(g)})`})}
+</script>

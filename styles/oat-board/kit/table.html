@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// presenter card on the left; the table rises and fills cell by cell; a total counts up in the table's top-right corner;
+// the cheapest row gets an orange band
+const SRC=24.0, COUNT=[.15,1.0], ROWS0=.9, STEP=.11, BEST=[3.05,3.35];
+const HEAD=['Plan','Upfront','Per month','2-year total'], DATA=[['Monthly','$0','$49','$1,176'],['Yearly','$490','$0','$980'],['Lifetime','$1,188','$0','$1,188']];
+board();const fc=card('pc',64,170,290,380);
+$('#s').insertAdjacentHTML('beforeend',`<div class=a style="right:96px;top:64px;display:flex;align-items:center;gap:18px">
+ <div style="text-align:right"><div id=n style="font-size:62px;font-weight:700;line-height:1;letter-spacing:-.02em">$0</div><div id=nl style="font-size:17px;font-weight:600;color:#666;margin-top:4px">cheapest over two years</div></div>
+ <div id=tile style="width:78px;height:78px;border-radius:20px;background:${OR};display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.18)">${FLAG(42,'#111')}</div></div>
+<div class=a id=tb style="left:420px;top:210px;width:764px;border:2px solid #cfcfcf;border-radius:6px;overflow:hidden;background:#fff">
+ <div id=hd style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;background:#2b2b2b;color:#fff;font-size:15px;font-weight:600;height:52px;align-items:center">${HEAD.map(h=>`<div style="padding:0 18px">${h}</div>`).join('')}</div>
+ ${DATA.map((r,i)=>`<div class=row id=rw${i} style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;height:78px;align-items:center;border-top:1px solid #e2e2e2;font-size:20px;font-weight:600;position:relative">
+   <div class=a id=bd${i} style="inset:0;background:rgba(247,148,29,.16);opacity:0"></div>${r.map((c,j)=>`<div style="padding:0 18px;position:relative;${j==0?'font-weight:700':''}" id=c${i}${j}></div>`).join('')}</div>`).join('')}</div>`);
+function SCENE(t){faceInto(fc,SRC+t);const c=eout(lin(t,...COUNT));$('#n').textContent=fmt(980*c);S($('#tile'),{transform:`scale(${back(lin(t,0,.3))})`});
+ S($('#nl'),{opacity:lin(t,.6,.9)});const h=eout(lin(t,.55,.85));S($('#tb'),{opacity:h,transform:`translateY(${(1-h)*14}px)`});
+ let k=0;DATA.forEach((r,i)=>r.forEach((v,j)=>{const t0=ROWS0+.25+k*STEP;k++;typeAt($(`#c${i}${j}`),v,t,t0,26)}));
+ const b=eio(lin(t,...BEST));S($('#bd1'),{opacity:b});$('#c13').style.color=`color-mix(in srgb,${OR} ${b*100}%,${INK})`;$('#c13').style.fontWeight=b>.5?700:600}
+</script>

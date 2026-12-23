@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// The presenter talks (punched in, shifted left); on a dark part of the room beside them a heading wipes in, then four rows each pop an orange check and wipe in their words
+const SRC=5.0, HEAD=.25, ROWS=[.85,1.35,1.85,2.35], ITEMS=['Cancel any month','Small first bill','Switch plans freely','Scales with you'];
+$('#s').insertAdjacentHTML('beforeend',`<div class="a on-face" style="left:985px;top:205px;width:290px">
+ <div id=h style="font-size:34px;font-weight:700;letter-spacing:-.01em;margin-bottom:18px"></div>
+ ${ITEMS.map((x,i)=>`<div style="display:flex;align-items:center;gap:14px;margin:12px 0"><div class=ck id=c${i}>${CHECK}</div><div id=r${i} style="font-size:23px;font-weight:600"></div></div>`).join('')}</div>`);
+words($('#h'),'Pay monthly');ITEMS.forEach((x,i)=>words($('#r'+i),x));
+function SCENE(t){faceFull(SRC+t,{s:1.36,dx:-215});wordsAt($('#h'),t,HEAD,{step:.12});
+ ROWS.forEach((r,i)=>{const p=lin(t,r,r+.24);S($('#c'+i),{opacity:p,transform:`scale(${back(p)})`});wordsAt($('#r'+i),t,r+.12,{step:.08,dur:.16})})}
+</script>

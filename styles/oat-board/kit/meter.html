@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><script src="ob.js"></script><body><div id=s></div><script>
+// The presenter talks (punched in, shifted right); in the lower-left third three separate dark pills fill one after another,
+// then an orange price tag pops over the last one
+const SRC=12.0, CAP=.2, PILLS=[[.3,.55],[.45,.7],[.6,.85]], FILL=[[.85,1.25],[1.35,1.75],[1.85,2.25]], TAG=[2.4,2.7];
+const L=60,T=540, LAB=['Seats','Storage','Add-ons'], VAL=[.9,.6,.75], COL=['#9a9a9a','#c8c8c8',OR];
+$('#s').insertAdjacentHTML('beforeend',`<div class="a on-face" id=cp style="left:${L}px;top:${T-54}px;font-size:24px;font-weight:700;text-shadow:0 2px 16px rgba(0,0,0,.85),0 1px 4px rgba(0,0,0,.8)"></div>
+${LAB.map((l,i)=>`<div class=a id=p${i} style="left:${L}px;top:${T+i*50}px;width:360px;height:40px;display:flex;align-items:center;gap:12px">
+ <div class=on-face style="width:84px;font-size:16px;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.9)">${l}</div>
+ <div style="flex:1;height:30px;border:2px solid rgba(255,255,255,.92);border-radius:15px;background:rgba(16,14,24,.78);overflow:hidden;position:relative"><div id=f${i} style="position:absolute;left:0;top:0;bottom:0;width:0;background:${COL[i]};border-radius:13px"></div></div></div>`).join('')}
+<div class=a id=tg style="left:${L+372}px;top:${T+104}px;width:100px;text-align:center;background:${OR};color:#111;border-radius:9px;font-size:17px;font-weight:700;padding:4px 0;box-shadow:0 4px 12px rgba(0,0,0,.35)">+$18/mo</div>`);
+words($('#cp'),'Where the bill grows');
+function SCENE(t){faceFull(SRC+t,{s:1.32,dx:195});wordsAt($('#cp'),t,CAP,{step:.1});
+ PILLS.forEach((p,i)=>{const o=eout(lin(t,...p));S($('#p'+i),{opacity:o,transform:`translateX(${(1-o)*-14}px)`});$('#f'+i).style.width=(VAL[i]*eio(lin(t,...FILL[i]))*100)+'%'});
+ const g=lin(t,...TAG);S($('#tg'),{opacity:g,transform:`translateY(${(1-eout(g))*8}px) scale(${back(g)})`,transformOrigin:'50% 100%'})}
+</script>
