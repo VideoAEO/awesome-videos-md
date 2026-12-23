@@ -1,5 +1,26 @@
 # Tools for Living Sketchbook
 
+<!-- glance:start -->
+## Required or optional, free or paid
+
+The only thing you have to pay for is Claude. Claude Code comes with the Claude Pro plan ($20 a month). Every other required tool is free.
+
+Optional paid extras: OpenArt and ElevenLabs. ElevenLabs has a free plan to try. Skip them and the video still gets made; the table says what changes.
+
+| Job | Tool | Do you need it? | Cost |
+|---|---|---|---|
+| Runs the whole video | Claude Code | Required | Paid (Claude Pro plan, $20 a month) |
+| Ink, paint, paper, fire and camera | Python with NumPy, OpenCV, Numba and Pycairo | Required | Free |
+| Font | Edu NSW ACT Foundation (Google Fonts) | Required | Free |
+| Sound effects and music | Public-domain (CC0) recordings | Required | Free |
+| Encoding and sound mix | ffmpeg | Required | Free |
+| More detailed pictures (people, busy streets) | An image tool such as OpenArt | Optional. Without it: keep to simple shapes: boats, houses, trees, cloth | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+| Voice-over | ElevenLabs (voice Bill) | Optional. Without it: no voice at all, as in our example, or your own recording | Free or paid (Free plan: 10,000 credits a month, personal use only. $6 a month to use it commercially) |
+
+Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
+<!-- glance:end -->
+
+
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Only Claude and the free tools are required. No image tool: the ink and the paint are drawn from the same shapes in code, which is why they line up.

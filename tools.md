@@ -43,7 +43,7 @@ Find the job, then the line that matches the shot. The details for each tool are
 ### Claude (Claude Code)
 
 **Job:** the agent. Reads the style, writes the script and shot list, writes and runs all the code, checks its own frames.
-**Cost:** a Claude plan. Use the strongest model you have for the build; it writes the motion code.
+**Cost:** a Claude plan. Claude Pro ($20 a month, checked 23 Dec 2026) is the cheapest plan that includes Claude Code. Use the strongest model you have for the build; it writes the motion code.
 **Pros:** does every step end to end; can look at its own frames and fix them.
 **Cons:** cannot hear audio. It picks sounds from descriptions and loudness, so a person should listen before publishing.
 **Required:** always.

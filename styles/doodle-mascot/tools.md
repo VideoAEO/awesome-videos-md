@@ -1,5 +1,28 @@
 # Tools for Doodle Mascot
 
+<!-- glance:start -->
+## Required or optional, free or paid
+
+The only thing you have to pay for is Claude. Claude Code comes with the Claude Pro plan ($20 a month). Every other required tool is free.
+
+Optional paid extras: OpenArt and ElevenLabs. ElevenLabs has a free plan to try. Skip them and the video still gets made; the table says what changes.
+
+| Job | Tool | Do you need it? | Cost |
+|---|---|---|---|
+| Runs the whole video | Claude Code | Required | Paid (Claude Pro plan, $20 a month) |
+| Mascots, props, the cobalt frame, giant line, boards and every word | HTML canvas in Chrome, or Python with Pillow (kit/doodle.py) | Required | Free |
+| Font | Inter (Google Fonts) | Required | Free |
+| Encoding and sound mix | ffmpeg | Required | Free |
+| Sound effects and music | Public-domain set that ships with the style (key, pop, done, whoosh, music) | Included | Free (Comes with the style) |
+| Product shots (promo and product demo) | Your own light-mode screen recordings | Optional. Without it: explainers and shorts use generic screens drawn in code | Free |
+| Detailed prop drawings | OpenArt (Nano Banana 2), ink-line style | Optional. Without it: simpler props drawn in code, as on this page | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+| Voice-over with word timings | ElevenLabs (voice Bill) | Optional. Without it: your own recording, any text-to-speech, or music only like the original | Free or paid (Free plan: 10,000 credits a month, personal use only. $6 a month to use it commercially) |
+| Word timings for your own recording | Whisper | Optional. Only needed if your voice-over does not come from ElevenLabs | Free |
+
+Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
+<!-- glance:end -->
+
+
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Only Claude and the free tools are required.

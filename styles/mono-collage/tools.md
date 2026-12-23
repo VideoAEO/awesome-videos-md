@@ -1,5 +1,28 @@
 # Tools for Mono Collage
 
+<!-- glance:start -->
+## Required or optional, free or paid
+
+You have to pay for Claude and OpenArt. Claude Code comes with the Claude Pro plan ($20 a month). This style needs pictures from OpenArt: plans start at $14 a month in credits ($34 a month for commercial use). Every other required tool is free.
+
+Optional paid extra: ElevenLabs, for a voice-over. It has a free plan to try. Skip it and the video still gets made.
+
+| Job | Tool | Do you need it? | Cost |
+|---|---|---|---|
+| Runs the whole video | Claude Code | Required | Paid (Claude Pro plan, $20 a month) |
+| Black and white cut-outs | OpenArt (about 20 credits a picture) | Required. Any image generator works | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+| Cutting subjects off their background | rembg (free background remover) | Required | Free |
+| Words, moves, flash, end card | Python with Pillow and NumPy | Required | Free |
+| Font | Montserrat (Google Fonts) | Required | Free |
+| Putting it together | ffmpeg | Required | Free |
+| Sound effects and music | Public-domain set that ships with the style | Included. ElevenLabs can make custom sounds | Free (Comes with the style) |
+| Voice-over | ElevenLabs, voice "Bill" | Optional. Without it: record it yourself or use any text-to-speech | Free or paid (Free plan: 10,000 credits a month, personal use only. $6 a month to use it commercially) |
+| A subject that moves on its own | Image-to-video in OpenArt (such as Kling or Veo) | Optional. Without it: cut-outs moved in code | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+
+Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
+<!-- glance:end -->
+
+
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Claude, an image tool and the free tools are required. The other paid tools give the best result, and each has a free fallback.

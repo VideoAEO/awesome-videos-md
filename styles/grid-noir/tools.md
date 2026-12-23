@@ -1,5 +1,27 @@
 # Tools for Grid Noir
 
+<!-- glance:start -->
+## Required or optional, free or paid
+
+You have to pay for Claude and OpenArt. Claude Code comes with the Claude Pro plan ($20 a month). This style needs pictures from OpenArt: plans start at $14 a month in credits ($34 a month for commercial use). Every other required tool is free.
+
+Optional paid extra: ElevenLabs, for a voice-over. It has a free plan to try. Skip it and the video still gets made.
+
+| Job | Tool | Do you need it? | Cost |
+|---|---|---|---|
+| Runs the whole video | Claude Code | Required | Paid (Claude Pro plan, $20 a month) |
+| Black and white object stills, one per shot | OpenArt (Nano Banana 2, about 20 credits a still) | Required. The style is built on photo cut-outs | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+| Cutting each object out | rembg (background removal) | Required | Free |
+| Pages, grid, words, red phrase, arrows, edge split, grain | Python with Pillow and NumPy (kit/draw.py) | Required | Free |
+| Encoding and sound mix | ffmpeg | Required | Free |
+| Fonts | Great Vibes and Poppins (Google Fonts, in kit/fonts/) | Included | Free (Comes with the style) |
+| Sound effects and music | The set that ships with the style | Included. ElevenLabs can make custom ones | Free (Comes with the style) |
+| Voice-over | ElevenLabs (voice Bill) | Optional. Without it: your own recording or any text-to-speech | Free or paid (Free plan: 10,000 credits a month, personal use only. $6 a month to use it commercially) |
+
+Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
+<!-- glance:end -->
+
+
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Claude, an image tool and the free tools are required. The other paid tools give the best result, and each has a free fallback.

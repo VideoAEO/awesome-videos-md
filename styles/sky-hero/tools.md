@@ -1,5 +1,29 @@
 # Tools for Sky Hero
 
+<!-- glance:start -->
+## Required or optional, free or paid
+
+The only thing you have to pay for is Claude. Claude Code comes with the Claude Pro plan ($20 a month). Every other required tool is free.
+
+Optional paid extras: OpenArt and ElevenLabs. ElevenLabs has a free plan to try. Skip them and the video still gets made; the table says what changes.
+
+| Job | Tool | Do you need it? | Cost |
+|---|---|---|---|
+| Runs the whole video | Claude Code | Required | Paid (Claude Pro plan, $20 a month) |
+| Stage, lines, gradient words, compositing | Python with Pillow and NumPy (kit/sky.py), or HTML canvas in Chrome | Required | Free |
+| Font | Inter (Google Fonts) | Required | Free |
+| Encoding and sound mix | ffmpeg | Required | Free |
+| Sound effects and music | Public-domain set that ships with the style | Included. ElevenLabs can make custom ones | Free (Comes with the style) |
+| Screens shown on the product | Your own screenshots | Promos only | Free |
+| The product rising, opening and turning | Blender with a 3D model of your product | Optional. Without it: a simple device drawn in CSS 3D in headless Chrome, or OpenArt image-to-video from your photo | Free |
+| Product moves from a photo | OpenArt image-to-video (or a similar tool) | Optional. Without it: your product photos cut out and moved in 2D: loses the turning and opening | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+| Cut-outs of your product photos | rembg | Optional. Without it: your own cut-outs | Free |
+| Voice-over | ElevenLabs (voice Bill) | Optional. Without it: no voice (the style works with music only) | Free or paid (Free plan: 10,000 credits a month, personal use only. $6 a month to use it commercially) |
+
+Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
+<!-- glance:end -->
+
+
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Only Claude and the free tools are required. The paid tools give the best result, and each has a free fallback.
