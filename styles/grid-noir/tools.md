@@ -22,6 +22,7 @@ Required: the style can't be made without it. Included: comes in this folder. Pr
 <!-- glance:end -->
 
 
+
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
 
 Claude, an image tool and the free tools are required. The other paid tools give the best result, and each has a free fallback.

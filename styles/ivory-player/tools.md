@@ -5,7 +5,7 @@
 
 The only thing you have to pay for is Claude. Claude Code comes with the Claude Pro plan ($20 a month). Every other required tool is free.
 
-Optional paid extras: OpenArt and ElevenLabs. ElevenLabs has a free plan to try. Skip them and the video still gets made; the table says what changes.
+Optional paid extras: HeyGen or OpenArt and ElevenLabs. ElevenLabs has a free plan to try. Skip them and the video still gets made; the table says what changes.
 
 | Job | Tool | Do you need it? | Cost |
 |---|---|---|---|
@@ -16,12 +16,13 @@ Optional paid extras: OpenArt and ElevenLabs. ElevenLabs has a free plan to try.
 | Encoding and sound mix | ffmpeg | Required | Free |
 | Sound effects and music | Public-domain set that ships with the style (click, paper, whoosh, pop, a lo-fi track) | Included. ElevenLabs can make custom ones | Free (Comes with the style) |
 | The presenter | Your own talking-head recording | Promos only. Without it: an avatar can stand in | Free |
-| A presenter without filming | HeyGen avatar, or OpenArt (an image of a made-up person, then image-to-video, as in our film) | Optional. Without it: record yourself on a phone against a plain wall | Paid (Plans from $14 a month in credits. $34 a month plan for commercial use) |
+| A presenter without filming | HeyGen avatar, or OpenArt (an image of a made-up person, then image-to-video, as in our film) | Optional. Without it: record yourself on a phone against a plain wall | Free or paid (HeyGen: Free plan: 3 watermarked videos a month, up to 1 minute each. $29 a month (Creator) to remove the watermark. OpenArt: Plans from $14 a month in credits. $34 a month plan for commercial use) |
 | Product screens | Your own screen recordings, light mode | Optional. Without it: explainers can use charts drawn in code | Free |
 | Voice-over | Your own voice, or ElevenLabs (voice Bill) | Optional. Without it: your own recording | Free or paid (Free if you use your own. Free plan: 10,000 credits a month, personal use only. $6 a month to use it commercially) |
 
 Required: the style can't be made without it. Included: comes in this folder. Promos only: needed only when the video shows your real product. Optional: the video still gets made without it. Prices from each tool's own site, 23 Dec 2026. Setup details are in the table below.
 <!-- glance:end -->
+
 
 
 How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
