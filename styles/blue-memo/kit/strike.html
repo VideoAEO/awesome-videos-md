@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset=utf8><script src="bm.js"></script><body><div id=s class=paper><div class=cam id=cam></div></div><script>
+// cold open (ours): a mass pitch sheet greys out, the big claim rises, a red marker strikes through the words themselves, the answer rises under it with a tick
+const DIM=[.15,.45],L=[.35,1.5],SLASH=[.95,1.3],PUSH=[0,3.6];
+const rows=['The Margin Call','Founder Hours','Build in Quiet','Second Shift','Small Bets Radio','The Ops Room','Night Desk','Plain Numbers','Tiny Teams','Revenue Club','The Long Game','Open Ledger'];
+$('#cam').insertAdjacentHTML('beforeend',`<div class=a id=sheet style="left:250px;top:92px;width:780px;height:520px;background:#fff;border:1px solid #E5E7EB;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,.08);padding:22px 28px;box-sizing:border-box;font-size:13px">
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><div style="font-weight:700;font-size:15px">Pitch list <span style="color:${GREY};font-weight:500">· 400 shows</span></div><div style="background:${BLUE};color:#fff;border-radius:6px;padding:5px 12px;font-weight:600;font-size:12px">Send to all</div></div>
+ <div style="display:grid;grid-template-columns:28px 1.4fr 1fr 1fr;row-gap:0;color:#374151">${['#','Show','Host email','Template'].map(h=>`<div style="color:${GREY};font-weight:600;padding:6px 0;border-bottom:1px solid #E5E7EB">${h}</div>`).join('')}
+ ${rows.map((r,i)=>`<div style="padding:7px 0;border-bottom:1px solid #F1F2F4;color:${GREY}">${i+1}</div><div style="padding:7px 0;border-bottom:1px solid #F1F2F4">${r}</div><div style="padding:7px 0;border-bottom:1px solid #F1F2F4;color:${GREY}">hello@${r.toLowerCase().replace(/[^a-z]/g,'')}.example</div><div style="padding:7px 0;border-bottom:1px solid #F1F2F4">Generic v3</div>`).join('')}</div></div>
+ <div class=a id=dim style="left:-40px;top:-40px;width:1360px;height:800px;background:rgba(70,72,78,1)"></div>`);
+const [c,g]=cv('ink');
+$('#cam').insertAdjacentHTML('beforeend',`<div class=a style="left:0;width:1280px;top:250px;text-align:center;font-weight:800;line-height:1;letter-spacing:-.01em">
+ <div id=l1 style="font-size:96px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.35)">400 PITCHES</div>
+ <div id=l2 style="font-size:44px;font-weight:600;color:#fff;margin-top:52px;letter-spacing:0;display:inline-flex;align-items:center;gap:16px;text-shadow:0 2px 10px rgba(0,0,0,.35)"><span id=tk style="width:46px;height:46px;border-radius:50%;background:${RED};display:inline-flex;align-items:center;justify-content:center;font-size:30px;text-shadow:none">✓</span>40 good ones book more</div></div>`);
+$('#cam').appendChild(c);
+function SCENE(t){const z=1+.045*eio(lin(t,...PUSH));$('#cam').style.transform=`scale(${z})`;
+ S($('#dim'),{opacity:.62*eout(lin(t,...DIM))});$('#sheet').style.filter=`blur(${1.6*eout(lin(t,...DIM))}px)`;
+ rise($('#l1'),t,L[0],.34,70);
+ g.clearRect(0,0,1280,720);stroke(g,300,302,980,290,eout(lin(t,...SLASH)),20,RED,2);
+ rise($('#l2'),t,L[1],.34,50);const k=lin(t,L[1]+.25,L[1]+.55);S($('#tk'),{transform:`scale(${back(k)})`})}
+</script>

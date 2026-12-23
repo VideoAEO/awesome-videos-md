@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset=utf8><script src="bm.js"></script><body><div id=s class=frame><div class=cam id=cam></div></div><script>
+// app walkthrough (ours): a made-up dark pitch board on the blue frame, presenter bottom left, a red box draws round one card, a chapter pill slides up
+const BOX=[1.1,1.5],PILL=[2.1,2.65],PAN=[0,4.4];
+const cols=[['Drafted',['Plain Numbers','Tiny Teams','The Ops Room','Quiet Money']],['Sent',['Night Desk','Open Ledger','Revenue Club','Second Shift']],['Replied',['Founder Hours','The Long Game','Margin Notes']],['Booked',['Build in Quiet','Small Bets Radio']]];
+const card=(n,i,k)=>`<div ${k==3&&i==0?'id=tgt':''} style="background:#1B1E26;border:1px solid #2A2E39;border-radius:8px;padding:16px 16px;margin-bottom:12px"><div style="color:#E6E8EE;font-weight:600;font-size:18px">${n}</div><div style="color:#7C8394;font-size:14px;margin-top:6px">${['Draft ready','Sent Tue','Reply in 2 days','Recording 14 Jan'][k]}</div>${k==3?`<div style="margin-top:7px;display:inline-block;background:#163A2A;color:#4ADE80;border-radius:4px;padding:3px 9px;font-size:12px;font-weight:600">Booked</div>`:''}</div>`;
+$('#cam').insertAdjacentHTML('beforeend',`<div class=a style="left:30px;top:30px;width:1220px;height:660px;background:#111318;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45)">
+ <div style="position:absolute;left:0;top:0;bottom:0;width:58px;background:#0C0E12;border-right:1px solid #1F2229">${[0,1,2,3,4].map(i=>`<div style="width:22px;height:22px;border-radius:6px;margin:${i?16:20}px auto 0;background:${i==1?BLUE:'#2A2E39'}"></div>`).join('')}</div>
+ <div style="position:absolute;left:82px;top:22px;right:28px;display:flex;justify-content:space-between;align-items:center"><div style="color:#F3F4F6;font-weight:700;font-size:26px">Pitches <span style="color:#7C8394;font-weight:500;font-size:14px">· Season 3 guests</span></div><div style="display:flex;gap:10px"><div style="background:#1B1E26;border:1px solid #2A2E39;color:#C9CDD6;border-radius:7px;padding:7px 12px;font-size:12px">Filter</div><div style="background:${BLUE};color:#fff;border-radius:7px;padding:7px 14px;font-size:12px;font-weight:600">New pitch</div></div></div>
+ <div style="position:absolute;left:82px;top:92px;right:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px">${cols.map(([h,cs],k)=>`<div><div style="color:#9AA1B0;font-size:14px;font-weight:600;letter-spacing:.04em;margin-bottom:12px">${h.toUpperCase()} <span style="color:#5C6373">${cs.length}</span></div>${cs.map((n,i)=>card(n,i,k)).join('')}</div>`).join('')}</div></div>
+ <svg class=a id=box width=1280 height=720 style="left:0;top:0;overflow:visible"><rect id=rb fill=none stroke="${RED}" stroke-width=4 rx=3 /></svg>`);
+const F=face($('#s'),'cam',{x:30,y:500,w:210,h:200,r:16,s:1.55,ox:52,oy:26});F.d.style.border='2px solid rgba(255,255,255,.18)';
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=pill style="left:760px;top:596px;background:#fff;border-radius:16px;padding:9px 22px 9px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.3)"><span style="font-size:58px;font-weight:800;color:${BLUE};line-height:1">3.</span><span style="font-size:26px;font-weight:700;line-height:1.1;color:${INK}">Follow Up<br>Once</span></div>`);
+let R=null;
+function SCENE(t){const p=eio(lin(t,...PAN));$('#cam').style.transform=`translate(${-24*p}px,0) scale(${1+.03*p})`;faceAt(F,t+3);
+ if(!R){const b=$('#tgt').getBoundingClientRect(),s=1;R=[b.left-8,b.top-8,b.width+16,b.height+16]}
+ const r=$('#rb');r.setAttribute('x',R[0]);r.setAttribute('y',R[1]);r.setAttribute('width',R[2]);r.setAttribute('height',R[3]);const per=2*(R[2]+R[3]);r.setAttribute('stroke-dasharray',per);r.setAttribute('stroke-dashoffset',per*(1-eout(lin(t,...BOX))));
+ 
+ const q=eout(lin(t,...PILL));S($('#pill'),{transform:`translateY(${(1-q)*150}px)`,opacity:1})}
+</script>

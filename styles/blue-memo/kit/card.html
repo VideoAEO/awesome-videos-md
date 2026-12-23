@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><script src="bm.js"></script><body><div id=s class=frame><div class=cam id=cam></div></div><script>
+// presenter card (ours; ends with each bullet turning into a tick): white card on the blue frame, text on the left, the presenter's window on the right; bullets arrive with the voice
+const B=[.25,1.35,2.45],PUSH=[0,4];
+const items=['Pitch <span class=kw>40 shows</span>, not 400','Name <span class=kw>one episode</span> you loved','Bring a <span class=kw>ready-made angle</span>'];
+$('#cam').insertAdjacentHTML('beforeend',`<div class="a card" style="left:70px;top:120px;width:1140px;height:460px"></div>
+ <div class=a style="left:140px;top:205px;width:700px;font-size:37px;font-weight:600;line-height:1.25">
+  <div id=lb style="font-style:italic;font-weight:600;font-size:27px;color:#374151;margin-bottom:26px">What actually books a show:</div>
+  ${items.map((s,i)=>`<div id=b${i} style="display:flex;gap:16px;margin-bottom:20px"><span class=dot style="position:relative;width:30px;flex:none"><span class=d0 style="position:absolute;left:6px;top:0;color:${BLUE};font-size:26px;line-height:1.45">●</span><span class=d1 style="position:absolute;left:0;top:7px;width:30px;height:30px;border-radius:50%;background:${BLUE};color:#fff;font-size:18px;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0">✓</span></span><span>${s}</span></div>`).join('')}</div>`);
+const F=face($('#cam'),'cam',{x:880,y:150,w:290,h:385,r:18,s:1.5,ox:52,oy:28});F.d.style.boxShadow='0 14px 34px rgba(0,0,0,.45)';F.d.style.border='3px solid #1A1C22';
+function SCENE(t){const z=eio(lin(t,...PUSH));$('#cam').style.transform=`scale(${1+.025*z})`;faceAt(F,t);
+ fade($('#lb'),t,.05,.4);B.forEach((b,i)=>{fade($('#b'+i),t,b,.5,6);const k=lin(t,3.1+i*.15,3.4+i*.15),d=$('#b'+i);S(d.querySelector('.d1'),{opacity:k,transform:`scale(${back(k)})`});d.querySelector('.d0').style.opacity=1-k})}
+</script>

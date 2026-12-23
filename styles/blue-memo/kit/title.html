@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><script src="bm.js"></script><body><div id=s class=paper><div class=cam id=cam></div></div><script>
+// section card (ours): title on the left third, the big blue number cropped by the right edge, the blade comes from the top left
+const L=[0,.2],NUM=[.12,.5],DRIFT=[0,3];
+$('#cam').insertAdjacentHTML('beforeend',shard('0,0 430,0 250,330 120,250 0,520',150)+`
+ <div class=a id=num style="left:800px;top:218px;font-size:280px;font-weight:800;letter-spacing:-.04em;line-height:1;background:linear-gradient(160deg,#7FB0F5,#2F6FE4 45%,#1340B8);-webkit-background-clip:text;color:transparent">02.</div>
+ <div class=a style="left:130px;top:262px;font-weight:800;font-size:82px;line-height:1.08;letter-spacing:-.015em"><div id=t1>Pick Fewer,</div><div id=t2>Better Shows</div></div>`);
+$('svg.a').id='blade';
+function SCENE(t){const d=eio(lin(t,...DRIFT));$('#cam').style.transform=`translateY(${-10*d}px) scale(${1+.02*d})`;
+ S($('#blade'),{transform:`translate(${(1-eout(lin(t,0,.5)))*-160}px,${(1-eout(lin(t,0,.5)))*-120}px)`,opacity:lin(t,0,.25)});
+ rise($('#t1'),t,L[0],.32,64);rise($('#t2'),t,L[1],.32,64);
+ const n=eout5(lin(t,...NUM));S($('#num'),{opacity:clamp(n*1.6),transform:`translateX(${(1-n)*120}px)`,filter:n<1?`blur(${(1-n)*10}px)`:'none'})}
+</script>

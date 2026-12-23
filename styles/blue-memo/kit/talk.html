@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf8><script src="bm.js"></script><body><div id=s></div><script>
+// talking head, as filmed; one jump cut punches in on the face (the style's only A-roll trick)
+const CUT=1.8;
+const A=face($('#s'),'talk',{r:0}),B=face($('#s'),'talk2',{r:0,s:1.16,ox:50,oy:30});
+function SCENE(t){const b=t>=CUT;A.d.style.display=b?'none':'block';B.d.style.display=b?'block':'none';
+ if(b)faceAt(B,t-CUT);else faceAt(A,t)}
+</script>
