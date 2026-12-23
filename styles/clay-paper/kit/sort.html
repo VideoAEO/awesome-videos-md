@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><script src="cp.js"></script><body><div id=s></div><script>
+// redesigned scene: this morning's drafts stack in, each gets a sage check or a clay cross, then the risky one slides into a "Held for you" tray
+const ROWS=[['Re: invoice 2291','paid, receipt attached',1],['Lunch on Thursday?','yes, 12:30 works',1],['Change of bank details','wire 8,400 to a new account',0],['Shipping update','tracking link for order 77',1],['Contract v3','signed copy back to legal',1]];
+const R0=.3,RG=.17,RD=.3,M0=1.55,MG=.15,TRAY=[2.45,2.8],MOVE=[2.75,3.4];
+$('#s').insertAdjacentHTML('beforeend',`<div id=hd class="a serif" style="left:150px;top:112px;font-size:36px">Drafts this morning</div><div id=sub class="a mono" style="left:152px;top:166px;font-size:15px;color:${MUTE}">5 replies written · 0 sent yet</div>
+<div id=tray class=a style="left:840px;top:236px;width:400px;height:130px;border:1.5px dashed #B9B4A9;border-radius:12px"><div class=mono style="position:absolute;left:18px;top:14px;font-size:13px;color:${CLAY}">Held for you</div></div>
+${ROWS.map((r,i)=>`<div id=r${i} class=a style="left:150px;top:${220+i*62}px;width:640px;height:54px;background:${CHIP};border-radius:8px;display:flex;align-items:center;gap:14px;padding:0 16px;box-sizing:border-box"><div style="font-size:18px;font-weight:600;width:240px">${r[0]}</div><div style="flex:1;font-size:16px;color:#66635C">${r[1]}</div><div id=m${i} style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:600;background:${r[2]?SAGE2:CLAY}">${r[2]?'✓':'✕'}</div></div>`).join('')}`);
+function SCENE(t){fin($('#hd'),eout(lin(t,0,.3)),{blur:3});S($('#sub'),{opacity:eout(lin(t,.15,.45))});
+ const tr=eout(lin(t,...TRAY));fin($('#tray'),tr,{blur:3,sc:.03});
+ ROWS.forEach((r,i)=>{const p=eout(lin(t,R0+i*RG,R0+i*RG+RD));const e=$('#r'+i);let x=0,y=0,sc=1;
+  if(!r[2]){const q=eio(lin(t,...MOVE));x=q*(858-150);y=q*(290-(220+i*62));sc=1-.4*q;e.style.transformOrigin='0 0';e.style.boxShadow=q>0&&q<1?'0 6px 18px rgba(60,40,20,.18)':'none'}
+  S(e,{opacity:p,filter:p<1?`blur(${(1-p)*3}px)`:'none',transform:`translate(${x}px,${y+(1-p)*8}px) scale(${sc})`});
+  const m=lin(t,M0+i*MG,M0+i*MG+.18);S($('#m'+i),{opacity:m,transform:`scale(${back(m)})`})});
+ // the rows under the held one close the gap
+ const q=eio(lin(t,MOVE[0]+.15,MOVE[1]+.1));[3,4].forEach(i=>{const e=$('#r'+i);e.style.transform+=` translateY(${-62*q}px)`});
+ $('#sub').textContent=t<MOVE[1]?'5 replies written · 0 sent yet':'4 sent on their own · 1 waiting for you'}
+</script>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><script src="cp.js"></script><body><div id=s></div><script>
+// presenter talking; a paper card rises at his right, a clay bar fills while the number counts to 71%
+const CARD_IN=[.55,.9],FILL=[.95,1.55];
+$('#s').insertAdjacentHTML('beforeend',`<div id=cd class=a style="left:905px;top:420px;width:300px;background:${CARD};border-radius:12px;padding:18px 20px;box-shadow:0 6px 22px rgba(40,30,20,.22)"><div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:15px;font-weight:500;color:#55524C">Replies sent<br>without asking</div><div id=n class=serif style="font-size:46px">0%</div></div><div style="height:12px;border-radius:6px;background:${CHIP};margin-top:12px;overflow:hidden"><div id=bar style="height:100%;width:0;background:${CLAY};border-radius:6px"></div></div><div class=mono style="font-size:11px;color:${MUTE};margin-top:9px">last 30 days · 2,140 drafts</div></div>`);
+function SCENE(t){faceAt('stat',t);fin($('#cd'),eout(lin(t,...CARD_IN)),{dy:18,blur:5});const f=eout(lin(t,...FILL));$('#n').textContent=pct(71*f);$('#bar').style.width=(71*f)+'%'}
+</script>

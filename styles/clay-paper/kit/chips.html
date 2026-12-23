@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><script src="cp.js"></script><body><div id=s></div><script>
+// presenter talking; a row of four step pills builds along the bottom, one every 0.6 s, the last one in clay
+const P=[['Reads the thread',.5],['Writes a draft',1.1],['Checks the risk',1.7],['Asks you first',2.3]];
+$('#s').insertAdjacentHTML('beforeend',`<div class=a style="left:0;right:0;top:618px;display:flex;justify-content:center;gap:14px">${P.map((p,i)=>`<div id=p${i} class=pill><span class=dot style="${i==3?'background:'+CLAY:''}"></span>${p[0]}</div>`).join('')}</div>`);
+function SCENE(t){faceAt('chips',t);P.forEach((p,i)=>{const q=lin(t,p[1],p[1]+.16);S($('#p'+i),{opacity:q,transform:`translateY(${(1-eout(q))*10}px) scale(${.96+.04*eout(q)})`})})}
+</script>

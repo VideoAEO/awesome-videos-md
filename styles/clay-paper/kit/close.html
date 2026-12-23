@@ -1,0 +1,5 @@
+<!DOCTYPE html><meta charset=utf8><script src="cp.js"></script><body><div id=s></div><script>
+// end card: the clay mark settles, the serif name and the address fade up
+$('#s').insertAdjacentHTML('beforeend',`<div class=a style="left:0;right:0;top:270px;text-align:center"><div id=mk style="width:74px;height:74px;border-radius:20px;background:${CLAY};color:#fff;font:600 40px DMS;display:grid;place-items:center;margin:0 auto">W</div><div id=nm class=serif style="font-size:44px;margin-top:22px">Wrenly</div><div id=ad class=mono style="font-size:15px;color:${MUTE};margin-top:10px">drafts everything · sends what's safe · wrenly.example</div></div>`);
+function SCENE(t){const m=lin(t,.1,.5);S($('#mk'),{opacity:m,transform:`scale(${.7+.3*back(m)})`});fin($('#nm'),eout(lin(t,.45,.8)),{dy:6,blur:3});S($('#ad'),{opacity:eout(lin(t,.75,1.05))})}
+</script>

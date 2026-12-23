@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf8><script src="cp.js"></script><body><div id=s></div><script>
+// Wrenly settings window on the mint stage: shown whole, the camera pushes in on the rules panel at the right, one toggle flips on in clay, "Saved" appears in the header
+const IN=[0,.25],PUSH=[.45,1.15],FLIP=[1.75,2.0],SAVED=[2.2,2.45],NOTE=[2.4,2.8];
+mint();
+const R=[['Reply to calendar invites','on'],['Send receipts and order updates','on'],['Send routine replies on its own','off'],['Anything with money or bank details','ask']];
+$('#s').insertAdjacentHTML('beforeend',`<div id=cam class=a style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0"><div id=win class=a style="left:200px;top:140px;width:880px;height:440px;background:${CARD};border-radius:10px;box-shadow:0 8px 30px rgba(30,60,50,.18);overflow:hidden">
+ <div style="display:flex;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid #E6E2DA"><div style="width:30px;height:30px;border-radius:9px;background:${CLAY};color:#fff;font:600 17px DMS;display:grid;place-items:center">W</div><div style="font:600 15px DMS">Wrenly settings</div><div style="flex:1"></div><div id=sv class=mono style="font-size:12px;color:${SAGE2}">✓ Saved</div></div>
+ <div style="display:flex;height:380px"><div style="width:250px;border-right:1px solid #E6E2DA;padding:18px 22px;font-size:15px;line-height:2.3;color:#66635C"><div>Inbox</div><div>Drafts</div><div style="color:${INK};font-weight:600">Sending rules</div><div>Tone of voice</div><div>Team</div></div>
+ <div style="flex:1;padding:18px 26px"><div class=serif style="font-size:24px">Sending rules</div><div class=mono style="font-size:12px;color:${MUTE};margin:4px 0 14px">what Wrenly may send without you</div>
+ ${R.map((r,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid #ECE8E0;font-size:16px"><span>${r[0]}</span>${r[1]=='ask'?`<span class=mono style="font-size:12px;color:${CLAY};border:1.5px solid ${CLAY};border-radius:6px;padding:3px 8px">always ask</span>`:`<span id=tg${i} style="width:44px;height:24px;border-radius:12px;background:${r[1]=='on'?SAGE2:'#D6D1C7'};position:relative;display:inline-block"><span id=kn${i} style="position:absolute;top:3px;left:${r[1]=='on'?23:3}px;width:18px;height:18px;border-radius:50%;background:#fff"></span></span>`}</div>`).join('')}
+ <div id=nt class=mono style="font-size:12px;color:${MUTE};margin-top:12px">Wrenly will still ask before anything new or unusual.</div></div></div></div></div>`);
+function SCENE(t){fin($('#win'),eout(lin(t,...IN)),{blur:6,sc:.04});const p=eio(lin(t,...PUSH)),s=mix(1,1.42,p);
+ S($('#cam'),{transform:`translate(${mix(0,-215*s+12,p)}px,${mix(0,-112*s+8,p)}px) scale(${s})`});
+ const f=eio(lin(t,...FLIP));S($('#tg2'),{background:`rgb(${mix(214,213,f)},${mix(209,118,f)},${mix(199,86,f)})`});$('#kn2').style.left=mix(3,23,f)+'px';
+ S($('#sv'),{opacity:eout(lin(t,...SAVED))});S($('#nt'),{opacity:eout(lin(t,...NOTE))})}
+</script>

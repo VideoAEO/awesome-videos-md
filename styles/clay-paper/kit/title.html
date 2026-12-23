@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><script src="cp.js"></script><body><div id=s></div><script>
+// chapter title on paper: a small clay number, then each serif word comes up from pale to ink, then a hairline draws under it
+const W=['Where','a','draft','goes','next'],W0=.45,GAP=.12,WD=.32,LINE=[1.35,1.95];
+$('#s').insertAdjacentHTML('beforeend',`<div class=a style="left:0;right:0;top:300px;text-align:center"><div id=num class=mono style="font-size:17px;color:${CLAY};letter-spacing:.12em;margin-bottom:18px">02</div><div class=serif style="font-size:58px">${W.map((w,i)=>`<span id=w${i}>${w}</span>`).join(' ')}</div><div id=ln style="height:1.5px;background:${INK};opacity:.35;margin:26px auto 0;width:0"></div></div>`);
+function SCENE(t){S($('#num'),{opacity:eout(lin(t,.15,.5))});W.forEach((w,i)=>{const p=eout(lin(t,W0+i*GAP,W0+i*GAP+WD));S($('#w'+i),{opacity:.15+.85*p,color:p<1?`rgba(31,30,29,${.25+.75*p})`:INK})});$('#ln').style.width=(eio(lin(t,...LINE))*360)+'px'}
+</script>
