@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><body><div id=s></div><script>
+// redesign: the answer slides to the left half; the note Penrow drafted rises into the right column; one line lights up; a saved toast pops
+const SH=[.2,.7],UP=[.55,1.05],HL=[1.55,1.95],TO=[2.35,2.6];
+$('#s').innerHTML=`<div class=back></div><div class=frame id=fr>${app(`<div id=an class=a style="inset:0">${answer(560,230)}</div>
+<div class=win id=dc style="left:700px;top:78px;width:520px;height:600px;border-radius:16px">
+<div class=wbar style="background:#fff"><span class=dot style="background:${BL}"></span>Restock note.doc</div>
+<div style="padding:26px 30px"><div style="font-size:24px;font-weight:700;letter-spacing:-.3px;line-height:1.2">A quick hello from Harbor Tea</div><div style="font-size:13px;color:${MUTE};margin:8px 0 20px">Draft for 4 shops &middot; ready to send</div>
+<div style="font-size:15px;line-height:1.65;color:#374151">Hi there, we noticed your November order was smaller than usual and wanted to check in.<div id=hl style="position:relative;margin:10px -8px;padding:6px 8px;border-radius:8px"><span id=hb style="position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:rgba(59,111,245,.14)"></span><span style="position:relative">Our winter blends are back, and we can send a free tasting tin with your next box.</span></div>Just reply to this note and we will sort the rest.</div>
+<div style="margin-top:22px">${[90,76,84].map(p=>`<div class=ln style="width:${p}%"></div>`).join('')}</div></div></div>`)}</div>
+<div class=a id=to style="right:34px;bottom:34px;background:${INK};color:#fff;border-radius:12px;padding:12px 18px;font-size:15px;font-weight:600;display:flex;gap:10px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)"><span style="width:18px;height:18px;border-radius:50%;background:#34D399;display:grid;place-items:center;font-size:12px">&#10003;</span>Saved to Files</div>${CURSOR}`;
+function SCENE(t){const s=eio(lin(t,...SH));S($('#an'),{transform:`translateX(${-150*s}px)`});
+ const u=eout(lin(t,...UP));S($('#dc'),{transform:`translateY(${(1-u)*620}px) scale(${mix(.94,1,u)})`});
+ $('#hb').style.width=(eio(lin(t,...HL))*100)+'%';const o=lin(t,...TO);S($('#to'),{opacity:o,transform:`translateY(${(1-back(o,2))*20}px) scale(${mix(.9,1,back(o,2))})`});
+ cursorAt(t,[[0,1150,690],[1.2,1100,520],[1.95,1060,430],[3.2,1080,470]])}
+</script>

@@ -1,0 +1,28 @@
+<!DOCTYPE html><meta charset=utf8><script src="lp.js"></script><body><div id=s></div><script>
+// bright app: greeting over a soft blue-lilac glow, the ask types into the box, cursor sends it, the box lifts and a working line appears
+const Q="Pull last month's tea orders from Sheets and flag every shop that ordered less than usual.";
+const TY=.35,SEND=2.55,CAM=[0,3.6];
+$('#s').innerHTML=`<div class=back></div><div class=frame id=fr>${app(`
+<div class=glow style="left:250px;top:170px;width:840px;height:330px;background:radial-gradient(closest-side,rgba(70,130,255,.95),rgba(120,160,255,.62) 38%,rgba(170,160,255,.24) 68%,rgba(185,166,255,0))"></div>
+<div class=a id=gr style="left:62px;right:0;top:196px;text-align:center;font-size:34px;font-weight:500;letter-spacing:-.4px">What should we sort out first?</div>
+<div class=box id=bx style="left:350px;top:262px;width:640px;height:132px;padding:20px 24px">
+ <div id=q style="font-size:17px;line-height:1.5;color:${INK};min-height:52px"></div>
+ <div class=a style="left:22px;bottom:16px;width:30px;height:30px;border-radius:50%;border:1px solid ${LINE};text-align:center;line-height:27px;color:${MUTE};font-size:20px">+</div>
+ <div class=a style="right:66px;bottom:18px;font-size:13px;color:${MUTE};font-weight:600;background:#F3F5F9;border-radius:8px;padding:5px 10px">Careful mode</div>
+ <div class=a id=go style="right:18px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#C9D3E6;display:grid;place-items:center"><svg width=18 height=18 viewBox="0 0 18 18"><path d="M9 14V4M4.5 8.5 9 4l4.5 4.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<div class=a id=ch style="left:350px;top:420px;width:640px;display:flex;gap:10px;justify-content:center"><span class=chip>Tidy my inbox</span><span class=chip>Plan next week</span><span class=chip>Chase late invoices</span></div>
+<div class=a id=wk style="left:350px;top:424px;width:640px;font-size:16px;color:${MUTE};display:flex;align-items:center;gap:10px"><span id=sp style="display:inline-block;width:16px;height:16px;border-radius:50%;border:2.5px solid ${BL2};border-top-color:${BL}"></span><span id=wt style="background:linear-gradient(90deg,#9CA3AF 0%,#1F2430 50%,#9CA3AF 100%);background-size:200% 100%;-webkit-background-clip:text;color:transparent">Reading orders_november.sheet</span></div>
+`)}</div>${CURSOR}`;
+function SCENE(t){
+ const c=eio(lin(t,...CAM)),sc=mix(1,1.07,c);S($('#fr'),{transform:`translate(${-300*(sc-1)}px,${-0*(sc-1)}px) scale(${sc})`});
+ $('#q').textContent=typed(Q,t,TY,42)+((t<SEND&&Math.floor(t*2.5)%2==0)?'|':'');
+ const ready=t>TY+Q.length/42;S($('#go'),{background:ready?BL:'#C9D3E6',transform:`scale(${t>SEND&&t<SEND+.18?.88:1})`});
+ const s=eout(lin(t,SEND+.1,SEND+.5));S($('#bx'),{transform:`translateY(${-s*16}px)`});S($('#gr'),{opacity:1-s*.6});
+ S($('#ch'),{opacity:1-s,transform:`translateY(${s*10}px)`});const w=eout(lin(t,SEND+.3,SEND+.6));S($('#wk'),{opacity:w,transform:`translateY(${(1-w)*10}px)`});
+ $('#sp').style.transform=`rotate(${t*400}deg)`;$('#wt').style.backgroundPosition=`${200-(t*120)%200}% 0`;
+ // cursor (page coords include the camera)
+ const [x,y]=[[0,1080,560],[1.6,1040,520],[SEND,968*sc-300*(sc-1),364*sc-330*(sc-1),1],[3.6,1000,470]].reduce((a,k)=>a,0)||[0,0];
+ const pt=(X,Y)=>[X*sc-300*(sc-1),Y*sc-0*(sc-1)];
+ cursorAt(t,[[0,...pt(1100,600)],[1.7,...pt(1080,560)],[SEND,...pt(969,376),1],[3.6,...pt(1010,470)]])}
+</script>
