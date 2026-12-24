@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body><div id="s"></div><script src="pm.js"></script><script>
+// The same report at three sizes: crystals so close they fill the frame, one giant number counting up beside a running list, then the finished pages fanned out over a low horizon.
+const D=10*B,C1=2.5*B,C2=5*B;
+const X=el(`<div class="f" style="background:${CREAM}"></div>`),Y=el(`<div class="f" style="background:${LILAC};overflow:hidden"></div>`),Z=el('<div class="f"><canvas id="g" width="1920" height="1080"></canvas></div>');
+const gx=el('<div class="a" style="left:-90px;top:-80px"></div>',X),p1=el('<div class="a pill" style="left:96px;top:856px"><b></b><span></span></div>',X);
+const COL=['#DCE7B8','#B9CE8C','#8FAA70','#6F8B5C'];
+const reel=el('<div class="a" style="left:30px;top:-70px;height:1160px;display:flex;font-family:Sr;font-size:1240px;line-height:1160px;letter-spacing:0;color:#2E2D55"></div>',Y),list=el('<div class="a" style="left:1190px;top:0;width:730px;font-family:Mn;font-size:58px;line-height:98px;color:#6A69A8;white-space:nowrap;letter-spacing:-.02em"></div>',Y);
+const p2=el('<div class="a pill" style="left:1190px;top:856px"><b></b><span></span></div>',Y);
+const draw=GL($('#g'),`vec3 paint(vec2 p){float n=ns(vec2(p.x/800.+T*.08,p.y/500.)),m=ns(vec2(p.x/600.-T*.06,p.y/700.+4.)),y=p.y-806.;vec3 c;
+ if(y<0.){c=mix(C(250.,206.,216.),C(214.,204.,246.),ss(-60.,-420.,y+n*160.));c=mix(c,C(184.,208.,240.),ss(-380.,-800.,y+m*220.));c=mix(c,C(255.,226.,206.),exp(y/70.)*.9);}
+ else{c=mix(C(186.,216.,206.),C(214.,234.,202.),ss(0.,270.,y+n*90.));c=mix(c,C(178.,204.,232.),ss(500.,1900.,p.x)*.7);}
+ return c;}`);
+const pg=(bg,h)=>el(`<div class="a" style="left:590px;top:92px;width:740px;height:800px;background:${bg};box-shadow:0 30px 70px rgba(70,60,120,.16);transform-origin:50% 118%;overflow:hidden">${h}</div>`,Z);
+const g1=pg(CORAL,`<div style="${PAD}">${SER('Boat, 04:52',74,'#4A1F12')}</div>`),g2=pg(SAGE,`<div style="${PAD};align-items:flex-end;text-align:right">${SER('Who gets<br>what',74)}</div>`);
+const g3=pg(CREAM,`<div style="height:416px;background:url(cones.jpg) 50% 55%/cover;padding:34px 38px">${SER('Spring harvest',104,'#33405A')}</div><div style="padding:36px 38px 0"><div id="cr"></div><div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px"><div id="pc"></div><div style="padding-bottom:20px;text-align:right">${MONO('pans ready by Friday<br>eight need another week',DEEP,21)}</div></div></div>`);
+const chip=el(`<div class="a" style="left:50%;top:934px;background:#fff;border-radius:20px;display:flex;align-items:center;gap:26px;font-size:34px;padding:14px 14px 14px 34px;white-space:nowrap">Your brief, 6 pages<span style="background:${INK};color:#fff;border-radius:12px;padding:13px 28px 15px;font-size:30px">Open</span></div>`,Z),dd=[...Array(4)].map(()=>dot(Z,11));
+const PANS=[...Array(60)].map((_,i)=>`PAN ${String(i+1).padStart(2,'0')}  ${i%7==4?'WAIT':'READY'}`);
+function SCENE(t){
+ show(X,t<C1-.01);show(Y,t>=C1-.01&&t<C2-.01);show(Z,t>=C2-.01);
+ if(t<C1-.01){gx.innerHTML=crystals(13,8,166,92,(i,j)=>{const k=(i*.6+(7-j)*.75)*.062+((i*7+j*13)%5)*.022,a=back(lin(t,k-.18,k+.12),1.8),w=clamp((i+j)*.19-.3+t*1.5+Math.sin(i*2.1+j*3.7)*.45,0,3);return [COL[Math.round(w)],a*(.9+.22*clamp(w/3))]});
+  S(gx,{transform:`translate(${-t*34}px,${-t*14}px)`});p1.firstChild.innerHTML=spin(t);shimmer(p1.children[1],'Counting the pans',t)}
+ else if(t<C2-.01){const q=t-C1,v=mix(3,46,eout(lin(q,-.12,.98))),dg=(x,w)=>`<div style="width:${w}px;overflow:hidden;height:1160px"><div style="transform:translateY(${-(x%10)*1160}px)">${[0,1,2,3,4,5,6,7,8,9,0].map(k=>`<div style="height:1160px;text-align:center">${k}</div>`).join('')}</div></div>`,u=v%10,te=Math.floor(v/10)+Math.max(0,u-9);
+  reel.innerHTML=dg(te,540)+dg(v>=45.98?6:u,560);const c=q*14+2,k=Math.floor(c);S(list,{top:`${440-c*98}px`});list.innerHTML=PANS.map((l,i)=>i>k+5?'':`<div style="white-space:pre"><span style="${i==k?`background:${CORAL};color:#FFF1D6;padding:8px 18px;margin-left:-18px`:`opacity:${i<k?1:.35}`}">${l}</span></div>`).join('');p2.firstChild.innerHTML=spin(t);shimmer(p2.children[1],'Writing the brief',t)}
+ else{const q=t-C2,p=eout5(lin(q,0,.55)),f=eout5(lin(q,.16,.95));draw(t);const y=mix(46,0,p)-q*3,z=mix(.94,1,p),o=lin(q,0,.1);
+  [[g1,-1],[g2,1],[g3,0]].forEach(([e,k])=>S(e,{transform:`translateY(${y}px) scale(${z}) rotate(${k*(f*11+q*.5)}deg)`,opacity:o}));S(chip,{transform:`translate(-50%,${mix(40,0,eout5(lin(q,1*B,1*B+.5)))}px)`,opacity:lin(q,1*B,1*B+.12)});
+  $('#cr').innerHTML=crystals(18,3,37,19,(i,j)=>{const d=(i*3+j)/54,on=i*3+j<46,a=lin(q,.12+d*.75,.28+d*.75);return [on?mc('#D9DDB4','#7E9A66',a):'#DDDFBB',1]});$('#pc').innerHTML=SER(Math.round(mix(12,46,eout(lin(q,.12,1.05)))),168);
+  const e=eout5(lin(q,.1,.8)),e2=eout5(lin(q,2*B,2*B+.7));[-1,1].forEach((k,i)=>{put(dd[i],960+k*(mix(500,640,e)+e2*190),806);put(dd[i+2],960+k*mix(500,730,e2),806,1,e2)})}
+}
+</script>

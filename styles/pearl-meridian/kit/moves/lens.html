@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><body><div id="s"></div><script src="pm.js"></script><script>
+// A framed gradient with three soft arches that rise like a slow sunrise. The request types over it, then the frame snaps back to the real prompt bar.
+const D=9*B,CUT=5.5*B,TXT='Plan the spring harvest';
+const A=el('<div class="f" style="background:#F6F6F4"><div class="a" style="left:88px;top:64px;width:1744px;height:952px;overflow:hidden"><canvas id="g" width="1744" height="952"></canvas></div></div>'),W=el('<div class="f" style="background:linear-gradient(#F3F3F1,#EFEFEC)"></div>');
+const draw=GL($('#g'),`
+ vec3 arch(float d,float r,vec3 in1,vec3 mid,vec3 deep){float k=-d/r;vec3 c=mix(in1,mid,ss(0.,.30,k));return mix(c,deep,ss(.22,.62,k));}
+ vec3 paint(vec2 p){vec2 o=vec2(1130.,1048.+up);float n=ns(p/620.+T*.12);
+  vec3 c=mix(C(255.,180.,104.),C(247.,178.,186.),ss(200.,1500.,p.x+n*260.-p.y*.25));c=mix(c,C(255.,206.,132.),ss(620.,-60.,p.x+p.y*.5)*.7);
+  vec2 q=(p-o)/vec2(1.12,1.);float l=length(q),a=ss(-1.,.7,q.x/l+n*.4);
+  float d=l-r3;c=mix(c,C(236.,186.,236.),exp(-max(d,0.)/120.)*.75);
+  c=mix(c,arch(d,r3,mix(C(206.,196.,244.),C(196.,206.,246.),a),C(219.,172.,236.),C(248.,172.,214.)),ss(26.,-14.,d));
+  d=l-r2;c=mix(c,arch(d,r2,mix(C(214.,212.,232.),C(206.,206.,240.),a),C(212.,184.,238.),C(250.,168.,212.)),ss(3.,-3.,d));
+  d=l-r1;c=mix(c,arch(d,r1,mix(C(244.,240.,246.),C(218.,228.,234.),a),C(214.,216.,232.),C(224.,176.,238.)),ss(3.,-3.,d));
+  return c;}`,['r1','r2','r3','up']);
+const tx=el('<div class="a" style="left:190px;top:166px;color:#fff;font-size:158px;line-height:1;letter-spacing:-.035em;font-weight:400;white-space:nowrap"></div>',A),dd=[...Array(3)].map(()=>dot(A,13));
+const bar=el(`<div class="a" style="left:350px;top:432px;width:1220px;height:204px;background:#E7E6E2;border-radius:30px;box-shadow:0 0 0 1.5px rgba(0,0,0,.035)"><div class="a" style="left:12px;right:12px;top:12px;height:128px;background:#fff;border-radius:22px"></div>
+ <div class="a" style="left:46px;top:42px;font-size:52px;line-height:64px;color:#A9A59D;font-weight:300">+</div><div class="a" id="q" style="left:104px;top:44px;font-size:44px;line-height:64px;white-space:nowrap"></div>
+ <div class="a" style="right:34px;top:32px;width:88px;height:88px;border-radius:20px;background:#2A2826;display:flex;align-items:center;justify-content:center" id="go"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6l6 6"/></svg></div>
+ <div class="a" style="left:46px;top:152px;font-size:25px;color:#8F8B84;white-space:nowrap"><span style="color:#5E5B55">Try</span>&ensp;Who is low on flake?&ensp;·&ensp;Write to the boat crew&ensp;·&ensp;Compare with last spring</div></div>`,W),cu=el(`<div class="a">${CUR}</div>`,W);
+const caret=(h,t,c)=>`<i style="display:inline-block;width:${h*.055}px;height:${h}px;background:${c};vertical-align:${-h*.2}px;margin-left:${h*.05}px;opacity:${Math.sin(t*12)>-.5?1:0}"></i>`;
+function SCENE(t){
+ show(A,t<CUT-.01);show(W,t>=CUT-.01);
+ if(t<CUT-.01){const p=eout5(lin(t,-.1,1.7)),k=t*9,r1=mix(130,400,p)+k,r2=mix(190,575,p)+k*1.25,r3=mix(240,752,p)+k*1.5,up=mix(250,46,p);draw(t,{r1,r2,r3,up});
+  tx.innerHTML=typed(TXT,t-.12,11)+caret(150,t,'#fff');
+  [r1,r2,r3].forEach((r,i)=>{const a=Math.PI+mix(.42,1.98-i*.10,eout(lin(t,0,2.5)))+t*.03,ca=Math.cos(a),sa=Math.sin(a),f=1744/1920;put(dd[i],88+(1130+r*1.12*ca)*f,64+(1048+up+r*sa)*f);S(dd[i],{opacity:64+(1048+up+r*sa)*f>1004?0:1})})}
+ else{const q=t-CUT,z=mix(1.07,1,eout5(lin(q,0,.7)));S(bar,{transform:`scale(${z})`});const n=typed('Plan the spring harvest and brief the yard',q+1.55,17);$('#q').innerHTML=n+(q<2.3*B?caret(46,t,CORAL):'');
+  const m=eio(lin(q,.75*B,2.1*B)),x=mix(1660,1500,m),y=mix(900,532,m)+Math.sin(m*3.14)*-30,dn=q>2.45*B&&q<2.45*B+.13;S(cu,{left:x+'px',top:y+'px',transform:`scale(${dn?.86:1})`,transformOrigin:'0 0'});S($('#go'),{transform:`scale(${dn?.9:1})`,background:q>2.45*B?CORAL:'#2A2826'})}
+}
+</script>

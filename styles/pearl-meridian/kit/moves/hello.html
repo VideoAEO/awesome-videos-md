@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><body><div id="s"></div><script src="pm.js"></script><script>
+// The orb wakes, a huge message types itself, then a jump cut to the small, calm conversation.
+const D=8*B,s=$('#s');S(s,{background:'linear-gradient(#F1EFED,#ECEAE8)'});
+const A=el('<div class="f"></div>'),M=el('<div class="f"></div>'),W=el('<div class="f"></div>');
+const o1=el('<canvas class="a" width="420" height="420"></canvas>',A),dd=[...Array(4)].map(()=>dot(A,10));
+const mb=el('<div class="a bub" style="background:#DFDAD3;border-radius:74px;font-size:236px;line-height:1;padding:104px 120px 124px;left:390px;top:314px;width:1700px;letter-spacing:-.04em"><span></span></div>',M);
+const u=el('<div class="a bub" style="background:#DFDAD3;right:430px;top:352px">The pans are full. What ships first?</div>',W);
+const row=el('<div class="a" style="left:430px;top:512px;display:flex;align-items:center;gap:18px;font-size:40px"><canvas width="240" height="240" style="width:62px;height:62px"></canvas>Ambrelow</div>',W),oc=row.querySelector('canvas');
+const r=el('<div class="a bub" style="left:430px;top:590px;width:712px;min-height:162px;white-space:normal"></div>',W);
+function SCENE(t){
+ const c1=2*B,c2=4*B;show(A,t<c1-.01);show(M,t>=c1-.01&&t<c2-.01);show(W,t>=c2-.01);
+ if(t<c1){const p=back(lin(t,-.05,.4),1.6),k=1+.05*Math.sin(t*6);S(o1,{left:'750px',top:'330px',transform:`scale(${.32+.5*p*k})`});orb(o1,t*1.6+.3);
+  const q=eout5(lin(t,.12,.6)),R=189*(.32+.5*p*k)*.985;for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2+mix(1.4,0,q)+t*.2;put(dd[i],960+R*Math.cos(a),540+R*Math.sin(a),1,q)}}
+ else if(t<c2){const q=t-c1;S(M,{transform:`translateX(${mix(30,-34,q/(2*B))}px) scale(${mix(1,1.035,q/(2*B))})`});mb.firstChild.innerHTML=typed('The pans are full.',q+.06,14)+`<i style="display:inline-block;width:12px;height:210px;background:${CORAL};vertical-align:-34px;margin-left:12px;opacity:${Math.sin(q*13)>-.4?1:0}"></i>`}
+ else{const q=t-c2;S(W,{transform:`translateY(${mix(26,0,eout5(lin(q,B*.9,B*.9+.45)))-26*0}px)`});S(u,{transform:`translateY(${mix(70,0,eout5(lin(q,B-.05,B+.38)))}px)`});
+  const a=lin(q,B,B+.16);S(row,{opacity:a,transform:`translateY(${mix(28,0,eout5(lin(q,B,B+.4)))}px)`});S(r,{opacity:lin(q,B+.08,B+.22),transform:`translateY(${mix(34,0,eout5(lin(q,B+.08,B+.5)))}px)`});orb(oc,t);
+  r.textContent=typed('I’ll check every pan tonight and have a plan by breakfast.',q-B-.12,56)}
+}
+</script>

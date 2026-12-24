@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><body><div id="s"></div><script src="pm.js"></script><script>
+// Good morning note, a cool orb folds in, seven quick looks back on the half beat, then the name.
+const D=15*B,T1=3.5*B,T2=5.5*B,T3=9*B;
+const M=el('<div class="f"><canvas id="m" width="1920" height="1080"></canvas></div>'),O=el('<div class="f"><canvas id="o" width="1920" height="1080"></canvas></div>'),F=el('<div class="f"></div>'),E=el('<div class="f" style="background:linear-gradient(#FDFDFC 20%,#E7E4E0)"></div>');
+const dm=GL($('#m'),`vec3 paint(vec2 p){float n=ns(p/800.+T*.08);float y=p.y+n*170.+pow(abs(p.x-960.)/960.,2.)*130.;vec3 c=mix(C(138.,164.,216.),C(172.,202.,224.),ss(0.,420.,y));c=mix(c,C(206.,222.,214.),ss(360.,820.,y));return mix(c,C(250.,214.,160.),ss(780.,1260.,y));}`);
+const nm=el('<div class="a" style="left:1010px;top:388px;display:flex;align-items:center;gap:18px;font-size:42px;color:#fff"><canvas width="240" height="240" style="width:62px;height:62px"></canvas>Ambrelow</div>',M),oc=nm.querySelector('canvas');
+const b1=el('<div class="a bub" style="left:1010px;top:466px;font-size:50px;padding:32px 42px 35px">Morning, Ines.</div>',M),b2=el('<div class="a bub" style="left:1010px;top:612px;font-size:50px;padding:32px 42px 35px">Boat’s booked. Go rake.</div>',M),ph=el(`<div class="a cd" style="left:330px;top:250px;width:560px;height:580px;border-radius:22px;background:url(mill.jpg) 62% 40%/cover"></div>`,M);
+const dO=GL($('#o'),`vec3 paint(vec2 p){float n=ns(p/700.+T*.2);vec3 c=mix(C(250.,246.,238.),C(214.,228.,234.),ss(260.,1100.,length(p-vec2(960.,540.))+n*180.));c=mix(c,C(178.,196.,230.),ss(900.,1300.,length(p-vec2(960.,440.))));
+ vec2 q=(p-vec2(960.,540.))/rr;float a=rt;q=mat2(cos(a),-sin(a),sin(a),cos(a))*q;float d=length(q)-1.;
+ vec3 l=mix(C(176.,170.,240.),C(120.,190.,240.),ss(-1.,.1,q.y+n*.7)),r=mix(C(60.,176.,222.),C(206.,214.,248.),ss(-.9,.9,q.y-n*.5));l=mix(l,C(250.,236.,236.),ss(-.3,-1.1,q.x)*.8);r=mix(r,C(246.,196.,206.),ss(.45,1.1,q.x-q.y*.4));vec3 o=q.x<0.?l:r;
+ o=mix(o,C(255.,255.,255.),exp(-abs(q.x)*rr/2.)*.35);o=mix(o,C(250.,250.,255.),ss(-.16,0.,d)*.55);c=mix(c,C(130.,160.,226.),exp(-min(max(d,0.)*rr/50.,20.))*.35);return mix(c,o,ss(.012,-.012,d));}`,['rr','rt']);
+const dd=[...Array(4)].map(()=>dot(O,11));
+const fr=h=>el(`<div class="f">${h}</div>`,F);
+const FL=[fr(`<div style="position:absolute;inset:0;background:url(aerial.jpg) 60% 70%/220%"></div><div style="position:absolute;left:560px;top:430px">${HOLLIN(190,'#FFFDF4')}</div>`),
+ fr(`<div style="position:absolute;inset:0;background:${CREAM}"></div><div style="position:absolute;left:-160px;top:-60px">${crystals(9,6,260,146,(i,j)=>[['#DCE7B8','#B9CE8C','#8FAA70'][(i+j*2)%3],1])}</div>`),
+ fr(`<div style="position:absolute;inset:0;background:linear-gradient(120deg,#EEF3EA,#F6F4F8)"></div><div style="position:absolute;left:420px;top:230px;width:1700px;height:620px;background:#fff;border-radius:60px;display:flex;align-items:center;gap:90px;padding-left:130px"><svg width="230" height="230" viewBox="0 0 24 24" fill="none" stroke="#2C8F63" stroke-width="1.3"><circle cx="12" cy="12" r="10.5"/><path d="M7.4 12.4l3.2 3.2l6-6.6" stroke-width="1.6"/></svg><div style="font-size:190px;line-height:1.05;white-space:nowrap">40 kg flake<div style="font-size:100px;color:#A19D96">Bakery on Quay St</div></div></div>`),
+ fr(`<div style="position:absolute;inset:0;background:${LILAC}"></div><div style="position:absolute;left:-120px;top:60px;white-space:nowrap">${SER('ready to rake',760,'#2E2D55')}</div>`),
+ fr(`<div style="position:absolute;inset:0;background:url(cones.jpg) 50% 90%/118%"></div>`),
+ fr(`<div style="position:absolute;inset:0;background:#F39A6F"></div><svg viewBox="0 0 1920 1080" style="position:absolute;inset:0" fill="none" stroke="#4A1F12" stroke-width="7"><path d="M-60 760C180 760 260 260 520 260S860 820 1120 820S1500 330 1720 330S1920 600 2000 700"/><circle cx="520" cy="260" r="26" fill="#4A1F12"/></svg><div style="position:absolute;left:880px;top:96px">${SER('04:52',340,'#4A1F12')}</div>`),
+ fr(`<div style="position:absolute;inset:0;background:url(crystal.jpg) 58% 40%/170%"></div>`)];
+const lg=el('<div class="a" style="left:0;right:0;top:458px;display:flex;justify-content:center;align-items:center;gap:30px;font-size:118px;line-height:140px;letter-spacing:-.045em;font-weight:480"></div>',E),mk=el(`<div class="a"></div>`,E),tg=el('<div class="a" style="left:0;right:0;top:668px;text-align:center;font-size:44px;color:#7B766E">Works while the tide turns.</div>',E),d3=[...Array(2)].map(()=>el(`<div class="a dot" style="width:18px;height:18px;background:${CORAL}"></div>`,E));
+mk.innerHTML=MARK(124,CORAL);
+function SCENE(t){show(M,t<T1-.01);show(O,t>=T1-.01&&t<T2-.01);show(F,t>=T2-.01&&t<T3-.01);show(E,t>=T3-.01);
+ if(t<T1-.01){dm(t);orb(oc,t);const a=(e,t0,d=40)=>S(e,{opacity:lin(t,t0,t0+.12),transform:`translateY(${mix(d,0,eout5(lin(t,t0,t0+.5)))}px)`});S(ph,{transform:`scale(${mix(.95,1,eout5(lin(t,0,.5)))+t*.012})`});a(nm,.02);a(b1,.08);a(b2,1.5*B)}
+ else if(t<T2-.01){const q=t-T1,p=eout5(lin(q,0,.75)),rr=mix(900,300,p)-q*40-ein(lin(q,2*B-.3,2*B))*200,rt=mix(-1.9,0,p)-q*.25;dO(t,{rr,rt});for(let i=0;i<4;i++){const a=-rt+i*Math.PI/2;put(dd[i],960+rr*Math.cos(a),540+rr*Math.sin(a),1,lin(q,.1,.3))}}
+ else if(t<T3-.01){const q=t-T2,i=clamp(Math.floor(q/(B/2)+.02),0,6),r=q-i*B/2;FL.forEach((e,k)=>{show(e,k==i);if(k==i)S(e,{transform:`scale(${1.04+r*.12})`})})}
+ else{const q=t-T3,p=eout5(lin(q,.5*B,.5*B+.7)),m=back(lin(q,-.05,.35),1.5),W=616,x=mix(960,960-W/2+52,p),r=62*mix(.5,1,m);S(mk,{left:x-62+'px',top:528-62+'px',transform:`scale(${mix(.5,1,m)}) rotate(${mix(-90,0,eout5(lin(q,0,.9)))}deg)`});
+  lg.innerHTML=`<span style="width:124px"></span><span>${[...'Ambrelow'].map((c,i)=>{const a=lin(q,.95*B+i*.035,.95*B+i*.035+.28);return `<span style="display:inline-block;opacity:${a};transform:translateX(${mix(-26,0,eout(a))}px)">${c}</span>`}).join('')}</span>`;
+  S(tg,{opacity:lin(q,1.9*B,1.9*B+.35),transform:`translateY(${mix(14,0,eout5(lin(q,1.9*B,1.9*B+.5)))}px)`});const g=eout5(lin(q,1.2*B,1.2*B+.6));d3.forEach((e,i)=>put(e,x,528+(i?1:-1)*mix(40,92,g),1,g))}
+}
+</script>

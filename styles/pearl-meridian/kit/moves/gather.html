@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><body><div id="s"></div><script src="pm.js"></script><script>
+// Cards and photos pop on round one quiet line of text, then a hard cut to a pearly meridian: one vertical line, two dots, one answer.
+const D=9*B,CUT=5*B;const A=el('<div class="f" style="background:#F8F4F1"></div>'),Z=el('<div class="f"><canvas id="g" width="1920" height="1080"></canvas></div>');
+const line=el('<div class="a" style="left:0;right:0;top:506px;text-align:center;font-size:52px;line-height:68px"></div>',A);
+const ui=(w,h,html)=>el(`<div class="a cd" style="width:${w}px;height:${h}px;background:#fff">${html}</div>`,A);
+const L=[]; const add=(e,x,y,a,b)=>{S(e,{left:x+'px',top:y+'px'});L.push([e,a,b,x,y]);return e};
+const sc=(k,w,h,z)=>{const e=el(`<div class="a cd" style="width:${w}px;height:${h}px"><div style="position:absolute;left:0;top:0;width:${w/z}px;height:${h/z}px;transform:scale(${z});transform-origin:0 0">${CARDS[k]}</div></div>`,A);return e};
+// clockwise from bottom left; [on, off] in half beats
+add(sc('pans',620,372,.9),96,610,0,6);
+add(ui(330,250,`<div style="padding:26px 28px;font-size:26px;color:#8A867F">Wind, north dyke</div><div style="padding:0 28px;font-size:96px;line-height:1">14<span style="font-size:34px;color:#8A867F"> kn</span></div><svg style="position:absolute;left:28px;bottom:26px" width="274" height="40" fill="none" stroke="${CORAL}" stroke-width="4"><path d="M2 30C30 30 34 8 62 8S96 32 124 32S164 14 190 14S236 26 272 10"/></svg>`),40,408,1,7);
+add(el(`<div class="a cd" style="width:560px;height:330px;background:url(mill.jpg) 50% 34%/cover"></div>`,A),150,86,2,8);
+add(ui(500,92,`<div style="position:absolute;inset:0;background:#20302F;display:flex;align-items:center;gap:18px;padding:0 24px;color:#EAF0E8;font-size:24px">${MARK(38,'#CBD78F')}<div>Ines, 21:07<br><span style="opacity:.65">Boat leaves on the early tide</span></div></div>`),520,322,2.5,8.3);
+add(sc('tide',360,400,.8),1010,40,3.2,8.6);
+add(ui(410,330,`<div style="padding:22px 26px;font-size:27px;border-bottom:1px solid #EFEDEA">Orders, week 12</div>${[['Bakery on Quay St','40 kg',1],['Tamsin Deli','12 kg',1],['The Net Loft','8 kg',0],['Orla & Finch','25 kg',0]].map(([a,b,c])=>`<div style="display:flex;align-items:center;gap:16px;padding:0 26px;height:62px;font-size:24px;background:${c?'#DDF0E6':'#fff'}"><i style="width:22px;height:22px;border-radius:6px;background:${c?'#2C8F63':'#fff'};box-shadow:inset 0 0 0 2px ${c?'#2C8F63':'#C9C5BE'}"></i><span style="flex:1">${a}</span><span style="color:#8A867F">${b}</span></div>`).join('')}`),1330,112,4,9);
+add(el(`<div class="a cd" style="width:420px;height:360px;background:url(crystal.jpg) 55% 45%/cover"></div>`,A),1462,470,5,9.5);
+add(el(`<div class="a pill" style="height:78px;font-size:30px;padding:0 30px;gap:14px;border-radius:40px"><i style="width:18px;height:18px;border-radius:9px;background:#2C8F63"></i>54 pans found</div>`,A),1386,770,5.4,9.7);
+add(sc('stat',470,470,1),946,652,6,10);
+const draw=GL($('#g'),`
+ vec3 side(float d,float y,float s){ // d: distance from the line
+  float n=ns(vec2(y/760.+T*.10,s*5.+d/900.)),m=ns(vec2(y/520.-T*.08,s*9.+d/700.));
+  vec3 a=s>0.?mix(C(203.,190.,236.),C(176.,205.,232.),n):mix(C(226.,224.,232.),C(214.,226.,226.),n);
+  vec3 b=s>0.?mix(C(222.,226.,214.),C(214.,232.,190.),m):mix(C(240.,214.,206.),C(236.,216.,196.),m);
+  vec3 e=s>0.?C(206.,228.,176.):C(247.,204.,122.);
+  vec3 c=mix(a,b,ss(20.,520.,d+n*160.));return mix(c,e,ss(470.,980.,d+m*190.));}
+ vec3 paint(vec2 p){float d=p.x-960.;return side(abs(d),p.y,sign(d));}`);
+// two notes, one on each side of the line and at different heights
+const note=(x,y,txt)=>{const e=el(`<div class="a" style="${x<0?'right:996px':'left:996px'};top:${y}px;transform-origin:${x<0?'100%':'0%'} 60%"><div style="display:flex;align-items:center;gap:16px;font-size:38px;color:#fff;margin-bottom:18px;${x<0?'justify-content:flex-end':''}"><canvas width="240" height="240" style="width:52px;height:52px"></canvas>Ambrelow</div><div class="bub" style="font-size:54px;padding:32px 44px 35px;border-radius:26px">${txt}</div></div>`,Z);return [e,e.querySelector('canvas')]};
+const n1=note(-1,246,'Every pan is in'),n2=note(1,596,'Writing your brief now'),dd=[...Array(4)].map(()=>dot(Z,11));
+function SCENE(t){
+ show(A,t<CUT-.01);show(Z,t>=CUT-.01);
+ if(t<CUT-.01){const h=t/(B/2);line.innerHTML=dots3(t)+'&hairsp;Gathering';
+  L.forEach(([e,a,b,x,y],i)=>{const on=h>=a-.02&&h<b-.02;show(e,on);if(on){const p=eout5(lin(h,a,a+.7));S(e,{transform:`translate(${(960-x)*-.012*(h-a)}px,${(1-p)*22}px) scale(${mix(.94,1,p)})`,opacity:mix(.35,1,lin(h,a,a+.16))})}})}
+ else{const q=t-CUT;draw(t);[[n1,0],[n2,2*B]].forEach(([[e,o],t0],i)=>{const p=back(lin(q,t0,t0+.32),1.2);orb(o,t+i);S(e,{opacity:lin(q,t0-.01,t0+.09),transform:`scale(${mix(.84,1,p)})`})});
+  const p=eout5(lin(q,.02,.75)),p2=eout5(lin(q,2*B,2*B+.6));put(dd[0],960,mix(540,392,p));put(dd[1],960,mix(540,452,p),1,p);put(dd[2],960,mix(452,744,p2),1,p2);put(dd[3],960,mix(452,804,p2),1,p2)}
+}
+</script>

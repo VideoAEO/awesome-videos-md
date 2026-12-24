@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><body><div id="s"></div><script src="pm.js"></script><script>
+// One poster snaps through three shapes on the beat, then drops into its place in three columns that slide past each other, soft at the edges.
+const D=9*B,CUT=3*B,s=$('#s');S(s,{background:'#E9E7E2'});
+const P=el('<div class="f"></div>'),W=el('<div class="f"></div>');
+const poster=(w,h,html)=>el(`<div class="a cd" style="left:${960-w/2}px;top:${540-h/2}px;width:${w}px;height:${h}px;border-radius:14px">${html}</div>`,P);
+const A=[poster(1080,620,`<div style="position:absolute;inset:0;background:#F4F1E4"></div><div style="position:absolute;left:0;right:0;top:0;height:404px;background:url(crystal.jpg) 50% 38%/cover"></div><div style="position:absolute;left:44px;bottom:48px">${SER('Flake season is open.',112,'#4A1F12')}</div><div style="position:absolute;right:44px;bottom:60px;text-align:right">${MONO('38 pans<br>ready to rake','#4A1F12',20)}</div>`),
+ poster(680,680,`<div style="position:absolute;inset:0;background:${LILAC}"></div><div style="position:absolute;left:246px;top:246px;width:560px;height:560px;border-radius:50%;background:url(crystal.jpg) 50% 45%/cover"></div><div style="position:absolute;left:44px;top:38px">${SER('Flake<br>season<br>is open.',124,'#2E2D55')}</div><div style="position:absolute;left:46px;bottom:44px">${HOLLIN(40,'#2E2D55')}</div>`),
+ poster(560,820,`<div style="position:absolute;inset:0;background:${CORAL}"></div><div style="position:absolute;left:40px;top:40px;right:40px;height:490px;background:url(crystal.jpg) 50% 40%/cover"></div><div style="position:absolute;left:40px;bottom:36px;right:40px;display:flex;justify-content:space-between;align-items:flex-end">${SER('Flake season<br>is open.',88,'#4A1F12')}</div>`)];
+const COLS=[[['season',440],['pans',330],['shapes',400],['mill',500],['stat',470],['label',380]],[['crystal',560],['stat',480],['quote',430],['cones',520],['tide',400],['season',440]],[['label',360],['mill',500],['tide',420],['pans',340],['quote',430],['crystal',520]]];
+const CW=520,G=30,cols=COLS.map((c,i)=>{const e=el(`<div class="a" style="left:${960+(i-1)*(CW+G)-CW/2}px;top:0;width:${CW}px"></div>`,W);let y=0;c.forEach(([k,h])=>{const q=card(k,CW,h,e);S(q,{left:0,top:y+'px'});y+=h+G});return e});
+const edge=k=>el(`<div class="a" style="left:0;right:0;${k?'bottom':'top'}:0;height:190px;backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(${k?0:180}deg,#000 25%,transparent);background:linear-gradient(${k?0:180}deg,rgba(233,231,226,.55),transparent)"></div>`,W);edge(0);edge(1);
+function SCENE(t){show(P,t<CUT-.01);show(W,t>=CUT-.01);
+ if(t<CUT-.01){const i=Math.min(2,Math.floor((t+.01)/B)),q=t-i*B;A.forEach((e,k)=>{show(e,k==i);if(k==i)S(e,{transform:`scale(${mix(.965,1,eout5(lin(q,0,.3)))+q*.02})`})})}
+ else{const q=t-CUT,p=eout5(lin(q,0,1.0)),z=mix(1.16,1,eout5(lin(q,0,1.1)));S(W,{transform:`scale(${z})`});[[-250,-1],[-820,1],[-300,-1]].forEach(([y,d],i)=>S(cols[i],{transform:`translateY(${y+d*(p*300+q*74)}px)`}))}
+}
+</script>
