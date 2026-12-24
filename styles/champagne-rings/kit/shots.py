@@ -64,12 +64,12 @@ def setup(shot,w=1280,h=544,spp=48):
     return s
 def render(shot,t,path): globals()[shot](t); bpy.context.scene.render.filepath=path; bpy.ops.render.render(write_still=True)
 if __name__=='__main__':
-    a=sys.argv; mode,shot=a[1],a[2]
+    a=sys.argv; mode,shot=a[1],a[2]; os.makedirs('stills',exist_ok=True)
     if mode=='still':
         s=setup(shot,int(a[3]),int(int(a[3])*544/1280),int(os.environ.get('SPP',32)))
-        for t in a[4:]: t0=time.time(); render(shot,float(t),f'/home/user/cr/stills/{shot}-{float(t):.2f}.png'); print(shot,t,'%.1fs'%(time.time()-t0),flush=True)
+        for t in a[4:]: t0=time.time(); render(shot,float(t),f'stills/{shot}-{float(t):.2f}.png'); print(shot,t,'%.1fs'%(time.time()-t0),flush=True)
     else:
-        s=setup(shot,1280,544,int(a[3]) if len(a)>3 else 64); n=round(LEN[shot]*FPS); d=f'/home/user/cr/frames/{shot}'; os.makedirs(d,exist_ok=True)
+        s=setup(shot,1280,544,int(a[3]) if len(a)>3 else 64); n=round(LEN[shot]*FPS); d=f'frames/{shot}'; os.makedirs(d,exist_ok=True)
         for f in (reversed(range(n)) if 'rev' in a else range(n)):
             p=f'{d}/{f:04d}.png'
             if not os.path.exists(p): render(shot,f/FPS,p)
