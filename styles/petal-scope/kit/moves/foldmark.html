@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Source Serif 4";src:url(../fonts/SourceSerif4.woff2) format("woff2");font-weight:300 600}
+html,body{margin:0;background:#000}</style></head><body><canvas id="gl" width="1280" height="720"></canvas>
+<script src="../ps.js"></script><script>
+// Fold to mark: the word is folded by the mirrors into a six-part rosette, which opens as a petal mark; the lens closes.
+const T = { fold: [.70, 1.18], gone: [1.42, 1.56], mark: [1.42, 2.02], close: [2.12, 2.95] };
+function petals(m, a){ tx.save(); tx.scale(2,2); tx.translate(W/2, H/2); tx.rotate(-.9*(1-m)); tx.globalAlpha = a; tx.fillStyle = '#fff'; tx.shadowColor = 'rgba(0,10,10,.45)'; tx.shadowBlur = 26;
+  for(let i = 0; i < 6; i++){ tx.save(); tx.rotate(i*Math.PI/3); const r = 62*m; tx.beginPath(); tx.moveTo(0, -r*.16); tx.bezierCurveTo(r*.46, -r*.45, r*.34, -r*.92, 0, -r*1.08); tx.bezierCurveTo(-r*.10, -r*.80, -r*.06, -r*.42, 0, -r*.16); tx.fill(); tx.restore(); } tx.restore(); }
+function scene(t){ const f = eio(seg(t, ...T.fold)), m = back(seg(t, ...T.mark)), on = t >= T.mark[0], c = eio(seg(t, ...T.close));
+  return { A: win('caps', .43+t*.030, .46+t*.012, .33-.05*f, .5+t*.12+f*.5), cell: 470-60*f+t*8, spin: .4+t*.09, pan: [t*14, -t*8], dark: .42, eye: 1, eyeR: lerp(1.85, -.05, c),
+    T: on ? { a: (1-seg(t, 2.40, 2.80)) } : { fold: f > 0 ? lerp(1500, 250, f) : 0, scale: lerp(1, .40, f), turn: f*1.1, a: seg(t, 0, .25)*(1-seg(t, ...T.gone)) },
+    text: () => on ? petals(Math.max(m, .01), seg(t, T.mark[0], T.mark[0]+.12)) : say(['Fennow'], { size: 72, track: 0, w: 480 }) }; }
+</script></body></html>

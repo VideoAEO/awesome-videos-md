@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Source Serif 4";src:url(../fonts/SourceSerif4.woff2) format("woff2");font-weight:300 600}
+html,body{margin:0;background:#000}</style></head><body><canvas id="gl" width="1280" height="720"></canvas>
+<script src="../ps.js"></script><script>
+// Facet line and beat swaps: the line arrives broken across small glass facets and locks; then the picture under it changes on every half beat.
+const T = { lock: [0, .72], first: .9375, beat: .3125 }, S = [['shell',.36,.44,.30], ['caps',.43,.46,.30], ['pollen',.62,.40,.24], ['leaf',.40,.45,.34], ['petals',.60,.62,.27], ['ember',.42,.38,.27], ['anemone',.55,.52,.28]];
+function scene(t){ const k = t < T.first ? 0 : Math.min(S.length-1, 1+Math.floor((t-T.first+1e-4)/T.beat)), [im, x, y, w] = S[k], t0 = k ? T.first+(k-1)*T.beat : 0, d = t-t0, p = seg(t, ...T.lock);
+  return { A: win(im, x+d*.07, y+d*.035, w*(1+.10*Math.exp(-d*9)), k*.9+d*.35), cell: 470+t*8, spin: .9+t*.09+k*.18, pan: [t*14, t*6], dark: .80,
+    T: { facet: 95*Math.pow(1-p, 2.2), fsize: 64, a: eo(seg(t, 0, .25)), blur: 1.6*(1-eo(p)) }, text: () => say(['Turn it, and look again'], { size: 62 }) }; }
+</script></body></html>

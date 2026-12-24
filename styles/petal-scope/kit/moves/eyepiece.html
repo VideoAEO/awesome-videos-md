@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Source Serif 4";src:url(../fonts/SourceSerif4.woff2) format("woff2");font-weight:300 600}
+html,body{margin:0;background:#000}</style></head><body><canvas id="gl" width="1280" height="720"></canvas>
+<script src="../ps.js"></script><script>
+// Eyepiece open: a round lens, always turning; pictures change by a cut, then by growing inside the mirrors; the lens opens to full frame.
+const T = { cut: .9375, grow: [1.80, 2.35], open: [2.55, 3.13] };
+function scene(t){ const g = eio(seg(t, ...T.grow)), first = t < T.cut;
+  return { A: first ? win('anemone', .36+t*.030, .47+t*.015, .30, .2+t*.16) : win('leaf', .38+t*.045, .52-t*.02, .30, 1.1+t*.14), B: win('petals', .30+t*.035, .43+t*.022, .30, -.35+t*.12), mix: g, grow: 1,
+    cell: 430+t*16, spin: .10+t*.085, pan: [t*16, -t*9], focus: 9*(1-eo(seg(t, 0, .5))) + (first ? 0 : 5*(1-eo(seg(t, T.cut, T.cut+.3)))), edge: 1.2, eye: 1, eyeR: 1.22+.05*t+2.2*ei(seg(t, ...T.open)) }; }
+</script></body></html>

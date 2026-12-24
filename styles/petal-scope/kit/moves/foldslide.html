@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Source Serif 4";src:url(../fonts/SourceSerif4.woff2) format("woff2");font-weight:300 600}
+html,body{margin:0;background:#000}</style></head><body><canvas id="gl" width="1280" height="720"></canvas>
+<script src="../ps.js"></script><script>
+// Fold slide: a mirror sweeps through the old line, a new picture grows in the cells, and the next line lifts off its own reflection.
+const T = { out: [.30, .62], grow: [.45, 1.05], slide: [.72, 1.65], q0: 6.2667 };
+function scene(t){ const q = t+T.q0, p = eo5(seg(t, ...T.slide)), late = t > T.slide[0], g = eio(seg(t, ...T.grow));
+  return { A: win('petals', .355+q*.035+.10*ei(seg(t,.2,1)), .46+q*.022, .30, .15+q*.12), B: win('feathers', .30+t*.040+.10*p, .74+t*.012, .56-.08*p, .25+t*.10), mix: g, grow: 1, cell: 430+q*16+70*eio(seg(t, .4, 1.4)), spin: .10+q*.085, pan: [q*16, -q*9], dark: late ? .55*p : .74*(1-seg(t, .3, .5)), focus: 4*Math.sin(Math.PI*seg(t, .5, 1.2)),
+    T: late ? { mirror: 1, ma: -Math.PI/2 - .07*(1-p), mp: lerp(-27, -430, eio(seg(t, T.slide[0]+.1, 1.85))), turn: .05*(1-p), off: [0, lerp(46, 0, p)], a: seg(t, .72, .84) } : { mirror: 1, ma: .5, mp: lerp(-420, 330, ei(seg(t, ...T.out))), a: 1-seg(t, .50, .64) },
+    text: () => say([late ? 'the same shape keeps returning' : 'Look closer'], { size: late ? 56 : 64 }) }; }
+</script></body></html>
