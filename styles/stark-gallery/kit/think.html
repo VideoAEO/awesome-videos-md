@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="sg.js"></script>
+<style>.sh{background:linear-gradient(90deg,#8F8A84 0%,#F6D7B0 18%,#E9A0C8 32%,#8F8A84 48%,#8F8A84 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.18em}
+.ring{display:inline-block;border-radius:50%;border:solid #B9B2A8;flex:none}</style></head><body><div id="s" style="background:#000">
+<div id="d" class="a" style="inset:0"></div>
+<div id="b" class="a" style="inset:0;display:none"><div id="st" class="a" style="left:64px;top:0;width:440px"></div><div id="ms" class="a" style="left:0;top:0"></div>
+<div class="a" style="left:548px;right:0;top:0;height:110px;background:linear-gradient(#000,transparent)"></div><div class="a" style="left:548px;right:0;bottom:0;height:110px;background:linear-gradient(transparent,#000)"></div></div>
+</div><script>
+const L=['Three photos, one very loud cat.','Pulling the reds, limes and pinks from the label.'];
+const TH=[.05,.35], R1=.8, R2=1.45, CUT=2.75, STEPS=[2.85,3.3,3.75,4.2], DONE=.4, TILE0=3.0, TILEG=.11, SHARP0=3.85, SHARPG=.17, END=6.5;
+const STEP=['Read the photos','Find the voice','Write the headlines','Shoot the ads'];
+// masonry: three columns of tall tiles that run off the top and bottom of the frame, drifting up
+const CW=222, G=16, X=[566,566+CW+G,566+2*(CW+G)], OFF=[-70,-190,-20], COL=[['burst','spill','lineup'],['crate','nine','flat'],['drip','duo','macro']];
+const think=(sz,t,w='Thinking...')=>`<span style="display:inline-flex;align-items:center;gap:${sz*.3}px"><span class="ring" style="width:${sz*.72}px;height:${sz*.72}px;border-width:${Math.max(2,sz*.035)}px;border-top-color:transparent;transform:rotate(${t*400}deg)"></span><span class="sh" style="background-position:${100-((t*.55)%1)*100}% 0">${w}</span></span>`;
+const rise=(t,t0)=>{const p=eout(lin(t,t0,t0+.45));return `opacity:${p};filter:blur(${(1-p)*9}px);transform:translateY(${(1-p)*30}px)`};
+function INIT(){let n=0;$('#ms').innerHTML=COL.flatMap((c,i)=>c.map((k,j)=>`<div class="a tl" data-i="${i}" data-j="${j}" style="width:${CW}px;height:${CW*1.25}px;border-radius:14px;overflow:hidden;background:#1A1D20"><div class="a im" style="inset:-14px;background:url(${AD(k)}) 50%/cover"></div><div class="a q" style="left:18px;top:34px;font-size:26px;letter-spacing:-.02em;color:#8A9096;display:flex;gap:11px;align-items:center"><span class="ring" style="width:20px;height:20px;border-width:2px;border-color:#8A9096"></span>Queued</div></div>`)).join('')}
+function SCENE(t){$('#d').style.display=t<CUT?'block':'none';$('#b').style.display=t<CUT?'none':'block';
+ if(t<CUT){const u1=eio(lin(t,R1,R1+.45))*118,u2=eio(lin(t,R2,R2+.45))*118,y=(u1+u2)/2;       // the lines are longer than the frame on purpose
+  $('#d').innerHTML=`<div class="a" style="left:90px;top:300px;font-size:92px;line-height:118px;letter-spacing:-.04em;white-space:nowrap;color:#C9CED3">
+   <div class="a" style="top:${y-118-u2}px;${rise(t,R1+.2)};color:${t>R2?'#6B7177':'#C9CED3'}">${L[0]}</div><div class="a" style="top:${y-118}px;${rise(t,R2+.2)}">${L[1]}</div>
+   <div class="a" style="top:${y}px;opacity:${lin(t,TH[0],TH[1])}">${think(104,t)}</div></div>`}
+ else{const done=STEPS.filter(s=>t>=s+DONE).length;
+  $('#st').innerHTML=STEP.map((s,i)=>{const ok=t>=STEPS[i]+(i==3?1.6:DONE),p=eout(lin(t,STEPS[i],STEPS[i]+.3)),b=back(lin(t,STEPS[i]+(i==3?1.6:DONE),STEPS[i]+(i==3?1.6:DONE)+.22),2);
+   return `<div class="a" style="left:0;top:${218+i*74}px;font-size:38px;letter-spacing:-.03em;white-space:nowrap;opacity:${p};transform:translateY(${(1-p)*18}px);color:#F2F3F4">${ok?`<span style="display:inline-flex;align-items:center;gap:15px"><span style="width:31px;height:31px;border-radius:16px;background:#F2F3F4;display:inline-flex;align-items:center;justify-content:center;transform:scale(${b})">${ic('check',21,'#0B0B0C',3)}</span>${s}</span>`:think(42,t,s)}</div>`}).join('');
+  $$('.tl').forEach((e,n)=>{const i=+e.dataset.i,j=+e.dataset.j,p=eout(lin(t,TILE0+n*TILEG,TILE0+n*TILEG+.4)),q=lin(t,SHARP0+((n*7)%10)*SHARPG,SHARP0+((n*7)%10)*SHARPG+.55);
+   S(e,{left:X[i]+'px',top:(OFF[i]+j*(CW*1.25+G)+90-(t-CUT)*(i==1?14:30))+'px',opacity:p,transform:`translateY(${(1-p)*40}px)`});
+   S(e.querySelector('.im'),{inset:-14*(1-eio(q))+'px',opacity:clamp(q*2.2),filter:`blur(${(1-eio(q))*26}px)`});e.querySelector('.q').style.opacity=1-clamp(q*3)})}
+}
+</script></body></html>

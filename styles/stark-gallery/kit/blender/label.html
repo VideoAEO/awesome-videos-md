@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:DG;src:url(DG.woff2)}*{margin:0;box-sizing:border-box}
+body{width:2816px;height:1280px;overflow:hidden;font-family:DG}</style><body><script>
+// label for one flavour: ?c=paper&i=ink&a=accent&n=FLAVOUR  |  ?cat=1 renders the cat head alone on transparent
+const q=new URLSearchParams(location.search),C='#'+q.get('c'),I='#'+q.get('i'),A='#'+q.get('a');
+const cat=(ink,face,tongue)=>`<svg viewBox="0 0 400 380" width="100%"><g stroke="${ink}" stroke-width="16" stroke-linejoin="round" stroke-linecap="round">
+<path d="M62 170 L44 26 Q46 12 60 18 L142 66 Q200 48 258 66 L340 18 Q354 12 356 26 L338 170 Q372 230 338 300 Q300 366 200 366 Q100 366 62 300 Q28 230 62 170Z" fill="${face}"/>
+<path d="M70 60 L78 118 L118 84Z M330 60 L322 118 L282 84Z" fill="${tongue}" stroke-width="10"/>
+<path d="M92 158 Q122 128 152 158 M248 158 Q278 128 308 158" fill="none"/>
+<path d="M118 226 Q200 196 282 226 Q296 336 200 340 Q104 336 118 226Z" fill="${ink}"/>
+<path d="M200 186 L182 170 H218Z" fill="${ink}" stroke-width="8"/>
+<path d="M34 214 L-4 204 M36 244 L0 252 M366 214 L404 204 M364 244 L400 252" stroke-width="10"/></g>
+<path d="M146 222 L158 254 L172 216Z M228 216 L242 254 L254 222Z" fill="#fff"/>
+<path d="M200 334 C146 334 150 292 172 276 C172 292 184 292 186 280 C188 262 206 256 204 236 C232 254 226 274 236 284 C244 280 244 270 242 264 C262 290 256 334 200 334Z" fill="${tongue}"/></svg>`;
+if(q.get('cat')){document.body.style.width='800px';document.body.innerHTML=`<div style="width:760px;padding:20px;overflow:visible">${cat(I,C,A)}</div>`}
+else document.body.innerHTML=`<div style="position:absolute;inset:0;background:${C}"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:44px;background:${I}"></div><div style="position:absolute;left:0;right:0;bottom:0;height:120px;background:${I}"></div>
+<div style="position:absolute;left:908px;width:1000px;top:0;bottom:0;text-align:center;color:${I}">
+<div style="font-size:262px;line-height:262px;letter-spacing:-6px;margin:92px -200px 0;padding-right:6px">YOWL</div>
+<div style="width:640px;margin:26px auto 0">${cat(I,A,'#FF3B1F')}</div>
+<div style="font-size:62px;margin-top:30px;letter-spacing:1px">${q.get('n')}</div>
+<div style="position:absolute;bottom:32px;left:0;right:0;font-size:48px;color:${C};letter-spacing:3px">HOT SAUCE · 150 ML</div></div>
+${[330,2486].map((x,i)=>`<div style="position:absolute;left:${x-240}px;width:480px;top:300px;text-align:center;font-size:76px;line-height:86px;color:${I}">${i?'SHAKE.<br>POUR.<br>YOWL.':'NINE<br>LIVES.<br>ZERO<br>MILD.'}</div>`).join('')}`;
+</script>

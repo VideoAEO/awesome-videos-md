@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="sg.js"></script></head><body><div id="s" style="background:#FAFAFA">
+<div id="lab" class="a" style="left:0;right:0;top:44px;text-align:center;font-size:54px;line-height:64px;font-weight:450;letter-spacing:-.03em;color:#0B0B0C;white-space:pre"></div><div id="row" class="a" style="inset:0"></div>
+</div><script>
+const LAB='Loud in every language', W=388, H=485, GAP=22, Y=146, X0=(1280-3*W-2*GAP)/2;
+// the same ad three times; only its headline changes. Each new headline wipes in from the left, one ad after the other
+const SEQ=[['lineup','es','de'],['lineup','ja'],['lineup','fr','pt']], TG=[['English','Español','Deutsch'],['English','日本語'],['English','Français','Português']];
+const TL=.1, CPS=24, IN0=.3, ING=.1, SW=[[1.2,2.7],[1.45],[1.7,2.95]], SWD=.22, END=4.2;
+function INIT(){$('#row').innerHTML=[0,1,2].map(i=>`<div class="a" id="p${i}" style="left:${X0+i*(W+GAP)}px;top:${Y}px;width:${W}px;height:${H}px;border-radius:18px;overflow:hidden">${SEQ[i].map(k=>tile(k,'inset:0')).join('')}</div><div class="a" id="g${i}" style="left:${X0+i*(W+GAP)}px;width:${W}px;top:${Y+H+20}px;text-align:center;font-size:28px;color:#6B7177;font-family:IT,'Noto Sans CJK JP',sans-serif"></div>`).join('')}
+function SCENE(t){$('#lab').textContent=typed(LAB,t,TL,CPS);
+ [0,1,2].forEach(i=>{const e=$('#p'+i),p=eout(lin(t,IN0+i*ING,IN0+i*ING+.45));S(e,{opacity:p,transform:`translateY(${(1-p)*60}px)`});
+  let k=0;SW[i].forEach((s,j)=>{if(t>=s)k=j+1});[...e.children].forEach((c,j)=>{const q=j?eio(lin(t,SW[i][j-1],SW[i][j-1]+SWD)):1;c.style.clipPath=`inset(0 ${(1-q)*100}% 0 0)`});
+  $('#g'+i).textContent=TG[i][k];$('#g'+i).style.opacity=lin(t,IN0+i*ING+.4,IN0+i*ING+.6)})}
+</script></body></html>

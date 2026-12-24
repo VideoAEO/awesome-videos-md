@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="sg.js"></script></head><body><div id="s" style="background:#FAFAFA">
+<div id="lab" class="a" style="font-size:64px;line-height:76px;font-weight:450;letter-spacing:-.03em;color:#0B0B0C;white-space:pre"></div><div id="g" class="a" style="inset:0"></div>
+</div><script>
+const LAB='One idea, a whole campaign', CPS=24, TL=.1;
+const POP0=.45, POPG=.1, POPD=.28, BREAK=[2.05,2.75], SLIDE=[2.6,5.4], END=5.4;
+// [ad, grid x,y,w,h, crop]: four columns of mixed shapes over the line, then one strip of tall tiles 600 px high
+const T=[['lineup',58,36,252,315],['crate',58,363,252,197,'50% 88%'],['burst',324,36,420,524],['nine',758,36,232,248,'50% 6%'],['flat',758,298,232,262,'50% 100%'],['duo',1004,36,218,272],['spill',1004,322,218,238,'50% 8%'],['drip'],['macro']];
+const SW=480,SH=600,SY=60,SG=18,ORD=[2,4,0,3,6,1,5,7,8];           // strip order differs from the grid order
+function INIT(){$('#g').innerHTML=T.map((r,i)=>`<div class="a tl" style="overflow:hidden;background:url(${AD(r[0])}) ${r[5]||'50%'}/cover"></div>`).join('')}
+function SCENE(t){const b=eio(lin(t,BREAK[0],BREAK[1])),u=lin(t,SLIDE[0],SLIDE[1]),sl=(u<.5?2*u*u:1-2*(1-u)*(1-u))*1500;
+ S($('#lab'),{left:'58px',top:(596+b*160)+'px',opacity:1-b});$('#lab').textContent=typed(LAB,t,TL,CPS);
+ $$('.tl').forEach((e,i)=>{const r=T[i],s=ORD.indexOf(i),sx=130+s*(SW+SG)-sl,has=r.length>2,bi=has?eio(lin(t,BREAK[0]+(i%3)*.05,BREAK[1]+(i%3)*.05)):1;
+  const pop=has?back(lin(t,POP0+i*POPG,POP0+i*POPG+POPD),1.2):1;
+  const x=has?mix(r[1],sx,bi):sx+(1-b)*900,y=has?mix(r[2],SY,bi):SY,w=has?mix(r[3],SW,bi):SW,h=has?mix(r[4],SH,bi):SH;
+  const inb=clamp((x-820)/420)*16*bi;                               // a tile arrives out of focus and sharpens as it reaches the middle
+  S(e,{left:x+'px',top:y+'px',width:w+'px',height:h+'px',borderRadius:mix(12,18,bi)+'px',opacity:has?clamp(pop*2):clamp(b*3),transform:`scale(${.7+.3*pop})`,filter:inb>.2?`blur(${inb}px)`:'none',display:x>1300||x<-520?'none':'block'})})
+}
+</script></body></html>
