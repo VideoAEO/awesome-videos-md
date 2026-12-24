@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf8><script src="or.js"></script><body><div id=s></div><script>
+// a huge light word on the left; three tall glass columns rise beside it and fill with opal light while their numbers count
+const TITLE=[.1,.4],COL=[.35,.14,.4],FILL=[.75,.14,1.3];
+const C=[['First reply',v=>Math.round(mix(240,9,v))+' min',.42],['Solved by Orba',v=>Math.round(78*v)+'%',.78],['Happy customers',v=>Math.round(96*v)+'%',.96]];
+const g=mkCanvas('bg');
+let h=`<div class=a id=hl></div><div class=a id=ti style="left:96px;top:236px"><div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">${icon('chat',22,INK,1.5)}<span class=mono style="font-size:11px;color:#6d6d74">Last 7 days</span></div><div style="font-size:124px;font-weight:250;letter-spacing:-.03em;line-height:1">Replies</div></div>`;
+C.forEach(([l],i)=>h+=`<div class=glass id=c${i} style="left:${600+i*178}px;top:150px;width:158px;height:420px;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(246,246,250,.7))">
+ <div class=a id=f${i} style="left:0;right:0;bottom:0;height:0;background:linear-gradient(0deg,rgba(159,227,216,.95),rgba(168,210,238,.9) 40%,rgba(185,180,242,.9) 80%,rgba(156,124,244,.75));border-radius:0 0 16px 16px"></div>
+ <div class=a style="left:16px;top:16px;font-size:34px;font-weight:300;letter-spacing:-.02em" id=n${i}>0</div><div class=a style="left:17px;top:58px;font-size:12px;color:#6d6d74">${l}</div></div>`);
+$('#s').insertAdjacentHTML('beforeend',h+'<div class="a grid" id=dg style="left:1170px;top:190px"></div>');
+hairlines($('#hl'),[[70,120,620,'',''],[560,90,650,'metric\n03 / 04\nlive','l'],[1150,400,690,'week\n51','l']]);dots($('#dg'),2,6,22,7);
+function SCENE(t){clear(g);opal(g,[[880,640,420,'mint',.8],[700,600,300,'lilac',.65],[1060,560,260,'sky',.6],[300,560,300,'lilac',.35]],{blur:11});
+ hairAt($('#hl'),t,0,.7);blurIn($('#ti'),t,...TITLE,{x:-20,bl:14});dotsAt($('#dg'),t,.6,.06);
+ C.forEach(([l,f,v],i)=>{blurIn($('#c'+i),t,COL[0]+i*COL[1],COL[2],{y:50,s:.98});const p=eout(lin(t,FILL[0]+i*FILL[1],FILL[0]+i*FILL[1]+FILL[2]));
+  S($('#f'+i),{height:(p*v*330)+'px'});$('#n'+i).textContent=f(p)})}
+</script>

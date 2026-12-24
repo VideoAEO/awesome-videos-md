@@ -1,0 +1,27 @@
+<!DOCTYPE html><meta charset=utf8><script src="or.js"></script><body><div id=s></div><script>
+// a small ring stretches sideways into one long glass capsule; the rule types along it; the round send dot at its end fills with opal; the capsule draws back into a ring
+const RING=[0,.35],STRETCH=[.35,1.0],TYPE=1.1,SEND=2.75,BACK=[3.25,3.95];
+const RULE='Answer every refund question within the hour';
+const g=mkCanvas('bg');
+$('#s').insertAdjacentHTML('beforeend',`<div class=glass id=cap style="left:620px;top:340px;width:40px;height:40px;border-radius:40px"></div>
+<div class=a id=txt style="left:300px;top:345px;height:30px;font-size:22px;line-height:30px;white-space:nowrap;color:${INK}"></div>
+<div class=a id=snd style="width:46px;height:46px;border-radius:50%;left:927px;top:337px;background:#fff;box-shadow:inset 0 0 0 1.5px #d6d6dc;display:grid;place-items:center">${icon('arrow',16,INK,2)}</div>
+<div class=a id=rl style="left:284px;top:430px;width:712px;height:20px"></div><canvas id=fx style="z-index:5"></canvas>`);
+// a horizontal ruler with ticks and tiny mono notes under the capsule
+(()=>{let h=`<div style="position:absolute;left:0;top:0;width:712px;height:1px;background:${HAIR};transform-origin:0 0" id=rlb></div>`;for(let i=0;i<=16;i++)h+=`<div class=rt style="position:absolute;left:${i*44.5}px;top:0;width:1px;height:${i%4?5:10}px;background:${HAIR}"></div>`;
+ h+=`<div class=hlt style="left:0;top:16px;width:200px">rule 01 · inbox</div><div class=hlt style="left:512px;top:16px;width:200px;text-align:right">limit 60 min</div>`;$('#rl').innerHTML=h})();
+const fx=$('#fx').getContext('2d');$('#fx').width=1920;$('#fx').height=1080;
+function SCENE(t){clear(g);clear(fx);
+ const r0=eout(lin(t,...RING)),st=eio(lin(t,...STRETCH)),bk=eio(lin(t,...BACK));
+ const W=mix(mix(12,64,r0),720,st),w=bk>0?mix(720,64,bk):W,H=mix(mix(12,64,r0),64,st),cx=640,cy=360;
+ opal(g,[[cx-200,cy+40,mix(80,260,st),'lilac',.7],[cx+170,cy+30,mix(60,240,st),'mint',.8],[cx,cy-70,mix(40,180,st),'sky',.55],[cx+280,cy-40,mix(30,140,st),'sun',.45]],{blur:10});
+ const ringMode=st<.12||bk>.85;
+ S($('#cap'),{left:cx-w/2+'px',top:cy-H/2+'px',width:w+'px',height:H+'px',borderRadius:H+'px',opacity:lin(t,0,.1),background:ringMode?'transparent':'',boxShadow:ringMode?'inset 0 0 0 4px rgba(255,255,255,.96),0 0 18px rgba(255,255,255,.6)':''});
+ typeAt($('#txt'),RULE,t,TYPE,30);S($('#txt'),{opacity:1-lin(t,BACK[0],BACK[0]+.25),filter:`blur(${lin(t,BACK[0],BACK[0]+.25)*6}px)`});
+ const sd=eout(lin(t,.85,1.15));S($('#snd'),{opacity:sd*(1-lin(t,BACK[0],BACK[0]+.2)),transform:`scale(${mix(.5,1,sd)*(1-Math.sin(Math.PI*lin(t,SEND,SEND+.2))*.1)})`});
+ const pr=lin(t,SEND,SEND+.4);S($('#snd'),{background:pr>0?`conic-gradient(from 200deg,rgba(156,124,244,${pr}),rgba(110,132,240,${pr}),rgba(159,227,216,${pr}),rgba(156,124,244,${pr})),#fff`:'#fff'});
+ const sp=lin(t,SEND+.02,SEND+.5);if(sp>0&&sp<1){fx.save();fx.globalAlpha=1-sp;fx.strokeStyle='rgba(255,255,255,.95)';fx.lineWidth=2;fx.beginPath();fx.arc(950,360,mix(24,56,eout(sp)),0,7);fx.stroke();fx.restore()}
+ const rp=eout(lin(t,.6,1.3));$('#rlb').style.transform=`scaleX(${rp})`;$$('.rt').forEach((e,i)=>e.style.opacity=lin(rp,i/16-.05,i/16));$('#rl').querySelectorAll('.hlt').forEach(e=>e.style.opacity=lin(t,1.1,1.4));
+ S($('#rl'),{opacity:1-lin(t,BACK[0],BACK[0]+.3)});
+ if(bk>.6)orbit(g,cx,cy,30,30,t*5,{a:lin(bk,.6,1),size:2.6,trail:.9})}
+</script>

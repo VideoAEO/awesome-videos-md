@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf8><script src="or.js"></script><body><div id=s></div><script>
+// one big ring settles, slides left and becomes the O; the other letters slide in from the right; black dots run round the bowls
+const SETTLE=[0,.9],JOIN=[.95,1.65],LET=[1.0,.07,.5],HEAD=[1.7,.4];
+const FS=262,BASE=470,W=22;
+const g=mkCanvas();$('#s').insertAdjacentHTML('beforeend',`<div class=a id=hd style="left:96px;top:600px;display:flex;align-items:center;gap:14px"><span style="width:60px;height:1px;background:#9C9C9C"></span><span class=mono style="font-size:9.5px;color:#6d6d74;line-height:1.5">Orba<br>support inbox · 2027</span></div>`);
+let L=null;
+function lay(){g.font=`300 ${FS}px Outfit`;const oW=2*FS*.36+8,ws=[oW,...['r','b','a'].map(c=>g.measureText(c).width)],tot=ws.reduce((a,b)=>a+b,0);let x=640-tot/2;L=ws.map((w,i)=>{const o={x,w};x+=w+(i==0?4:-3);return o})}
+function SCENE(t){clear(g);if(!L)lay();
+ const j=eio(lin(t,...JOIN)),s=eout(lin(t,...SETTLE));
+ const oR=FS*.36-W/2,ocx=L[0].x+L[0].w/2,ocy=BASE-FS*.35;
+ const R=mix(mix(330,170,s),oR,j),cx=mix(640,ocx,j),cy=mix(360,ocy,j);
+ // opal glow pooled behind the shapes, drifting slowly
+ const d=Math.sin(t*1.1)*18;
+ opal(g,[[cx-R*.2,cy+R*.25,R*1.5,'mint',.95],[cx+R*.5+d,cy-R*.2,R*1.2,'lilac',.8],[cx-R*.6,cy-R*.5,R*.9,'sky',.7],[cx+R*.1,cy-R*.9,R*.6,'sun',.6],
+  [mix(cx,780,j)+d,mix(cy,ocy+10,j),mix(0,300,j),'mint',.95*j],[mix(cx,930,j)-d,mix(cy,ocy-50,j),mix(0,230,j),'lilac',.85*j],[mix(cx,520,j),mix(cy,ocy+40,j),mix(0,220,j),'blue',.45*j],[mix(cx,700,j),mix(cy,ocy-120,j),mix(0,160,j),'sun',.6*j]],{blur:9});
+ ring(g,cx,cy,R,mix(mix(64,40,s),W,j),{blur:mix(10,0,s),a:mix(.7,1,s),shade:-1.2+t*2.4});
+ g.font=`300 ${FS}px Outfit`;g.textBaseline='alphabetic';
+ for(let i=1;i<4;i++){const p=eout5(lin(t,LET[0]+i*LET[1],LET[0]+i*LET[1]+LET[2]));if(p<=0)continue;g.save();g.globalAlpha=p;g.filter=p<1?`blur(${(1-p)*8}px)`:'none';
+  const k=lin(p,.4,1);g.fillStyle=`rgb(${Math.round(mix(110,255,k))},${Math.round(mix(214,255,k))},${Math.round(mix(240,255,k))})`;g.fillText('Orba'[i],L[i].x+(1-p)*(240+i*60),BASE);g.restore()}
+ // dots: two on the big ring, then one on each bowl
+ const sp=4.6;orbit(g,cx,cy,R,R,-1.2+t*sp,{a:lin(t,.25,.5)});orbit(g,cx,cy,R,R,1.9+t*sp*.9,{a:lin(t,.35,.6)*(1-lin(t,1.0,1.3)),trail:.7});
+ const bb=L[2],ba=L[3],bR=FS*.205;
+ orbit(g,bb.x+bb.w*.565,BASE-FS*.255,bR,bR,2.4+t*5,{a:lin(t,1.7,2.0),trail:.8});orbit(g,ba.x+ba.w*.43,BASE-FS*.255,bR*.95,bR*.95,.5-t*4.4,{dir:-1,a:lin(t,2.0,2.3),trail:.8});
+ blurIn($('#hd'),t,HEAD[0],HEAD[1],{x:-10})}
+</script>

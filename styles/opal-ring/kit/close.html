@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><script src="or.js"></script><body><div id=s></div><script>
+// the mark and the name close up from wide letter spacing; one small line underneath
+const NAME=[.05,.6],LINE=[.75,.35];
+const g=mkCanvas('bg');
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=nm style="left:0;width:1280px;top:318px;display:flex;justify-content:center;align-items:center;gap:20px"><span id=mk>${mark(46)}</span><span id=wd style="font-size:76px;font-weight:300;letter-spacing:-.02em;line-height:1">Orba</span></div>
+<div class=a id=ln style="left:0;width:1280px;top:430px;text-align:center;font:500 13px 'DM Mono',monospace;letter-spacing:.12em;color:#3a3a40">orba.example</div>`);
+function SCENE(t){clear(g);const p=eout5(lin(t,...NAME));opal(g,[[640,360,mix(500,300,p),'mint',.45*(1-p*.5)],[760,330,mix(420,260,p),'lilac',.4*(1-p*.5)]],{blur:12});
+ S($('#wd'),{letterSpacing:mix(.3,-.02,p)+'em',opacity:lin(t,0,.25),filter:p<1?`blur(${(1-p)*10}px)`:'none'});
+ S($('#mk'),{transform:`scale(${mix(.4,1,p)})`,opacity:lin(t,.05,.3)});blurIn($('#ln'),t,...LINE,{y:6})}
+</script>

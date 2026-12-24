@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf8><script src="or.js"></script><body><div id=s></div><script>
+// a customer's message lands; three answers wait as small glass rings; one fills with opal light while the others shrink to dots; a reply bubble grows out of it and types
+const MSG=[.05,.4],OPT=[.55,.12,.35],PICK=[1.25,1.75],REPLY=[1.85,.45],TYPE=2.3;
+const O=['Store credit','Ask for a photo','Refund'],PK=2,OX=[470,640,810],OY=360;
+const TXT='Yes, this one is on us. Your $48 refund is on its way.';
+const g=mkCanvas('bg');
+let h=`<div class=a id=hl></div><div class=glass id=msg style="left:250px;top:120px;width:440px;padding:16px 20px;border-radius:22px 22px 22px 6px">
+ <div class=mono style="font-size:9px;color:#6d6d74;margin-bottom:7px">Mira · order 4417 · day 31</div><div style="font-size:19px;line-height:1.35">Hi, can I still send these back? It has been 31 days.</div></div>`;
+O.forEach((o,i)=>h+=`<div class="a mono" id=ol${i} style="left:${OX[i]-80}px;top:${OY+62}px;width:160px;text-align:center;font-size:10.5px">${o}</div>`);
+h+=`<div class=glass id=rp style="left:640px;top:470px;width:420px;padding:16px 20px;border-radius:22px 22px 6px 22px;transform-origin:30% 0"><div class=mono style="font-size:9px;color:#6d6d74;margin-bottom:7px">Orba · reply draft</div><div id=rt style="font-size:19px;line-height:1.35;min-height:52px"></div></div>`;
+$('#s').insertAdjacentHTML('beforeend',h);
+hairlines($('#hl'),[[180,60,520,'case\n4417','l'],[1120,240,680,'refund\n$48\nok','']]);
+function SCENE(t){clear(g);const pk=eio(lin(t,...PICK));
+ const px=OX[PK];opal(g,[[px,OY,mix(0,190,pk),'mint',.9],[px+60,OY-30,mix(0,150,pk),'lilac',.8],[px-50,OY+40,mix(0,120,pk),'sky',.7],[760,520,mix(0,300,lin(t,REPLY[0],REPLY[0]+.6)),'lilac',.45]],{blur:9});
+ hairAt($('#hl'),t,0,.7);blurIn($('#msg'),t,...MSG,{x:-30});
+ O.forEach((o,i)=>{const p=eout5(lin(t,OPT[0]+i*OPT[1],OPT[0]+i*OPT[1]+OPT[2]));blurIn($('#ol'+i),t,OPT[0]+i*OPT[1]+.1,.3,{y:6});if(p<=0)return;const me=i==PK;
+  const R=me?mix(44,62,pk):mix(44,5,pk),w=me?mix(5,10,pk):mix(5,0,pk);
+  g.save();g.globalAlpha=p;if(p<1)g.filter=`blur(${(1-p)*8}px)`;
+  if(R>8)ring(g,OX[i],OY,R*mix(.6,1,p),w,{shade:me?t*2.4:null});
+  g.fillStyle='#0B0B10';if(!me&&pk>.5){g.globalAlpha=p*lin(pk,.5,1);g.beginPath();g.arc(OX[i],OY,4,0,7);g.fill()}g.restore();
+  if(me&&pk>.4)orbit(g,OX[i],OY,R,R,t*4.8,{a:lin(pk,.4,.8),trail:.9});
+  if(!me&&pk>0)S($('#ol'+i),{opacity:1-pk,filter:`blur(${pk*6}px)`});if(me)S($('#ol'+i),{top:OY+mix(62,80,pk)+'px'})});
+ const rp=lin(t,REPLY[0],REPLY[0]+REPLY[1]),rq=eout5(rp);S($('#rp'),{opacity:rp,filter:rp<1?`blur(${(1-rq)*10}px)`:'none',transform:`translate(${(1-rq)*120}px,${(1-rq)*-60}px) scale(${mix(.3,1,rq)})`});
+ typeAt($('#rt'),TXT,t,TYPE,34)}
+</script>

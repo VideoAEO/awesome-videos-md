@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><script src="or.js"></script><body><div id=s></div><script>
+// a wide opal panel; small mono pills step in one by one on a diagonal; a grid of white dots builds in the corner
+const PANEL=[0,.45],PILLS=[.55,.36,.32],DOTS=[.4,.045];
+const P=['+ Inbox','+ Help centre','+ Order history','+ Refund rules'];
+const g=mkCanvas('bg');
+let h=`<div class=a id=hl></div><div class=a id=pn style="left:250px;top:150px;width:780px;height:420px;border-radius:28px;overflow:hidden;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6),0 14px 40px rgba(80,80,140,.15)"><canvas id=pc style="width:780px;height:420px"></canvas></div>`;
+P.forEach((p,i)=>h+=`<div class=pill id=p${i} style="left:${320+i*168}px;top:${222+i*80}px;height:36px;padding:0 18px;font-size:13px">${p}</div>`);
+$('#s').insertAdjacentHTML('beforeend',h+'<div class="a grid" id=dg style="left:1066px;top:400px"></div>');
+hairlines($('#hl'),[[212,60,700,'source\n04\nread only','l'],[1060,90,370,'sync\nlive',''],[140,240,560,'','']]);dots($('#dg'),5,6,26,9);
+const pc=$('#pc');pc.width=1170;pc.height=630;const q=pc.getContext('2d');
+function SCENE(t){clear(g);hairAt($('#hl'),t,0,.7);
+ const p=eout5(lin(t,...PANEL));S($('#pn'),{opacity:lin(t,0,.25),transform:`scale(${mix(.9,1,p)})`,filter:p<1?`blur(${(1-p)*14}px)`:'none'});
+ // the panel's own wash: violet top left, blue, sky, mint at the bottom right, slowly breathing
+ const b=Math.sin(t*1.3)*30;q.setTransform(1.5,0,0,1.5,0,0);const lg=q.createLinearGradient(0,0,780,420);lg.addColorStop(0,'#9C7CF4');lg.addColorStop(.35,'#7E92EE');lg.addColorStop(.7,'#9CCDEA');lg.addColorStop(1,'#B5E9DF');q.fillStyle=lg;q.fillRect(0,0,780,420);
+ for(const [x,y,r,c,a] of [[120+b,40,320,'violet',.7],[560-b,380,360,'mint',.7],[420,200,260,'sky',.5]]){const rg=q.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,`rgba(${OPAL[c]},${a})`);rg.addColorStop(1,`rgba(${OPAL[c]},0)`);q.fillStyle=rg;q.fillRect(0,0,780,420)}
+ P.forEach((x,i)=>blurIn($('#p'+i),t,PILLS[0]+i*PILLS[1],PILLS[2],{y:10,s:.85}));dotsAt($('#dg'),t,DOTS[0],DOTS[1])}
+</script>
