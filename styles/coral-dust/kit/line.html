@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format('woff2');font-weight:100 900}body{margin:0;background:#F4F2F0}</style></head><body><script src="cd.js"></script><script>
+// LINE: one tiny sentence, low and to the left, blurs in word by word; its coral full stop slides up to the centre and swells into an orb.
+const T = { in0: .25, step: .11, out0: 2.0, outStep: .05, grow: [2.35, 2.9], dur: 3.6 };
+const WORDS = 'Your blog post, read out loud by morning'.split(' ');
+function render(t) {
+  clear();
+  const px = 23, x0 = 300, y = 790;
+  const items = WORDS.map((s, i) => ({ s, col: i >= 4 ? C.grey : C.ink }));
+  const n = items.length;
+  const L = wordsLine(items, x0, y, px, 450, i => {
+    const pin = lin(t, T.in0 + i * T.step, T.in0 + i * T.step + .35);
+    const pout = 1 - lin(t, T.out0 + i * T.outStep, T.out0 + i * T.outStep + .3);
+    return Math.min(pin, pout);
+  }, 'left');
+  const dx0 = L.left + L.width + 7, dy0 = y + 7;
+  const pd = lin(t, T.in0 + n * T.step, T.in0 + n * T.step + .25);
+  const k = eio(lin(t, T.grow[0], T.grow[1]));
+  const x = mix(dx0, W / 2, k), yy = mix(dy0, 540, k);
+  const r = mix(3.4, 92, back(k, 1.2)) * (1 + .04 * Math.sin(t * 3));
+  if (k <= 0) { g.globalAlpha = pd; g.fillStyle = C.coral; g.beginPath(); g.arc(x, yy, 3.4, 0, 7); g.fill(); g.globalAlpha = 1; }
+  else orb(x, yy, r, t * 1.4 + k * 2, 1, (1 - k) * 2);
+}
+</script></body></html>

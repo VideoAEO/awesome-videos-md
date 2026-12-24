@@ -1,0 +1,23 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format('woff2');font-weight:100 900}body{margin:0;background:#F4F2F0}</style></head><body><script src="cd.js"></script><script>
+// METER: the orb shrinks to a dot that spills into nine dots along a shallow arc; they rise into thin gradient bars
+// standing on the curve (a level meter riding a wave), then drop back and roll together into a short row.
+const T = { shrink: [0, .5], split: [.5, .9], rise: [.9, 1.2], wave: [1.2, 2.6], fall: [2.6, 2.9], roll: [2.9, 3.5], dur: 3.6 };
+const N = 9, SPAN = 620, SAG = 90;
+function render(t) {
+  clear();
+  const cx = W / 2, cy = 500;
+  if (t < T.split[0]) { const k = eio(lin(t, ...T.shrink)); orb(cx, mix(540, cy, k), mix(80, 9, k), t * 2, 1); return; }
+  const ks = eout(lin(t, ...T.split)), kr = eout(lin(t, ...T.rise)), kf = eio(lin(t, ...T.fall)), kg = eio(lin(t, ...T.roll));
+  for (let i = 0; i < N; i++) {
+    const u = i / (N - 1) - .5;
+    let x = cx + u * SPAN * ks, y = cy + (1 - 4 * u * u) * SAG * ks;   // a smile-shaped arc
+    const ang = -u * .55 * ks;                                         // bars lean with the curve
+    const w = t - T.wave[0];
+    const lvl = .3 + .7 * Math.abs(Math.sin(w * 5.6 - i * .62) * Math.cos(w * 1.9 + i * .35));
+    const h = 18 + lvl * 260 * kr * (1 - kf);
+    if (kg > 0) { x = mix(x, cx + u * 200, kg); y = mix(y, 600, kg); }
+    if (h > 19) { g.save(); g.translate(x, y); g.rotate(ang); g.translate(0, -h / 2 + 9); gbar(0, 0, 22, h, w * 3 + i); g.restore(); }
+    else orb(x, y, 9, t * 2 + i, 1);
+  }
+}
+</script></body></html>

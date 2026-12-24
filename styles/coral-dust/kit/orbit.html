@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format('woff2');font-weight:100 900}body{margin:0;background:#F4F2F0}</style></head><body><script src="cd.js"></script><script>
+// ORBIT: three orbs ride one tilted ellipse, growing as they come to the front, then spiral in and merge into one orb.
+const T = { rings: [0, .5], merge: [2.6, 3.4], dur: 4.0 };
+const RX = 400, RY = 130, ROT = -.22;
+function render(t) {
+  clear();
+  const cx = W / 2, cy = 540;
+  const kr = eout(lin(t, ...T.rings)), km = eio(lin(t, ...T.merge));
+  ring(cx, cy, RX * kr * (1 - km * .6), RY * kr * (1 - km * .6), ROT, .9 * (1 - km));
+  ring(cx, cy, RX * .55 * kr, RY * .55 * kr, ROT, .55 * (1 - km));
+  const orbs = [];
+  for (let i = 0; i < 3; i++) {
+    const a = t * 1.25 + i * (Math.PI * 2 / 3) + km * 1.5;
+    const ex = Math.cos(a) * RX * (1 - km), ey = Math.sin(a) * RY * (1 - km);
+    const x = cx + ex * Math.cos(ROT) - ey * Math.sin(ROT), y = cy + ex * Math.sin(ROT) + ey * Math.cos(ROT);
+    const depth = (Math.sin(a) + 1) / 2;
+    const r = (22 + 46 * depth) * eout(lin(t, .15 + i * .12, .55 + i * .12));
+    orbs.push({ x, y, r: mix(r, i === 0 ? 150 : 0, km), d: depth, i });
+  }
+  orbs.sort((a, b) => a.d - b.d);
+  const pulse = 1 + .03 * Math.sin(Math.max(0, t - 3.4) * 9) * Math.exp(-Math.max(0, t - 3.4) * 4);
+  for (const o of orbs) orb(o.x, o.y, o.r * pulse, t * 1.6 + o.i * 2, 1);
+}
+</script></body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format('woff2');font-weight:100 900}body{margin:0;background:#F4F2F0}</style></head><body><script src="cd.js"></script><script>
+// CLOUD (redesigned): dust settles into one dot sphere that ripples while a transcript beside it lights word by word,
+// then the sphere opens into a soft ring (torus) on the last line.
+const T = { settle: [0, 1.1], talk0: .9, wps: 4.2, morph: [3.3, 4.3], dur: 5.4 };
+const LINES = [
+  '[warm] Hi, it\'s Mara from the',
+  'front desk. [short pause] Your table',
+  'for four is set for Friday at eight.'
+];
+const PTS = makeCloud(4200, 11);
+const WORDS = []; LINES.forEach((l, li) => l.match(/\[[^\]]+\]|\S+/g).forEach(s => WORDS.push({ s, li, tag: s[0] === '[' })));
+function render(t) {
+  clear();
+  // timing: spoken words only; tags light grey and are skipped
+  let k = 0; WORDS.forEach(w => { if (!w.tag) { w.t0 = T.talk0 + k / T.wps; k++; } else w.t0 = T.talk0 + k / T.wps; });
+  const cur = WORDS.filter(w => !w.tag && t >= w.t0 && t < w.t0 + 1 / T.wps).length;
+  const amp = .35 + .65 * (cur ? (.6 + .4 * Math.sin(t * 19)) : 0) * lin(t, T.talk0, T.talk0 + .2);
+  const sc = 1 - eout(lin(t, T.settle[0], T.settle[1]));
+  const m = eio(lin(t, T.morph[0], T.morph[1]));
+  drawCloud(PTS, { x: 1270, y: 520, R: 300, rot: t * .35 + .4, tilt: mix(.25, .95, m), morph: m, amp, t, coral: .38, coralAng: t * .2 + 1.2, scatter: sc * 1.4, alpha: 1 - sc * .5 });
+  // transcript, left aligned, three lines
+  const px = 25, x0 = 250, y0 = 470, lh = 40;
+  g.font = font(px, 450); const sp = g.measureText(' ').width;
+  const xs = [x0, x0, x0];
+  for (const w of WORDS) {
+    const wd = g.measureText(w.s).width;
+    const shown = lin(t, .15 + w.li * .12, .55 + w.li * .12);
+    let col = C.pale, wt = 450;
+    if (w.tag) col = '#B7AFAB';
+    else if (t >= w.t0 + 1 / T.wps) col = C.coralSoft;
+    if (!w.tag && t >= w.t0 && t < w.t0 + 1 / T.wps + .08) { col = C.coral; wt = 600; }
+    g.save(); g.globalAlpha = shown; if (shown < 1) g.filter = `blur(${(1 - shown) * 5}px)`;
+    g.fillStyle = col; g.font = font(px, wt); g.textBaseline = 'middle'; g.fillText(w.s, xs[w.li], y0 + w.li * lh); g.restore();
+    xs[w.li] += wd + sp;
+  }
+}
+</script></body></html>

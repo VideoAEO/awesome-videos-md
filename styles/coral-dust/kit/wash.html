@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format('woff2');font-weight:100 900}body{margin:0;background:#F4F2F0}</style></head><body><script src="cd.js"></script><script>
+// WASH (redesigned): the orb swells past the frame into a full-bleed coral and emerald wash; white dots rise from the
+// bottom edge in a wide fan of rays, like sound leaving a speaker, and pulse; then the wash folds back into a small orb
+// and the product name appears beside it.
+const T = { swell: [0, 1.0], rays: [1.0, 1.7], pulse: [1.7, 3.9], fold: [3.9, 4.7], name: [4.6, 5.3], dur: 6.0 };
+const RAYS = 13, PER = 9;
+const lay = document.createElement('canvas'); lay.width = W; lay.height = H; const lg = lay.getContext('2d');
+function render(t) {
+  clear();
+  const cx = W / 2, cy = 540;
+  const ks = eio(lin(t, ...T.swell)), kf = eio(lin(t, ...T.fold));
+  const R = mix(150, 1250, ks) * (1 - kf) + 40 * kf;
+  const tex = orbTexture(t * .9 + 1);
+  lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, W, H); lg.filter = 'none';
+  lg.beginPath(); lg.arc(cx, cy, Math.max(R, 1), 0, 7); lg.fillStyle = '#000'; lg.fill();
+  lg.globalCompositeOperation = 'source-in';
+  const S = Math.max(R * 2, 40);
+  lg.filter = `blur(${6 + ks * 22 * (1 - kf)}px)`;
+  lg.save(); lg.translate(cx, cy); lg.rotate(.65 + t * .08); lg.drawImage(tex, -S * .6, -S * .6, S * 1.2, S * 1.2); lg.restore();
+  lg.filter = 'none';
+  const soft = Math.sin(Math.PI * clamp(ks * 1.25)) * 26 + Math.sin(Math.PI * kf) * 14;
+  if (kf < 1) { g.save(); if (soft > .5) g.filter = `blur(${soft}px)`; g.drawImage(lay, 0, 0); g.restore(); }
+  // rays of dots from a point below the bottom edge
+  const kd = lin(t, ...T.rays) * (1 - kf);
+  if (kd > 0) {
+    const ox = cx, oy = H + 260;
+    for (let r = 0; r < RAYS; r++) {
+      const a = -Math.PI / 2 + (r - (RAYS - 1) / 2) * .13;
+      const lvl = .55 + .45 * Math.sin(t * 4.2 + r * .9) * Math.cos(t * 1.7 - r * .4);
+      for (let k = 0; k < PER; k++) {
+        const vis = clamp(kd * PER * 1.2 - k) * (k < PER * lvl ? 1 : .18);
+        if (vis <= 0) continue;
+        const d = 380 + k * 78 + ((t * 60) % 78) * 0;
+        const x = ox + Math.cos(a) * d, y = oy + Math.sin(a) * d;
+        g.globalAlpha = vis * (1 - k / (PER + 2)); g.fillStyle = '#FFFFFF';
+        g.beginPath(); g.arc(x, y, 3 + 5 * (1 - k / PER), 0, 7); g.fill();
+      }
+    }
+    g.globalAlpha = 1;
+  }
+  // end card: small orb, product name in small type, lower third
+  const kn = eout(lin(t, ...T.name));
+  if (kf >= 1) orb(mix(cx, cx - 110, kn), cy, mix(40, 16, kn), t * 1.4, 1);
+  if (kn > 0) wordsLine([{ s: 'Wrenfield', col: C.ink, w: 560 }], cx - 80, cy, 32, 560, () => kn, 'left');
+  if (kn > 0) wordsLine([{ s: 'Posts you can listen to', col: C.grey }], cx - 80, cy + 40, 20, 450, () => eout(lin(t, 5.0, 5.6)), 'left');
+}
+</script></body></html>

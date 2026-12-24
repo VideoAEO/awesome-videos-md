@@ -1,0 +1,4 @@
+frames/
+out/
+__pycache__/
+*.video.mp4

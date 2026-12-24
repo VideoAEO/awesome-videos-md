@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Inter;src:url(fonts/InterVariable.woff2) format('woff2');font-weight:100 900}body{margin:0;background:#F4F2F0}</style></head><body><script src="cd.js"></script><script>
+// SLIDER: four white pills slide open sideways from a single orb; each orb glides to a level and settles like a mixer,
+// then the pills fade and the orbs drop into one straight row of small dots.
+const T = { pills: [0, .6], set: [.6, 2.0], fold: [2.1, 2.5], drop: [2.4, 3.1], dur: 3.4 };
+const ROWS = 4, PW = 560, PH = 60, GAPY = 26;
+const LEVEL = [[.15, .8, .58], [.6, .22, .4], [.35, .92, .7], [.8, .45, .3]];
+function render(t) {
+  clear();
+  const cx = W / 2, cy = 540;
+  const kp = lin(t, ...T.pills), kf = eio(lin(t, ...T.fold)), kd = eio(lin(t, ...T.drop));
+  const top = cy - ((ROWS - 1) * (PH + GAPY)) / 2;
+  for (let i = 0; i < ROWS; i++) {
+    const ki = eout(clamp(kp * 1.5 - i * .16));
+    const y = top + i * (PH + GAPY);
+    const w = mix(PH, PW, ki);
+    const x = cx - PW / 2 + w / 2;
+    if (kf < 1) pill(x, y, w, PH, '#FFFFFF', (1 - kf) * clamp(ki * 3));
+    const L = LEVEL[i], s = lin(t, T.set[0] + i * .07, T.set[1]);
+    const lv = s < .5 ? mix(L[0], L[1], eio(s * 2)) : mix(L[1], L[2], back(s * 2 - 1, 1.2));
+    let bx = cx - PW / 2 + PH / 2 + (PW - PH) * lv * ki, by = y;
+    // drop: every orb falls into one row at the bottom and shrinks to a dot
+    const tx = cx + (i - 1.5) * 70, ty = 760;
+    bx = mix(bx, tx, kd); by = mix(by, ty, eio(clamp(kd * 1.2)));
+    orb(bx, by, mix(22, 10, kd), t * 2 + i * 1.3, clamp(ki * 3));
+  }
+}
+</script></body></html>
