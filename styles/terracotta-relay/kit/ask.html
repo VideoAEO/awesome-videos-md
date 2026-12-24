@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tr.js"></script></head><body><div id="s">
+<div id="w" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:0 0"><div id="P"></div></div>
+<div id="B" class="a" style="top:0;background:#C6603F;color:#FFF7F2;box-sizing:border-box;font-family:Sans;line-height:1.42;transform-origin:50% 50%;white-space:nowrap"></div>
+</div><script>
+// timings (s): the bubble rises in with a small overshoot, drifts up, then the camera pulls back to the phone
+const K0=2.3, IN=[.05,.5], DRIFT=14, PULL=[2.35,2.85], PX=770, PY=360, OFF=0;
+let tgt;
+function INIT(){$('#B').innerHTML=ASK;phone($('#P'),chat(OFF));S($('#P'),{left:PX-150+'px',top:PY-300+'px'});phoneAt($('#P'),0);
+ const r=$('#P').querySelector('.me').getBoundingClientRect();tgt={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width};const K=K0;S($('#B'),{width:r.width*K+'px',fontSize:10.5*K+'px',padding:`${8*K}px ${11*K}px`,borderRadius:14*K+'px'});}
+function SCENE(t){phoneAt($('#P'),t);
+ const p=lin(t,IN[0],IN[1]),q=back(p,1.6),bh=$('#B').offsetHeight,d=lin(t,IN[1],PULL[0])*DRIFT;
+ const g=eio(lin(t,PULL[0],PULL[1])),k0=K0,k=mix(k0,1,g);
+ // world (phone) scaled about the chat bubble so the bubble sits where the big one is, then eases out to 1
+ const bx=mix(640,tgt.x,g),by=mix(360-d,tgt.y,g);
+ S($('#w'),{transform:`translate(${bx-tgt.x*k}px,${by-tgt.y*k}px) scale(${k})`,opacity:eio(lin(t,PULL[0]-.35,PULL[0]-.02))});
+ const bk=mix(1,1/k0,g)*mix(.9,1,q),fo=1-lin(t,PULL[0],PULL[0]+.06);
+ S($('#B'),{top:by-bh/2+(1-eout(p))*30+'px',left:bx-tgt.w*K0/2+'px',transform:`scale(${bk})`,opacity:clamp(p*3)*fo})}
+</script></body></html>

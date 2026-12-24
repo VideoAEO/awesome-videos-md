@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tr.js"></script></head><body><div id="s">
+<div id="L1" class="a" style="left:0;right:0;top:296px"></div>
+<div id="L2" class="a" style="left:0;right:0;top:348px"></div>
+<svg id="u" class="a" style="left:0;top:0;overflow:visible" width="1280" height="720"><path id="up" fill="none" stroke="#D2694A" stroke-width="3.2" stroke-linecap="round"/></svg>
+</div><script>
+// timings (s): words arrive 0.09 s apart, line 2 starts once line 1 is nearly in, the underline draws under the last word
+const W1=[['The',.10],['invoices',.19],['are',.28],['due',.37],['at',.46],['five.',.55]];
+const W2=[["You’re",.95],['halfway',1.04],['up',1.13],['a',1.22],['hill.',1.31]], UL=[1.7,2.15], OUT=[99,99];
+function INIT(){line($('#L1'),W1,42);line($('#L2'),W2,42)}
+function SCENE(t){lineAt($('#L1'),t);lineAt($('#L2'),t);
+ const w=$('#L2').lastChild.getBoundingClientRect(),y=w.bottom+4,x0=w.left+2,x1=w.right-12;
+ $('#up').setAttribute('d',`M${x0} ${y} C ${x0+30} ${y+5}, ${x1-40} ${y-4}, ${x1} ${y+1} S ${x1-60} ${y+9}, ${x0+20} ${y+7}`);
+ const p=eio(lin(t,UL[0],UL[1]));stroke($('#up'),0,p);
+ const o=1-lin(t,OUT[0],OUT[1]);$('#s').style.opacity=1;[$('#L1'),$('#L2'),$('#u')].forEach(e=>e.style.opacity=o)}
+</script></body></html>

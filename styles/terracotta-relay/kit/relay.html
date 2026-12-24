@@ -1,0 +1,40 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tr.js"></script></head><body><div id="s">
+<div id="L" class="a" style="left:0;top:0"></div>
+<svg id="q" class="a" style="left:0;top:0;overflow:visible" width="1280" height="720"><path id="qp" fill="none" stroke="#D2694A" stroke-width="3" stroke-linecap="round"/></svg>
+<div id="P"></div>
+</div><script>
+// story clock offset 3.6 s. The phone steps aside to the right, the laptop slides in from the left, the squiggle between them works on and off.
+const OFF=3.6, MOVE=[0,.48], PH0=[770,360,1], PH1=[1075,372,.62], LAP=[-760,92], SQ0=.55, PER=.9;
+// laptop screens: [start, end] of each window
+const A=[.55,2.25], B=[2.25,4.0], C=[4.0,99], SEND=5.45;
+let ws;
+const rows=[['invoice-0704-harbour.pdf','4 Jul'],['invoice-0711-mossgrove.pdf','11 Jul'],['invoice-0719-tidewell.pdf','19 Jul'],['invoice-0802-harbour.pdf','2 Aug'],['invoice-0816-penrose.pdf','16 Aug'],['invoice-0903-mossgrove.pdf','3 Sep'],['invoice-0921-tidewell.pdf','21 Sep']];
+const led=[['Harbour Books','4 Jul','1,240'],['Mossgrove Cafe','11 Jul','860'],['Tidewell Studio','19 Jul','2,100'],['Harbour Books','2 Aug','1,240'],['Penrose & Co','16 Aug','3,450'],['Mossgrove Cafe','3 Sep','860'],['Tidewell Studio','21 Sep','2,100']];
+function INIT(){phone($('#P'),chat(OFF));ws=laptop($('#L'),'#B9CDBF');
+ ws.innerHTML=`<div class="win" id="wA" style="left:76px;top:46px;width:500px;height:300px"><div class="tb"><b>Files · Q3</b></div>
+  <div style="position:absolute;left:0;top:22px;bottom:0;width:110px;background:#FAF8F5;border-right:1px solid #EEE9E3;padding:12px;box-sizing:border-box;line-height:2.1;color:#777">Recent<br>Desktop<br><span style="color:#222;font-weight:600">Invoices</span><br>Downloads</div>
+  <div style="position:absolute;left:110px;right:0;top:22px"><div style="padding:9px 14px;color:#999;border-bottom:1px solid #F0ECE7">Name<span style="float:right">Date</span></div>${rows.map(r=>`<div class="rw" style="padding:7px 14px;border-bottom:1px solid #F5F2EE">${r[0]}<span style="float:right;color:#999">${r[1]}</span></div>`).join('')}</div></div>
+ <div class="win" id="wB" style="left:56px;top:38px;width:540px;height:320px"><div class="tb"><b>Ledger · Q3-invoices</b></div>
+  <div style="display:grid;grid-template-columns:28px 1.6fr 1fr 1fr;font-size:8.5px">${['','Client','Date','Amount (£)'].map(h=>`<div style="padding:7px 8px;background:#F7F5F1;color:#888;border-bottom:1px solid #ECE8E3">${h}</div>`).join('')}
+  ${led.map((r,i)=>`<div class="lr" style="display:contents">${[i+1,...r].map((c,j)=>`<div style="padding:7px 8px;border-bottom:1px solid #F3F0EC;${j==0?'color:#bbb;':''}${j==3?'text-align:right':''}">${c}</div>`).join('')}</div>`).join('')}
+  <div class="lr" style="display:contents;font-weight:600">${['','Total','7 invoices','11,850'].map((c,j)=>`<div style="padding:8px;background:#F1F6F2;${j==3?'text-align:right':''}">${c}</div>`).join('')}</div></div></div>
+ <div class="win" id="wC" style="left:96px;top:40px;width:460px;height:318px"><div class="tb"><b>New message</b></div>
+  <div style="padding:10px 16px;border-bottom:1px solid #F0ECE7;color:#999">To <span id="to" style="color:#222;margin-left:8px"></span></div>
+  <div style="padding:10px 16px;border-bottom:1px solid #F0ECE7;color:#999">Subject <span style="color:#222;margin-left:8px">Q3 invoices, all in one sheet</span></div>
+  <div style="padding:12px 16px;line-height:1.7;color:#333">Hi Dana,<br>Here are July to September in one sheet, with the total at the bottom.<br>Thanks!</div>
+  <div style="margin:4px 16px;display:inline-flex;gap:7px;align-items:center;padding:6px 9px;border-radius:7px;background:#F1F6F2;color:#3d6b45;font-weight:600">Q3-invoices.xlsx</div>
+  <div id="sd" style="position:absolute;right:16px;bottom:14px;padding:6px 16px;border-radius:7px;background:#C6603F;color:#fff;font-weight:600">Send</div></div>`;
+ S($('#L'),{top:'150px'})}
+function win(id,t,[a,b]){const p=eout(lin(t,a,a+.3)),o=1-lin(t,b-.12,b+.05);S($('#'+id),{opacity:p*o,transform:`translateY(${(1-p)*14}px) scale(${mix(.96,1,p)})`});return p*o}
+function SCENE(t){const m=eio(lin(t,MOVE[0],MOVE[1]));
+ const [x,y,k]=PH0.map((v,i)=>mix(v,PH1[i],m));S($('#P'),{left:x-150+'px',top:y-300+'px',transform:`scale(${k})`});phoneAt($('#P'),t);
+ const lx=mix(LAP[0],LAP[1],eout5(lin(t,.05,.6))),z=mix(1,1.035,lin(t,.6,6.4));S($('#L'),{left:lx+'px',transform:`scale(${z})`});
+ // squiggle between the laptop and the phone
+ const sx=lx+720+(PH1[0]-93-(lx+720))/2;$('#qp').setAttribute('d',squigD(66,2,9,7));$('#qp').setAttribute('transform',`translate(${sx},${y+4})`);workAt($('#qp'),t,SQ0,PER);
+ win('wA',t,A);win('wB',t,B);win('wC',t,C);
+ $$('#wA .rw').forEach((r,i)=>{r.style.background=t>A[0]+.55+i*.12?'#E3EEE6':'transparent'});
+ $$('#wB .lr').forEach((r,i)=>{const p=lin(t,B[0]+.35+i*.11,B[0]+.5+i*.11);[...r.children].forEach(c=>S(c,{opacity:p}))});
+ const em='dana@harbourbooks.example',n=Math.floor(clamp((t-C[0]-.4)*26,0,em.length));$('#to').textContent=em.slice(0,n);
+ const pr=lin(t,SEND,SEND+.1)-lin(t,SEND+.12,SEND+.25),sent=t>SEND+.12;S($('#sd'),{transform:`scale(${1-.08*pr})`,background:sent?'#5E9A66':'#C6603F'});$('#sd').textContent=sent?'Sent':'Send';
+}
+</script></body></html>

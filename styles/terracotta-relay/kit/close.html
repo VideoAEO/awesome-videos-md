@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tr.js"></script></head><body><div id="s">
+<svg id="g" class="a" style="left:0;top:0;overflow:visible" width="1280" height="720"><path id="k" fill="none" stroke="#C6603F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div id="W" class="a ser" style="top:316px;font-size:78px;line-height:88px;white-space:nowrap"></div>
+<div id="U" class="a" style="left:0;right:0;top:430px;text-align:center;font:400 17px Sans;color:#8C847B;letter-spacing:.02em">ferrow.example</div>
+</div><script>
+// timings (s): the squiggle runs in from the left and ties itself into a loop (the mark), the name rises in
+// letter by letter beside it, the web address fades in under them
+const MARK=[.05,.8], NAME=.6, STEP=.055, URL=[1.45,1.85];
+const NM='Ferrow';
+function INIT(){$('#W').innerHTML=[...NM].map(c=>`<span style="display:inline-block">${c}</span>`).join('');
+ const w=$('#W').getBoundingClientRect().width,gap=26,mw=64,x0=640-(mw+gap+w)/2;S($('#W'),{left:x0+mw+gap+'px'});
+ const cx=x0+mw/2,cy=362;
+ // a run-in tail, one loop round, and a short flick: the knot mark
+ $('#k').setAttribute('d',`M${cx-70} ${cy+26} C ${cx-46} ${cy+30}, ${cx-20} ${cy+24}, ${cx+8} ${cy+8} C ${cx+34} ${cy-8}, ${cx+30} ${cy-34}, ${cx+4} ${cy-34} C ${cx-24} ${cy-34}, ${cx-30} ${cy-4}, ${cx-10} ${cy+10} C ${cx+8} ${cy+22}, ${cx+24} ${cy+18}, ${cx+30} ${cy+12}`)}
+function SCENE(t){const p=eio(lin(t,MARK[0],MARK[1]));stroke($('#k'),mix(0,.30,eio(lin(t,MARK[0]+.2,MARK[1]+.15))),p);
+ [...$('#W').children].forEach((s,i)=>{const q=lin(t,NAME+i*STEP,NAME+i*STEP+.32);S(s,{opacity:eout(q),transform:`translateY(${(1-eout5(q))*22}px)`})});
+ const u=lin(t,URL[0],URL[1]);S($('#U'),{opacity:eout(u),transform:`translateY(${(1-eout(u))*6}px)`})}
+</script></body></html>
