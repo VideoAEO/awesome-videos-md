@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><title>Halftone Hand film</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel=stylesheet>
+<style>body{margin:0;background:#888;overflow:hidden}canvas{display:block}</style><body><script src=film.js></script><script>
+const sheet=mk(1800,1020);document.body.append(sheet);sheet.style.width='100vw';
+// sheet of moments: index.html?n=4#t1,t2,...
+window.show=(ts,n=3)=>{const c=sheet.getContext('2d'),w=1800/n,h=w*9/16;sheet.height=h*Math.ceil(ts.length/n);ts.forEach((t,i)=>{render(t);c.drawImage(cv,(i%n)*w,Math.floor(i/n)*h,w-4,h-4)})};
+ready()
+</script>

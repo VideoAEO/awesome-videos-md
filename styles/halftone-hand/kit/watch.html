@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><title>Halftone Hand: silent player</title><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel=stylesheet>
+<style>body{margin:0;background:#222;color:#ddd;font:15px Inter,sans-serif;text-align:center}canvas{width:min(100vw,160vh);display:block;margin:auto}input{width:70vw;vertical-align:middle}button{font:inherit;padding:8px 16px;margin:12px}</style>
+<div id=v></div><button id=b>Play</button><input id=s type=range min=0 max=1000 value=0><p>Silent player. No motion blur in this player.</p><script src=film.js></script><script>
+v.append(cv);let T=0,on=false,last=0;const f=()=>draw(ctx,Math.min(T,DUR-.01));ready().then(f);
+function tick(n){if(!on)return;T+=(n-last)/1000;last=n;if(T>=DUR)T=0;s.value=T/DUR*1000;f();requestAnimationFrame(tick)}
+b.onclick=()=>{on=!on;b.textContent=on?'Pause':'Play';last=performance.now();if(on)requestAnimationFrame(tick)};s.oninput=()=>{T=s.value/1000*DUR;f()}
+</script>
