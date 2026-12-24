@@ -1,0 +1,78 @@
+<!doctype html><meta charset="utf-8"><title>Jelly Lens</title>
+<style>@font-face{font-family:Figtree;src:url(fonts/Figtree.ttf);font-weight:300 900}
+*{box-sizing:border-box;margin:0}html,body{background:#000;overflow:hidden;width:1280px;height:720px;font-family:Figtree;color:#fff}
+#gl{position:absolute;inset:0;width:1280px;height:720px}#ui{position:absolute;inset:0;overflow:hidden}.a{position:absolute}
+.words{left:50%;top:50%;text-align:center;white-space:nowrap;font-weight:500;letter-spacing:-.028em;line-height:1.08}.ln{display:block}.w{display:inline-block;margin:0 .135em;padding:.04em 0 .16em;margin-bottom:-.16em;transform-origin:50% 60%}.blue{background:linear-gradient(96deg,#7DB2FF 0%,#3F6BFF 55%,#5B8CFF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{width:676px;height:342px;transform-origin:50% 50%}.card>*{position:absolute}.txt{left:40px;top:38px;font-size:41px;letter-spacing:-.018em;white-space:nowrap;font-weight:400}.clips{left:36px;bottom:36px;display:flex}.clip{position:relative;display:inline-block;height:86px;border-radius:20px;background-size:cover;background-position:50% 50%;box-shadow:inset 0 0 0 1.5px #ffffff3d}.clip b{position:absolute;left:12px;bottom:8px;font-weight:600;font-size:16px}.add{width:62px;height:86px;border-radius:20px;border:1.5px dashed #ffffff66;display:flex;align-items:center;justify-content:center}.send{right:34px;bottom:36px;height:64px;padding:0 24px 0 26px;border-radius:32px;background:#fff;color:#000;font-size:26px;font-weight:500;letter-spacing:-.015em;display:flex;align-items:center;gap:14px}
+.pill{top:360px;left:0;white-space:nowrap;font-size:77px;letter-spacing:-.018em;font-weight:400}.ghost{filter:drop-shadow(0 5px 9px #0008)}
+</style><canvas id="gl" width="1920" height="1080"></canvas><div id="ui"></div><script src="jl.js"></script><script>
+const M=new URLSearchParams(location.search).get('m')||'lens';
+const typed=(s,t,cps)=>s.slice(0,Math.floor(clamp(t*cps,0,s.length)));
+const A={};let W,CARD,HANDEL;
+const mkWords=()=>W=W||el('','').classList.add('words')||ui.lastChild; const mkCard=()=>CARD=CARD||(el('').classList.add('card'),ui.lastChild); const mkHand=()=>HANDEL=HANDEL||(el(HAND).classList.add('ghost'),ui.lastChild);
+function placeCard(sc,cx=640,cy=360,blur=0,op=1){CARD.style.left=cx-338+'px';CARD.style.top=cy-171+'px';CARD.style.transform=`scale(${sc})`;CARD.style.filter=blur>.1?`blur(${blur}px)`:'none';CARD.style.opacity=op}
+const cardGlass=(sc,o)=>lens(Object.assign({x:640,y:360,w:338*sc,h:171*sc,r:56*sc,bow:0,rim:0,mixL:0},o));
+const slam=(t,a,b,p=4)=>mix(a,b,eout(t,p));
+// 1 words
+A.open={d:3.5,async f(t){mkWords();if(t<1.5)words(W,t,[[['You'],['have'],['one'],['clip.']]],{size:92,step:.15,hold:1.6});else words(W,t-1.5,[[['Now'],['it'],['can'],['be']],[['anything.',1]]],{size:92,step:.14,hold:2})}};
+A.words2={d:2,async f(t){mkWords();words(W,t,[[['Keep'],['the'],['shot.']],[['Swap'],['the'],['season.',1]]],{size:92,step:.13,hold:2})}};
+A.words3={d:1.5,async f(t){mkWords();words(W,t,[[['No'],['ideas?',0],['Steal'],['a',0],['spark.',1]]],{size:92,step:.12,hold:1.6})}};
+// 2 drop: the clip shrinks to a card, a hand drags it into the prompt, chips pop in
+A.drop={d:3.5,async f(t){mkCard();mkHand();const fr=Math.min(83,Math.floor(t*30)),tex=await P('lake',fr);
+ const cs=t<1.72?0:slam(lin(t,1.72,2.15),1.5,1.0)-.035*lin(t,2.15,3.5), pop=x=>t<x?0:back(lin(t,x,x+.2),2.4);
+ if(cs)cardGlass(cs,{tex,t}); CARD.innerHTML=cardUI('',[['lake',Math.min(83,fr),'0:12',pop(2.78)],['reefstill',0,'',pop(2.93)]],'What should change?'); placeCard(cs||1,640,360,0,cs?1:0);
+ // flight of the clip card
+ const a=eout(lin(t,.95,1.30),3),b=eio(lin(t,1.52,2.12)),c=ein(lin(t,2.60,2.80),2.2); let hw=mix(640,556,a),x=640,y=360,rot=0; hw=mix(hw,118,b); x=mix(640,900,b)+(-0)*b; y=mix(360,142,b)-Math.sin(b*Math.PI)*-150; x=mix(x,402,c); y=mix(y,452,c); hw=mix(hw,64,c); rot=Math.sin(b*Math.PI)*-13+3.5*Math.sin(t*5)*b*(1-c)+(-5)*b;
+ const wob=Math.sin(t*7)*4*b*(1-c); const show=t<2.79; let dd=document.getElementById('fly');if(!dd){dd=el('');dd.id='fly'}
+ dd.style.cssText+=`;display:${show?'':'none'};left:${x-hw}px;top:${y-hw*.5625+wob}px;width:${hw*2}px;height:${hw*1.125}px;border-radius:${mix(0,mix(26,20,b),lin(t,.95,1.0))}px;background:url(${url('lake',fr)}) center/cover;transform:rotate(${rot}deg);z-index:2;box-shadow:0 8px 34px #0009`;
+ const hx=t<1.5?mix(1330,790,eout(lin(t,1.08,1.45),3)):x+mix(150,18,b), hy=t<1.5?mix(780,420,eout(lin(t,1.08,1.45),3)):y+mix(60,8,b)+wob; const lift=lin(t,2.80,3.0); HANDEL.style.cssText+=`;left:${hx+lift*50}px;top:${hy-lift*46}px;opacity:${t<1.08?0:1-lift};transform:scale(${t>1.45&&t<2.8?.88:1});z-index:3`}};
+// 3 lens: the prompt frays into a mesh of dots, swells into glass and fills the frame
+const ASK='Fly my plane through a coral reef';
+A.lens={d:6.0,async f(t){mkCard();const F0=2.25,fr=clamp(Math.floor((t-F0)*30),0,119),tex=await P('reef',fr);
+ const sw=eio(lin(t,2.25,3.05)),fl=ein(lin(t,4.30,4.62),2.6),drift=.965+.03*lin(t,0,2.2);
+ const hw=mix(mix(338*drift,486,sw)+14*lin(t,3.0,4.3),900,fl),hh=mix(mix(171*drift,274,sw)+8*lin(t,3.0,4.3),520,fl),r=mix(mix(56,66,sw),20,fl);
+ const u=mix(0.0,.60,eio(lin(t,1.55,3.55)));const fa=eout(lin(t,.85,1.9),1.5)*(1-eio(lin(t,3.55,4.02)));const q=rimPoint(u,hw*.93,hh*.9);
+ const pic=mix(0,1,lin(t,2.12,2.62));
+ lens({tex,x:640,y:360,w:hw,h:hh,r,t,bow:.085*sw*(1-.6*fl),E:mix(30,82,sw),rim:sw,mixL:eio(pic),fill:eout(lin(t,1.75,2.15))*(1-lin(t,2.7,3.6)),dots:lin(t,1.35,2.0)*(1-lin(t,3.7,4.05)),blur:46*(1-eout(lin(t,2.15,2.95),1.7)),fray:[q[0],q[1],mix(70,250,eio(lin(t,.9,2.4))),fa],pic:[640,360,mix(hw*1.0,640,fl),mix(hh*1.03,360,fl)]});
+ if(fl>=1){clear();lens({tex,x:640,y:360,w:660,h:380,r:1,bow:0,rim:0,pic:FULL})}
+ const g=lin(t,1.68,1.98); CARD.innerHTML=cardUI(typed(ASK,t+.12,25),[['lake',83,'0:12',1],['reefstill',0,'',1]],'What should change?'); placeCard(drift,640,360,g*15,1-ein(g,1.6))}};
+// 4 looks: a macro pill, three beads roll in, then one plane in three materials
+const ASK2='Try it in wool, candy and china';let PT;
+A.looks={d:6.6,async f(t){const T0=3.0;if(t<T0){ if(!PT){PT=el('').appendChild(document.createElement('div')).parentNode;PT.classList.add('pill')}PT.style.display='';
+  const s=typed(ASK2,t+.25,18.5);PT.innerHTML=`<span id="m1">${s}</span>`;const w=document.getElementById('m1').offsetWidth;PT.innerHTML=`<span id="m2">${ASK2}</span>`;const full=document.getElementById('m2').offsetWidth;PT.innerHTML=s;
+  const push=ein(lin(t,2.72,3.0),2.4),z=1-.05*eio(lin(t,1.9,2.6))+push*1.3; const cam=mix(300,-(full+270-900),eio(lin(t,.15,2.1)));
+  const L=cam-74,Rr=cam+full+262,cx=(L+Rr)/2,hw=(Rr-L)/2; const px=v=>(v-900)*z+900; const PY=mix(232,360,push/1.3),tex=await P('wool',0);
+  lens({tex,x:px(cx),y:PY,w:hw*z,h:99*z,r:98*z,bow:0,rim:0,mixL:0,t});PT.style.transform=`translate(${px(cam)}px,-50%) scale(${z})`;PT.style.transformOrigin='0 50%';PT.style.zIndex=1;PT.style.top=PY+'px';
+  const bx=px(cam+full+128),press=1-.12*Math.sin(Math.PI*lin(t,2.55,2.75));let B=document.getElementById('snd');if(!B){B=el(GO.replace('width="30" height="24"','width="84" height="67"'));B.id='snd';}B.style.cssText=`position:absolute;display:flex;left:${bx-98*z}px;top:${PY-62*z}px;width:${196*z}px;height:${124*z}px;border-radius:${62*z}px;background:#fff;align-items:center;justify-content:center;transform:scale(${press})`;B.firstChild.style.transform=`scale(${z})`;
+  const beads=[['wool',22,1.42],['candy',12,1.56],['china',14,1.70]];for(let i=0;i<3;i++){const[b,f,s0]=beads[i];const k=lin(t,s0,s0+.55),go=ein(lin(t,2.22+i*.07,2.50+i*.07),2);if(t<s0||go>=1)continue;const hx=380+i*260,x=mix(mix(1500,hx,eout(k,3)),bx,go),y=mix(528-Math.abs(Math.sin(k*Math.PI*1.5))*60*(1-k),PY,go)+Math.sin(t*5+i)*3,rr=mix(112,10,go);
+   lens({tex:await P(b,f),x,y,w:rr,h:rr,r:rr*.97,bow:0,E:rr*.34,rim:1,pic:[x-rr*.08,y,rr*1.70,rr*.96],t})}
+ }else{if(PT){PT.style.display='none';const B=document.getElementById('snd');if(B)B.style.display='none'}
+  const n=Math.floor((t-T0)*30+.001);const seg=[['wool',0],['candy',34],['china',68]];
+  for(const[s,j]of seg){const i=n-j;if(i<0||i>49||(s!=='china'&&i>41))continue;const k=s==='wool'?1:eio(i/9.5)*1.0;if(k>=1||s==='wool'){lens({tex:await P(s,i),x:640,y:360,w:680,h:400,r:1,bow:0,rim:0,pic:FULL,t});continue}
+   const k2=ein((i+1)/9,1.7);lens({tex:await P(s,i),x:640,y:380-20*k2,w:mix(40,860,k2),h:mix(26,520,k2),r:mix(24,120,k2),bow:.08,E:mix(16,92,k2),rim:1-.0*k2,pic:FULL,t})}}}};
+// 5 seasons: the clip squeezes into a lens behind a frosted card, then a bar of glass wipes in winter
+const ASK3='Same lake, deep winter';
+A.seasons={d:5.2,async f(t){mkCard();const T1=2.55; const sq=eout(lin(t,.62,.86),3),op=eio(lin(t,2.36,2.72));let fr=t<.7?Math.floor(t*30):t<T1?Math.round(mix(21,8,lin(t,.7,T1))):8+Math.floor((t-T1)*30);fr=clamp(fr,0,83);
+ const tex=await P('lake',fr),s=sq*(1-op); const hw=mix(690,618,s),hh=mix(400,338,s); lens({tex,x:640,y:360,w:hw,h:hh,r:mix(4,92,s),bow:.055*s,E:mix(4,96,s),rim:s,blur:30*s*lin(t,.7,.86),pic:[640,360,mix(640,618,s),mix(360,346,s)],t});
+ if(t>.7&&t<2.72){const cs=slam(lin(t,.72,1.12),1.62,1,4)-.02*lin(t,1.1,2.4)+.05*op;const g=lin(t,2.34,2.58);lens({tex,x:452,y:436,w:338*cs,h:171*cs,r:56*cs,bow:0,rim:0,mixL:0,frost:1,alpha:1-g,pic:[640,360,618,346],t});CARD.classList.add('frost');CARD.innerHTML=cardUI(typed(ASK3,t-.78,21),[['lake',Math.max(12,fr),'0:12',1],['snowstill',0,'',1]]);placeCard(cs,452,436,g*10,1-g)}else placeCard(1,640,360,0,0);
+ if(t>2.72){const kx=[[2.72,-60],[3.55,985],[4.35,470],[5.02,1350]];let x=1400;for(let i=0;i<3;i++)if(t>=kx[i][0]&&t<kx[i+1][0])x=mix(kx[i][1],kx[i+1][1],eio2(lin(t,kx[i][0],kx[i+1][0])));
+  const wt=await P('winter',Math.max(12,fr));if(x>0){const f=1.5;gl.enable(gl.SCISSOR_TEST);wipe(wt,Math.min(1280,x))}
+  if(x>-60&&x<1345){lens({tex:wt,x,y:360,w:34,h:350,r:33,bow:-.0,E:30,rim:1,blur:0,pic:[640,360,640,360],t});}}}};
+const eio2=x=>.5-.5*Math.cos(Math.PI*clamp(x));
+function wipe(tex,x){lens({tex,x:x/2-20,y:360,w:x/2+20,h:400,r:.5,bow:0,rim:0,pic:FULL})}
+// 6 wall: columns of glass tiles drift past each other, one swells to fill the frame
+const TL=[['donut',0],['wool',24],['cactus',0],['reef',96],['light',0],['candy',14],['boat',0],['winter',50],['shroom',0],['china',20],['lake',60]];
+const live=(T,t)=>{const f=t*30,m={reef:[18,1],lake:[0,.85],winter:[12,.72],wool:[0,.42],candy:[0,.42],china:[0,.5]}[T[0]];return m?[T[0],Math.floor(m[0]+f*m[1])]:T};
+A.wall={d:3.2,async f(t){const CW=452,RH=268,hw=209,hh=117;const zo=ein(lin(t,2.45,2.85),2.4);const V=[-62,74,-70,66],cols=[[3,0,8,1],[5,2,9,6],[7,4,3,0],[1,10,6,5]];let hero=null;
+  let bc=1,br=0,bd=1e9;for(const c of[1,2])for(let r=-1;r<5;r++){const y=(r-1.5)*RH+360+(c%2?-120:60)+V[c]*1.45,x=640+(c-1.5)*CW,q=Math.abs(y-360)+(c-1)*2;if(q<bd){bd=q;bc=c;br=r}}
+ for(let c=0;c<4;c++)for(let r=-1;r<5;r++){const lst=cols[c],id=lst[((r%4)+4)%4];const x=640+(c-1.5)*CW+26*(1-t/3.2),y0=(r-1.5)*RH+360+(c%2?-120:60),y=y0+V[c]*(t-1.2);if(y<-150||y>870)continue;const T=TL[id];if(c===bc&&r===br){hero=[x,y,T];continue}
+  const f=1+zo*.9,X=640+(x-640)*f+(x-(hero?hero[0]:640))*zo*0,Y=360+(y-360)*f;lens({tex:await P(...live(T,t)),x:X,y:Y,w:hw*f,h:hh*f,r:36*f,bow:.075,E:44*f,rim:1,edgeFx:1-zo,alpha:1-zo,t})}
+ if(hero){const[x,y,T]=hero;const X=mix(x,640,zo),Y=mix(y,360,zo),w=mix(hw,820,zo),h=mix(hh,470,zo);lens({tex:await P(...live(T,t)),x:X,y:Y,w,h,r:mix(36,60,zo),bow:.075,E:mix(44,90,zo),rim:1,edgeFx:1-zo,pic:[X,Y,mix(hw,640,zo),mix(hh,360,zo)],t})}}};
+// 7 burst of looks, then the name
+A.burst={d:.8,async f(t){const L=[['china',30],['reef',70],['candy',30],['winter',60],['wool',30]];const i=Math.min(4,Math.floor(t/.16));lens({tex:await P(L[i][0],L[i][1]+Math.floor((t%.16)*30)),x:640,y:360,w:680,h:400,r:1,bow:0,rim:0,pic:FULL})}};
+let NM;A.close={d:3.4,async f(t){NM=NM||el('<div style="font-weight:500;font-size:88px;letter-spacing:-.03em">Marzelby</div><div style="font-size:30px;margin-top:20px;color:#fff;font-weight:400" id="ty"></div>','left:540px;top:0;height:720px;display:flex;flex-direction:column;justify-content:center;transform-origin:0 50%;white-space:nowrap');
+ const k=eout(lin(t,0,.42),3.2),m=eio(lin(t,.34,.86)),dr=-.02*lin(t,.5,3.4),q=lin(t,.46,.98)*1.35;NM.style.transform=`translateX(${mix(-46,0,m)}px) scale(${1+dr})`;NM.firstChild.style.webkitMaskImage=`linear-gradient(90deg,#000 ${(q-.35)*100}%,transparent ${q*100}%)`;document.getElementById('ty').innerHTML='Say it. Watch it change.';document.getElementById('ty').style.opacity=lin(t,.95,1.3);
+ const s=mix(3.0,1.12,k)+dr,x=mix(640,404,m);const fr=17+Math.floor(t*30);lens({tex:await P('reef',Math.min(119,fr)),x,y:360,w:96*s,h:68*s,r:30*s,bow:.10,E:24*s,rim:1,pic:[x-6*s,360,118*s,67*s],t})}};
+window.dur=A[M].d;window.render=async t=>{clear();await A[M].f(t);gl.finish();await Promise.all([...document.querySelectorAll('#ui *')].map(e=>{const u=(e.style.backgroundImage||e.style.background||'').match(/url\("?([^")]+)/);if(!u)return;const i=new Image();i.src=u[1];return i.decode()}))};
+document.fonts.load('500 40px Figtree').then(()=>document.fonts.load('400 40px Figtree')).then(()=>window.ready=1);
+</script>
