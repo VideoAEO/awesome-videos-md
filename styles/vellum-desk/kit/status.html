@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><body><div id=s><div id=st>
+<div class=a id=hd style="white-space:nowrap;display:flex;align-items:center;gap:12px"><span id=dot style="width:9px;height:9px;border-radius:50%;background:#5E9590;flex:none"></span><span id=ln></span></div>
+<div class=a id=r1 style="left:190px;top:160px;display:flex;gap:18px;align-items:center;font-size:24px;line-height:1.38;width:920px"><div id=i1 style="width:20px;height:20px;flex:none"></div><div style="flex:1"><span id=v1 style="font-weight:500"></span> <span style="color:#77746D">within 30 miles of York</span></div><span class=chip id=c1 style="width:104px;justify-content:center"></span></div>
+</div></div>
+<script src=vd.js></script><script>
+const T={in:[0,.3],sweep:[[.15,1.05],[.95,1.85]],shrink:[1.7,2.2],row:[2.25,2.6],end:2.8};
+const TXT='Splitting this into four errands';
+$('#i1').innerHTML=ic('pin',20,'#77746D');$('#c1').innerHTML=ic('spark',13,'#6B6862',1.8)+'Scout';
+function SCENE(t){cam($('#st'),t,[[0,0,6,1.02],[T.end,0,-4,1]]);
+ let p=-1;for(const s of T.sweep)if(t>=s[0]&&t<=s[1])p=lin(t,s[0],s[1]);
+ shimmer($('#ln'),TXT,p<0?2:p,'#B4B0A7','#2B2A27',.2);
+ const k=eio(lin(t,...T.shrink)),fs=mix(36,15,k),a=eout(lin(t,...T.in));
+ const w=$('#hd').getBoundingClientRect().width/ (parseFloat($('#hd').style.fontSize)||36)*fs;
+ S($('#hd'),{fontSize:fs+'px',opacity:a,left:mix(640-w/2,150,k)+'px',top:mix(340-fs*.6+(1-a)*10,92,k)+'px',color:'#B4B0A7'});
+ S($('#dot'),{width:mix(10,7,k)+'px',height:mix(10,7,k)+'px',opacity:.55+.45*Math.sin(t*6)**2});
+ const r=eout(lin(t,...T.row));S($('#r1'),{opacity:r,transform:`translateY(${(1-r)*14}px)`});
+ shimmer($('#v1'),'11 markets',lin(t,T.row[0],T.row[0]+.9),TEAL,'#9CCBC6',.3)}
+</script>

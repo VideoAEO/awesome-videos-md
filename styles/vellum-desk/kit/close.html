@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><body><div id=s><div id=st>
+<div class="a serif" id=ln style="left:0;width:1280px;top:318px;text-align:center;font-size:58px;letter-spacing:-.015em;white-space:nowrap"><span id=w1>Booked before</span> <span id=w2>your tea went cold</span><span id=pd style="display:inline-block">.</span></div>
+<div class=a id=mk style="width:64px;height:64px;border-radius:50%;background:#1F1E1B;display:grid;place-items:center;opacity:0"></div>
+<div class=a id=wm style="font-size:40px;font-weight:500;letter-spacing:-.02em;top:378px;opacity:0">fernwork</div></div></div>
+<script src=vd.js></script><script>
+const T={w1:[.05,.4],w2:[.3,.65],out:[1.35,1.7],grow:[1.5,1.95],slide:[2.0,2.6],end:3.4};
+$('#mk').innerHTML=ic('leaf',34,'#fff',1.8);
+function SCENE(t){cam($('#st'),t,[[0,0,0,1],[T.end,0,0,1.03]]);
+ for(const [id,k] of [['#w1',T.w1],['#w2',T.w2]]){const p=eout(lin(t,...k)),o=eio(lin(t,...T.out));S($(id),{opacity:p*(1-o),filter:`blur(${(1-p)*6+o*6}px)`,color:mixc('#C9C4BB',INK,p)})}
+ const pd=$('#pd').getBoundingClientRect(),g=eio(lin(t,...T.grow));S($('#pd'),{opacity:g>0?0:eout(lin(t,...T.w2))});
+ const sl=eio(lin(t,...T.slide)),W=$('#wm').getBoundingClientRect().width;
+ const cx0=pd.left+pd.width/2,cy0=pd.top+pd.height*.78;
+ const sz=mix(10,64,g),cxx=mix(cx0,640,g),cy=mix(cy0,360,g)-sl*40;
+ S($('#mk'),{opacity:g>0?1:0,left:cxx-32+'px',top:cy-32+'px',transform:`scale(${sz/64})`});
+ S($('#mk').firstChild,{opacity:eout(lin(t,T.grow[1]-.15,T.grow[1]+.25))});
+ S($('#wm'),{left:640-W/2+'px',top:'378px',opacity:sl,filter:`blur(${(1-sl)*10}px)`,transform:`translateY(${-(1-sl)*30}px)`})}
+</script>

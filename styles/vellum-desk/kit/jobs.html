@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><body><div id=s><div id=st>
+<div class=a style="left:150px;top:92px;font-size:15px;color:#B4B0A7;display:flex;align-items:center;gap:12px"><span id=dot style="width:7px;height:7px;border-radius:50%;background:#5E9590"></span><span>Splitting this into four errands</span></div>
+<div class=a id=rows style="left:190px;top:160px;width:920px"></div></div></div>
+<script src=vd.js></script><script>
+const R=[['pin','11 markets','within 30 miles of York','Scout'],
+ ['doc','Price list','read from stall-prices-2027.pdf','Ledger'],
+ ['scale','3 fees','set against stall size and footfall','Ledger'],
+ ['mail','Booking note','drafted for the cheapest organiser','Mailer']];
+const T={first:.15,gap:.36,dur:.32,done0:2.3,dgap:.28,end:3.6};
+$('#rows').innerHTML=R.map((r,i)=>`<div class=rw style="display:flex;gap:18px;align-items:center;font-size:24px;line-height:1.38;margin-bottom:34px"><div class=ic style="width:20px;height:20px;position:relative;flex:none"><div class=i0 style="position:absolute">${ic(r[0],20,'#77746D')}</div><div class=i1 style="position:absolute">${ic('check',20,TEAL,2.2)}</div></div><div style="flex:1"><span class=v style="font-weight:500"></span> <span style="color:#77746D">${r[2]}</span></div><span class=chip style="width:104px;justify-content:center">${ic('spark',13,'#6B6862',1.8)}${r[3]}</span></div>`).join('');
+function SCENE(t){cam($('#st'),t,[[0,0,-4,1],[T.end,-6,-14,1.025]]);
+ $$('.rw').forEach((e,i)=>{const t0=i==0?-1:T.first+(i-1)*T.gap,p=eout(lin(t,t0,t0+T.dur));S(e,{opacity:p,transform:`translateY(${(1-p)*14}px)`});
+  const d=T.done0+i*T.dgap,dp=eout(lin(t,d,d+.22)),act=t>t0&&t<d;
+  shimmer(e.querySelector('.v'),R[i][1],dp>0?2:((t-t0)%1.1)/1.1,dp>0?INK:TEAL,'#A5D2CD',.3);
+  S(e.querySelector('.i0'),{opacity:1-dp,transform:`scale(${1-dp*.4})`});S(e.querySelector('.i1'),{opacity:dp,transform:`scale(${.6+.4*dp})`});
+  const g=act?.6+.4*Math.sin((t-t0)*4)**2:0;S(e.querySelector('.chip'),{boxShadow:`0 0 0 1px rgba(94,149,144,${g*.7}),0 0 ${16*g}px rgba(140,200,196,${g*.85})`,background:g?'#F3F7F5':'#F1EEE8'})});
+ S($('#dot'),{opacity:.55+.45*Math.sin(t*6)**2})}
+</script>

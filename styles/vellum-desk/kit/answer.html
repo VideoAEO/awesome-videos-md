@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><body><div id=s><div id=st>
+<div class="a serif" id=p style="left:150px;top:96px;width:960px;font-size:33px;line-height:1.36;letter-spacing:-.005em"></div>
+<div class=a id=cards style="left:150px;top:300px;display:flex;gap:24px"></div></div></div>
+<script src=vd.js></script><script>
+const TXT='Three markets still have room. Minster Spring Fair is the cheapest by \u00a318, and it gets the most walk-in trade of the three.';
+const M=[['Ouse Bank Makers','Sun 6 Apr','\u00a364',.55],['Minster Spring Fair','Sat 12 Apr','\u00a346',.9],['Clifford Yard Craft','Sat 19 Apr','\u00a371',.4]];
+const T={p0:.1,c0:1.75,cg:.16,pick:2.75,booked:3.45,end:4.3};
+$('#cards').innerHTML=M.map((m,i)=>`<div class="card cd" style="width:304px;padding:20px 22px 22px;border-radius:16px;position:relative">
+ <div class=serif style="font-size:23px">${m[0]}</div><div style="font-size:14px;color:#8A8780;margin-top:4px">${m[1]} \u00b7 pitch 3 \u00d7 3 m</div>
+ <div style="display:flex;align-items:baseline;gap:8px;margin-top:22px"><div style="font-size:34px;font-weight:500;letter-spacing:-.01em">${m[2]}</div><div style="font-size:14px;color:#8A8780">per day</div></div>
+ <div style="margin-top:16px;font-size:12.5px;color:#8A8780">Walk-in trade</div><div style="margin-top:7px;height:7px;border-radius:7px;background:#EEEAE3;overflow:hidden"><div class=fb style="height:100%;border-radius:7px;background:#CFCAC0;width:0"></div></div>
+ <div class="chip bk" style="position:absolute;right:18px;top:104px;opacity:0"></div></div>`).join('');
+function SCENE(t){cam($('#st'),t,[[0,6,10,1.0],[T.end,-10,-8,1.04]]);
+ reveal($('#p'),TXT,t,T.p0,13,4);
+ $$('.cd').forEach((e,i)=>{const t0=T.c0+i*T.cg,p=eout(lin(t,t0,t0+.38));S(e,{opacity:p,transform:`translateY(${(1-p)*22}px)`});
+  S(e.querySelector('.fb'),{width:M[i][3]*100*eout(lin(t,t0+.25,t0+.9))+'%',background:i==1&&t>T.pick?TEAL2:'#CFCAC0'});
+  const k=i==1?eout(lin(t,T.pick,T.pick+.3)):0,dim=i!=1?eout(lin(t,T.pick,T.pick+.4)):0;
+  e.style.boxShadow=`0 0 0 ${1+k}px rgba(${k?'94,149,144':'60,50,30'},${k?.9:.07}),0 0 ${26*k}px rgba(150,205,200,${.55*k}),0 24px 70px rgba(70,55,30,.09)`;
+  e.style.opacity=p*(1-.45*dim);
+  const b=e.querySelector('.bk');if(i==1){const bd=t>=T.booked;b.innerHTML=bd?ic('check',13,'#fff',2.4)+'Booked':ic('spark',13,TEAL,1.8)+'<span class=bs>Booking</span>';
+   S(b,{opacity:k,background:bd?TEAL:'#EEF4F2',color:bd?'#fff':TEAL,transform:`scale(${bd?1+.08*(1-eout(lin(t,T.booked,T.booked+.25))):1})`});
+   if(!bd)shimmer(b.querySelector('.bs'),'Booking',((t-T.pick)%.9)/.9,TEAL,'#A5D2CD',.35)}})}
+</script>

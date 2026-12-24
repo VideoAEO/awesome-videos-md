@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><body><div id=s><div id=st>
+<div class="a card" id=c style="left:340px;top:200px;width:600px;padding:26px 28px 20px">
+ <div style="font-size:12.5px;letter-spacing:.08em;color:#A29E96;margin-bottom:12px">NEW ERRAND</div>
+ <div id=tx style="font-size:21px;line-height:1.5;min-height:94px"></div>
+ <div style="display:flex;align-items:flex-end;gap:14px;margin-top:18px">
+  <div id=th style="display:flex;align-items:center;gap:10px"><div style="width:44px;height:56px;border-radius:5px;background:#fff;box-shadow:0 0 0 1px #E3DED5,0 4px 10px rgba(70,55,30,.08);padding:8px 6px;display:flex;flex-direction:column;gap:4px">
+   <i style="height:4px;width:70%;background:#2E6763;border-radius:2px;opacity:.7"></i><i style="height:3px;background:#E3DED5;border-radius:2px"></i><i style="height:3px;background:#E3DED5;border-radius:2px"></i><i style="height:3px;width:80%;background:#E3DED5;border-radius:2px"></i><i style="height:3px;background:#E3DED5;border-radius:2px"></i></div>
+   <div style="font-size:13px;color:#77746D;line-height:1.35">stall-prices-2027.pdf<br><span style="color:#A29E96">4 pages</span></div></div>
+  <div id=go style="margin-left:auto;border-radius:12px;background:#22211E;color:#fff;font-size:15px;font-weight:500;padding:11px 18px;display:flex;align-items:center;gap:8px">Send to Fernwork</div></div>
+</div>
+<div class=a id=cur></div></div></div>
+<script src=vd.js></script><script>
+const T={pop:[0,.28],type:[.4,3.2],cur:[3.4,4.1],press:4.3,end:5};
+const SRC='Find a spring market near York that still has a free stall, book the *cheapest one* and *add the day to our calendar*.';
+$('#cur').innerHTML=CUR;
+function SCENE(t){cam($('#st'),t,[[0,-16,16,.985],[T.end,12,-6,1.05]]);
+ const p=eout(lin(t,...T.pop));S($('#c'),{opacity:p,transform:`scale(${mix(.955,1,p)})`});
+ const n=Math.floor(lin(t,...T.type)*plain(SRC));$('#tx').innerHTML=typed(SRC,n)+(t<T.type[1]+.4&&t>T.type[0]&&Math.floor(t*3)%2==0?'<span style="color:#9a968e">|</span>':'');
+ const g=$('#go'),c=$('#c'),gx=c.offsetLeft+g.offsetLeft+g.offsetWidth*.55,gy=c.offsetTop+g.offsetTop+g.offsetHeight*.55,cp=eio(lin(t,...T.cur));
+ S($('#cur'),{left:mix(260,gx,cp)+'px',top:mix(660,gy,cp)+'px',opacity:lin(t,T.cur[0],T.cur[0]+.15)});
+ const pr=lin(t,T.press-.06,T.press+.04)-lin(t,T.press+.08,T.press+.22);
+ S(g,{transform:`scale(${1-.06*pr})`,background:pr>0?'#000':'#22211E'});S($('#cur'),{transform:`scale(${1-.12*pr})`})}
+</script>
