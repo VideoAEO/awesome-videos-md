@@ -14,13 +14,20 @@ That means:
 - If the best tool for a shot is not connected, say so before the storyboard: name the tool, what the shot loses without it, and the fallback. Never swap in a weaker tool silently.
 - Say what the paid tools will cost before spending anything (stage 4 of [`playbook.md`](playbook.md)). Quality picks the tool; the person still approves the spend.
 
+## Complex 3D and lifelike scenes
+
+**Use Blender and Python, run by Claude Opus 5.6.** Landscapes, sunrise light, planets, cities, water, long flights and worlds that change look can all be built this way, for free, with no image or video model. The [Endless Take](styles/endless-take/) example was made like this: a valley at sunrise, its wireframe twin, paper and toy brick worlds, a planet and a dive through cloud.
+
+It has to be Opus 5.6. Earlier builds of our 3D styles on other models looked cheap beside it. If you are on another model, switch before you build the scenes.
+
 ## Quick pick
 
 Find the job, then the line that matches the shot. The details for each tool are further down.
 
 | Job | If the shot is... | Use | Not |
 | --- | --- | --- | --- |
-| 3D | Illustrated or realistic 3D that should look rich and finished: glass objects, lit scenes, materials, characters, anything "rendered" that a person would paint rather than model | **OpenArt** (image model, then an image-to-video model for motion) | Blender. It can do it, but matching that finish takes days of modelling and lighting |
+| 3D | A complex 3D world or a lifelike scene: landscapes, weather, cities, planets, a long flight, one place in several looks | **Blender and Python, run by Claude Opus 5.6** | OpenArt. It costs credits, and the place changes from clip to clip |
+| 3D | Painted or illustrated 3D: storybook scenes, characters, anything that looks drawn by an artist rather than modelled | **OpenArt** (image model, then an image-to-video model for motion) | Blender. It struggles to match a hand-painted finish |
 | 3D | Model-based 3D: one object that must look identical in every shot, an exact camera path, a product or device model, a long continuous move, an object that must turn to show a particular side | **Blender** (renders take longer; plan for it) | OpenArt. Generated clips drift: the object changes shape and the camera does what it wants |
 | 3D | A screen, card or UI panel tilting in space | **Code** (CSS 3D transforms or Python) | Blender or OpenArt. Code keeps the text sharp and exact |
 | Still pictures | Illustrations, cut-out photo subjects, collage pieces, textures, backgrounds, hero objects | **OpenArt** image models | Stock photos (look generic), code-drawn pictures (look flat) |
@@ -50,12 +57,12 @@ Find the job, then the line that matches the shot. The details for each tool are
 
 ### OpenArt: image models
 
-**Job:** every picture that should look painted, rendered or photographed: hero objects, illustrated scenes, realistic or stylised 3D, cut-out subjects for collage styles, backgrounds.
+**Job:** every picture that should look painted, rendered or photographed: hero objects, illustrated scenes, stylised 3D objects, cut-out subjects for collage styles, backgrounds.
 
 **Cost:** about 10 to 45 credits a still, depending on the model (December 2026 prices). A 30 second video with one still per shot is usually 12 to 15 stills.
 
 **Pros:**
-- The best finish for illustration-heavy and realistic 3D looks. Glass, light, materials and depth that would take days in Blender come out in a minute.
+- The best finish for painted and illustration-heavy looks. For lifelike scenes and complex 3D, use Blender and Python with Claude Opus 5.6 instead.
 - Takes reference images, so every still can match the style's `reference/stills/`.
 - Many models in one place, so you can pick the best one per job.
 
@@ -117,7 +124,7 @@ Tips that worked:
 
 ### Blender
 
-**Job:** model-based 3D. You build the objects, materials, lights and camera in code, then render frames.
+**Job:** complex 3D, lifelike scenes and model-based 3D. Claude Opus 5.6 builds the objects, materials, lights and camera in code, then renders frames. Python adds what Blender is slow at: haze, clouds, planets, labels and colour.
 
 **Cost:** free. The cost is time: about 15 seconds a frame at 720p with 12 samples and denoising on a 4-core machine, about 40 seconds a frame for glass at 96 samples. A 10 second shot at 30 fps is 300 frames, so 1 to 3 hours on a laptop CPU; a GPU is many times faster.
 
@@ -128,12 +135,13 @@ Tips that worked:
 
 **Cons:**
 - Slow to render. Heavy renders also make a laptop unusable, so render on a cloud machine or a GPU if you can.
-- Hard to match OpenArt's painted finish. Our Blender shots looked best as "polished 3D asset" (clean satin materials, soft area lights, shallow depth of field), not as hyper-real.
+- Hard to match OpenArt's painted finish.
+- The result depends on the model that writes the scene. Use Claude Opus 5.6.
 - Long background renders can be cut off. Render in chunks of 30 to 40 frames and skip frames that already exist.
 
-**Choose it when** the 3D is built from models: a product or device shown from several angles, an object that recurs and must not change, an exact camera path, a long continuous move, a shot you will need to re-render after a script change.
+**Choose it when** the scene is complex or should look lifelike, or the 3D is built from models: a landscape, a city, a planet, a product or device shown from several angles, an object that recurs and must not change, an exact camera path, a long continuous move, a shot you will need to re-render after a script change.
 
-**Don't choose it when** the shot is illustration-heavy or should look realistic and lush (use OpenArt), or when a flat or 2.5D code shot would read just as well.
+**Don't choose it when** the shot should look hand-painted or illustrated (use OpenArt), or when a flat or 2.5D code shot would read just as well.
 
 **Set up:** install Blender, or without the app `pip install bpy` (the newest version that installs) and run scripts with `python script.py -- <args>`. Render with Cycles (GPU or Metal where you have it), then join the frames with ffmpeg. Gotcha seen with bpy 5.3: applying scale also applies location unless you pass `location=False`.
 
