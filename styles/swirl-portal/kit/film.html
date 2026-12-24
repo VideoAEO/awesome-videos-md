@@ -1,0 +1,80 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:Fig;font-weight:400;src:url(fonts/Figtree-400.ttf)}@font-face{font-family:Fig;font-weight:500;src:url(fonts/Figtree-500.ttf)}@font-face{font-family:Fig;font-weight:600;src:url(fonts/Figtree-600.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;background:#FDFDFD;font-family:Fig;-webkit-font-smoothing:antialiased}
+.lay{position:absolute;inset:0;overflow:hidden;display:none}.abs{position:absolute}
+#A{perspective:1400px}.tile{position:absolute;left:640px;top:360px;overflow:hidden;will-change:transform}.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip{border-radius:17px;display:grid;place-items:center}.chip svg{width:58%;height:58%}.badge{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px;border-radius:14px;background:#ffffff38;display:grid;place-items:center;backdrop-filter:blur(4px)}.badge svg{width:26px}
+.big{font-weight:500;letter-spacing:-.032em;color:#0B0B0D;white-space:nowrap;position:absolute;line-height:1}
+.full{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;position:relative}
+</style><body>
+<svg width=0 height=0 style=position:absolute><filter id=vb x=-20% y=-60% width=140% height=220%><feGaussianBlur id=vbs stdDeviation="0 0"/></filter><filter id=hb x=-30% y=-60% width=160% height=220%><feGaussianBlur id=hbs stdDeviation="0 0"/></filter></svg>
+<div class=lay id=A></div><div class=lay id=B><img class=full id=hb0><img class=full id=hbl style="filter:blur(13px) brightness(1.1);mix-blend-mode:screen"><canvas class=full id=snow width=1280 height=720></canvas><div class=abs id=shade style="left:0;right:0;bottom:0;height:330px"></div><div class=big id=now style="font-size:78px;top:560px;height:104px;line-height:104px"></div></div>
+<div class=lay id=C><img class=full id=pw><svg class=full id=draw viewBox="0 0 1280 720"><path id=ln fill=none stroke=#6E56F8 stroke-width=7 stroke-linecap=round /><g id=hand><circle r=17 fill=#6E56F8 fill-opacity=.22 /><circle r=9 fill=#6E56F8 /></g></svg><img class=full id=cut src=../fr/plane/cut.png><div class=big id=ct style="font-size:62px;left:0;right:0;text-align:center;top:600px"></div></div>
+<div class=lay id=D><div class=big id=dt style="font-size:104px;top:308px">Start with</div><div id=drum class=abs style="top:0;height:720px;overflow:hidden"></div><div id=pick class=abs style=overflow:hidden><img class=full id=pimg style="left:50%;top:50%;right:auto;bottom:auto"></div></div>
+<div class=lay id=E><img class=full id=ch></div>
+<div class=lay id=F style=background:#000><img class=full id=mt><div class=abs id=mk style="inset:0;background:radial-gradient(ellipse 620px 190px at 50% 50%,#0007,#0000)"></div><div id=wm></div></div>
+<script>
+const $=i=>document.getElementById(i),B=18,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),L=(a,b,u)=>a+(b-a)*u,seg=(f,a,b)=>cl((f-a)/(b-a)),oQ=u=>1-Math.pow(1-u,5),oC=u=>1-Math.pow(1-u,3),iC=u=>u*u*u,io=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,oB=u=>1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);
+const I={img:'<rect x=3 y=3 width=18 height=18 rx=4 /><path d="M4 17l5-6 4 4 2-2 5 5"/><circle cx=15.5 cy=8.5 r=1.4 />',vid:'<rect x=3 y=9 width=18 height=12 rx=3 /><path d="M3.5 9L20 4.5M8 7.6l2 -.1M13 6.4l2.4-.2M10 12.5l5 2.6-5 2.6z"/>',note:'<path d="M9 18V5l10-2v12"/><circle cx=6.5 cy=18 r=2.6 /><circle cx=16.5 cy=15.5 r=2.6 />',txt:'<path d="M3 19L8.5 5h1L15 19M5 14.5h8M20.500 19v-8M20.500 15a3 3.300 0 1 0 0 .1"/>',mic:'<rect x=9 y=3 width=6 height=11 rx=3 /><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'};
+const ic=(k,w=2.1)=>`<svg viewBox="0 0 24 24" fill=none stroke=#fff stroke-width=${w} stroke-linecap=round stroke-linejoin=round>${I[k]}</svg>`;
+// ---- A: the swirl ----
+const wave=(()=>{let s='';for(let i=0;i<34;i++){const h=8+30*Math.abs(Math.sin(i*1.7)*Math.sin(i*.43+1));s+=`<rect x=${i*7.4+12} y=${40-h/2} width=3.6 height=${h} rx=1.8 fill="#0B0B0Dbb"/>`}return `<svg viewBox="0 0 270 80" style="position:absolute;inset:0;width:100%;height:100%">${s}</svg>`})();
+const card=t=>`<div style="position:absolute;inset:0;background:linear-gradient(165deg,#5B45F0,#D15CF5);color:#ffffffc8;font:500 15px/20px Fig;padding:16px 15px">${t}</div>`;
+const T=[ // width,height,radius, angle, orbit radius x/y, depth phase, html (two states)
+[262,278,64,196,520,262,.9,'img',['basket','stairs']],[318,180,52,28,545,268,.1,'vid',['sky','plane']],[160,208,36,-58,420,278,.5,null,0],[268,80,28,100,410,272,2.2,null,1],
+[66,66,17,150,520,262,1.6,null,['img','#12B5A6']],[70,70,17,-20,540,250,2.8,null,['vid','#FF5A4F']],[62,62,17,-108,430,266,3.6,null,['note','#FFC02E']],[60,60,17,60,440,262,4.4,null,['txt','#6E56F8']],[58,58,17,238,560,262,5.2,null,['mic','#2B7BFF']]];
+const el=T.map((t,i)=>{const d=document.createElement('div');d.className='tile';d.style.cssText=`width:${t[0]}px;height:${t[1]}px;margin:${-t[1]/2}px 0 0 ${-t[0]/2}px;border-radius:${t[2]}px`;
+ if(t[7])d.innerHTML=t[8].map(s=>`<img src=img/${s}.jpg>`).join('')+`<div class=badge>${ic(t[7])}</div>`;else if(t[8]===0)d.innerHTML=card('A lighthouse at dusk. Keep the red bands. One small house, warm windows, calm sea, low sun')+`<div class=badge>${ic('txt')}</div>`;else if(t[8]===1)d.innerHTML=`<div style="position:absolute;inset:0;background:#FFC02E"></div>${wave}<div class=badge>${ic('note')}</div>`;else{d.className+=' chip';d.style.background=t[8][1];d.style.boxShadow=`0 6px 26px ${t[8][1]}66`;d.innerHTML=ic(t[8][0],2.4)}
+ $('A').appendChild(d);return d});
+$('A').insertAdjacentHTML('beforeend','<div class=big id=a1 style="font-size:88px;left:0;right:0;text-align:center;top:266px;line-height:94px"></div><div class=big id=a2 style="font-size:104px;left:0;right:0;text-align:center;top:306px"></div>');
+$('a1').innerHTML='<span>Got</span> <span>a few</span><br><span>odd pieces?</span>';$('a2').innerHTML='<span>Stir</span> <span>them up</span>';
+const ang=f=>-150*Math.pow(1-seg(f,0,42),4)+f*.42+175*io(seg(f,72,104))+150*iC(seg(f,112,137));
+const rad=f=>L(.30,1,oQ(seg(f,0,34)))*(1-.22*Math.sin(Math.PI*seg(f,72,104)))*(1-.93*Math.pow(seg(f,116,137),2.6));
+function drawA(f){$('A').style.display='block';const pos=(g,t)=>{const a=(t[3]+ang(g))*Math.PI/180,r=rad(g),dz=Math.sin(a*1+t[6]*1.7+g*.012);return[Math.cos(a)*t[4]*r,Math.sin(a)*t[5]*r*(1+.06*Math.sin(t[6]*3+g*.05)),dz]};
+ T.forEach((t,i)=>{const[x,y,z]=pos(f,t),[x0,y0]=pos(f-.5,t),[x1,y1]=pos(f+.5,t),v=Math.hypot(x1-x0,y1-y0),k=(1+.17*z)*L(.55,1,oB(seg(f,0,20)))*L(1,.42,iC(seg(f,118,137)));
+  el[i].style.transform=`translate3d(${x}px,${y}px,${z*60}px) scale(${k}) rotateY(${-x*.05}deg) rotateX(${y*.05}deg) rotateZ(${Math.sin(t[6]+f*.03)*3}deg)`;el[i].style.filter=`blur(${cl(v*.085+Math.max(0,-z-.35)*4.2+9*seg(f,124,137),0,16).toFixed(2)}px)`;el[i].style.zIndex=Math.round(50+z*30);el[i].style.opacity=1-seg(f,134,139);
+  if(t[7]){const im=el[i].querySelectorAll('img');im[1].style.opacity=seg(f,84,92)}});
+ [...$('a1').querySelectorAll('span')].forEach((s,j)=>{const u=oC(seg(f,14+j*5,27+j*5)),o=seg(f,70+j*2,78+j*2);s.style.cssText=`display:inline-block;opacity:${u*(1-o)};transform:translateX(${(1-u)*-14+o*26}px);filter:blur(${(1-u)*5+o*7}px)`});
+ [...$('a2').querySelectorAll('span')].forEach((s,j)=>{const u=oC(seg(f,94+j*4,105+j*4)),o=seg(f,122,130);s.style.cssText=`display:inline-block;opacity:${u*(1-o)};transform:translateX(${(1-u)*-14}px) scale(${1-.12*o});filter:blur(${(1-u)*5+o*9}px)`});
+ $('a1').style.zIndex=$('a2').style.zIndex=52;}
+// ---- B: one scene, new looks ----
+const SW=[[198,'',0],[216,'snow',1],[243,'paper',2],[270,'neon',3],[297,'clay',4],[324,'ink',5]],LOOK=['real','snow','paper','neon','clay','ink'];
+const cw={};function tw(s,z,w=500){const k=s+z+w;if(!cw[k]){const c=document.createElement('canvas').getContext('2d');c.font=`${w} ${z}px Fig`;c.letterSpacing=(-.032*z)+'px';cw[k]=c.measureText(s).width}return cw[k]}
+function houseSrc(f){const h=f-135,k=h<81?0:h<108?1:h<135?2:h<162?3:h<189?4:5;let n=h;if(k==2||k==4)n=h-(h%3);if(k==5)n=189+Math.floor((h-189)/3)*3;return[`../fr/${LOOK[k]}/${String(n).padStart(4,'0')}.png`,k]}
+const fl=[];for(let i=0;i<230;i++){const q=n=>{const s=Math.sin(i*127.1+n*311.7)*43758.5453;return s-Math.floor(s)};fl.push([q(1)*1400-60,q(2)*760,q(3),q(4)*6.28])}
+function drawB(f){$('B').style.display='block';const[s,k]=houseSrc(f);want($('hb0'),s);const h=f-135;$('hbl').style.display=k==3||k==0?'block':'none';if(k==3||k==0)want($('hbl'),s);$('hbl').style.opacity=k==3?.95:.22;
+ const c=$('snow').getContext('2d');c.clearRect(0,0,1280,720);if(k==1)for(const[x,y,z,p]of fl){const r=1.1+z*z*5.5,yy=(y+h*(2.2+z*6))%760-20,xx=x+Math.sin(h*.05+p)*18-h*z*1.4;c.fillStyle=`rgba(255,255,255,${.85-.45*z})`;c.beginPath();c.arc(((xx%1400)+1400)%1400-60,yy,r,0,7);c.fill()}
+ $('shade').style.background=`linear-gradient(0deg,rgba(0,0,0,${[.42,.40,.30,.35,.22,.30][k]}),transparent)`;
+ if(f<196){$('now').innerHTML='';return}
+ let i=0;SW.forEach((w,j)=>{if(f>=w[0]-(j?3:0))i=j});const a=SW[i][0]-(i?3:0),u=oQ(seg(f,a,a+11)),W0=tw('Now in',78),gp=20,wd=j=>j>0?tw(SW[j][1],78)+gp:0,tot=L(i?wd(i-1):0,wd(i),u)+W0,x0=640-tot/2,sh='text-shadow:0 2px 22px #0006';
+ const bl=(1-u)*6; let H=`<div class=abs style="left:${x0}px;top:0;color:#fff;${sh};clip-path:inset(-20px -40px 0 -40px);height:104px"><span style="display:inline-block;transform:translateY(${i?0:(1-u)*96}px)">Now in</span></div>`;
+ const word=(j,y,o)=>j>0?`<span class=abs style="left:0;top:0;transform:translateY(${y}px);opacity:${o}">${SW[j][1]}</span>`:'';
+ H+=`<div class=abs style="left:${x0+W0+gp}px;top:-6px;height:116px;width:520px;overflow:hidden;color:#fff;${sh};padding-top:6px;-webkit-mask-image:linear-gradient(#0000,#000 22%,#000 84%,#0000)"><div style="position:relative;filter:url(#vb)">${word(i-1,-104*u,1)}${word(i,104*(1-u),1)}</div></div>`;$('vbs').setAttribute('stdDeviation',`0 ${(bl).toFixed(2)}`);$('now').innerHTML=H;$('now').style.left=0;}
+// ---- C: draw the path, then it flies ----
+let PT,LEN;
+function drawC(f){$('C').style.display='block';const h=f-360,on=h>=45;$('pw').style.display=on?'block':'none';$('draw').style.display=$('cut').style.display=on?'none':'block';if(on)want($('pw'),`../fr/plane/${String(h-45).padStart(4,'0')}.png`);
+ else{const u=io(seg(h,7,41))*.62+.38*seg(h,7,41),n=Math.max(1,Math.round(u*(PT.length-1))),p=PT.slice(0,n+1);let k0=13;$('ln').setAttribute('d',n>k0?'M'+p.slice(k0).map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'):'');const q=p[p.length-1];$('hand').setAttribute('transform',`translate(${q[0]} ${q[1]}) scale(${oB(seg(h,2,9))})`);$('cut').style.opacity=seg(h,0,5);$('cut').style.transform=`scale(${L(.92,1,oC(seg(h,0,12)))})`;$('cut').style.transformOrigin='235px 470px'}
+ const t=on?'and off it goes':'Draw the way',a=on?46:4,u=oC(seg(h,a,a+10)),o=on?seg(h,100,107):0;$('ct').innerHTML=t.split(' ').map((w,j)=>{const v=oC(seg(h,a+j*3,a+j*3+10));return`<span style="display:inline-block;opacity:${v*(1-o)};transform:translateY(${(1-v)*22}px);filter:blur(${(1-v)*5}px)">${w}</span>`}).join(' ');$('ct').style.color=on?'#fff':'#0B0B0D';$('ct').style.textShadow=on?'0 2px 24px #5a2a0a88':'none'}
+// ---- D: the drum ----
+const DR=['turbine','house','dahlia','plane','stairs','umbrella','chair'],TS=250,GAP=34,DX=792;
+$('drum').style.cssText+=`left:${DX-60}px;width:${TS+120}px`;$('drum').innerHTML='<div id=reel style="position:absolute;left:60px;top:0">'+DR.map((d,i)=>`<img src=img/sq-${d}.jpg style="position:absolute;top:${i*(TS+GAP)}px;width:${TS}px;height:${TS}px;border-radius:46px">`).join('')+'</div>';
+function drawD(f){$('D').style.display='block';const h=f-468,q=g=>{const u=cl((g+3)/41);return (1-Math.pow(1-u,3.1))*(DR.length-1)},p=q(h),v=Math.abs(q(h+.5)-q(h-.5))*(TS+GAP);$('reel').style.transform=`translateY(${360-TS/2-p*(TS+GAP)}px)`;$('reel').style.filter=v>2?'url(#vb)':'none';$('vbs').setAttribute('stdDeviation','0 '+(v*.10).toFixed(2));
+ const e=Math.pow(seg(h,42,54),2.4),t=oC(seg(h,0,9));$('dt').style.cssText+=`;left:${L(236,-520,e)}px;opacity:${t};filter:blur(${(1-t)*6+e*14}px);transform:translateX(${(1-t)*-30}px)`;$('reel').style.opacity=1;[...$('reel').children].forEach((c,i)=>{c.style.opacity=i==DR.length-1&&h>=42?0:1-e*(h>=42?1:0)*3});
+ const P=$('pick');if(h>=42){P.style.display='block';const x=L(DX,0,e),y=L(360-TS/2,0,e),w=L(TS,1280,e),hh=L(TS,720,e);P.style.cssText+=`;left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${L(46,0,e)}px`;want($('pimg'),`../fr/chair/0000.png`);const s=Math.max(w/1280,hh/720);$('pimg').style.transform=`translate(-50%,-50%) scale(${s})`}else P.style.display='none'}
+function drawE(f){$('E').style.display='block';want($('ch'),`../fr/chair/${String(f-522).padStart(4,'0')}.png`)}
+// ---- F: one centre, many pictures, then the name ----
+const MT=[[657,'dahlia'],[675,'stairs'],[693,'succulent'],[711,'turbine'],[720,'umbrella'],[725,'basket']];
+function drawF(f){$('F').style.display='block';const im=$('mt');if(f<729){let i=0;MT.forEach((m,j)=>{if(f>=m[0])i=j});want(im,`../fr/m/${MT[i][1]}.png`);im.style.transform=`scale(${1.0+.0022*(f-MT[i][0])})`;im.style.opacity=1}else if(f<777){want(im,`../fr/iris/${String(f-729).padStart(4,'0')}.png`);im.style.transform='';im.style.opacity=1-seg(f,770,777)}else im.style.opacity=0;$('mk').style.opacity=1-seg(f,752,772);
+ const x=((f-657)*.75+18)%130-10,F0='font:600 168px/1 Fig;letter-spacing:-.045em;color:#fff;position:absolute;left:0;right:0;text-align:center;top:270px;',s=seg(f,796,814),ce=L(125,-45,s),m=(a,b,c,d)=>`-webkit-mask-image:linear-gradient(95deg,${a},${b} ${c}%,${d}`;let H='';
+ const d=11,band=(z)=>`linear-gradient(100deg,#000 ${x-d}%,#0000 ${x}%,#000 ${x+d}%)`,inv=`linear-gradient(100deg,#0000 ${x-d}%,#000 ${x}%,#0000 ${x+d}%)`;
+ if(f<796)H=`<div style="${F0}-webkit-mask-image:${band()}">Ostrelle</div><div style="${F0}filter:blur(7px);-webkit-mask-image:${inv}">Ostrelle</div>`;
+ else{const lm=`linear-gradient(90deg,#000 ${ce-16}%,#0000 ${ce}%)`,rm=`linear-gradient(90deg,#0000 ${ce+2}%,#000 ${ce+18}%)`,sm=`linear-gradient(90deg,#0000 ${ce-22}%,#000 ${ce-3}%,#0000 ${ce+17}%)`,o=1-seg(f,882,899);
+  if(s<1)H=`<div style="${F0}-webkit-mask-image:${lm}">Ostrelle</div><div style="${F0}-webkit-mask-image:${sm}"><span style="filter:blur(13px);background:linear-gradient(90deg,#6E56F8,#2B9BFF,#12B5A6,#FFC02E,#FF5A4F);-webkit-background-clip:text;color:transparent;padding:0 40px">Ostrelle</span></div>`;
+  H+=`<div style="font:500 74px/1 Fig;letter-spacing:-.034em;color:#fff;position:absolute;left:0;right:0;text-align:center;top:319px;padding-bottom:26px;opacity:${o};${s<1?`-webkit-mask-image:${rm}`:''}">One scene. Any version.</div>`}
+ $('wm').innerHTML=H}
+// ---- plumbing ----
+let jobs=[];function want(im,s){if(im.dataset.s===s)return;im.dataset.s=s;im.src=s;jobs.push(im.decode().catch(()=>{}))}
+window.render=async f=>{jobs=[];document.querySelectorAll('.lay').forEach(l=>l.style.display='none');if(f<140)drawA(f);if(f>=180&&f<360)drawB(f);if(f>=360&&f<468)drawC(f);if(f>=468&&f<522)drawD(f);if(f>=522&&f<657)drawE(f);if(f>=657)drawF(f);if(window.ONLY_B&&f<180)drawB(f);await Promise.all(jobs)};
+window.boot=async p=>{PT=p;await document.fonts.load('500 40px Fig');await document.fonts.load('600 40px Fig');await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.src).map(i=>i.decode().catch(()=>{})))};
+</script>
