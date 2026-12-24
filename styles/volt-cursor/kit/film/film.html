@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Hub;src:url(../fonts/HubM.ttf);font-weight:400}@font-face{font-family:Tag;src:url(../fonts/SofiaXC.ttf)}@font-face{font-family:Mark;src:url(../fonts/SGX.ttf)}body{margin:0}</style><canvas id=c width=1920 height=1080></canvas><script src=lib.js></script><script src=scenes.js></script><script>g=document.getElementById('c').getContext('2d',{alpha:false,willReadFrequently:true});
+// the first pass is grey: every '-white' picture loses its colour
+function grey(i){const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.filter='grayscale(1)';x.drawImage(i,0,0);return c}
+async function load(n){if(IM[n])return;const i=new Image();i.src='../px/'+n+(n.includes('/')?'.png':'.png');try{await i.decode();IM[n]=n.endsWith('-white')?grey(i):i}catch(e){}}
+window.go=async t=>{await Promise.all(need(t).map(load));render(t);return document.getElementById('c').toDataURL('image/jpeg',.94)}</script>
