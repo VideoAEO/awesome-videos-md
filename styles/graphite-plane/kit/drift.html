@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><script src=gp.js></script><script>
+// drift: the workspace lies on a tilted plane under a low light; the camera glides across it and the heading racks into focus.
+const T={dur:3.6, head:[.55,1.35], tiles:[1.0,1.9], rows:[1.5,2.6]};
+const tile=(x,lab,num,sub)=>`<div class=card style="left:${x}px;top:150px;width:300px;height:150px"><div class=a style="left:22px;top:20px;font-size:15px;color:${C.mid}">${lab}</div>
+ <div class="a tv" style="left:22px;top:50px;font-size:46px;font-weight:600;letter-spacing:-1.5px">${num}</div><div class=a style="left:22px;top:112px;font-size:14px;color:${C.dim}">${sub}</div></div>`;
+const row=(i,code,dot,txt,who)=>`<div class="a r r${i}" style="left:40px;top:${360+i*52}px;width:1000px;height:44px;border-bottom:1px solid ${C.line}">
+ <span class=a style="left:0;top:10px;width:4px;height:24px;border-radius:2px;background:${dot}"></span>
+ <span class="a k" style="left:20px;top:11px;font-size:16px">${txt}</span><span class=a style="left:640px;top:12px;font-size:14px;color:${C.dim}">${code}</span><span class="a k" style="right:0;top:12px;font-size:14px;color:${C.mid}">${who}</span></div>`;
+build(`<div class=pl id=P><div class=win style="left:0;top:0;width:1080px;height:720px">
+ <div class=a style="left:24px;top:20px;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:600">${mark(20,C.ink)}Orrin
+  <span style="margin-left:40px;font-weight:500;color:${C.ink}">Today</span><span style="font-weight:500;color:${C.dim}">Routes</span><span style="font-weight:500;color:${C.dim}">Crews</span></div>
+ <div class=a style="left:0;right:0;top:60px;height:1px;background:${C.line}"></div>
+ <div class="a hd" style="left:40px;top:86px;font-size:34px;font-weight:600;letter-spacing:-.8px">Weekly pickups</div>
+ <div class="a tl tl0">${tile(40,'On time','92%','of 418 stops')}</div><div class="a tl tl1">${tile(360,'Running late','6','routes this week')}</div><div class="a tl tl2">${tile(680,'Crews out','9','of 11 today')}</div>
+ ${row(0,'Mon 10:12',C.amber,'North loop pickup slipped past 10:00','Dana')}${row(1,'Mon 11:40',C.green,'Harbour route back on schedule','Sam')}${row(2,'Tue 10:00',C.coral,'Tuesday slot double-booked','Priya')}${row(3,'Tue 14:05',C.dim,'Depot gate code updated','Lee')}${row(4,'Wed 08:30',C.amber,'Van 6 waiting on a part','Ola')}
+</div></div>`);
+function SCENE(t){const p=sine(t/T.dur);
+ plane('.pl',`translate(${mix(120,40,p)}px,${mix(70,30,p)}px) rotateX(${mix(44,40,p)}deg) rotateY(${mix(13,10,p)}deg) rotateZ(${mix(-15,-13,p)}deg) scale(${mix(1.12,1.2,p)})`);
+ resolve('.hd',lin(t,...T.head),9);
+ [0,1,2].forEach(i=>resolve('.tl'+i,lin(t,T.tiles[0]+i*.18,T.tiles[0]+i*.18+.6),7,10));
+ [0,1,2,3,4].forEach(i=>resolve('.r'+i,lin(t,T.rows[0]+i*.12,T.rows[0]+i*.12+.5),6,8));
+ focus(mix(160,154,p),mix(.34,.46,p),.15,.2);
+ light(mix(620,560,p),mix(160,220,p),660,.95);
+ S(document.getElementById('fade'),{opacity:1-eout(lin(t,0,.5))});
+}
+</script>

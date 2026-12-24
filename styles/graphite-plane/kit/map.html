@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><script src=gp.js></script><script>
+// map (redesigned): one hub card in the middle of a dark floor; thin lines run out to five crew cards and their labels fade up as the camera turns slowly round.
+const T={dur:4.4, hub:[.15,.7], l0:.7, gap:.22, run:.7};
+const N=[['North loop','Dana · 9:30',-380,-170],['Harbour','Sam · on time',330,-190],['East depot','Ola · gate queue',400,80],['Van 6','Lee · part due',-60,240],['Tuesday slot','Priya · split',-400,130]];
+const CX=700,CY=420;
+build(`<div class=pl id=P style="left:-60px;top:-60px;transform-origin:700px 420px"><div class=a style="left:0;top:0;width:1400px;height:840px;border-radius:24px;background:radial-gradient(ellipse at 50% 50%,#121518,#0A0B0C 70%);border:1px solid rgba(255,255,255,.04)">
+ <svg class=a width=1400 height=840 style="left:0;top:0;overflow:visible">${N.map((n,i)=>{const x=CX+n[2],y=CY+n[3],mx=CX+n[2]*.5;return `<path class="ln ln${i}" d="M${CX} ${CY} C ${mx} ${CY}, ${mx} ${y}, ${x} ${y}" fill=none stroke="rgba(214,218,222,.62)" stroke-width=1.6 pathLength=1 stroke-dasharray="1 1" stroke-dashoffset=1 />`}).join('')}</svg>
+ ${[...Array(9)].map((_,i)=>`<div class=a style="left:${80+i*155}px;top:60px;width:1px;height:720px;background:rgba(255,255,255,.025)"></div>`).join('')}
+ <div class="a hub" style="left:${CX-140}px;top:${CY-46}px;width:280px;height:92px;border-radius:14px;background:linear-gradient(160deg,#262A2F,#16191C);border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.7)">
+  <div class=a style="left:18px;top:18px">${mark(22,C.ink)}</div><div class=a style="left:54px;top:16px;font-size:18px;font-weight:600">Orrin</div><div class=a style="left:54px;top:46px;font-size:13px;color:${C.mid}">Routing this week</div></div>
+ ${N.map((n,i)=>`<div class="a nd nd${i}" style="left:${CX+n[2]-(n[2]<0?190:0)}px;top:${CY+n[3]-30}px;width:190px;height:60px;border-radius:10px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)">
+  <div class="a k" style="left:14px;top:10px;font-size:15px">${n[0]}</div><div class="a k" style="left:14px;top:33px;font-size:12px;color:${C.mid}">${n[1]}</div></div>`).join('')}
+</div></div>`);
+function SCENE(t){const p=sine(t/T.dur);
+ plane('.pl',`translate(${mix(-20,10,p)}px,${mix(40,20,p)}px) rotateX(${mix(54,50,p)}deg) rotateZ(${mix(-10,-3,p)}deg) scale(${mix(.8,.86,p)})`);
+ resolve('.hub',lin(t,...T.hub),8);
+ N.forEach((n,i)=>{const a=T.l0+i*T.gap,q=eio(lin(t,a,a+T.run));$$('.ln'+i).forEach(e=>e.setAttribute('stroke-dashoffset',(1-q).toFixed(4)));
+  resolve('.nd'+i,lin(t,a+T.run*.75,a+T.run*.75+.45),6)});
+ focus(180,mix(.44,.54,p),.2,.24);
+ light(mix(560,700,p),mix(300,340,p),720,.9);
+ S(document.getElementById('fade'),{opacity:1-eout(lin(t,0,.35))});
+}
+</script>

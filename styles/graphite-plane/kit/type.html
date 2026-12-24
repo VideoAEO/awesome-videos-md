@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><script src=gp.js></script><script>
+// type: a close-up of the composer on a steep plane. The request types in, the send key lights, the request lifts away.
+const Q='Which pickups ran late this week?';
+const T={dur:4.2, type0:.5, cps:12.5, send:3.25, lift:[3.5,4.05]};
+build(`<div class=pl id=P><div class=win style="left:0;top:0;width:800px;height:420px;border-radius:22px">
+ <div class=a style="left:28px;top:24px;font-size:15px;color:${C.dim}">Orrin · Today</div>
+ <div class=a style="left:28px;right:28px;top:150px;height:170px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)"></div>
+ <div class=a style="left:86px;top:212px;font-size:15px;color:${C.dim}">${mark(18,C.dim)}</div>
+ <div class="a ph k" style="left:124px;top:208px;font-size:28px;color:${C.dim}">What should Orrin look at?</div>
+ <div class="a q k" style="left:124px;top:208px;font-size:28px;letter-spacing:-.3px;width:540px;overflow:hidden"></div>
+ <div class="a snd" style="left:690px;top:202px;width:44px;height:44px;border-radius:50%;background:#2A2E33;display:grid;place-items:center">
+  <svg width=18 height=18 viewBox="0 0 24 24" fill=none stroke="#E9ECEE" stroke-width=2.6 stroke-linecap=round><path d="M5 12h13M13 6l6 6-6 6"/></svg></div>
+ <div class=a style="left:124px;top:340px;display:flex;gap:10px;font-size:13px;color:${C.dim}"><span>Routes</span><span>·</span><span>Crews</span><span>·</span><span>Last 7 days</span></div>
+</div></div>`);
+function SCENE(t){const p=sine(t/T.dur);
+ plane('.pl',`translate(${mix(260,230,p)}px,${mix(190,150,p)}px) rotateX(${mix(52,48,p)}deg) rotateY(${mix(-12,-9,p)}deg) rotateZ(${mix(14,12,p)}deg) scale(${mix(1.18,1.3,p)})`);
+ const n=typed('.q',Q,T.type0,T.cps,t,t<T.lift[0]);
+ SA('.ph',{opacity:n?0:.9});
+ const s=eout(lin(t,T.send,T.send+.25));SA('.snd',{background:`rgb(${mix(42,206,s)},${mix(46,209,s)},${mix(51,213,s)})`,boxShadow:`0 0 ${30*s}px rgba(171,168,242,${.35*s})`});
+ $$('.snd svg').forEach(e=>e.setAttribute('stroke',s>.5?'#0E1012':'#E9ECEE'));
+ const l=eio(lin(t,...T.lift));SA('.q',{opacity:1-l,filter:`blur(${8*l}px)`,transform:`translateY(${-40*l}px)`});
+ focus(118,mix(.42,.47,p),.11,.18);
+ light(mix(720,660,p),mix(300,260,p),560,.96);
+ S(document.getElementById('fade'),{opacity:1-eout(lin(t,0,.4))});
+}
+</script>

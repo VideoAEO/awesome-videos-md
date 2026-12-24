@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><script src=gp.js></script><script>
+// answer: a big count sharpens out of blur, then a grid of route tiles settles in one by one while the camera pushes in.
+const T={dur:3.8, count:[.2,.7], cause:[.5,1.0], c0:.95, gap:.16, fall:.45};
+const rows=[['North loop',C.amber,'+22 min',.62],['Tuesday slot',C.coral,'booked twice',.34],['Van 6',C.amber,'+40 min',.48],
+ ['East depot',C.coral,'gate queue',.22],['Harbour',C.amber,'+9 min',.71],['Crew swap',C.green,'caught up',.9]];
+const tile=(r,i)=>`<div class="a c c${i}" style="left:${300+(i%3)*232}px;top:${70+Math.floor(i/3)*150}px;width:214px;height:132px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid ${C.line}">
+ <span class=a style="left:18px;top:20px;width:9px;height:9px;border-radius:50%;background:${r[1]};box-shadow:0 0 10px ${r[1]}66"></span>
+ <span class="a k" style="left:38px;top:14px;font-size:16px">${r[0]}</span><span class="a k" style="left:18px;top:56px;font-size:26px;font-weight:600;letter-spacing:-.5px">${r[2]}</span>
+ <span class=a style="left:18px;top:106px;width:178px;height:4px;border-radius:2px;background:rgba(255,255,255,.07)"><span class=a style="left:0;top:0;height:4px;border-radius:2px;width:${r[3]*178}px;background:${r[1]};opacity:.75"></span></span></div>`;
+build(`<div class=pl id=P><div class=win style="left:0;top:0;width:1020px;height:400px">
+ <div class="a ct" style="left:36px;top:60px;font-size:96px;font-weight:600;letter-spacing:-4px">6</div>
+ <div class="a cs" style="left:40px;top:180px;width:220px;font-size:17px;line-height:1.45;color:${C.mid}">routes late this week. One cause: the Tuesday slot.</div>
+ ${rows.map(tile).join('')}
+</div></div>`);
+function SCENE(t){const p=sine(t/T.dur);
+ plane('.pl',`translate(${mix(150,120,p)}px,${mix(230,200,p)}px) rotateX(${mix(50,46,p)}deg) rotateY(${mix(-6,-9,p)}deg) rotateZ(${mix(8,10,p)}deg) scale(${mix(.94,1.02,p)})`);
+ resolve('.ct',lin(t,...T.count),12);resolve('.cs',lin(t,...T.cause),7,8);
+ rows.forEach((r,i)=>{const q=lin(t,T.c0+i*T.gap,T.c0+i*T.gap+T.fall);resolve('.c'+i,q,6,14)});
+ focus(110,mix(.36,.52,p),.28,.24);
+ light(mix(420,520,p),mix(220,260,p),640,.95);
+ S(document.getElementById('fade'),{opacity:1-eout(lin(t,0,.35))});
+}
+</script>

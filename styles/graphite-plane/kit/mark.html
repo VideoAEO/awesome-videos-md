@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><script src=gp.js></script><script>
+// mark: on pure black the ring mark draws first, the name sharpens out of a blur beside it, a cold lilac glint runs through the letters, then one line rises in underneath.
+const T={dur:4.2, ring:[.1,.8], blur:[.6,1.25], glint:[1.35,2.25], line:[2.4,3.0]};
+build1(`<div class=a id=lk style="left:0;right:0;top:296px;display:flex;justify-content:center;align-items:center;gap:22px">
+ <svg width=72 height=72 viewBox="-12 -12 24 24" fill=none id=rg><path id=ra d="M8.5-6.2A10.5 10.5 0 1 0 10.3 2" stroke="#E6E8EA" stroke-width="2" stroke-linecap="round" pathLength=1 stroke-dasharray="1 2" stroke-dashoffset=1 opacity=0 /><circle id=rd cx=0 cy=0 r=3.2 fill="#E6E8EA" opacity=0 /></svg>
+ <span id=w style="font-size:66px;font-weight:600;letter-spacing:-1.8px;background:linear-gradient(90deg,#E6E8EA 0%,#E6E8EA 36%,#C9C6FF 46%,${C.lilac} 50%,#C9C6FF 54%,#E6E8EA 64%,#E6E8EA 100%);background-size:300% 100%;-webkit-background-clip:text;color:transparent">Orrin</span></div>
+ <div class=a id=tg style="left:0;right:0;top:404px;text-align:center;font-size:22px;font-weight:450;color:#8E949A">Briefed once. Handled all week.</div>`);
+function SCENE(t){
+ const r=eio(lin(t,...T.ring)),ra=document.getElementById('ra');ra.setAttribute('stroke-dashoffset',(1-r).toFixed(4));ra.setAttribute('opacity',r>.03?1:0);
+ document.getElementById('rd').setAttribute('opacity',eout(lin(t,T.ring[0]+.4,T.ring[1]+.1)).toFixed(3));
+ const b=eout(lin(t,...T.blur)),w=document.getElementById('w');
+ const g=sine(lin(t,...T.glint));
+ S(w,{opacity:b,filter:`blur(${(14*(1-b)).toFixed(2)}px) drop-shadow(0 0 ${(16*Math.sin(Math.PI*g)).toFixed(1)}px rgba(171,168,242,.55))`,backgroundPosition:`${mix(100,0,g)}% 0`});
+ S(document.getElementById('lk'),{transform:`translateX(${mix(46,0,eio(lin(t,.6,1.4)))}px)`});
+ const l=eout(lin(t,...T.line));S(document.getElementById('tg'),{opacity:l,transform:`translateY(${(14*(1-l)).toFixed(1)}px)`,filter:`blur(${(6*(1-l)).toFixed(2)}px)`});
+ light(640,360,900,0);
+}
+</script>
