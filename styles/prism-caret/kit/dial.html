@@ -1,0 +1,51 @@
+<!doctype html><link rel=stylesheet href=pc.css><script src=lib/common.js></script><script src=pc.js></script><script src=lib/three.min.js></script><script src=lib/opentype.min.js></script>
+<div class=stage></div><canvas id=cv width=1920 height=1080 style="position:absolute;left:0;top:0;width:1280px;height:720px"></canvas>
+<svg id=d width=1280 height=720 style="position:absolute;left:0;top:0"></svg><div id=hd class=abs></div>
+<script>
+const DUR=5*5/7; window.READY=false;
+const T={roll:0,turn:1.02,done:2.62,out:3.24}; const W='Spin the sky';
+// flat black word above a dial. As the dial turns, each letter lifts off the line, goes solid blue and joins a ring in orbit.
+const rn=new THREE.WebGLRenderer({canvas:$('#cv'),alpha:true,antialias:true,preserveDrawingBuffer:true});rn.setSize(1920,1080,false);rn.outputColorSpace=THREE.SRGBColorSpace;
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,16/9,1,4000);cam.position.set(0,0,1560);
+const L=(c,i,x,y,z)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);sc.add(l)};
+sc.add(new THREE.AmbientLight(0x2a55ff,1.0));L(0xffffff,2.5,-.5,1,1.1);L(0x5f92ff,1.5,1,.1,.5);L(0x0a1cff,1.2,-.6,-1,.1);
+const orb=new THREE.Mesh(new THREE.SphereGeometry(74,64,48),new THREE.MeshStandardMaterial({color:0xffb840,roughness:.55,emissive:0xff9a10,emissiveIntensity:.42}));sc.add(orb);
+let LT=[];
+(async()=>{const f=opentype.parse(await new Promise((r,j)=>{const x=new XMLHttpRequest();x.open('GET','fonts/figtree-600.woff');x.responseType='arraybuffer';x.onload=()=>r(x.response);x.onerror=j;x.send()}));
+ const S=118;let pen=0;const g=f.stringToGlyphs(W);g.forEach((gl,i)=>{const adv=gl.advanceWidth*S/f.unitsPerEm-2.4;
+  if(W[i]!==' '){const p=gl.getPath(0,0,S),sp=new THREE.ShapePath();
+   for(const c of p.commands){if(c.type==='M')sp.moveTo(c.x,-c.y);if(c.type==='L')sp.lineTo(c.x,-c.y);if(c.type==='Q')sp.quadraticCurveTo(c.x1,-c.y1,c.x,-c.y);if(c.type==='C')sp.bezierCurveTo(c.x1,-c.y1,c.x2,-c.y2,c.x,-c.y)}
+   const mk=sh=>{const cxx=adv/2;const geo=new THREE.ExtrudeGeometry(sh,{depth:30,bevelEnabled:true,bevelThickness:1.6,bevelSize:.5,bevelSegments:3,curveSegments:14});geo.translate(-cxx,-34,-15);return geo};
+   let sh=sp.toShapes(false);if(!sh.length||sh.some(s=>false))sh=sp.toShapes(true);
+   const m=new THREE.Mesh(mk(sh),new THREE.MeshStandardMaterial({color:0x2a66ff,roughness:.42,metalness:.0,emissive:0x000000}));
+   LT.push({m,x:pen+adv/2,i:LT.length});sc.add(m)}
+  pen+=adv});
+ LT.forEach(l=>l.x-=pen/2);window.READY=true})();
+const A0=-215,A1=35,CX=640,CY=612,R=66;
+function prog(t){return .5*eio(lin(t,T.turn,T.turn+.95))+.5*eio(lin(t,T.turn+.85,T.done))}
+const e1=new THREE.Euler(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(),v0=new THREE.Vector3(),v1=new THREE.Vector3();
+function render(t){
+  const p=prog(t),n=LT.length,ex=ein(lin(t,T.out,DUR-.10));
+  const rot=(t-T.turn)*.95+ex*2.2,rx=425,rz=330,tiltX=.40,tz=-.12;
+  LT.forEach((l,i)=>{const k=eio(lin(p*(n+2.2),i,i+2.2));
+    const rl=spring(t-T.roll-i*.028,10,.66),rin=clamp(rl,-1,1.3);
+    v0.set(lerp(l.x+170,l.x,rin),92,0);e1.set(0,0,(1-rin)*-2.4);q0.setFromEuler(e1);
+    const a=Math.PI/2+.0-(i-(n-1)/2)*(6.283/n)*.94-rot+ .62;const x=Math.cos(a)*rx,z=Math.sin(a)*rz;
+    let y=Math.sin(a*2+i)*6;v1.set(x,y,z).applyEuler(new THREE.Euler(tiltX,0,tz));v1.y+=80;
+    const fc=Math.sin(a);e1.set(-.10+Math.sin(i*2.1)*.12,Math.cos(a)*.62,tz+Math.sin(i*1.7)*.13);q1.setFromEuler(e1);
+    l.m.position.lerpVectors(v0,v1,k);l.m.position.y+=Math.sin(Math.PI*k)*70;l.m.position.z+=Math.sin(Math.PI*k)*120;l.m.quaternion.slerpQuaternions(q0,q1,k);
+    l.m.scale.set(1,1,Math.max(.02,k)*1.0);l.m.scale.x=l.m.scale.y=1+.34*k;l.m.scale.z*=1.5;
+    const c=l.m.material;const b=eio(k*1.6);c.color.setRGB(...mix(P.ink,P.blue,b).map(v=>Math.pow(v/255,2.2)));c.emissive.setRGB(0,0,0);c.opacity=1;
+    l.m.visible=t>i*.028;l.m.scale.multiplyScalar(1+ex*1.6);l.m.position.multiplyScalar(1+ex*2.2);l.m.position.z+=ex*500});
+  const os=back(lin(t,T.turn+.75,T.turn+1.25),1.6);orb.visible=os>0;orb.scale.setScalar(Math.max(.001,os*(1+ex*12)));orb.position.set(0,80*(1-ex),ex*300);
+  cam.position.set(0,lerp(0,24,p),1560-60*p);cam.lookAt(0,lerp(0,18,p),0);rn.render(sc,cam);
+  // dial
+  const di=back(lin(t,.34,.66),1.3)*(1-lin(t,T.out-.02,T.out+.16)),ang=lerp(A0,A1,p),pt=(a,r)=>[CX+Math.cos(a*Math.PI/180)*r,CY+Math.sin(a*Math.PI/180)*r];
+  const arc=(a,b,r)=>{const[x,y]=pt(a,r),[u,v]=pt(b,r);return `M${x} ${y}A${r} ${r} 0 ${b-a>180?1:0} 1 ${u} ${v}`};
+  let tk='';for(let i=0;i<=25;i++){const a=A0+i*10,on=a<=ang+.1,[x,y]=pt(a,R+17),[u,v]=pt(a,R+(on?28:25));tk+=`<path d="M${x} ${y}L${u} ${v}" stroke="${on?rgb(P.blue):'#cfd1d8'}" stroke-width="2.4" stroke-linecap="round"/>`}
+  const[kx,ky]=pt(ang,R);
+  $('#d').innerHTML=`<g opacity="${clamp(di*1.5)}" transform="translate(${CX} ${CY}) scale(${Math.max(.01,di)}) translate(${-CX} ${-CY})"><defs><radialGradient id=g cx=.4 cy=.3 r=.9><stop offset=0 stop-color="#fff"/><stop offset=1 stop-color="#e9eaef"/></radialGradient><filter id=s x=-50% y=-50% width=200% height=200%><feDropShadow dx=0 dy=9 stdDeviation=11 flood-color="#1b2140" flood-opacity=.17 /></filter></defs>${tk}<circle cx=${CX} cy=${CY} r=50 fill="url(#g)" filter="url(#s)"/><path d="${arc(A0,A1,R)}" fill=none stroke="#dcdee4" stroke-width=9 stroke-linecap=round /><path d="${arc(A0,Math.max(ang,A0+.5),R)}" fill=none stroke="${rgb(P.blue)}" stroke-width=9 stroke-linecap=round /><path d="M${pt(ang,28)}L${pt(ang,42)}" stroke="${rgb(P.blue)}" stroke-width=6 stroke-linecap=round /><circle cx=${kx} cy=${ky} r=13 fill="#fff" stroke="${rgb(P.blue)}" stroke-width=6 /></g>`;
+  const h=eout(lin(t,.45,.76)),hx=lerp(CX-330,kx,h),hy=lerp(CY+190,ky,h);$('#hd').innerHTML=hand;$('#hd').style.cssText=`position:absolute;left:${hx-8}px;top:${hy-1}px;opacity:${h>0?1-lin(t,T.out-.05,T.out+.08):0};transform:scale(${t>T.turn-.06&&t<T.done?.92:1});transform-origin:8px 2px;filter:drop-shadow(0 4px 6px rgba(20,24,50,.25))`;
+}
+const BLUR=t=>t>T.out+.1?16:t<.6?8:(t>T.turn&&t<T.done+.2?6:0);
+</script>

@@ -1,0 +1,99 @@
+<!doctype html><link rel=stylesheet href=pc.css><script src=lib/common.js></script><script src=pc.js></script>
+<style>
+#w,#dk{position:absolute;inset:0;perspective:1100px}.rig{position:absolute;left:640px;top:360px;width:0;height:0;transform-style:preserve-3d}
+#pg{position:absolute;left:-560px;top:-340px;width:1120px;height:1240px;background:#fff;border-radius:22px;box-shadow:0 30px 90px rgba(20,24,44,.14),0 0 0 1px #e6e7ec}
+#pg *{letter-spacing:-.015em}.u{position:absolute}
+.ly{position:absolute}.ly svg{overflow:visible;display:block}
+#dk{background:#000}
+</style>
+<div class=stage></div>
+<div id=w><div class=rig id=r1><div id=pg>
+ <div class=u style="left:34px;top:26px;font-weight:700;font-size:24px;letter-spacing:-.03em">Skywick</div>
+ <div class=u style="right:34px;top:20px;width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#FFB21A,#FF5A52)"></div>
+ <div class=u style="left:0;right:0;top:78px;height:1px;background:#eceef2"></div>
+ <div class=u id=side style="left:34px;top:110px;width:240px"></div>
+ <div class=u id=ask style="left:318px;top:104px;background:#eef0f5;border-radius:24px;padding:15px 24px;font-size:22px;font-weight:500;white-space:pre">What’s that bright light by the moon?</div>
+ <div class=u id=h1 style="left:318px;top:188px;font-size:56px;font-weight:600;white-space:pre;letter-spacing:-.035em"></div>
+ <div class=u id=p1 style="left:318px;top:268px;font-size:21px;line-height:1.5;font-weight:450;color:#33363f;width:740px"></div>
+ <div class=u id=card style="left:318px;top:352px;width:764px;height:430px;border-radius:26px;overflow:hidden"><canvas id=map width=1528 height=860 style="width:764px;height:430px;position:absolute;left:0;top:0"></canvas><div id=veil style="position:absolute;inset:-60px"></div></div>
+ <svg id=cg></svg>
+ <div class=u id=chips style="left:318px;top:806px;display:flex;gap:14px"></div>
+ <div class=u id=cards style="left:318px;top:884px;width:764px;height:200px"></div>
+</div></div></div>
+<div id=dk><div class=rig id=r2></div></div><div id=cur class=abs></div><div id=fl style="position:absolute;inset:0;background:#fff"></div>
+<script>
+const DUR=9*5/7,ORB=[250,170,50];
+const T={click:.30,black:.46,box:.46,open:.95,stack:1.45,flat:2.70,flash:2.857,h:3.02,p:3.45,map:3.75,chip:4.55,crane:4.75};
+// finished sky map, drawn once
+function mapInit(){const c=$('#map').getContext('2d');c.scale(2,2);const g=c.createLinearGradient(0,0,0,430);g.addColorStop(0,'#0b1540');g.addColorStop(.6,'#1d3585');g.addColorStop(1,'#5a63b8');c.fillStyle=g;c.fillRect(0,0,764,430);
+ for(let i=0;i<420;i++){c.globalAlpha=.25+.75*H(i)**3;c.fillStyle='#fff';c.beginPath();c.arc(H(i+900)*764,H(i+1900)*400,.4+1.3*H(i+77)**6,0,7);c.fill()}c.globalAlpha=1;
+ c.strokeStyle='rgba(255,255,255,.12)';c.lineWidth=1;for(const r of[190,300,420,560])c.beginPath(),c.arc(430,520,r,Math.PI,2*Math.PI),c.stroke();
+ const S=[[74,120],[128,78],[190,110],[176,182],[104,196],[236,236],[290,204]];const E=[[0,1],[1,2],[2,3],[3,4],[4,0],[3,5],[5,6]];c.strokeStyle='rgba(150,185,255,.8)';c.lineWidth=1.4;E.forEach(([a,b])=>{c.beginPath();c.moveTo(...S[a]);c.lineTo(...S[b]);c.stroke()});c.fillStyle='#fff';S.forEach(([x,y],i)=>{c.beginPath();c.arc(x,y,3+(i%3)*.8,0,7);c.fill()});
+ c.shadowColor='rgba(255,246,220,.75)';c.shadowBlur=60;c.fillStyle='#fff7e4';c.beginPath();c.arc(520,170,52,-Math.PI/2,Math.PI/2);c.ellipse(520,170,24,52,0,Math.PI/2,-Math.PI/2,true);c.fill();
+ c.shadowColor='#ffcf80';c.shadowBlur=46;c.fillStyle='#ffe2ae';c.beginPath();c.arc(400,206,11,0,7);c.fill();c.fill();c.shadowBlur=0;
+ c.strokeStyle='#FFB21A';c.lineWidth=2.4;c.beginPath();c.arc(400,206,27,0,7);c.stroke();c.beginPath();c.moveTo(400,235);c.lineTo(400,262);c.stroke();
+ c.fillStyle='#fff';c.beginPath();c.roundRect(338,262,124,38,19);c.fill();c.fillStyle='#14161d';c.font='600 19px Figtree';c.textAlign='center';c.fillText('Jupiter',400,288);
+ c.fillStyle='rgba(8,12,36,.92)';c.beginPath();c.moveTo(0,430);[ [0,372],[70,350],[130,366],[210,334],[300,372],[380,356],[470,382],[560,344],[640,362],[764,330],[764,430]].forEach(p=>c.lineTo(...p));c.fill();
+ c.font='500 15px Figtree';c.fillStyle='rgba(255,255,255,.75)';c.fillText('West, 32° up',400,408)}
+$('#side').innerHTML=['Tonight','Planets','Moon','Meteors','Saved'].map((s,i)=>`<div style="padding:11px 16px;border-radius:14px;font-size:18px;font-weight:${i?500:600};color:${i?'#5d616c':'#2A66FF'};background:${i?'none':'#e9efff'};margin-bottom:5px">${s}</div>`).join('');
+$('#chips').innerHTML=[['Magnitude −2.6','#e9efff','#2A66FF'],['Up until 00:50','#fff1d8','#a86400'],['No telescope needed','#dff5ee','#0c7f5f']].map(([s,b,c])=>`<div style="padding:12px 20px;border-radius:26px;background:${b};color:${c};font-size:19px;font-weight:600">${s}</div>`).join('');
+$('#cards').innerHTML=[['21:40','Easy to see in the west'],['23:15','Moon and Jupiter closest'],['00:50','Jupiter sets']].map(([a,b],i)=>`<div class=cd style="position:absolute;left:${i*260}px;top:0;width:244px;height:172px;border-radius:22px;background:#f5f6f9;padding:24px"><div style="font-size:32px;font-weight:600;letter-spacing:-.03em">${a}</div><div style="font-size:19px;line-height:1.35;color:#555a66;margin-top:12px;font-weight:500">${b}</div></div>`).join('');
+const th=new Typed($('#h1'),'That’s Jupiter.',T.h,26,{cool:.5,off:T.p});
+// answer text fades in blue word by word, then cools to ink
+const words='It looks like a star, but it doesn’t twinkle. Tonight it sits just left of the moon, and it’s the brightest thing near it.'.split(' ');
+$('#p1').innerHTML=words.map(w=>`<span>${w} </span>`).join('');const ws=[...$('#p1').children];
+// dark view: outlined layers, each with light running on its edge
+const LY=[{x:-330,y:-215,w:660,h:430,z:-190,c:P.blue,k:'win'},{x:-280,y:-150,w:380,h:300,z:-60,c:P.mint,k:'code'},{x:-90,y:-165,w:380,h:290,z:80,c:P.coral,k:'map'},{x:-250,y:120,w:500,h:62,z:190,c:P.amber,k:'chips'}];
+LY.forEach((l,i)=>{const d=document.createElement('div');d.className='ly';let in_='';
+ if(l.k==='win')in_=`<path d="M0 44H${l.w}M150 44V${l.h}" stroke="rgba(110,150,255,.35)"/><circle cx=24 cy=22 r=5 fill="rgba(110,150,255,.7)"/><circle cx=42 cy=22 r=5 fill="rgba(110,150,255,.4)"/>`+[0,1,2,3].map(j=>`<rect x=22 y=${70+j*34} width=${[92,70,84,58][j]} height=10 rx=5 fill="rgba(90,130,255,.4)"/>`).join('');
+ if(l.k==='code')for(let j=0;j<13;j++){let x=24+[0,1,2,2,1,2,3,3,2,1,1,2,0][j]*18;for(let q=0;q<4;q++){const w=16+H(j*7+q)*52;if(x+w>l.w-20)break;in_+=`<rect class=cl data-j=${j*4+q} x=${x} y=${24+j*20} width=${w} height=7 rx=3.5 fill="${rgb([[120,165,255],[90,225,190],[210,220,255],[255,150,140]][Math.floor(H(j*5+q*3)*4)],.85)}"/>`;x+=w+9}}
+ if(l.k==='map'){const S=[[60,90],[112,56],[160,84],[150,142],[84,150],[205,180],[250,160]];in_='<g stroke="rgba(255,170,160,.75)" fill="none">'+[[0,1],[1,2],[2,3],[3,4],[4,0],[3,5],[5,6]].map(([a,b])=>`<path d="M${S[a]}L${S[b]}"/>`).join('')+[60,110,165].map(r=>`<path d="M${270-r} 250A${r} ${r} 0 0 1 ${270+r} 250" opacity=.35 />`).join('')+'<circle cx=300 cy=90 r=30 /><circle cx=240 cy=104 r=13 stroke="#FFB21A"/></g>'+S.map(s=>`<circle cx=${s[0]} cy=${s[1]} r=3 fill="#ffd9d4"/>`).join('')}
+ if(l.k==='chips')in_=[0,1,2].map(j=>`<rect x=${16+j*160} y=14 width=148 height=34 rx=17 fill="none" stroke="rgba(255,200,90,.65)"/><rect x=${40+j*160} y=27 width=${[90,74,100][j]} height=8 rx=4 fill="rgba(255,205,110,.6)"/>`).join('');
+ d.innerHTML=`<svg width=${l.w} height=${l.h}><rect width=${l.w} height=${l.h} rx=20 fill="rgba(3,5,12,${l.k==='map'?.62:.84})" stroke="${rgb(l.c,.30)}" stroke-width=1.2 />${in_}<rect class=e1 width=${l.w} height=${l.h} rx=20 fill=none stroke="${rgb(mix(l.c,[255,255,255],.35))}" stroke-width=2.6 pathLength=100 stroke-dasharray="30 70"/><rect class=e2 width=${l.w} height=${l.h} rx=20 fill=none stroke="${rgb(pal(FOUR.indexOf(l.c)+1.5))}" stroke-width=2.6 pathLength=100 stroke-dasharray="18 82"/></svg>`;
+ d.style.cssText=`position:absolute;left:0;top:0`;$('#r2').appendChild(d);l.d=d});
+const qb=document.createElement('div');qb.className='ly';qb.style.cssText='position:absolute;left:-330px;top:-46px;width:660px;height:92px;border-radius:30px;display:flex;align-items:center;padding-left:30px;font-size:29px;font-weight:500;letter-spacing:-.02em;white-space:pre';
+qb.innerHTML='<span id=qt></span><svg id=qg></svg><div id=qs style="position:absolute;right:16px;top:20px;width:76px;height:52px;border-radius:26px;display:flex;align-items:center;justify-content:center">'+svgI(icon.up,28,'#fff',2.6)+'</div>';
+$('#dk').appendChild(Object.assign(document.createElement('div'),{className:'rig',id:'r3'})).appendChild(qb);
+$('#qt').innerHTML=[...'What’s that ','*bright light',' by the ','*moon','?'].length?'What’s that <b>bright light</b> by the <b>moon</b>?':'';
+$('#qt').querySelectorAll('b').forEach(b=>b.style.fontWeight=500);
+$('#cur').innerHTML='<svg width=44 height=50 viewBox="0 0 22 25"><path d="M2 1.500V19.500L7 15L10.200 22.700L13.600 21.200L10.400 13.700H17.200Z" fill="#0b0b0d" stroke="#fff" stroke-width=1.700 stroke-linejoin=round /></svg>';
+let mapped=0;
+function render(t){
+  if(!mapped){mapped=1;mapInit()}
+  const dark=t<T.flash;$('#dk').style.display=dark?'':'none';$('#w').style.display=dark?'none':'';
+  if(dark){
+    const b=eio(lin(t,T.black,T.black+.16));$('#dk').style.background=b<1?rgb(mix([246,246,247],[0,0,0],b)):'#000';
+    // ask box: click, lights go out, key words light up, box opens into the layers
+    const pr=t>T.click&&t<T.click+.12?.95:1,op=eio(lin(t,T.open,T.open+.34)),rise=eout(lin(t,0,.24));
+    const w=lerp(660,LY[0].w,op),h=lerp(92,LY[0].h,op);qb.style.opacity=(1-lin(t,T.open+.25,T.open+.36))*rise;
+    qb.style.width=w+'px';qb.style.height=h+'px';qb.style.left=-w/2+'px';qb.style.top=-h/2+'px';qb.style.background=rgb(mix([255,255,255],[5,8,20],b));qb.style.boxShadow=`0 16px 44px rgba(24,28,44,${.13*(1-b)})`;
+    $('#qt').style.color=rgb(mix(P.ink,[104,122,180],b));$('#qt').style.opacity=1-lin(t,T.open-.05,T.open+.10);$('#qt').querySelectorAll('b').forEach((e,i)=>e.style.color=rgb(mix(mix(P.ink,[70,84,130],b),[150,190,255],eio(lin(t,T.black+.12+i*.10,T.black+.3+i*.1)))));
+    edgeGlow($('#qg'),w,h,lerp(30,20,op),.6+t*.75,b>0?.62:0,{blur:9,wide:9,core:2.2,hue:t*1.2,a:b});
+    const s=$('#qs').style;s.background=rgb(mix(P.blue,[40,52,96],b));s.transform=`scale(${pr})`;s.opacity=1-op;
+    $('#r3').style.transform=`scale(${lerp(.95,1.08,rise)*(1+.05*lin(t,0,T.open))})`;
+    const ci=eout(lin(t,.04,.27));$('#cur').style.cssText=`position:absolute;left:${lerp(1090,952,ci)}px;top:${lerp(600,368,ci)}px;opacity:${1-lin(t,T.black+.1,T.black+.3)};transform:scale(${pr})`;
+    const o=lin(t,T.open+.22,T.open+.36),ex=eio(lin(t,T.stack,T.stack+.62)),fl=ein(lin(t,T.flat-.42,T.flash));const e=ex*(1-fl);
+    $('#r2').style.opacity=o;$('#r2').style.transform=`translateZ(${130-e*110+fl*230}px) rotateX(${e*17}deg) rotateY(${-e*(36+ (t-T.stack)*7)}deg) rotateZ(${e*5}deg)`;
+    LY.forEach((l,i)=>{const a=eout(lin(t,T.open+.24+i*.13,T.open+.50+i*.13));l.d.style.opacity=i?a:1;l.d.style.transform=`translate3d(${l.x}px,${l.y+(1-(i?a:1))*40}px,${l.z*(.12+.88*ex)*(1-fl*.7)}px)`;
+      l.d.querySelector('.e1').setAttribute('stroke-dashoffset',-(t*62+i*31));l.d.querySelector('.e2').setAttribute('stroke-dashoffset',-(t*62+i*31+46));l.d.querySelector('svg').style.filter=`drop-shadow(0 0 7px ${rgb(l.c,.75)})`;
+      l.d.querySelectorAll('.cl').forEach(c=>c.setAttribute('opacity',lin(t,T.open+.55+c.dataset.j*.021,T.open+.6+c.dataset.j*.021)))});
+    if(t<.4){$('#fl').style.background=rgb(ORB);$('#fl').style.opacity=1-eio(lin(t,.03,.27))}else{$('#fl').style.background='#fff';$('#fl').style.opacity=ein(lin(t,T.flash-.10,T.flash))}return}
+  $('#cur').style.opacity=0;$('#fl').style.opacity=1-eout(lin(t,T.flash,T.flash+.20));
+  th.set(t);ws.forEach((s,i)=>{const a=T.p+i*.034;s.style.opacity=eout(lin(t,a,a+.12));s.style.color=rgb(mix(P.blue,[51,54,63],eio(lin(t,a+.12,a+.62))))});
+  // soft rainbow block resolves into the sky map
+  const m0=eout(lin(t,T.map-.45,T.map-.12)),m=eio(lin(t,T.map+.05,T.map+.72));$('#card').style.opacity=m0;$('#map').style.opacity=lin(m,.15,.8);$('#map').style.filter=m<1?`blur(${(1-m)*26}px) saturate(${1+(1-m)*.6})`:'none';$('#map').style.transform=`scale(${1.10-.10*eout(lin(t,T.map,T.crane+1.2))})`;
+  const a=t*.9;const sp=(c,x,y)=>`radial-gradient(420px 330px at ${50+42*Math.cos(a+x)}% ${50+46*Math.sin(a+y)}%,${rgb(c,.62)},${rgb(c,0)})`;
+  $('#veil').style.background=[sp(P.coral,0,0),sp(P.amber,1.6,1.6),sp(P.mint,3.1,3.1),sp(P.blue,4.6,4.6)].join(',')+',#f3f6ff';$('#veil').style.opacity=1-m;
+  $('#cg').style.position='absolute';edgeGlow($('#cg'),764,430,26,t*.4,m0>0?.999:0,{blur:15,wide:15,core:0,hue:t,a:m0*(1-lin(t,T.map+.6,T.map+1.3))*.8});$('#cg').style.left=318-140+'px';$('#cg').style.top=352-140+'px';
+  [...$('#chips').children].forEach((c,i)=>{const k=back(lin(t,T.chip+i*.09,T.chip+.32+i*.09),1.5);c.style.transform=`scale(${Math.max(0,k)})`});
+  document.querySelectorAll('.cd').forEach((c,i)=>{const k=eout(lin(t,T.chip+.3+i*.10,T.chip+.72+i*.10));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*50}px)`});
+  // camera: close and tilted on the headline, cranes back over the page, then falls through the planet
+  const c1=eio(lin(t,T.map-.55,T.map+.35)),c2=eio(lin(t,T.crane-.15,T.crane+.75)),dr=t-T.flash,out=ein(lin(t,DUR-.36,DUR));
+  let sx=lerp(lerp(-60,-90,c1),0,c2),sy=lerp(lerp(112,-60,c1),-215,c2),z=lerp(lerp(395,215,c1),-245,c2),ry=lerp(lerp(24,-17,c1),-22,c2)+dr*1.2,rx=lerp(lerp(7,12,c1),25,c2),rz=lerp(lerp(-5,4,c1),7,c2);
+  // Jupiter on the map sits at page x 718, y 558
+  const tx=560-718,ty_=340-558;sx=lerp(sx,tx,out);sy=lerp(sy,ty_,out);z=lerp(z,1010,out);ry*=1-out;rx*=1-out;rz*=1-out;
+  $('#r1').style.transform=`translateZ(${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) translate(${sx}px,${sy}px)`;
+  if(out>.86)$('#fl').style.cssText+=`;background:#ffe2ae;opacity:${lin(out,.86,1)}`;else $('#fl').style.background='#fff';
+}
+const BLUR=t=>t>DUR-.3?12:(t>T.map-.5&&t<T.map+.3||t>T.crane-.1&&t<T.crane+.7||t>T.stack&&t<T.stack+.6||t>T.flat-.35&&t<T.flash)?6:0;
+</script>

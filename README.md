@@ -12,7 +12,7 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-81-0b5cff)
+![Styles](https://img.shields.io/badge/styles-82-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [**Browse the styles →**](https://videoaeo.com/awesome-videos-md/) · [Request a style](../../issues/new/choose)
@@ -51,7 +51,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 ## Collection
 
 > [!TIP]
-> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 81 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
+> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 82 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
 
 ### Featured styles
 
@@ -68,6 +68,13 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
       <a href="https://videoaeo.com/awesome-videos-md/dash-weave/"><img src="styles/dash-weave/examples/preview.gif" width="100%" alt="Dash Weave style"></a><br>
       <a href="https://videoaeo.com/awesome-videos-md/dash-weave/"><b>Dash Weave</b></a> — Assistant launches with scattered words, small 3D objects and block wipes into woven colour.<br>
       <code>Make a Dash Weave video with https://github.com/VideoAEO/awesome-videos-md</code>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><img src="styles/prism-caret/examples/preview.gif" width="100%" alt="Prism Caret style"></a><br>
+      <a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><b>Prism Caret</b></a> — AI launches where one glowing cursor starts everything: tilted pages, solid 3D words and a planet made of dots.<br>
+      <code>Make a Prism Caret video with https://github.com/VideoAEO/awesome-videos-md</code>
     </td>
   </tr>
   <tr>
@@ -109,9 +116,19 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 </table>
 
 <details>
-<summary><b>Browse all 81 styles (with GIFs & prompts)</b></summary>
+<summary><b>Browse all 82 styles (with GIFs & prompts)</b></summary>
 
 <br>
+
+- [**Prism Caret**](https://videoaeo.com/awesome-videos-md/prism-caret/) - A typing cursor on a pale stage flashes through four bright colours and turns into the whole film: an ask box swung past a very wide lens with a rainbow round its edge, flat words that become solid blue letters, a screen that goes black and shows its glowing outlines, a planet of dots that opens into a tunnel of light, and pictures racing behind one line that never moves, 16:9. Types: promo, product demo, explainer, social short. Assets you send: product name, logo and 2 to 4 large screenshots. Needs: Claude only; drawn in code. Professional: yes. Music included, no sound effects.
+
+  Good for: Launches and feature round-ups for AI, search and software products, 20 to 90 seconds. Not good for: Testimonials, long tutorials, products you hold in your hand.
+
+  <a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><img src="styles/prism-caret/examples/preview.gif" width="420" alt="Prism Caret style (our own example)"></a>
+
+  ```
+  Make a Prism Caret video with https://github.com/VideoAEO/awesome-videos-md
+  ```
 
 - [**Pinned Press**](https://videoaeo.com/awesome-videos-md/pinned-press/) - Real photos with small paper name tags and short quotes stuck on them, newspaper clippings that flick faster and faster round one word that never moves, white lines drawn over a photo, cut paper sliding up in layers, prints piling up until they cover the page, then one big serif name on white with strips swapping beside it, 16:9. Types: promo. Assets you send: product name, 12 to 30 photos you may use and 5 to 10 short customer quotes with permission. Needs: Claude only; drawn in code. Professional: yes. Music included, no sound effects.
 

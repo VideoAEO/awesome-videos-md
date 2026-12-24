@@ -1,0 +1,56 @@
+<!doctype html><link rel=stylesheet href=pc.css><script src=lib/common.js></script><script src=pc.js></script>
+<style>
+#w{position:absolute;inset:0}#cam{position:absolute;left:640px;top:360px;width:0;height:0;transform-style:preserve-3d}
+#pill{position:absolute;background:#fff}
+#in{position:absolute;inset:0;overflow:hidden}
+#q{position:absolute;font-weight:500;letter-spacing:-.02em;white-space:pre}
+#ic,#send{position:absolute}
+#ph{position:absolute;width:430px;height:900px;left:-215px;top:-150px;border-radius:54px;background:#fcfcfd;box-shadow:0 40px 90px rgba(20,24,40,.16),0 0 0 1.5px #e3e4e8}
+.ui{position:absolute;color:#1a1b1f}
+</style>
+<div class=stage></div><div id=w><div id=cam><div id=ph>
+ <div class=ui style="left:36px;top:20px;font-weight:600;font-size:17px">21:40</div>
+ <div class=ui style="right:34px;top:24px"><svg width=62 height=14><rect x=0 y=8 width=3 height=6 fill=#222 /><rect x=5 y=5 width=3 height=9 fill=#222 /><rect x=10 y=2 width=3 height=12 fill=#222 /><rect x=30 y=2 width=26 height=11 rx=3.500 fill=none stroke=#222 stroke-width=1.600 /><rect x=32.500 y=4.500 width=17 height=6 rx=1.500 fill=#222 /></svg></div>
+ <div class=ui style="left:0;right:0;top:62px;text-align:center;font-weight:700;font-size:24px;letter-spacing:-.02em">Skywick</div>
+ <div class=ui id=sug style="left:32px;top:372px;font-size:16px;color:#7b7f8a;font-weight:500">Clear skies until 02:00</div>
+ <div id=chips class=ui style="left:32px;top:404px;width:380px;display:flex;gap:10px;flex-wrap:wrap"></div>
+</div>
+<div id=pill><svg id=gl></svg><div id=base style="position:absolute;inset:0;background:#fff"></div><div id=in><div id=q></div><div id=ic></div><div id=send></div></div></div></div></div>
+<script>
+const DUR=6*5/7;
+const T={open:.0,swing:.50,ask:.62,type:1.72,back:2.36,press:3.72};
+$('#chips').innerHTML=['Moonrise','Planets tonight','Meteor count'].map(s=>`<div style="padding:10px 17px;border-radius:22px;background:#eef0f5;font-size:16px;font-weight:500">${s}</div>`).join('');
+const Q=$('#q');Q.innerHTML='<div id=a style="position:absolute;left:0;top:0;color:#6d717c">Name a star</div><div id=b style="position:absolute;left:0;top:0"></div><div id=b2 style="position:absolute;left:0"></div>';
+const ty=new Typed($('#b'),'What’s that bright',T.type,21,{off:0}),ty2=new Typed($('#b2'),'light by the moon?',ty.end+.02,23);
+ty.set=(f=>function(t){f.call(this,t);this.bar.style.opacity=(t>=T.type-.1&&t<ty2.t0)?1:0})(ty.set);
+ty2.set=(f=>function(t){f.call(this,t);if(t<ty2.t0)this.bar.style.opacity=0})(ty2.set);
+let WA=0,WB=0;function render(t){
+  if(!WA){const x=document.createElement('canvas').getContext('2d');x.font='500 44px Figtree';WA=x.measureText('Name a star').width*.98;WB=x.measureText('What’s that bright').width*.98}
+  const op=back(lin(t,.0,.36),1.15),sw=eio(lin(t,T.swing-.10,T.swing+.42)),bk=eio(lin(t,T.back,T.back+.72));
+  // pill grows out of the blue line, then becomes the phone's ask box
+  const w=lerp(lerp(320,680,op),374,bk),h=lerp(lerp(10,116,op),188,bk),r=lerp(h/2,30,bk);
+  const p=$('#pill');p.style.cssText+=`;left:${-w/2}px;top:${lerp(-h/2,-24,bk)}px;width:${w}px;height:${h}px;border-radius:${r}px;box-shadow:0 ${14*op}px ${40*op}px rgba(24,28,44,${.10*op})`;
+  $('#base').style.borderRadius=$('#in').style.borderRadius=r+'px';
+  $('#base').style.background=rgb(mix(P.blue,[255,255,255],eout(lin(t,.0,.22))));
+  // very wide lens: near end balloons on the right
+  const s=sw*(1-bk),per=lerp(1500,430,s);$('#w').style.perspective=per+'px';$('#w').style.perspectiveOrigin='50% 50%';
+  const dr=lin(t,T.swing,T.back+.3);
+  const tilt=bk*(1-eio(lin(t,T.back+.5,DUR+.6))*.6);
+  const drop=ein(lin(t,DUR-.30,DUR+.01))*1150;
+  $('#cam').style.transform=`translate3d(${-150*s}px,${drop+lerp(0,-16,s)+bk*-128}px,${lerp(0,46,s)+s*dr*34-bk*60*(1-lin(t,3,DUR))}px) rotateZ(${s*(7-dr*2)-tilt*4}deg) rotateY(${-s*(50-dr*5)+tilt*19}deg) rotateX(${s*9+tilt*11}deg)`;
+  const cov=lin(t,T.swing-.08,T.swing+.62),pr=t>T.press?Math.exp(-(t-T.press)*5):0;
+  edgeGlow($('#gl'),w,h,r,.10+(t-T.swing)*.42,cov,{a:lerp(1,.0,eio(lin(t,T.back+.5,T.back+1.1)))+pr*.9,hue:t*.7,blur:lerp(19,12,bk),wide:lerp(36,20,bk)});
+  // moon icon turns through its phases, then settles
+  const on=eout(lin(t,.16,.40)),mv=lin(t,T.ask,T.ask+.95),R=lerp(29,15,bk),c=pal(1.2+mv*3.1),kk=Math.sin(Math.PI*mv);
+  $('#ic').style.cssText=`left:${w-lerp(66,36,bk)}px;top:${lerp(h/2,36,bk)}px;opacity:${on};filter:drop-shadow(0 0 ${14*kk}px ${rgb(c,.9*kk)})`;
+  $('#ic').innerHTML=`<svg width=80 height=80 viewBox="-40 -40 80 80" style="position:absolute;left:-40px;top:-40px;transform:rotate(${lerp(-28,332,eio(mv))}deg)"><circle r=${R} fill="${rgb(mix([226,229,238],c,.25*kk))}"/><path d="${icon.moon(R,.34+.5*Math.sin(Math.PI*mv))}" fill="${rgb(mix(P.blue,c,clamp(kk*3)))}"/></svg>`;
+  const fs=lerp(44,29,bk);Q.style.fontSize=fs+'px';Q.style.cssText+=`;left:${lerp(lerp(48,w-150-(t<T.type-.04?WA:WB),sw),30,bk)}px;top:${lerp(h/2-27,28,bk)}px;font-size:${fs}px;line-height:1.24;opacity:${on}`;
+  $('#a').style.opacity=1-lin(t,T.type-.16,T.type-.04);
+  ty.set(t);ty2.set(t);$('#b2').style.top=fs*1.24+'px';$('#b2').style.whiteSpace='pre';
+  const pd=t>T.press?1-.14*Math.exp(-(t-T.press)*9):1;
+  $('#send').style.cssText=`left:${w-46-lerp(0,0,bk)}px;top:${h-42}px;width:0;height:0;opacity:${eout(lin(t,T.back+.45,T.back+.7))}`;
+  $('#send').innerHTML=`<div style="position:absolute;left:-32px;top:-22px;width:64px;height:44px;border-radius:22px;background:${rgb(mix(P.blue,[120,160,255],pr))};transform:scale(${pd});display:flex;align-items:center;justify-content:center;box-shadow:0 0 ${34*pr}px ${rgb(P.blue,.8*pr)}">${svgI(icon.up,26,'#fff',2.6)}</div>`;
+  const ph=eout(lin(t,T.back+.05,T.back+.75));$('#ph').style.opacity=lin(t,T.back+.05,T.back+.3);$('#ph').style.transform=`translate3d(0,${(1-ph)*420}px,-2px)`;
+}
+const BLUR=t=>t>DUR-.27?22:(t>T.back+.1&&t<T.back+.65)?10:t<.45||(t>T.swing-.12&&t<T.swing+.45)||(t>T.back&&t<T.back+.78);
+</script>

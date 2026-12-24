@@ -1,0 +1,30 @@
+<!doctype html><link rel=stylesheet href=pc.css><script src=lib/common.js></script><script src=pc.js></script>
+<div class=stage></div><div id=bars></div>
+<div class=line id=ln style="font-size:78px;top:308px"><span id=ty></span></div>
+<script>
+const DUR=6*5/7; // 6 beats
+const T={blink:[[0,.34],[.71,1.02]],split:1.18,merge:2.32,type:2.5,turn:3.86};
+const X=[-93,-31,31,93]; const bars=FOUR.map((c,i)=>{const d=document.createElement('div');d.className='abs';$('#bars').appendChild(d);return d});
+const ty=new Typed($('#ty'),"So, what’s up there?",T.type,24);
+function bar(d,x,h,w,c,fl,a=1){const core=mix(c,[255,255,255],fl*.62);
+  d.style.cssText=`position:absolute;left:${640+x-w/2}px;top:${360-h/2}px;width:${w}px;height:${h}px;border-radius:${w/2}px;opacity:${a};background:${rgb(core)};box-shadow:0 0 ${18+40*fl}px ${rgb(c,.95*fl)},0 0 ${60+90*fl}px ${rgb(c,.6*fl)},0 0 ${150*fl}px ${rgb(c,.35*fl)}`}
+function render(t){
+  const bl=T.blink.some(([a,b])=>t>=a&&t<b);
+  bars.forEach((d,i)=>{
+    if(t<T.split){ if(i||!bl){d.style.opacity=0;return} bar(d,0,96,7,P.ink,0);return}
+    const k=t-T.split,o=back(lin(t,T.split+i*.03,T.split+.30+i*.03),1.4),m=eio(lin(t,T.merge-.16,T.merge+.06));
+    const hit=[0,.24,.48,.72].map(b=>k-b-i*.055).filter(v=>v>=0).pop()??-1; const f=hit<0?0:Math.exp(-hit*9);
+    const x=X[i]*o*(1-m),w=9+11*f,h=lerp(112,112+118*f*(.7+.5*H(i*3+Math.floor(k/.24))),1);
+    if(t<T.merge+.06){bar(d,x,h,w,FOUR[i],f);return}
+    if(i){d.style.opacity=0;return}
+    const q=t-T.merge-.06,ff=Math.exp(-q*9),gone=lin(t,T.type-.02,T.type); // becomes the typing caret
+    bar(d,0,lerp(84,220,ff),lerp(6,20,ff),P.blue,ff,1-gone)});
+  const out=eio(lin(t,T.turn-.22,T.turn));
+  $('#ln').style.visibility=t>=T.type?'visible':'hidden'; ty.set(t);
+  // the line is swallowed by the caret, which turns on its side
+  const el=$('#ty');const n=ty.sp.length;if(out>0)ty.sp.forEach((q,i)=>{if(i>=Math.ceil(n*(1-out)))q.style.display='none'});ty.tail.style.opacity=Math.max(+ty.tail.style.opacity,out*.9);if(out>0)ty.bar.style.opacity=1;
+  el.style.transform=`scale(${1+.03*lin(t,T.type,T.turn)})`;
+  if(t>T.turn-.02){el.style.opacity=0;const r=eio(lin(t,T.turn,T.turn+.30)),g=eout(lin(t,T.turn+.12,DUR+.02));const d=bars[0];const f=.8*Math.sin(Math.PI*lin(t,T.turn,DUR));bar(d,0,lerp(84,320,g),lerp(6,10,g),P.blue,f);d.style.transform=`rotate(${r*90}deg)`}else{el.style.opacity=1}
+}
+const BLUR=t=>t>T.split&&t<T.type+.05?7:t>T.turn?8:0;
+</script>

@@ -1,0 +1,23 @@
+<!doctype html><link rel=stylesheet href=pc.css><script src=lib/common.js></script><script src=pc.js></script>
+<style>#im{position:absolute;inset:0;overflow:hidden;background:#000}#im img{position:absolute;inset:0;width:1280px;height:720px}#wd span{position:absolute;display:block;font-weight:600;font-size:96px;line-height:120px;white-space:pre;transform-origin:50% 78%}</style>
+<div id=im></div><div id=vg style="position:absolute;inset:0;background:radial-gradient(560px 130px at 50% 51.5%,rgba(3,5,18,.62),rgba(3,5,18,.40) 45%,rgba(3,5,18,0))"></div><div id=wd></div><div class=stage id=st></div>
+<script>
+const DUR=6*5/7; const T={wave:.0,cut0:1.4286,out:4.18};
+const N=['dusk','trails','aurora','moon','milky','eclipse','meteor','ringed'];
+// each picture is shorter than the last; the second lap is quick, dark pictures only, never under 3 frames; the last one holds
+const CUTS=[];{let t=T.cut0;[12,10,8,7,6,5,4,4].forEach((f,i)=>{CUTS.push([t,N[i]]);t+=f/30});for(const n of['trails','milky','moon','meteor']){CUTS.push([t,n]);t+=3/30}CUTS.push([t,'ringed'])}
+$('#im').innerHTML=N.map(n=>`<img id=i_${n} src=sky/${n}.jpg>`).join('');
+const W='Now go outside';let L=null;
+function init(){const x=document.createElement('canvas').getContext('2d');x.font='600 96px Figtree';let p=0;L=[...W].map((ch,i)=>{const w=x.measureText(W.slice(0,i+1)).width-x.measureText(W.slice(0,i)).width-1.9;const s=document.createElement('span');s.textContent=ch;$('#wd').appendChild(s);const o={s,w,x:p};p+=w;return o});L.W=p}
+function render(t){if(!L)init();
+  const cut=CUTS.filter(k=>t>=k[0]-1e-4).pop();N.forEach(n=>$('#i_'+n).style.opacity=cut&&cut[1]===n?1:0);
+  if(cut){const a=t-cut[0];$('#i_'+cut[1]).style.transform=`scale(${1.03+a*.055})`}
+  // a swell runs through the line: each letter widens, takes the four colours in turn, then goes white
+  const g=L.map((l,i)=>{const d=t-T.wave-.10-i*.052;const k=d<0?0:Math.exp(-d*5.2)*1.0,app=lin(d,0,.05);return{k,app,d}});
+  let tot=0;const ws=g.map((q,i)=>{const w=L[i].w*(1+1.25*q.k)*eio(lin(q.d,-.10,.10));tot+=w;return w});let x=640-tot/2;
+  L.forEach((l,i)=>{const q=g[i];const col=q.d<0?[255,255,255]:mix(pal(q.d*7.5),[255,255,255],eio(lin(q.d,.42,.66)));
+    l.s.style.cssText=`left:0;top:300px;opacity:${q.app};color:${rgb(col)};transform-origin:0 78%;transform:translateX(${x}px) scale(${1+1.25*q.k},${1+.95*q.k});text-shadow:${t>=T.cut0?'0 2px 26px rgba(4,8,30,.55)':'none'}`;x+=ws[i]});
+  $('#vg').style.opacity=cut?1:0;$('#st').style.opacity=t>=T.out?1:0;
+}
+const BLUR=t=>t<1.1?6:0;
+</script>

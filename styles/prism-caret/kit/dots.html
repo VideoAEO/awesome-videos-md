@@ -1,0 +1,51 @@
+<!doctype html><link rel=stylesheet href=pc.css><script src=lib/common.js></script><script src=pc.js></script>
+<canvas id=cv width=1920 height=1080 style="position:absolute;left:0;top:0;width:1280px;height:720px"></canvas><div id=fl style="position:absolute;inset:0"></div>
+<script>
+const DUR=6*5/7; const T={pop:.02,dive:2.36,in:2.62,end:4.10};
+const c=$('#cv').getContext('2d');const FT={J:['..###','...#.','...#.','...#.','...#.','#..#.','.##..'],U:['#...#','#...#','#...#','#...#','#...#','#...#','.###.'],P:['####.','#...#','#...#','####.','#....','#....','#....'],I:['.###.','..#..','..#..','..#..','..#..','..#..','.###.'],T:['#####','..#..','..#..','..#..','..#..','..#..','..#..'],E:['#####','#....','#....','####.','#....','#....','#####'],R:['####.','#...#','#...#','####.','#.#..','#..#.','#...#']};
+const NC=88,PER=44,NR=41;const txt=(row,col)=>{const r=row-17;col=((col%PER)+PER)%PER;if(r<0||r>6||col>=42)return 0;const g=FT['JUPITER'[Math.floor(col/6)]],x=col%6;return x<5&&g[r][x]==='#'?1:0};
+const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g),h=(a,b)=>H(a*57.3+b*113.7);return lerp(lerp(h(i,j),h(i+1,j),u),lerp(h(i,j+1),h(i+1,j+1),u),v)};
+const dot=(x,y,r)=>{c.moveTo(x+r,y);c.arc(x,y,r,0,6.2832)};
+const BANDS=[P.coral,P.amber,[214,122,60],P.amber,P.coral,[240,150,70]];
+function planet(t){
+  c.fillStyle='#fbfbfc';c.fillRect(0,0,1920,1080);
+  const pop=spring(t-T.pop,7.5,.62),dv=ein(lin(t,T.dive,T.in)),R=350*pop*(1+dv*5.5),cx=960,cy=540+Math.sin(t*1.1)*8;
+  // field of small dots, pushed outward by the planet
+  const front=lin(t,0,.62)*1350;const G=26;c.beginPath();const B=[[],[],[]];
+  for(let j=-2;j<44;j++)for(let i=-2;i<76;i++){let x=i*G+((t*26)%G)-G,y=j*G-8;const gx=i-Math.floor(t*26/G);const dx=x-960,dy=y-540,d=Math.hypot(dx,dy);if(d>front)continue;
+    const v=n2(gx*.16+4,j*.24+t*.55),w=n2(gx*.62,j*.9);let s=v>.47?(w>.32?1:.45):(w>.84?.7:0);if(!s)continue;
+    const push=1+.42*Math.exp(-Math.max(0,d-R)/170)*(R/350);const X=960+dx*push*(1+dv*1.6),Yy=540+dy*push*(1+dv*1.6);if(Math.hypot(X-cx,Yy-cy)<R*1.02)continue;
+    const ed=Math.exp(-Math.abs(d-front)/110);B[v>.62?0:v>.52?1:2].push([X,Yy,(3.1+2.6*ed)*s+1])}
+  [rgb(P.blue,.85),rgb([92,138,255],.8),rgb([150,180,255],.8)].forEach((k,q)=>{c.fillStyle=k;c.beginPath();B[q].forEach(a=>dot(...a));c.fill()});
+  // the planet: rows of dots, one word round the middle, warm bands above and below
+  c.fillStyle='#fdfdfd';c.beginPath();c.arc(cx,cy,Math.max(0,R),0,7);c.fill();
+  const rot=t*1.02+2.35,ti=-.16,tl=.13;
+  for(let r=0;r<NR;r++){const la=((r-20)/NR)*Math.PI*.985,cl=Math.cos(la),sl=Math.sin(la);const isT=r>=16&&r<=24;const col=isT?P.ink:BANDS[Math.floor((r<16?r:r-3)/2.7)%6];
+    const step=isT?1:Math.max(1,Math.round(1/Math.max(.12,cl)*.9));
+    c.fillStyle=rgb(col);c.beginPath();
+    for(let k=0;k<NC;k+=step){const lo=k/NC*6.2832-rot*(isT?1:1+.10*Math.sin(r*1.9));let x=Math.sin(lo)*cl,y=sl,z=Math.cos(lo)*cl;const y2=y*Math.cos(tl)-z*Math.sin(tl)*1,z2=y*Math.sin(tl)+z*Math.cos(tl);const x3=x*Math.cos(ti)-y2*Math.sin(ti),y3=x*Math.sin(ti)+y2*Math.cos(ti);
+      if(z2<.03)continue;let s;if(isT){s=txt(r,k)?1:.16}else{const w=n2(k*.33+r*7,r*.55+t*.25);s=.24+.66*w*(Math.sin(r*1.2)*.3+.7)}
+      const pr=1+.16*z2;dot(cx+x3*R*pr/1.08,cy+y3*R*pr/1.08,Math.max(.4,s*R*.0285*(.30+.70*z2)))}c.fill()}
+}
+const off=document.createElement('canvas');off.width=480;off.height=270;const o=off.getContext('2d');
+function tunnel(t){
+  c.globalCompositeOperation='source-over';c.fillStyle='#050208';c.fillRect(0,0,1920,1080);const q=t-T.in,dur=T.end-T.in,u=q/dur;
+  const z0=q*3.2+Math.pow(u,4)*24,sp=3.2+Math.pow(u,3)*36;const NA=64;c.lineCap='round';c.globalCompositeOperation='screen';
+  const cx=960+Math.sin(q*2.1)*60*(1-u),cy=540+Math.cos(q*1.7)*34*(1-u);
+  for(let ring=0;ring<46;ring++){const zz=((ring*.36-z0)%16.56+16.56)%16.56+.10;const idx=ring+Math.floor((z0-ring*.36)/16.56+1)*46;
+    const f=clamp(1.15-zz/13);if(f<=0)continue;
+    for(let a=0;a<NA;a++){const m=n2(a*.42+3,idx*.34),b=txt(17+(idx%9),a);let s=m>.5?1:.0;if(b)s=1;if(!s)continue;
+      const an=a/NA*6.2832+q*.35+zz*.03,ca=Math.cos(an),sa=Math.sin(an);const rr=(1+.18*Math.pow(Math.abs(Math.cos(2*an)),2))*620;
+      const z2=zz+Math.max(.0,sp*.030);const x1=cx+ca*rr/zz,y1=cy+sa*rr/zz,x2=cx+ca*rr/z2,y2=cy+sa*rr/z2;if(Math.hypot(x2-960,y2-540)>1500)continue;
+      const k=n2(a*.11+9,idx*.12+q*.8);const col=k<.40?mix(P.coral,[255,60,110],.4):k<.62?P.amber:[96,120,255];
+      c.strokeStyle=rgb(mix(col,[255,255,255],.10*(1-u)),f*(.95-.35*u));c.lineWidth=Math.min(58,10/zz*(1+u*u*.5)+1);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2+.01,y2);c.stroke()}}
+  // glow: small blurred copy added back
+  o.globalCompositeOperation='copy';o.filter='blur(9px)';o.drawImage($('#cv'),0,0,480,270);c.globalCompositeOperation='screen';c.globalAlpha=.62;c.drawImage(off,0,0,1920,1080);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+}
+function render(t){
+  if(t<T.in)planet(t);else tunnel(Math.min(t,T.end));
+  const f=$('#fl').style;
+  if(t<.2){f.background='#ffe2ae';f.opacity=1-eout(lin(t,0,.2))}else if(t<T.in+.12){f.background='#0a0410';f.opacity=t<T.in?ein(lin(t,T.in-.09,T.in)):1-lin(t,T.in,T.in+.10)}else{f.background='#000';f.opacity=eio(lin(t,T.end-.05,T.end+.10))}
+}
+const BLUR=t=>t>T.dive+.05&&t<T.in?18:t<.4?6:0;
+</script>

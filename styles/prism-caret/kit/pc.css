@@ -1,0 +1,13 @@
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2);font-weight:300 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#f3f3f3;font-family:Figtree;color:#0b0b0d;-webkit-font-smoothing:antialiased}
+.stage{position:absolute;inset:0;overflow:hidden;background:
+ radial-gradient(560px 330px at 50% 50%,#f6f6f6 35%,rgba(246,246,246,0) 100%),
+ radial-gradient(420px 260px at 6% 8%,#e7e7e8,rgba(231,231,232,0)),radial-gradient(420px 260px at 96% 94%,#e6e6e7,rgba(230,230,231,0)),
+ radial-gradient(300px 200px at 94% 6%,#ebebec,rgba(235,235,236,0)),radial-gradient(340px 220px at 4% 96%,#eaeaeb,rgba(234,234,235,0)),#f1f1f1}
+.abs{position:absolute}.c{position:absolute;left:50%;top:50%}
+.line{position:absolute;left:0;right:0;text-align:center;font-weight:600;letter-spacing:-.022em;white-space:pre}
+.type{position:relative;display:inline-block;white-space:pre}
+.type .tail{position:absolute;right:-.12em;top:4%;bottom:4%;border-radius:2px;background:linear-gradient(90deg,rgba(42,102,255,0),rgba(42,102,255,.16) 45%,rgba(42,102,255,.62) 88%,#2A66FF)}
+.type .bar{position:absolute;right:-.12em;top:4%;bottom:4%;width:.065em;min-width:1.5px;background:#2A66FF}
+.type span{position:relative}
