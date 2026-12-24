@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="lk" class="a" style="left:0;width:1280px;top:292px;display:flex;justify-content:center;align-items:center;gap:22px">
+ <svg id="mk" width="100" height="86" viewBox="0 0 74 64" style="overflow:visible"></svg><div id="nm"></div></div>
+<div id="tl" class="a" style="left:0;width:1280px;top:398px"></div>
+<div id="url" class="a" style="left:0;width:1280px;top:398px"></div>
+</div><script>
+// end card: three rounded bars slide in and step into a mark, the name waves in beside it, a line rises under, then the address
+const BARS=[[0,0,58,.15],[10,23,58,.25],[20,46,40,.35]], NM=.55, TL=1.25, TLO=2.45, URL=2.65;
+function INIT(){wave($('#nm'),[['Larkway']],76,500);wave($('#tl'),[['Your','helpers.','Your','rules.']],30,400);wave($('#url'),[['larkway.example']],28,400);
+ $('#tl').style.color=$('#url').style.color='#55534E'}
+function SCENE(t){const k=eio(lin(t,0,3.6));$('#bg').style.background=tide(t,.95,'sky','lilac',k*.6);
+ $('#mk').innerHTML=BARS.map(([x,y,w,t0],i)=>{const p=eout5(lin(t,t0,t0+.5)),dx=(1-p)*-40,bl=(1-p)*6;
+  return `<rect x="${x+dx}" y="${y}" width="${w}" height="16" rx="8" fill="${['#141414','#2E6BE6','#8E78D8'][i]}" opacity="${clamp(p*1.5)}" style="filter:blur(${bl}px)"/>`}).join('');
+ waveAt($('#nm'),t,NM,.1,.38);waveAt($('#tl'),t,TL,.08,.3,TLO);waveAt($('#url'),t,URL,.08,.3)}
+</script></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="night" class="a" style="inset:0;background:linear-gradient(180deg,#0F1724 0%,#15233A 45%,#22436B 78%,#3A6EA3 100%)"></div>
+<div id="day" class="a" style="inset:0;opacity:0"></div>
+<div id="cards" class="a" style="inset:0"></div>
+<div id="hd" class="a" style="left:96px;top:270px"></div>
+</div><script>
+// night opener: dark toasts pile up on the right, a two-line headline waves in on the left, all fade, the sky turns to day
+const T=[ // [t_in, x, y, badge, title, sub]
+ [.25,760,120,'inbox','Reminder bot sent 40 emails','to the same three clients'],[.45,880,300,'cal','Meeting helper booked a room','Friday 9:00, no one asked'],
+ [.62,690,470,'books','Invoice bot is live','fernhill-invoices runs hourly'],[.8,980,560,'chat','New helper added','answers the support inbox'],
+ [1.0,1010,190,'docs','Contract draft shared','link open to anyone'],[1.15,640,250,'pay','Card added to a bot','spend limit not set'],
+ [1.3,830,640,'inbox','Follow-up bot paused','owner unknown'],[1.45,1050,420,'books','17 helpers running','3 with no owner'],
+ [1.6,700,40,'chat','Who built this one?','asked in #ops'],[1.75,900,470,'cal','Calendar sync failed','retrying every minute'],
+ [1.9,1080,70,'books','Report bot copied data','to a personal drive'],[2.05,620,600,'docs','Policy doc edited','by a helper, not a person'],
+ [2.2,960,330,'pay','$3,900 spent on tools','this week, 14 apps'],[2.35,760,380,'inbox','Alert muted','by the alert bot']];
+const HD=[['Forty','helpers.'],['Nobody','in','charge.']], H0=2.5, FADE=3.75, DAY=[3.95,4.45];
+function INIT(){$('#cards').innerHTML=T.map(([t,x,y,b,a,s],i)=>`<div class="a tc" style="left:${x}px;top:${y}px;width:268px;height:58px;border-radius:14px;background:rgba(34,41,54,.92);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 12px 26px rgba(0,0,0,.35);display:flex;align-items:center;gap:11px;padding:0 13px;box-sizing:border-box">
+ ${badge(b,30)}<div style="flex:1;min-width:0"><div style="font:500 12.5px IN;color:#E9EDF3;white-space:nowrap">${a}</div><div style="font:400 11px IN;color:#8D97A8;white-space:nowrap;margin-top:2px">${s}</div></div><div style="font:400 10px IN;color:#6F7A8C;align-self:flex-start;margin-top:11px">now</div></div>`).join('');
+ wave($('#hd'),HD,72,400,'left')}
+function SCENE(t){const cs=$$('.tc'),f=1-eio(lin(t,FADE,FADE+.22));
+ cs.forEach((c,i)=>{const p=eout(lin(t,T[i][0],T[i][0]+.22));S(c,{opacity:p*f,transform:`translateY(${(1-p)*10}px) scale(${.96+.04*p})`})});
+ waveAt($('#hd'),t,H0,.09,.32);S($('#hd'),{opacity:f,color:'#F4F6FA'});
+ const d=eio(lin(t,DAY[0],DAY[1]));$('#day').style.background=tide(t,.8,'sky');$('#day').style.opacity=d>0?1:0;{const y=mix(-40,140,d);$('#day').style.webkitMaskImage=$('#day').style.maskImage=`linear-gradient(to top,#000 ${y-30}%,transparent ${y+10}%)`}
+ $('#night').style.filter=`brightness(${1+d*1.4})`}
+</script></body></html>

@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="w1" class="a" style="left:0;width:1280px;top:238px"></div>
+</div><script>
+// a two-line title rises in on the word wave, holds, then greys and blurs out
+const L=[['Give','every','team'],['a','helper','it','can','trust']], T0=.35, ST=.085, DU=.32, OUT=2.55;
+function INIT(){wave($('#w1'),L,84)}
+function SCENE(t){$('#bg').style.background=tide(t,mix(.7,1,eio(lin(t,0,2.5))),'sky');waveAt($('#w1'),t,T0,ST,DU,OUT)}
+</script></body></html>

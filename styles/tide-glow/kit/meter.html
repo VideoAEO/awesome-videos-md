@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="cam" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:640px 360px">
+ <div id="cd" class="card" style="left:300px;top:170px;width:680px;height:380px;border-radius:22px">
+  <div class="a" style="left:34px;top:30px;font:500 13px IN;color:#8F8D86">Chase late invoices</div>
+  <div class="a" style="left:34px;top:54px;font:400 30px IT;letter-spacing:-.02em">Spend this month</div>
+  <svg id="g" class="a" style="left:34px;top:112px" width="300" height="230" viewBox="0 0 300 230"></svg>
+  <div id="num" class="a" style="left:34px;top:228px;width:300px;text-align:center;font:400 56px IT;letter-spacing:-.03em"></div>
+  <div class="a" style="left:34px;top:296px;width:300px;text-align:center;font:400 13px IN;color:#8F8D86">of a $160 budget</div>
+  <div class="a" style="left:380px;top:128px;width:266px;height:1px;background:#EAE9E3"></div>
+  <div class="a" style="left:380px;top:150px;width:266px">
+   <div style="font:500 16px IN">Run on fixed steps</div>
+   <div style="font:400 13.5px IN;color:#7B7973;margin-top:6px;line-height:1.45">Same steps every time. No thinking, no surprises on the bill.</div>
+   <div id="sw" style="margin-top:18px;width:58px;height:32px;border-radius:16px;position:relative"><div id="kn" style="position:absolute;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)"></div></div></div>
+  <div id="chip" class="a" style="left:380px;top:292px;font:500 14px IN;padding:8px 14px;border-radius:16px;background:#D8F0E6;color:#23805C"></div>
+ </div>
+ <div id="cur" class="a" style="left:0;top:0"></div>
+</div></div><script>
+// a helper's spend card: the cursor flips it to fixed steps, the gauge sweeps down and the saving counts up in a chip
+const IN=[0,.35], CUR=[.4,1.0], PRESS=1.08, SWEEP=[1.25,2.1], CHIP=[1.6,2.2], A0=.82, A1=.14, B=160;
+function INIT(){$('#cur').innerHTML=ARROW}
+function arc(p){const r=110,cx=150,cy=140,a0=Math.PI*.8,a1=a0+Math.PI*1.4*p,x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a1),y1=cy+r*Math.sin(a1);
+ return `M${x0} ${y0}A${r} ${r} 0 ${a1-a0>Math.PI?1:0} 1 ${x1} ${y1}`}
+function SCENE(t){$('#bg').style.background=tide(t,.9,'mint');
+ const i=eout(lin(t,IN[0],IN[1]));S($('#cam'),{transform:`translateY(${(1-i)*24}px) scale(1.42)`,opacity:i});
+ const sw=$('#sw').getBoundingClientRect(),cam=$('#cam').getBoundingClientRect(),k=1.42;
+ const px=640+(sw.left+sw.width*.62-cam.left-640*k)/k,py=360+(sw.top+sw.height*.6-cam.top-360*k)/k;
+ const cp=eio(lin(t,CUR[0],CUR[1])),pr=Math.sin(Math.PI*lin(t,PRESS,PRESS+.16)),on=eio(lin(t,PRESS+.04,PRESS+.24));
+ S($('#cur'),{transform:`translate(${mix(1020,px,cp)}px,${mix(600,py,cp)}px) scale(${1-pr*.1})`,opacity:lin(t,CUR[0]-.05,CUR[0]+.1)});
+ S($('#sw'),{background:`rgb(${mix(222,56,on)},${mix(221,167,on)},${mix(215,123,on)})`,transform:`scale(${1-pr*.06})`});$('#kn').style.left=mix(3,29,on)+'px';
+ const g=eio(lin(t,SWEEP[0],SWEEP[1])),p=mix(A0,A1,g),warm=1-g;
+ $('#g').innerHTML=`<path d="${arc(1)}" fill="none" stroke="#ECEBE5" stroke-width="16" stroke-linecap="round"/><path d="${arc(p)}" fill="none" stroke="rgb(${mix(56,226,warm)},${mix(167,150,warm)},${mix(123,90,warm)})" stroke-width="16" stroke-linecap="round"/>`;
+ $('#num').textContent='$'+Math.round(B*p);
+ const c=eout(lin(t,CHIP[0],CHIP[1]));S($('#chip'),{opacity:c,transform:`translateY(${(1-c)*8}px)`});$('#chip').textContent='Saves $'+Math.round(B*(A0-A1)*eout(lin(t,CHIP[0],CHIP[1]+.3)))+' a month'}
+</script></body></html>

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<svg id="g" class="a" width="1280" height="720" style="left:0;top:0;overflow:visible"></svg>
+<div id="bd" class="a" style="inset:0"></div>
+<div id="t1" class="a" style="left:110px;top:270px"></div>
+<div id="t2" class="a" style="left:110px;top:270px"></div>
+</div><script>
+// tools drop onto a pale isometric floor of rounded tiles, then three frosted plates lift off it and stack up with labels
+const N=5, CX=800, CY=236, W=104, H=60;
+const DROP=[[1,0,'books',.55],[3,1,'inbox',.64],[0,3,'cal',.73],[2,2,'chat',.82],[4,3,'docs',.91],[1,4,'pay',1.0]];
+const TX1=[['Plug','in','the','tools'],['you','already','use']], TX2=[['Stack','your','rules'],['on','top']], T1=[.15,2.15], T2=2.35;
+const PL=[['Your tools',2.55,0],['Helpers',2.75,1],['Rules',2.95,2]], LIFT=.5;
+const P=(i,j,z=0)=>[CX+(i-j)*W/2,CY+(i+j)*H/2-z];
+function dia(i0,j0,i1,j1,z,inset=6){const a=P(i0,j0,z),b=P(i1,j0,z),c=P(i1,j1,z),d=P(i0,j1,z);
+ const k=inset/W;const sh=(p,q,r)=>[p[0]+(q[0]-p[0])*r,p[1]+(q[1]-p[1])*r];
+ const ctr=[(a[0]+c[0])/2,(a[1]+c[1])/2];return [a,b,c,d].map(p=>sh(p,ctr,k*2)).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}
+function INIT(){wave($('#t1'),TX1,58,400,'left');wave($('#t2'),TX2,58,400,'left');
+ $('#bd').innerHTML=DROP.map(([i,j,b])=>{const [x,y]=P(i+.5,j+.5);return `<div class="a dr" style="left:${x-21}px;top:${y-44}px">${badge(b,42)}</div>`}).join('')+
+  PL.map(([l],k)=>`<div class="a pl" style="left:1120px;top:0;font:500 15px IN;color:#3C3A52;background:rgba(255,255,255,.85);border-radius:14px;padding:6px 13px;box-shadow:0 0 0 1px rgba(150,140,200,.25),0 6px 16px rgba(80,70,140,.08);white-space:nowrap">${l}</div>`).join('')}
+function SCENE(t){$('#bg').style.background=tide(t,.9,'lilac');
+ let svg=`<defs><linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#D9D3F2" stop-opacity=".8"/></linearGradient></defs>`;
+ const gi=eout(lin(t,0,.45));
+ for(let i=0;i<N;i++)for(let j=0;j<N;j++){const hit=DROP.find(d=>d[0]==i&&d[1]==j),h=hit?eout(lin(t,hit[3]+.22,hit[3]+.5)):0,
+  fd=lin(t,.05+(i+j)*.04,.35+(i+j)*.04);
+  svg+=`<polygon points="${dia(i,j,i+1,j+1,0)}" fill="rgba(${mixc('236,233,248','206,196,240',h)},${.9*fd})" stroke="rgba(160,150,210,${.55*fd})" stroke-width="1.4" stroke-linejoin="round"/>`}
+ // plates lift off the floor and stack
+ PL.forEach(([l,t0,k])=>{const p=eio(lin(t,t0,t0+.55)),z=p*(70+k*62),o=lin(t,t0,t0+.2);
+  svg+=`<polygon points="${dia(0,0,N,N,z,10)}" fill="url(#fr)" opacity="${o*.92}" stroke="rgba(150,135,215,.7)" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const e=P(N,0,z);svg+=`<line x1="${e[0]-6}" y1="${e[1]}" x2="${e[0]+30}" y2="${e[1]}" stroke="rgba(120,110,180,${o*.6})" stroke-width="1.2"/>`;
+  const el=$$('.pl')[k];S(el,{top:(e[1]-16)+'px',left:(e[0]+36)+'px',opacity:eout(lin(t,t0+.35,t0+.6)),transform:`translateX(${(1-eout(lin(t,t0+.35,t0+.6)))*-8}px)`});
+  // hairlines from plate corners down to the floor
+  for(const c of [[0,N],[N,N],[N,0]]){const a=P(c[0],c[1],z),b=P(c[0],c[1],0);svg+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(140,130,200,${o*.35})" stroke-width="1" stroke-dasharray="2 4"/>`}});
+ $('#g').innerHTML=svg;$('#g').style.opacity=gi;
+ $$('.dr').forEach((d,k)=>{const t0=DROP[k][3],p=lin(t,t0,t0+.34),y=(1-back(p,2))*-70,fo=1-eio(lin(t,2.3,2.55));
+  S(d,{opacity:clamp(p*3)*fo,transform:`translateY(${y-(t>2.3?eio(lin(t,2.3,2.55))*20:0)}px)`})});
+ waveAt($('#t1'),t,T1[0],.085,.3,T1[1]);waveAt($('#t2'),t,T2,.085,.3)}
+</script></body></html>

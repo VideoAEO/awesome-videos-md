@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="cam" class="a" style="left:0;top:0;width:1280px;height:720px;transform-origin:640px 360px">
+ <div id="cd" class="card" style="left:390px;top:150px;width:500px;border-radius:20px;padding:24px 26px;box-sizing:border-box">
+  <div style="display:flex;align-items:center;gap:8px;font:500 12.5px IN;color:#B4472F"><span style="width:7px;height:7px;border-radius:50%;background:#E0703F"></span>Waiting on you<span style="margin-left:auto;color:#77756F;font-weight:400;display:flex;gap:5px;align-items:center"></span></div>
+  <div style="font:400 30px IT;letter-spacing:-.02em;margin-top:12px">Write off $310 for Okapi Labs</div>
+  <div style="font:400 13px IN;color:#86847E;margin-top:4px">Finance helper · draft ready</div>
+  <div style="margin-top:18px;background:#F3F2EE;border-radius:12px;padding:14px 16px;font:400 14px ui-monospace,Menlo,monospace;line-height:1.7;color:#333">
+   <div><span style="color:#8B5CC8">account</span>  "Okapi Labs"</div><div><span style="color:#8B5CC8">write_off</span>  <span style="color:#C2502C">310.00</span></div><div><span style="color:#8B5CC8">note</span>  "old balance from March"</div></div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:18px;font:400 14px IN;color:#55534E"><span id="av1"></span>Theo Park sent this. Write-offs always go to a person first.</div>
+  <div style="display:flex;gap:10px;margin-top:22px;border-top:1px solid #E9E8E2;padding-top:18px">
+   <div style="font:500 14px IN;padding:9px 18px;border-radius:20px;box-shadow:0 0 0 1px #DAD9D3">Not now</div>
+   <div id="ok" style="font:500 14px IN;padding:9px 20px;border-radius:20px;background:#141414;color:#fff">Write it off</div></div>
+ </div>
+ <div id="cur" class="a" style="left:0;top:0"><div style="position:absolute;left:0;top:0" id="arw"></div>
+  <div id="tag" style="position:absolute;left:18px;top:26px;display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 11px 4px 5px;font:500 13px IN;box-shadow:0 0 0 1px #E5E3DC,0 6px 14px rgba(0,0,0,.08);white-space:nowrap"></div></div>
+</div>
+<div id="toast" class="a" style="left:0;width:1280px;top:330px;display:flex;justify-content:center">
+ <div style="display:flex;align-items:center;gap:12px;background:#FCFCFA;border-radius:16px;padding:16px 24px;box-shadow:0 0 0 1px #E3E1DA,0 10px 26px rgba(90,60,40,.08);font:400 22px IN"><span id="tk"></span>Done. Okapi Labs is cleared</div></div>
+</div><script>
+// an approval card rises into view into view, a named cursor presses Approve, the card fades and a toast lands
+const IN=[0,.35], SCROLL=[.45,1.15], CUR=[.95,1.6], PRESS=1.7, OUT=[1.9,2.15], TO=2.25;
+function INIT(){$('#av1').innerHTML=avatar('TP','#F2C9B4',22);$('#arw').innerHTML=ARROW;$('#tag').innerHTML=avatar('IN','#D9CCF2',20)+'Ines';
+ $('#tk').innerHTML=`<div style="width:24px;height:24px;border-radius:50%;background:#2F9E6E;display:flex;align-items:center;justify-content:center">${ic('check',15,'#fff',2.6)}</div>`}
+function SCENE(t){$('#bg').style.background=tide(t,.9,'peach');
+ const i=eout(lin(t,IN[0],IN[1])),sc=eio(lin(t,SCROLL[0],SCROLL[1])),o=eio(lin(t,OUT[0],OUT[1]));
+ S($('#cam'),{transform:`translateY(${(1-i)*30+mix(70,12,sc)}px) scale(1.5)`});
+ S($('#cd'),{opacity:i*(1-o),filter:`blur(${o*5}px)`});
+ const ob=$('#ok').getBoundingClientRect(),cp=eio(lin(t,CUR[0],CUR[1])),pr=Math.sin(Math.PI*lin(t,PRESS,PRESS+.18));
+ // cursor lives inside the scaled camera: aim at the button centre in camera space
+ const bx=ob.left+ob.width*.62, by=ob.top+ob.height*.55, sc2=1.5;
+ S($('#cur'),{transform:`translate(${mix(980,640+(bx-640)/sc2-0,cp)}px,${mix(620,360+(by-360-(parseFloat($('#cam').style.transform.match(/translateY\((-?[\d.]+)px/)[1])))/sc2,cp)}px) scale(${1-pr*.1})`,opacity:lin(t,CUR[0]-.1,CUR[0]+.1)*(1-o)});
+ S($('#ok'),{background:pr>0?'#4A4A4A':'#141414',transform:`scale(${1-pr*.05})`});
+ const q=eout(lin(t,TO,TO+.3));S($('#toast'),{opacity:q,transform:`translateY(${(1-q)*14}px) scale(${.97+.03*q})`})}
+</script></body></html>

@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><script src="tg.js"></script></head><body><div id="s">
+<div id="bg" class="a" style="inset:0"></div>
+<div id="ui" class="a" style="left:0;top:0;width:1280px;height:720px;transform:scale(1.66);transform-origin:640px 330px">
+<div id="q" class="a" style="left:330px;top:236px;width:620px">
+ <div style="display:flex;align-items:center;gap:9px;margin-bottom:12px"><span id="av"></span><span style="font:500 15px IN">Nadia</span>
+  <span style="margin-left:auto;font:500 12px IN;color:#5E6B7A;background:#E6ECF3;border-radius:10px;padding:4px 10px">Finance helper</span></div>
+ <div class="card" style="position:relative;height:118px;border-radius:18px">
+  <div id="tx" class="a" style="left:22px;top:22px;font:400 19px IN;color:#1A1A1A;white-space:nowrap"></div>
+  <div class="a" style="left:22px;bottom:18px;opacity:.55" id="clip"></div>
+  <div id="sb" class="a" style="right:16px;bottom:14px;width:34px;height:34px;border-radius:50%;background:#141414;display:flex;align-items:center;justify-content:center"></div>
+ </div></div>
+<div id="cur" class="a" style="left:0;top:0"></div>
+<div id="an" class="a" style="left:330px;top:214px;width:640px">
+ <div id="tools" style="display:flex;align-items:center;gap:8px;font:400 14px IN;color:#6A6A66"></div>
+ <div id="lead" style="font:500 19px IN;margin:18px 0 14px;white-space:nowrap"></div>
+ <div id="rows"></div></div>
+</div>
+<div id="th" class="a" style="left:0;width:1280px;top:330px;display:flex;justify-content:center;align-items:center;gap:18px">
+ <svg id="orb" width="60" height="60" viewBox="0 0 46 46"></svg><span id="tht" style="font:400 48px IT;letter-spacing:-.02em;color:#161616">Looking through your tools</span></div>
+
+</div><script>
+// a request types into a prompt card and is sent; a ring of dots thinks; the answer streams in as rows
+const TXT='Who still owes us money this month?', TY=.45, CPS=24, CUR=[1.65,2.15], PRESS=2.22, GONE=[2.36,2.62], TH=[2.7,4.05], AN=4.15;
+const LEAD='Two invoices, $4,390 between them.'.split(' '), ROWS=[['Fernhill Studio','$3,480','due 2 Dec'],['Okapi Labs','$910','card failed Monday']], RT=[4.8,5.15];
+function INIT(){$('#av').innerHTML=avatar('NA','#C9D7F0',26);$('#sb').innerHTML=ic('send',18,'#fff',2.2);$('#clip').innerHTML=ic('clip',18,'#222');$('#cur').innerHTML=ARROW;
+ $('#tools').innerHTML=['books','pay'].map(b=>`<span class="tb">${badge(b,20)}</span>`).join('')+'<span id="tl" style="margin-left:6px">Read 214 invoices in Ledger and Payments</span>';
+ $('#lead').innerHTML=LEAD.map(w=>`<span class="lw" style="display:inline-block;margin-right:.26em">${w}</span>`).join('');
+ $('#rows').innerHTML=ROWS.map(([a,b,c],i)=>`<div class="rw" style="display:flex;align-items:center;gap:14px;height:46px;border-top:1px solid ${LINE};font:400 17px IN">
+  <span style="width:26px;height:26px;border-radius:8px;background:#EEF1F6;display:flex;align-items:center;justify-content:center;font:600 12px IN;color:#4C6A9A">${i+1}</span>
+  <span style="font-weight:500">${a}</span><span style="color:#B4472F;font-weight:500">${b}</span><span style="color:#7B7B76">${c}</span></div>`).join('')}
+function SCENE(t){$('#bg').style.background=tide(t,.85,'sky');
+ const qi=eout(lin(t,0,.3)),qo=eio(lin(t,GONE[0],GONE[1]));S($('#q'),{opacity:qi*(1-qo),transform:`translateY(${(1-qi)*12-qo*14}px)`,filter:`blur(${qo*4}px)`});
+ typeAt($('#tx'),TXT,t,TY,CPS,t<GONE[0]);
+ const cp=eio(lin(t,CUR[0],CUR[1])),pr=Math.sin(Math.PI*lin(t,PRESS,PRESS+.16));
+ S($('#cur'),{transform:`translate(${mix(1060,920,cp)}px,${mix(520,402,cp)}px) scale(${1-pr*.12})`,opacity:lin(t,CUR[0]-.05,CUR[0]+.1)*(1-qo)});
+ S($('#sb'),{transform:`scale(${1-pr*.1})`,background:pr>0?'#3A3A3A':'#141414'});
+ // thinking: three dots run round a ring, the words shimmer
+ const ti=eout(lin(t,TH[0],TH[0]+.3)),to=eio(lin(t,TH[1]-.2,TH[1]));S($('#th'),{opacity:ti*(1-to),transform:`translateY(${(1-ti)*10}px)`});
+ const a=(t-TH[0])*4.2;$('#orb').innerHTML=`<circle cx="23" cy="23" r="15" fill="none" stroke="#D5DEEA" stroke-width="2"/>`+[0,1,2].map(k=>{const g=a+k*.55;return `<circle cx="${23+15*Math.cos(g)}" cy="${23+15*Math.sin(g)}" r="${4-k}" fill="rgba(46,107,230,${1-k*.28})"/>`}).join('')+`<circle cx="23" cy="23" r="5" fill="#2E6BE6" opacity=".18"/>`;
+ const sx=((t-TH[0])*.9%1)*140-20;$('#tht').style.cssText+=`;background:linear-gradient(90deg,#161616 ${sx-20}%,#9DB6DA ${sx}%,#161616 ${sx+20}%);-webkit-background-clip:text;background-clip:text;color:transparent`;
+ // answer
+ const tp=eout(lin(t,AN,AN+.3));S($('#tools'),{opacity:tp,transform:`translateY(${(1-tp)*8}px)`});
+ $$('.lw').forEach((w,i)=>{const p=eout(lin(t,AN+.3+i*.07,AN+.55+i*.07));S(w,{opacity:p,transform:`translateY(${(1-p)*6}px)`})});
+ $$('.rw').forEach((r,i)=>{const p=eout(lin(t,RT[i],RT[i]+.32));S(r,{opacity:p,transform:`translateY(${(1-p)*10}px)`})});
+ $('#an').style.opacity=t<AN?0:1}
+</script></body></html>
