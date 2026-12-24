@@ -1,0 +1,135 @@
+<!doctype html><meta charset="utf-8"><script src="common.js"></script>
+<style>
+@font-face{font-family:F;font-weight:400;src:url(fonts/Fig400.ttf)}@font-face{font-family:F;font-weight:500;src:url(fonts/Fig500.ttf)}@font-face{font-family:F;font-weight:600;src:url(fonts/Fig600.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:720px;overflow:hidden;font-family:F;color:#1c2127;background:#fdfdfe}
+.a{position:absolute}.full{position:absolute;inset:0;overflow:hidden}
+.w{position:absolute;left:0;right:0;text-align:center;font-size:136px;line-height:1;letter-spacing:-.035em;white-space:nowrap;color:#1a1e22;will-change:transform}
+.white{color:#fff;text-shadow:0 2px 26px rgba(60,30,8,.4)}
+/* glowing edge: a turning ring of blues behind the card */
+.halo{position:absolute;inset:-7px;border-radius:31px;filter:blur(9px)}.ring{position:absolute;inset:-2.5px;border-radius:26.5px}
+.card{position:absolute}.card>.in{position:absolute;inset:0;background:#fff;border-radius:24px;overflow:hidden}
+.toy{position:absolute;overflow:hidden}.toy img{position:absolute;width:100%;height:100%;left:0;top:0;object-fit:cover}
+.pill{display:inline-flex;align-items:center;background:#edf2f9;border-radius:99px;padding:0 18px;height:38px;font-size:17px;margin-right:9px;color:#2a3138}
+svg{display:block}
+/* the bookings window */
+.win{position:absolute;width:1160px;height:650px;background:#fff;border-radius:22px;overflow:hidden}
+.bar{height:46px;background:#d6e4fb;display:flex;align-items:center;padding:0 18px;font-size:15px;font-weight:500}
+.tools{height:54px;border-bottom:1px solid #e8edf4;display:flex;align-items:center;padding:0 22px;font-size:19px;font-weight:600}
+.side{position:absolute;left:0;top:100px;width:176px;bottom:0;border-right:1px solid #e8edf4;padding:18px 14px;font-size:14.5px;color:#4a545f}
+.side div{height:36px;border-radius:12px;padding:0 12px;display:flex;align-items:center}.side .on{background:#e3edfd;color:#1656c9;font-weight:600}
+.col{position:absolute;top:100px;bottom:0;border-right:1px solid #eef2f7}.col b{display:block;text-align:center;font-weight:500;font-size:14px;color:#66717d;padding-top:13px}.col i{display:block;text-align:center;font-style:normal;font-size:22px;margin-top:2px}
+.ev{position:absolute;border-radius:11px;padding:9px 11px;font-size:13.5px;line-height:1.3;font-weight:600}.ev span{display:block;font-weight:400;opacity:.8}
+</style>
+<svg width="0" height="0" style="position:absolute"><filter id="mb" x="-40%" width="180%" y="-20%" height="140%"><feGaussianBlur id="mbg" stdDeviation="0 0"/></filter><filter id="mb2" x="-40%" width="180%" y="-20%" height="140%"><feGaussianBlur id="mbg2" stdDeviation="0 0"/></filter></svg>
+<div id="S" class="full"></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const eback=x=>{x=clamp(x);const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const px=(o)=>Object.entries(o).map(([k,v])=>`${k}:${v}`).join(';');
+const mixn=(a,b,u)=>a+(b-a)*u, qin=x=>{x=clamp(x);return x*x}, eo5=x=>{x=clamp(x);return 1-Math.pow(1-x,4)};
+const LOGO=(s)=>`<svg width="${s}" height="${s}" viewBox="0 0 68 68"><rect width="68" height="68" rx="18" fill="#1f63e6"/><rect x="8.5" y="11.5" width="40" height="12" rx="6" fill="#ffb71c"/><rect x="19.5" y="28" width="40" height="12" rx="6" fill="#fff6e4"/><rect x="8.5" y="44.5" width="25" height="12" rx="6" fill="#ff5a3a"/></svg>`;
+const CUR=(x,y,s=1)=>`<svg class="a" style="left:${x}px;top:${y}px;transform:scale(${s});transform-origin:0 0;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))" width="38" height="44" viewBox="0 0 38 44"><path d="M4 3 L4 34 L12 27 L17.5 39 L24 36 L18.5 24.5 L30 24 Z" fill="#fff" stroke="#20262c" stroke-width="2.6" stroke-linejoin="round"/></svg>`;
+const TICK=(s,c='#1a73e8',u=1)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${c}"/><path d="M7 12.4l3.4 3.4L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="15" stroke-dashoffset="${15*(1-u)}"/></svg>`;
+const SPIN=(s,t)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="transform:rotate(${t*420}deg)"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#dbe6f7" stroke-width="3"/><path d="M12 2.5a9.5 9.5 0 0 1 9.5 9.5" fill="none" stroke="#2b7cf6" stroke-width="3" stroke-linecap="round"/></svg>`;
+const SEND=(s,c)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+// ---- stages
+const BLUE=t=>`linear-gradient(${172+3*Math.sin(t*.5)}deg,#fefeff 0%,#f3f7ff 38%,#dfeafd 72%,#c3d7fa 100%)`;
+const CYAN=t=>`radial-gradient(70% 90% at ${88-5*t}% ${66+3*t}%,#8bdcff 0%,rgba(150,228,255,.62) 34%,rgba(200,243,255,0) 78%),linear-gradient(100deg,#fff 0%,#f2fcff 45%,#d2f5fd 100%)`;
+const MINT=t=>`radial-gradient(44% 80% at ${97-3*t}% ${40+4*t}%,#b9e4c6 0%,rgba(200,235,210,0) 100%),radial-gradient(60% 60% at ${22+4*t}% 108%,#bfe7ca 0%,rgba(200,235,210,0) 100%),#fcfefc`;
+// ---- parts
+function halo(t,r,a=1,pal=['#4d8dff','#74e4ff','#a8ccff','#5fa4ff','#86ecff','#4d8dff']){const g=`conic-gradient(from ${t*95}deg,${pal.join(',')})`;
+  return `<div class="halo" style="background:${g};border-radius:${r+7}px;opacity:${.85*a}"></div><div class="ring" style="background:${g};border-radius:${r+2.5}px;opacity:${a}"></div>`}
+function card(x,y,w,h,t,inner,o={}){const r=o.r??24;return `<div class="card" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;opacity:${o.op??1};transform:${o.tf??'none'}">${halo(t,r,o.glow??1,o.pal)}<div class="in" style="border-radius:${r}px;background:${o.bg??'#fff'}">${inner}</div></div>`}
+let WAIT=[];const CACHE={};
+function toy(shot,st,x,y,w,h,r,t,glow){const N={climb:99,close:78,down:90,home:114}[shot],i=clamp(Math.round(st*30),0,N-1),src=`out/${shot}/${String(i).padStart(4,'0')}.jpg`;
+  if(!CACHE[src]){const im=new Image();im.src=src;CACHE[src]=im;WAIT.push(im.decode().catch(()=>{}))}
+  return `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${glow>0?halo(t,r,glow):''}<div class="toy" style="inset:0;border-radius:${r}px"><img src="${src}"></div></div>`}
+const FR={w:972,h:547,x:154,y:86,r:34};                       // the resting size of a framed ride
+function framed(u){return [mixn(0,FR.x,u),mixn(0,FR.y,u),mixn(1280,FR.w,u),mixn(720,FR.h,u),FR.r*Math.min(1,u*2.5)]}
+// a white word that flies in sideways with motion blur
+function fly(txt,t,t0,side,css,id){const u=lin(t,t0,t0+.42);if(u<=0)return'';const e=eo5(u),v=Math.pow(1-u,3);document.getElementById(id==1?'mbg':'mbg2').setAttribute('stdDeviation',`${(30*v).toFixed(2)} 0`);
+  return `<div class="w white" style="${css};transform:translateX(${side*(1-e)*560}px);opacity:${clamp(u*4)};${v>.004?`filter:url(#mb${id==1?'':'2'})`:''}">${txt}</div>`}
+// a dark word that slides out from behind the card
+function tuck(txt,t,t0,y,dy,t1,sz=136){const u=eo5(lin(t,t0,t0+.5)),o=eio(lin(t,t0,t0+.4))*(1-eio(lin(t,t1,t1+.3)));if(o<=0)return'';
+  return `<div class="w" style="top:${y+dy*(1-u)-(dy>0&&dy>60?14:0)*lin(t,t1,t1+.3)}px;font-size:${sz}px;opacity:${o}">${txt}</div>`}
+function windowUI(t,o={}){const days=['Mon','Tue','Wed','Thu','Fri','Sat'],cw=(1160-176)/6;let s='';
+  days.forEach((d,i)=>s+=`<div class="col" style="left:${176+i*cw}px;width:${cw}px"><b>${d}</b><i>${11+i}</i></div>`);
+  const ev=(d,y,h,bg,c,a,b,extra='')=>`<div class="ev" style="left:${176+d*cw+6}px;top:${y}px;width:${cw-12}px;height:${h}px;background:${bg};color:${c};${extra}">${a}<span>${b}</span></div>`;
+  s+=ev(0,196,84,'#dcebff','#174ea6','Sunrise paddle','6 guests')+ev(1,262,70,'#fff0c9','#7a4d00','Boat check','Tomas')+ev(2,190,112,'#dcebff','#174ea6','School group','18 guests')+ev(2,330,66,'#d9f3e1','#17663a','New life vests','Delivery')+ev(3,240,84,'#dcebff','#174ea6','Cave tour','8 guests')+ev(0,392,76,'#ffe0d8','#8f2f17','Staff rota','Priya')+ev(1,418,86,'#dcebff','#174ea6','Night paddle','5 guests')+ev(3,410,88,'#d9f3e1','#17663a','Repairs','Two hulls')+ev(5,196,72,'#dcebff','#174ea6','Beginners','7 guests');
+  const m=eio(o.move??0),lift=Math.sin(Math.PI*clamp(o.move??0));
+  s+=`<div class="ev" style="left:${176+4*cw+6}px;top:336px;width:${cw-12}px;height:98px;border:2px dashed #b9cdf0;opacity:${lin(o.move??0,.05,.3)}"></div>`;
+  if(!o.hide)s+=ev(4+m,336-m*16,98,'#1f63e6','#fff','Harbour paddle',m>.5?'Sat, 9 guests':'Fri, 9 guests',`transform:scale(${1+.06*lift}) rotate(${-2.2*lift}deg);box-shadow:0 ${4+20*lift}px ${10+30*lift}px rgba(20,60,150,${.18+.12*lift});z-index:3`);
+  const b=0,pk=o.pick??0;if(pk)s+=`<div class="a" style="left:${176+4*cw+1}px;top:331px;width:${cw-2}px;height:108px;border-radius:16px;border:3px solid #74e4ff;opacity:${pk}"></div>`;
+  return `<div class="bar"><span style="background:#fff;border-radius:12px 12px 0 0;height:36px;margin-top:10px;display:flex;align-items:center;padding:0 18px">Bookings</span><span style="margin-left:20px;opacity:.6">Guests</span><span style="margin-left:26px;opacity:.6">Boats</span></div>
+  <div class="tools">Ferrow Paddle Tours<span style="margin-left:18px;color:#7b8794;font-weight:400;font-size:17px">11 to 16 May</span><span style="margin-left:auto;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;color:#4a545f">Week<svg width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="#4a545f" stroke-width="2"/></svg>
+   <span style="width:38px;height:38px;border-radius:12px;background:${b?'#cfe0fd':'#eaf1fd'};display:grid;place-items:center;transform:scale(${1-.1*b})">${LOGO(24)}</span></span></div>
+  <div class="side"><div class="on">Bookings</div><div>Messages</div><div>Guests</div><div>Boats</div><div>Payments</div></div>${s}`}
+function win(x,y,t,o={}){return `<div class="a" style="left:${x}px;top:${y}px;width:1160px;height:650px;isolation:isolate;opacity:${o.op??1}">${halo(t,22,1)}<div class="win">${windowUI(t,o)}</div></div>`}
+// ---------------------------------------------------------------- the film
+const ASK="Move this to Saturday and tell the guests";
+function askCard(t){ // 680 x 262, drawn at size
+  const n=Math.floor(clamp((t-6.75)/1.65)*ASK.length),txt=ASK.slice(0,n),blink=n<ASK.length||(t*2%1<.55),press=t>8.72&&t<8.86;
+  return `<div style="position:absolute;inset:22px 24px"><div style="display:flex;align-items:center;gap:16px;height:84px;border-radius:18px;background:#1f63e6;color:#fff;padding:0 22px"><div style="line-height:1.25"><div style="font-size:25px;font-weight:600;letter-spacing:-.01em">Harbour paddle</div><div style="font-size:18px;opacity:.85">Friday 15 May</div></div><div style="margin-left:auto;font-size:18px;background:rgba(255,255,255,.2);border-radius:99px;padding:8px 16px">9 guests</div></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;height:116px;border:1.5px solid ${n?'#8db8fb':'#d5dde8'};border-radius:18px;padding:18px 20px;font-size:25px;letter-spacing:-.015em">${n?txt:'<span style="color:#98a2ad">What should change?</span>'}${n&&blink?'<span style="display:inline-block;width:2px;height:27px;background:#1c2127;vertical-align:-5px;margin-left:2px"></span>':''}
+  <span class="a" style="left:18px;bottom:14px;display:flex;align-items:center;gap:9px;font-size:16px;color:#7b8590">${LOGO(24)}Pellowin</span><span class="a" style="right:12px;bottom:12px;width:42px;height:42px;border-radius:21px;background:${n?'#1f63e6':'#e6ecf5'};display:grid;place-items:center;transform:scale(${press?.86:1})">${SEND(21,n?'#fff':'#8995a3')}</span></div></div>`}
+function workCard(t){ // a tear-off calendar: Friday's page lifts away and Saturday is underneath
+  const a=lin(t,9.04,9.26),f=.5*Math.sin(Math.PI*lin(t,9.75,10.5))+.3*Math.sin(Math.PI*lin(t,10.55,11.05)),pg=(d,n,c)=>`<div class="a" style="inset:0;background:#fff;text-align:center;padding-top:7px"><div style="font-size:23px;font-weight:500;color:${c};letter-spacing:-.01em">${d}</div><div style="font-size:92px;line-height:.98;font-weight:500;letter-spacing:-.05em;color:#1a1e22">${n}</div></div>`;
+  return `<div style="position:absolute;inset:0;opacity:${a}"><div class="a" style="left:0;right:0;top:0;height:44px;background:#1f63e6;color:#fff;font-size:19px;font-weight:500;display:flex;align-items:center;justify-content:center;z-index:2">May<span class="a" style="left:26px;top:15px;width:14px;height:14px;border-radius:7px;background:#dfe9fb"></span><span class="a" style="right:26px;top:15px;width:14px;height:14px;border-radius:7px;background:#dfe9fb"></span></div>
+   <div class="a" style="left:0;right:0;top:44px;bottom:0;perspective:620px">${pg('Saturday',16,'#1f63e6')}<div class="a" style="inset:0;background:linear-gradient(rgba(20,50,110,.28),rgba(20,50,110,0) 60%);opacity:${f>0?1-f:0}"></div>
+   ${f<1?`<div class="a" style="inset:0;transform-origin:50% 0;transform:rotateX(${98*f}deg);opacity:${1-lin(f,.86,1)};box-shadow:0 10px 24px rgba(20,50,110,${.25*Math.sin(Math.PI*f)})">${pg('Friday',15,'#7b8590')}</div>`:''}</div></div>`}
+function stepsPanel(t){const S=[['Opening Friday','Opened Friday',17.25],['Looking for a free slot','Found a free slot on Saturday',17.7],['Moving Harbour paddle','Moved Harbour paddle',18.35],['Drafting nine messages','Drafted nine messages',18.9]];let k='';
+  S.forEach(([w,z,d],i)=>{const on=lin(t,(i?S[i-1][2]:16.95)+.05,(i?S[i-1][2]:16.95)+.25),ok=lin(t,d,d+.22),x=ok>0?z:w;k+=`<div style="display:flex;align-items:center;gap:13px;height:47px;font-size:18.5px;opacity:${on};color:${ok?'#1c2127':'#7b8590'}">${ok>0?TICK(24,'#1f63e6',ok):SPIN(24,t)}<span>${x}</span></div>`});
+  return `<div style="padding:22px 24px"><div style="display:flex;align-items:center;gap:11px;font-size:19px;font-weight:600;margin-bottom:12px">${LOGO(26)}Pellowin</div>${k}<div style="margin-top:12px;height:44px;border-radius:13px;background:#e6effd;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:500;color:#1656c9;opacity:${lin(t,19.1,19.35)}">Waiting for your OK</div></div>`}
+function render(t){let h='',bg='#fdfdfe';
+  if(t<1.4){h+=toy('close',t+.3,0,0,1280,720,0,t,0)}
+  else if(t<4.75){const u=eio(lin(t,3.72,4.06)),out=qin(lin(t,4.2,4.6)),[x,y,w,hh,r]=framed(u),wi=1-eo5(lin(t,4.24,4.86));
+    if(u>0)h+=win(60+wi*1330,35,t);
+    if(out<1){const w1=1-lin(t,3.66,3.84);h+=`<div class="full" style="overflow:visible;transform:translateX(${-1300*out}px)">${toy('climb',t-1.4,x,y,w,hh,r,t,u)}</div>`;
+      if(w1>0)h+=`<div class="full" style="opacity:${w1}"><div class="full" style="opacity:${lin(t,1.5,1.9)};background:radial-gradient(62% 74% at 86% 78%,rgba(58,28,8,.66),rgba(58,28,8,0) 100%)"></div>${fly('your week',t,1.6,1,'top:388px;left:auto;right:52px;font-size:120px',1)}${fly('sorted',t,1.98,1,'top:512px;left:auto;right:52px;font-size:120px',2)}</div>`}}
+  else if(t<11.75){ // window corner -> helper card -> typed request -> two words
+    const wi=1-eo5(lin(t,4.24,4.86)),z=eio(lin(t,4.98,5.5)),fade=eio(lin(t,5.98,6.22)),gb=eio(lin(t,5.95,6.4));
+    bg=BLUE(t);
+    if(fade<1){const sc=mixn(1,2.35,z),fx=60+914,fy=35+385,tx=mixn(0,600-fx*sc,z),ty=mixn(0,372-fy*sc,z),pr=t>5.84&&t<5.97?1:0,cu=eo5(lin(t,5.3,5.8));
+      h+=`<div class="full" style="background:#fdfdfe;opacity:${1-fade}"><div class="full" style="overflow:visible;transform-origin:0 0;transform:translate(${tx}px,${ty}px) scale(${sc})">${win(60+wi*1330,35,t,{pick:t<5.99?lin(t,5.86,5.95):0,hide:t>=5.99})}</div>${cu>0?CUR(mixn(180,690,cu),mixn(690,410,cu),pr?1.2:1.36):''}</div>`}
+    if(t>5.98){ // the card grows out of the booking, and the camera drifts in slowly while the request is typed
+      const inn=eo5(lin(t,6.0,6.42)),mor=eio(lin(t,8.98,9.34)),dr=lin(t,9.6,11.4)*6;
+      const W=mixn(680,244,mor),H=mixn(262,192,mor),sc=mixn(1.36+.16*eio(lin(t,6.42,8.9)),1.08,mor),cx=640,cy=360;
+      const ex=0;
+      h+=tuck('ask once',t,9.0,136,92,11.05)+tuck('skip the admin',t,9.28,431,44,11.12);
+      h+=`<div class="full" style="overflow:visible;opacity:${lin(t,6.22,6.42)*(1-lin(t,11.36,11.5))};transform-origin:0 0;transform:translate(${640-cx*sc}px,${360-cy*sc+ex-8*mor-dr*.4}px) scale(${sc})">${card(640-W/2,360-H/2,W,H,t,`<div style="opacity:${1-lin(t,8.96,9.08)};width:680px;height:262px;position:absolute;left:${(W-680)/2}px;bottom:0">${mor<1?askCard(t):''}</div>${t>9?`<div class="a" style="inset:0">${workCard(t)}</div>`:''}`)}${t>9.45?`<div class="a" style="left:${640+122-30}px;top:${360+96-34}px;width:50px;height:50px;border-radius:25px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 14px rgba(20,60,150,.25);transform:scale(${eback(lin(t,9.45,9.75))})">${SPIN(34,t)}</div>`:''}</div>`;
+    }
+    if(t>=5.99&&t<6.45){const g=eio(lin(t,5.99,6.36)),X=mixn(421,210.2,g),Y=mixn(257,211.8,g),k=mixn(2.35,1.36,g);
+      h+=`<div class="a" style="left:${X}px;top:${Y}px;width:${mixn(357,859.5,g)}px;height:${mixn(230,114.2,g)}px;border-radius:${mixn(26,24.5,g)}px;background:#1f63e6;color:#fff;overflow:hidden;opacity:${1-lin(t,6.38,6.45)}"><div class="a" style="left:${mixn(26,29.9,g)}px;top:${mixn(20,18.5,g)}px;font-size:${mixn(31.7,34,g)}px;font-weight:600;letter-spacing:-.01em;line-height:1.25;white-space:nowrap">Harbour paddle</div></div>`}
+    if(t>11.3)h+=downRide(t)}
+  else if(t<16.55){ // ride drops in, fills the screen, then folds up into a status bar
+    const c=lin(t,13.62,14.12);bg=BLUE(t);h+=`<div class="full" style="background:${CYAN(t-13.6)};opacity:${lin(t,13.3,13.75)}"></div>`;
+    if(t<13.62)h+=downRide(t);
+    else{const e=1-Math.pow(1-c,3.2),out=eio(lin(t,16.2,16.5)),x=mixn(70,110,e),W=1280-2*x,H=mixn(404,10,e),y=mixn(158,410,e),r=mixn(40,5,e),pic=1-lin(t,13.8,14.05),p=eio(lin(t,14.2,15.55)),lx=mixn(118,1162,p),sw=7*Math.sin(Math.PI*lin(t,14.2,15.55))+3.5*Math.sin((t-15.55)*9)*Math.exp(-(t-15.55)*3)*(t>15.55?1:0),on=lin(t,13.95,14.15);
+      h+=`<div class="full" style="opacity:${1-out}"><div class="a" style="left:0;top:0;height:400px;width:${lx}px;overflow:hidden;opacity:${lin(p,0,.03)}"><div class="w" style="width:1280px;right:auto;top:262px;font-size:116px">errands off your desk</div></div>
+       <div class="a" style="left:${x-8}px;top:${y-7}px;width:${W+16}px;height:${H+14}px;border-radius:${r+8}px;background:linear-gradient(90deg,#4d8dff,#74e4ff 50%,#5fa4ff);filter:blur(9px);opacity:.8"></div><div class="a" style="left:${x}px;top:${y}px;width:${W}px;height:${H}px;border-radius:${r}px;overflow:hidden;background:#fff"><div class="a" style="left:0;top:0;bottom:0;width:${lx-x}px;background:linear-gradient(90deg,#a9c8ff,#1f63e6);opacity:${on}"></div></div>${pic>0?strip(t,x,y,W,H,r,0,pic):''}
+       <div class="a" style="left:${lx-50}px;top:414px;width:100px;height:150px;transform-origin:50px 0;transform:rotate(${sw}deg);opacity:${on}"><div class="a" style="left:46px;top:0;width:8px;height:44px;border-radius:4px;background:#fff;box-shadow:0 2px 6px rgba(20,60,150,.3)"></div><div class="a" style="left:0;top:38px;filter:drop-shadow(0 9px 16px rgba(20,60,150,.32))">${LOGO(100)}</div></div></div>`}}
+  else if(t<20.1){bg=CYAN(t-13.6);h+=`<div class="full" style="background:${MINT(t-20)};opacity:${lin(t,19.72,20.04)}"></div>`;const a=eo5(lin(t,16.5,17.0)),b=eo5(lin(t,16.72,17.22)),ex=qin(lin(t,19.72,20.08));
+    const dr=(t-16.5)*4;
+    h+=`<div class="full" style="overflow:visible;transform:translateY(${-820*ex}px)">${win(86-dr,44+720*(1-a),t,{move:lin(t,17.75,18.35)})}<div class="a" style="left:${58-dr*.2}px;top:${mixn(820,268,b)}px;width:392px;height:334px">${halo(t+1,26,1)}<div class="a" style="inset:0;border-radius:26px;background:#fff;box-shadow:0 26px 60px rgba(20,60,140,.2)">${stepsPanel(t)}</div></div></div>`}
+  else{ // mint: the lines step aside for the drafts, then the ride home
+    const sh=eio(lin(t,23.0,23.3)),sl=qin(lin(t,23.38,23.78));
+    if(sl<1){const sp=eio(lin(t,20.98,21.4)),ca=eo5(lin(t,21.1,21.62)),cu=eo5(lin(t,21.5,21.95)),kn=eio(lin(t,22.0,22.42)),ok=lin(t,22.42,22.62);
+      const [x,y,w,hh,r]=framed(sh);
+      const KW=404,kx=kn*(KW-64),msg=(i,c,n)=>{const m=eo5(lin(t,21.2+i*.09,21.55+i*.09));return `<div style="display:flex;align-items:center;gap:14px;height:62px;margin-top:10px;padding:0 16px;border-radius:16px;background:#f1f8f3;opacity:${m};transform:translateY(${18*(1-m)}px)"><span style="width:34px;height:34px;border-radius:12px;background:${c};color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600">${n[0]}</span><span style="font-size:17.5px;line-height:1.25"><b style="font-weight:600">Hi ${n}</b><br><span style="color:#5d6a63">Your paddle moves to Saturday</span></span></div>`};
+      const inner=`<div class="full" style="background:${MINT(t-20)}"><div class="full" style="overflow:visible;transform:translateX(${-302*sp}px) scale(${1-.3*sp})">${tuck('nothing sends',t,20.06,218,40,99)}${tuck('without you',t,20.3,356,40,99)}</div>
+       <div class="a" style="left:${704+640*(1-ca)}px;top:128px;width:500px;height:464px;border-radius:32px;background:rgba(255,255,255,.95);box-shadow:0 18px 54px rgba(40,130,80,.22);padding:28px 32px"><div style="font-size:25px;font-weight:500;letter-spacing:-.015em;margin-bottom:16px">${ok?'Nine guests know':'Nine messages, ready to go'}</div>${msg(0,'#ff8a3a','Ana')}${msg(1,'#1f63e6','Milo')}${msg(2,'#1e9a55','Teresa')}
+       <div style="font-size:15.5px;color:#7b8a82;margin:11px 0 0 4px">and six more</div>
+       <div class="a" style="left:48px;bottom:26px;width:${KW}px;height:64px;border-radius:32px;background:#e4ebf5;overflow:hidden"><div class="a" style="left:0;top:0;bottom:0;width:${kx+64}px;border-radius:32px;background:${ok?'#1e9a55':'#1f63e6'}"></div><div class="a" style="inset:0;display:grid;place-items:center;font-size:21px;font-weight:500;color:${ok?'#fff':'#5d6a78'};opacity:${ok?ok:1-lin(kn,.1,.5)}">${ok?'Sent':'Slide to send'}</div>
+        <div class="a" style="left:${kx+6}px;top:6px;width:52px;height:52px;border-radius:26px;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.18)">${ok?TICK(30,'#1e9a55',ok):`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="#1f63e6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`}</div></div></div>
+       ${cu>0?CUR(mixn(1230,790,cu)+kx,mixn(760,552,cu),kn>0&&kn<1?.98:1.08):''}</div>`;
+      h+=`<div class="full" style="overflow:visible;transform:translateX(${-1300*sl}px)"><div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${r}px;overflow:hidden"><div class="a" style="width:1280px;height:720px;transform-origin:0 0;transform:scale(${w/1280})">${inner}</div></div></div>`}
+    if(t>23.4){bg='#fdfdfe';const i=1-eo5(lin(t,23.44,24.0)),b=eio(lin(t,23.7,24.4)),k=1+.05*lin(t,23.4,28.6),n=Math.max(0,Math.min(113,Math.round((t-23.44)*30)));toy('home',n/30,0,0,1,1,0,t,0);
+      h=`<div class="full" style="background:${BLUE(t)};opacity:${b}"></div>`+h+`<div class="a" style="left:${672+760*i}px;top:52px;width:548px;height:616px">${halo(t,38,1)}<div class="a" style="inset:0;border-radius:38px;overflow:hidden"><img src="out/home/${String(n).padStart(4,'0')}.jpg" style="position:absolute;height:616px;width:1095px;left:${-(1095*.548-274)}px;top:0;transform:scale(${k});transform-origin:55% 45%"></div></div>`;
+      const row=(x,t0,y,sz)=>{const e=eo5(lin(t,t0,t0+.5)),o=eio(lin(t,t0,t0+.4));return o>0?`<div class="a" style="left:76px;top:${y+46*(1-e)}px;font-size:${sz}px;line-height:1;letter-spacing:-.035em;color:#1a1e22;white-space:nowrap;opacity:${o}">${x}</div>`:''};
+      h+=row('let the week',23.95,196,104)+row('carry itself',24.25,304,104)+row(`<span style="display:flex;align-items:center;gap:18px">${LOGO(62)}Pellowin</span>`,24.85,468,58)}}
+  S.style.background=bg;S.innerHTML=h}
+// a wide strip of the ride opens from a line, plays, then closes into the cable
+function strip(t,x,y,w,h,r,g,op){return `<div class="a" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${g>0&&h>40?halo(t,r,g):''}<div class="a" style="inset:0;border-radius:${r}px;overflow:hidden;opacity:${op}"><div class="a" style="left:50%;top:50%;width:1140px;height:641px;transform:translate(-50%,-47%)">${toy('down',t-11.33,0,0,1140,641,0,t,0)}</div></div></div>`}
+function downRide(t){const u=eo5(lin(t,11.33,11.85)),h=mixn(6,404,u);return strip(t,70,360-h/2,1140,h,mixn(3,40,u),1,1)}
+const READY=()=>{const w=WAIT;WAIT=[];return Promise.all(w).then(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))))};
+</script>
