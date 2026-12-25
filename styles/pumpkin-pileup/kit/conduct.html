@@ -1,0 +1,46 @@
+<!doctype html><meta charset=utf-8><canvas id=main></canvas><script src=pp.js></script><script>
+
+// Conduct: the same papers, now blue, spin round him. One clap and they snap into a curved wall; then a close look at one tile. 6.6 s
+const X0=960,Y0=690,CLAP=1.72;
+const RNG=[[330,500],[512,700],[712,930]],G=.0105;
+const CELLS=[];{let n=0;const cols=[8,11,14];RNG.forEach((r,ri)=>{const A0=-Math.PI-.36,A1=.36,m=cols[ri],d=(A1-A0)/m;for(let i=0;i<m;i++){n++;CELLS.push({r0:r[0],r1:r[1],a0:A0+i*d+G*500/r[0],a1:A0+(i+1)*d,n,ri,i})}})}
+const BIG=CELLS.find(q=>q.ri==1&&q.i==8);
+const FC=[K.bl,K.li,K.na,K.wh,K.ice,K.bl,K.bg,K.wh,K.na,K.li];
+const arc=(r0,r1,a0,a1)=>{const o=[],k=Math.max(4,Math.ceil((a1-a0)*14));for(let i=0;i<=k;i++){const a=mix(a0,a1,i/k);o.push([Math.cos(a)*r1,Math.sin(a)*r1])}for(let i=k;i>=0;i--){const a=mix(a0,a1,i/k);o.push([Math.cos(a)*r0,Math.sin(a)*r0])}return o};
+function cell(q,k,t){const col=q===BIG?K.bl:FC[(q.n*7+q.ri)%10],m=(q.a0+q.a1)/2,rm=(q.r0+q.r1)/2,h=(q.r1-q.r0)/2*k,w=(q.a1-q.a0)/2*k,wave=t>2.7&&t<4.5?Math.max(0,Math.cos((m-mix(-Math.PI-.8,.9,P(t,2.9,3.9)))*2.6))*Math.sin(P(t,2.7,4.4)*Math.PI)*16:0;
+ const s=arc(rm-h+wave,rm+h+wave,m-w,m+w);fill(s,col,q.n,{amp:.8,boil:false});if(col==K.wh)line(s,K.ink,1.8,q.n,{closed:true,amp:.6,boil:false});if(k<.95)return;
+ const lt=col==K.wh||col==K.li||col==K.ice,f=lt?K.bl:K.wh,f2=lt?K.na:'#A9BDFF',g=P(t,CLAP+.45+q.n*.012,CLAP+.95+q.n*.012);
+ at(Math.cos(m)*(rm+wave),Math.sin(m)*(rm+wave),m+Math.PI/2,1,()=>{if(q===BIG)return big(t);const v=q.n%6,W2=(q.a1-q.a0)*rm*.30,H2=(q.r1-q.r0)*.28;
+  if(v==0){for(let i=0;i<4;i++){c.fillStyle=i%2?f2:f;const hh=H2*2*(.35+.65*rnd(q.n+i))*g;c.fillRect(-W2+i*W2*.52,H2-hh,W2*.38,hh)}}
+  else if(v==1){c.fillStyle=f;for(let i=0;i<4;i++)c.fillRect(-W2,-H2+i*H2*.55,W2*2*(i==3?.55:1)*g,7)}
+  else if(v==2){c.fillStyle=f;c.beginPath();c.moveTo(0,0);c.arc(0,0,H2*.95,-1.57,-1.57+TAU*.72*g);c.fill();c.fillStyle=f2;c.beginPath();c.moveTo(4,-4);c.arc(4,-4,H2*.95,-1.57+TAU*.72*g,-1.57+TAU*g);c.fill()}
+  else if(v==3){const z=H2*1.0;c.fillStyle=f;c.beginPath();c.moveTo(-z*1.2,0);c.lineTo(0,-z);c.lineTo(z*1.2,0);c.fill();c.fillStyle=f2;for(let i=0;i<4;i++)c.fillRect(-z+i*z*.56,0,z*.28,z*.9*g)}
+  else if(v==4){c.strokeStyle=f;c.lineWidth=9;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-H2*.8,0);if(g>.3)c.lineTo(-H2*.2,H2*.6);if(g>.6)c.lineTo(H2*.9,-H2*.7);c.stroke()}
+  else{for(let a=0;a<3;a++)for(let b=0;b<3;b++){c.fillStyle=(a+b+q.n)%3?f:f2;const z=W2*.5*g;c.fillRect(-W2+a*W2*.72,-H2+b*H2*.72,z,H2*.5)}}})}
+function big(t){const g=io(P(t,4.55,5.5)),n=Math.round(96*g);c.save();c.scale(.92,.92);text(String(n),-66,-14,62,K.wh,800);const w=c.measureText(String(n)).width;text('/96',-66+w+5,-14,28,'#C9D6FF',600);text('stalls booked',-66,10,17.5,K.wh,600);for(let i=0;i<7;i++){const h=[10,16,15,25,31,39,50][i]*cl(g*7-i*.85,0,1);c.fillStyle=i==6?K.wh:'#A9BDFF';c.fillRect(-66+i*19.5,74-h,13,h)}c.fillStyle='#A9BDFF';c.fillRect(-66,76,130,2);c.restore()}
+const NP=18,PK=['cake','stalls','rain','tent','rota','bill','mail','list','note','bell'];
+function render(t){start(t);bg(K.wbg);
+ const zk=io(P(t,3.95,4.65)),bm=(BIG.a0+BIG.a1)/2,bx=X0+Math.cos(bm)*606,by=Y0+Math.sin(bm)*606,Z=mix(1,2.75,zk),fx=mix(960,bx,zk),fy=mix(540,by,zk),SX=960+330*zk,SY=540-60*zk,rot=-(bm+Math.PI/2)*zk*.8;
+ c.save();c.translate(SX,SY);c.scale(Z,Z);c.rotate(rot);c.translate(-fx,-fy);
+ const land=.34;
+ // the wall
+ if(t>CLAP){c.save();c.translate(X0,Y0);const sn=P(t,CLAP,CLAP+.6);c.rotate((1-out5(sn))*-.55);for(const q of CELLS){const k=back(P(t,CLAP+.02+q.ri*.09+rnd(q.n)*.14,CLAP+.36+q.ri*.09+rnd(q.n)*.14));if(k>0)cell(q,k,t)}c.restore()}
+ // the ring of papers, back half
+ const sp_=t<CLAP?t*2.5+.5*t*t:CLAP*2.5+.5*CLAP*CLAP+(t-CLAP)*2,pr=front=>{if(t>CLAP+.3)return;for(let i=0;i<NP;i++){const a=i/NP*TAU+sp_,z=Math.sin(a);if((z>0)!==front)continue;const inn_=back(P(t,.1+i*.02,.5+i*.02)),fl=P(t,CLAP,CLAP+.26),rr=mix(610,760,fl)*inn_,x=X0+Math.cos(a)*rr,y=Y0-120+z*mix(235,330,fl)*inn_+Math.sin(t*6+i*2)*22,s=(.72+z*.14)*inn_*(1-fl*.75);if(s>0.02)at(x,y,Math.sin(t*3+i*1.7)*.35,s,()=>paper(PK[i%10],i+2,'l'))}};
+ pr(false);
+ // Digby
+ const S=1.12,p=act([[0,pose({mouth:'grin',hl:[-92,-60],hr:[92,-60],fl:[-44,76],fr:[44,76],pitch:.1})],[land,pose({mouth:'grin',hl:[-84,-40],hr:[84,-40]})],[.55,pose({mouth:'o',yaw:-.6,look:[-.8,0],hl:[-70,60],hr:[70,60],roll:-.08})],[.95,pose({mouth:'o',yaw:.65,look:[.8,0],hl:[-70,60],hr:[70,60],roll:.08})],[1.2,pose({mouth:'flat',yaw:0,look:[0,.2],hl:[-64,40],hr:[64,40]})],[1.45,pose({mouth:'flat',brow:0,hl:[-110,-34],hr:[110,-34],pitch:-.05})],[CLAP-.06,pose({mouth:'flat',hl:[-114,-40],hr:[114,-40],blink:0})],[CLAP+.03,pose({mouth:'flat',hl:[-9,10],hr:[9,10],blink:1,sq:.07}),inn],[CLAP+.3,pose({mouth:'o',hl:[-14,12],hr:[14,12],blink:0,pitch:-.12,look:[0,-.7]})],[2.55,pose({mouth:'smile',hl:[-14,12],hr:[14,12],pitch:-.16,yaw:-.3,look:[-.5,-.7]})],[2.9,pose({mouth:'smile',yaw:-.7,look:[-.7,-.5],hl:[-108,-30],hr:[50,50],roll:-.08,lean:-.08})],[3.4,pose({mouth:'grin',yaw:-.05,look:[0,-.8],hl:[-70,-84],hr:[70,-70],roll:0,pitch:-.2})],[3.85,pose({mouth:'grin',yaw:.7,look:[.7,-.6],hl:[-62,40],hr:[100,-66],roll:.08,lean:.08,pitch:-.1})],[4.6,pose({mouth:'smile',yaw:.75,look:[.7,-.6],hl:[-62,60],hr:[98,-70],roll:.08,lean:.1,pitch:-.15})],[5.45,pose({mouth:'smile',yaw:.75,look:[.7,-.6],hl:[-62,60],hr:[98,-70],roll:.08,lean:.1,pitch:-.15})],[5.7,pose({mouth:'grin',yaw:.05,look:[0,0],hl:[-62,60],hr:[100,-64],roll:-.07,lean:.06,pitch:0})],[6.6,pose({mouth:'grin',yaw:.05,look:[0,0],hl:[-62,60],hr:[100,-64],roll:-.05,lean:.06,pitch:0})]],t);
+ const dr=P(t,0,land);p.x=X0;p.y=Y0+120-(1-dr)*(1-dr)*900;if(t<.62&&t>=land)p.sq=.2*Math.exp(-(t-land)*11)*Math.cos((t-land)*22);p.pl=t>1.6&&t<2.8?'flat':'open';p.pr=t>3.5?'point':t>1.6&&t<2.8?'flat':'open';if(t>CLAP-.05&&t<2.6){p.al=-1.25;p.ar=-1.9}
+ p.blink=Math.max(p.blink,t>2.3?autoBlink(t,4):0);const vx=(act([[2.55,pose({x:0})],[2.9,pose({x:-1})],[3.4,pose({x:.2})],[3.85,pose({x:1})],[4.1,pose({x:0})]],t).x);p.tie=-vx*.5*(t>2.55&&t<4.1?1:0);if(t>4.7&&t<5.6)p.hr=[98,-70+Math.sin(t*20)*3];
+ const big_=t>3.95;
+ if(!big_)digby(p,S,{world:'l'});c.restore();
+ c.save();c.translate(SX,SY);c.scale(Z,Z);c.rotate(rot);c.translate(-fx,-fy);pr(true);
+ if(t<land+.35&&t>land)for(const k of[-1,1])line([[X0+k*(70+(t-land)*200),Y0+232],[X0+k*(110+(t-land)*330),Y0+226]],K.ink,3,77+k);
+ // clap marks
+ if(t>CLAP&&t<CLAP+.26)for(let i=0;i<9;i++){const a=-Math.PI+i*Math.PI/8,r=60+(t-CLAP)*420;line([[X0+Math.cos(a)*r,Y0+14+Math.sin(a)*r],[X0+Math.cos(a)*(r+46),Y0+14+Math.sin(a)*(r+46)]],K.bl,5,80+i)}
+ c.restore();
+ // for the close look he steps up to us while the camera moves in
+ if(big_){const s=zk,wg=P(t,5.75,5.95),q={...p,x:mix(p.x,430,s),y:mix(p.y,1010,s)-Math.abs(Math.sin(s*Math.PI*2))*34,blink:(t>5.5&&t<5.66)||(t>6.2&&t<6.33)?1:p.blink};q.roll+=Math.sin((t-5.75)*9)*.07*wg;q.pitch=Math.sin((t-5.75)*9)*.08*wg;q.hr=[q.hr[0]+Math.sin((t-5.75)*16)*13*wg,q.hr[1]];digby(q,mix(S,2.35,s),{world:'l',lw:1.9})}
+}
+
+</script>

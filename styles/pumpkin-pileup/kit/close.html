@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><canvas id=main></canvas><script src=pp.js></script><script>
+
+// Close: he comes up behind the name, leans on it and waves. 3.2 s
+function tentMark(x,y,s){at(x,y,0,s,()=>{c.fillStyle=K.bl;c.beginPath();c.moveTo(-60,4);c.lineTo(0,-58);c.lineTo(60,4);c.fill();c.fillStyle=K.na;for(const i of[-48,-8,32])c.fillRect(i,4,18,52);c.fillStyle=K.bl;c.fillRect(-2.5,-84,5,30);c.beginPath();c.moveTo(2,-84);c.lineTo(28,-74);c.lineTo(2,-64);c.fill()})}
+function render(t){start(t);bg(K.wbg);
+ const k=back(P(t,.3,.72)),dip=t>.55&&t<1.1?Math.exp(-(t-.55)*8)*Math.sin((t-.55)*22)*7:0,w=P(t,1.05,1.3),wv=Math.sin((t-1.1)*17)*.5+.5;
+ const p=act([[0,pose({pitch:.15,look:[0,.3],mouth:'smile',hl:[-74,8],hr:[74,8]})],[.75,pose({pitch:.1,look:[0,.2],mouth:'smile',hl:[-74,8],hr:[74,8]})],[1.1,pose({pitch:0,yaw:.2,look:[0,0],mouth:'grin',roll:.09,hl:[-74,8],hr:[92,-62]})],[2.3,pose({pitch:0,yaw:.2,look:[0,0],mouth:'grin',roll:.09,hl:[-74,8],hr:[92,-62]})],[2.6,pose({pitch:.1,yaw:-.1,roll:-.04,look:[0,.2],mouth:'smile',hl:[-74,8],hr:[74,8]})]],t);
+ p.x=960;p.y=mix(900,610,k)+dip;p.pl='flat';p.pr=t>.95&&t<2.45?'open':'flat';p.al=1.5;p.ar=t>.95&&t<2.45?-1.5+(wv-.5)*.7:1.5;if(t>.95&&t<2.4)p.hr=[92+(wv-.5)*20,p.hr[1]];p.blink=(t>.8&&t<.95)||(t>2.45&&t<2.6)?1:0;
+ c.save();c.beginPath();c.rect(0,0,W,560);c.clip();digby({...p,hl:[-20,60],hr:t>.95&&t<2.45?p.hr:[20,60]},1.6,{world:'l'});c.restore();
+ // the name covers his lower half
+ const s=back(P(t,.0,.35));c.save();c.translate(960,640+dip);c.scale(s,s);c.font='800 190px SG';c.letterSpacing='-6px';const nw=c.measureText('Marquill').width,tot=nw+170,x=-tot/2;c.fillStyle=K.wbg;c.fillRect(-tot/2-60,-88,tot+120,300);line([[-tot/2-20,-90],[tot/2+20,-88]],K.ink,3.2,5);tentMark(x+66,48,1.12);text('Marquill',x+162,104,190,K.ink,800,'left',-6);c.restore();
+ if(s>.9){for(const i of[0,1]){if(i&&t>.95&&t<2.45)continue;const kk=P(t,.45,.6);if(kk<=0)continue;c.save();c.translate(960+(i?1:-1)*118,546+dip+(1-kk)*40);c.scale(1.6,1.6);if(kk>=.99)paw([0,0],1.5,'flat',i,false,2,40+i);c.restore()}}
+ const a=P(t,.95,1.3);c.globalAlpha=out(a);text('The whole fete, on one page.',960,872,50,K.bg,500,'center');c.globalAlpha=1;
+}
+
+</script>

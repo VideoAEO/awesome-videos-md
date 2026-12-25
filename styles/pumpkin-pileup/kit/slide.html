@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><canvas id=main></canvas><script src=pp.js></script><script>
+
+// Slide: a ring slide winds down out of the dark. Halfway, the world turns white and everything on him turns blue. 3.6 s
+const CX=960,AX=430,TURN=560,TOP=-420,EDGE=1150,N=3.15;      // slide centre, width, drop per turn, start, where the white begins
+const pt=u=>{const a=u*TAU;return{x:CX+Math.sin(a)*AX,y:TOP+u*TURN+Math.cos(a)*-70,z:Math.cos(a)}};    // z<0 is behind the pole
+const uAt=t=>{const k=P(t,.12,2.62);return .02+(N-.02)*(.55*k+.45*k*k)};
+const lerpC=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16));const A=h(a),B=h(b);return`rgb(${A.map((v,i)=>Math.round(mix(v,B[i],k))).join()})`};
+const ST=[[-500,'#B9531C'],[250,'#F47127'],[850,'#FFB67C'],[1180,'#CFC0F0'],[1420,'#7E9DFF'],[1700,'#5F86FF'],[2200,'#D9D3FB']];
+const colAt=y=>{for(let i=1;i<ST.length;i++)if(y<ST[i][0])return lerpC(ST[i-1][1],ST[i][1],cl((y-ST[i-1][0])/(ST[i][0]-ST[i-1][0])));return ST.at(-1)[1]};
+const RAD=94;
+function part(front){const n=Math.round((N-.055)*150);for(let i=0;i<=n;i++){const a=pt(i/150);if((a.z>=0)!==front)continue;c.fillStyle=lerpH(colAt(a.y),front?0:.2*cl(-a.z*1.6));c.beginPath();c.arc(a.x,a.y,RAD,0,TAU);c.fill()}}
+const lerpH=(s,k)=>{if(!k)return s;const v=s[0]=='#'?[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)):s.match(/\d+/g).map(Number);return`rgb(${v.map(x=>Math.round(x*(1-k))).join()})`};
+function rings(front,near){const m=Math.round(N*16);for(let i=0;i<=m;i++){const u=i/16,a=pt(u),b=pt(u+.004);if((a.z>=0)!==front)continue;const an=Math.atan2(b.y-a.y,b.x-a.x);c.strokeStyle='rgba(255,255,255,.92)';c.lineWidth=3;c.beginPath();c.ellipse(a.x,a.y,26,RAD,an,near?-Math.PI/2:Math.PI/2,near?Math.PI/2:Math.PI*1.5);c.stroke()}}
+const edgeY=x=>EDGE+Math.sin(x*.006+T*2.2)*26+(x-960)*.10;
+function half(light,f){c.save();c.beginPath();c.moveTo(-200,light?4000:-2000);for(let x=-200;x<=2640;x+=40)c.lineTo(x,edgeY(x));c.lineTo(2640,light?4000:-2000);c.closePath();c.clip();f();c.restore()}
+// the open end of the slide
+function mouth_(){const e=pt(N),b=pt(N+.02),r=Math.atan2(b.y-e.y,b.x-e.x);const seg=[];for(let i=0;i<=8;i++){const q=pt(N-.08+i*.01);seg.push([q.x,q.y])}fill(tube(seg,RAD,RAD,false,false),colAt(e.y),419,{boil:false});at(e.x,e.y,r,1,()=>{fill(circ(0,0,40,RAD+5),'#8FA6FF',420,{boil:false});fill(circ(5,0,29,RAD-13),K.na,421,{boil:false});line(circ(0,0,40,RAD+5),K.ink,2.2,420,{closed:true,boil:false})})}
+function render(t){start(t);bg(K.bg);const u=uAt(t),q=pt(Math.min(u,N)),cy=mix(120,q.y+60,io(P(t,.0,.7))),end=1600,camy=Math.min(cy,end),DOWN=520*io(P(t,2.7,3.4));
+ c.translate(-430*io(P(t,2.55,3.3)),540-camy-DOWN);
+ half(true,()=>{c.fillStyle=K.wbg;c.fillRect(-200,EDGE-300,2900,4000)});
+ for(let i=0;i<16;i++){const y=-500+i*110+rnd(i)*60,x=rnd(i+4)<.5?60+rnd(i+7)*330:1530+rnd(i+7)*330;if(y<EDGE-170)at(x,y+Math.sin(t*1.5+i)*8,(rnd(i+1)-.5)*.8,.8,()=>paper(KINDS[(i*3)%10],i+2))}
+ // what he looks like at this moment
+ const a=pt(u),b=pt(u+.09),a_=pt(u-.09),dir=Math.atan2(b.y-a_.y,b.x-a_.x),front=a.z>=-.72,sgn=Math.cos(a.z>=0?dir:dir)>=0?1:-1;
+ const wob=Math.sin(t*15)*8,out_=t>2.62,k=P(t,2.62,3.6);
+ // feet first, arms up, body along the slide
+ let p=pose({x:a.x,y:a.y,r:dir-Math.PI/2,yaw:.35*Math.sin(t*3),brow:t<1.5?-1:0,mouth:t<1.35?'yell':'grin',hl:[-32,-98+wob],hr:[32,-98-wob],fl:[-18,96+wob*.6],fr:[18,96-wob*.6],pitch:-.1,look:[0,.5],tie:-.2,blink:t>1.32&&t<1.48?1:0});
+ const S=.86,draw=()=>{half(false,()=>digby(p,S));half(true,()=>digby(p,S,{world:'l'}))};
+ const pole=()=>{for(const light of[false,true])half(light,()=>{const col=light?K.ice:'#453E43',c2=light?K.na:K.wh;c.fillStyle=col;c.fillRect(CX-150,TOP-500,300,4200);c.save();c.beginPath();c.rect(CX-150,TOP-500,300,4200);c.clip();c.fillStyle=c2;for(let y=TOP-800;y<3400;y+=250){c.beginPath();c.moveTo(CX-150,y);c.lineTo(CX+150,y+190);c.lineTo(CX+150,y+290);c.lineTo(CX-150,y+100);c.fill()}c.restore();line([[CX-150,TOP-500],[CX-150,3400]],light?K.ink:K.bg,2.4,400,{boil:false});line([[CX+150,TOP-500],[CX+150,3400]],light?K.ink:K.bg,2.4,401,{boil:false})})};
+ part(false);rings(false,false);if(!front&&!out_)draw();rings(false,true);pole();part(true);rings(true,false);if(front&&!out_)draw();rings(true,true);mouth_();
+ // shot out of the end, straight at us
+ if(out_){const e=pt(N),w=t-2.62,m=out(P(t,2.62,3.0)),x=e.x+520*out(P(t,2.6,3.45))-60*k,y=e.y+20-900*w+1250*w*w*1.05+DOWN*.95,s=mix(S,2.3,io(P(t,2.68,3.6)));
+  const fly=pose({r:0,mouth:'grin',look:[0,.2],hl:[-96,-54+wob],hr:[96,-54-wob],fl:[-52,76+wob],fr:[52,76-wob],kl:1,kr:-1,tie:-.2});let q=mixPose({...p,r:dir-Math.PI/2},fly,m);q.x=x;q.y=y;digby(q,s,{world:'l'})}
+}
+
+</script>

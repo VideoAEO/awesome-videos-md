@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><canvas id=main></canvas><script src=pp.js></script><script>
+
+// Clock: he braces the two hands of a giant clock apart. Three ticks later there is no room left. 3.6 s
+const PX=960,PY=1110,R=1010,HIP=400;      // the pivot, the dial, how high his hips are above the pivot
+const TICK=[[.75,27,20],[1.45,20,13.5],[2.15,13.5,7.6]],POPT=3.05;
+const ang=t=>{let a=27;for(const[s,f,g]of TICK){const k=P(t,s,s+.5);if(k>0)a=mix(f,g,k<1?sp(k*.5,3.2,11):1)}if(t>POPT)a=mix(7.6,0,inn(P(t,POPT,POPT+.12)));if(t<.3)a=mix(36,27,back(P(t,0,.3)));return a*Math.PI/180};
+function render(t){start(t);bg(K.bg);const a=ang(t),hx=h=>h*Math.tan(a);let sh=0;for(const[s]of TICK){const d=t-s-.03;if(d>0&&d<.3)sh+=Math.sin(d*90)*7*(1-d/.3)}c.translate(0,sh);
+ // white wedge with the scribbles of his day inside it
+ const w=[[PX,PY]];for(let i=0;i<=16;i++){const q=-a+2*a*i/16;w.push([PX+Math.sin(q)*R,PY-Math.cos(q)*R])}
+ if(t<POPT+.12){fill(w,K.wh,300,{boil:false});c.save();trace(w,true);c.clip();
+  const sq=Math.min(1,a/.471);at(PX,PY-HIP-170,0,[Math.max(.12,sq),1],()=>{
+   const j=Math.floor(t*7.5)%3;line([[-400,-60],[-370,-300],[-340,-150],[-300,-420],[-250,-190],[-190,-330],[-150,-250]].map((v,i)=>[v[0]+(rnd(i+j*7)-.5)*18,v[1]+(rnd(i+j*5)-.5)*22]),K.or,5,310);line([[400,-60],[370,-280],[340,-140],[310,-440],[250,-210],[200,-350],[150,-260]].map((v,i)=>[v[0]+(rnd(i+j*9)-.5)*18,v[1]+(rnd(i+j*3)-.5)*22]),K.or,5,311);
+   for(let i=0;i<9;i++){const q=-1.15+i*.2875+(rnd(i+j)-.5)*.05,r0=225+(i%2)*22,r1=r0+70+rnd(i+j*3)*70;line([[Math.sin(q)*r0,-180-Math.cos(q)*r0],[Math.sin(q)*r1,-180-Math.cos(q)*r1]],K.ink,3,320+i)}});
+  c.restore()}
+ // dial ring and hour marks
+ c.strokeStyle=K.or;c.lineWidth=46;c.beginPath();c.arc(PX,PY,R+22,0,TAU);c.stroke();
+ for(let i=-6;i<=6;i++)at(PX,PY,i*Math.PI/30*1.0,1,()=>{c.fillStyle=i%5==0?K.wh:K.pe;c.fillRect(i%5==0?-5:-3,-R-44,i%5==0?10:6,i%5==0?44:24)});
+ // Digby
+ if(t<POPT+.55){const u=P(t,POPT,POPT+.55);let p;
+  const tight=1-P(a*180/Math.PI,7.6,27),m=(h,g)=>Math.max(8,hx(h)-g);        // room at height h, minus half of the clock hand
+  const S=1.75,sqz=-.42*P(tight,.62,1),sx=S*(1+sqz*.5),sy=S*(1-sqz);
+  const hipY=PY-HIP-30*tight,handY=hipY-(225+60*tight),handH=PY-handY,footH=PY-(hipY+80*S*.9);
+  const face=t<.7?{mouth:'grit',look:[Math.sin(t*7)>0?.7:-.7,0]}:t<1.4?{mouth:'grit',look:[t<1.1?-.8:.8,0]}:t<2.15?{mouth:'yell',look:[0,.3]}:{mouth:t<2.6?'o':'flat',look:[t<2.6?0:.0,t<2.6?-.2:.35]};
+  p=pose({x:PX+Math.sin(t*31)*(t<2.2?2.2:0),y:hipY,brow:-1,...face,hl:[-(Math.min(150*sx,m(handH,46)))/sx,(handY-hipY)/sy+82],hr:[(Math.min(150*sx,m(handH,46)))/sx,(handY-hipY)/sy+82],pl:'flat',pr:'flat',al:Math.PI+.9,ar:-.9,fl:[-Math.min(104,(m(footH,44))/sx),80*S*.9/sy],fr:[Math.min(104,(m(footH,44))/sx),80*S*.9/sy],kl:1,kr:-1,sq:sqz,blink:t>2.62&&t<2.8?1:0});
+  if(tight>.75){p.hl=[-26,-104];p.hr=[26,-104];p.al=-1.7;p.ar=-1.44;p.front='head'}
+  if(t>POPT){p.y=hipY-1500*u*(1.9+u*.9);p.sq=mix(-.5,-.1,u);p.mouth='yell';p.look=[0,-.8];p.tie=-.2;p.hl=[-40,-100];p.hr=[40,-100];p.fl=[-14,98];p.fr=[14,98]}
+  digby(p,S)}
+ // the two hands
+ for(const k of[-1,1])at(PX,PY,k*a,1,()=>{const q=[[-24,20],[24,20],[13,-R+60],[0,-R+34],[-13,-R+60]].map(v=>[v[0]+k*18,v[1]]);fill(q,K.or,330+k,{boil:false});line(q,K.ink,2,330+k,{closed:true,boil:false})});
+ c.fillStyle=K.or;c.beginPath();c.arc(PX,PY-20,62,0,TAU);c.fill();c.fillStyle=K.wh;c.beginPath();c.arc(PX,PY-20,17,0,TAU);c.fill();
+ // papers burst out with him
+ if(t>POPT){const u=t-POPT;for(let i=0;i<26;i++){const q=-1.25+2.5*rnd(i+3),v=1500+rnd(i+9)*1500,x=PX+Math.sin(q)*v*u*(1-.3*u),y=PY-700-Math.cos(q)*v*u*.8+900*u*u,cu=Math.sin(u*9+i),g=Math.min(1,.12+u*(5+rnd(i+2)*4));at(x,y,(rnd(i)-.5)*3+u*(rnd(i+5)-.5)*7,[(1.1+rnd(i)*.5)*g,(1.1+rnd(i)*.5)*(.55+.45*cu)*g],()=>paper(KINDS[i%10],i+2))}}
+}
+
+</script>

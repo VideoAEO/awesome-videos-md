@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><canvas id=main></canvas><script src=pp.js></script><script>
+
+// Pileup: three papers land on him one at a time, then all of them. A white flag comes up. 5.3 s
+const S=1.72,CX=960,HY=880;
+const SMALL=[['cake',.45,1.12,0],['stalls',.95,1.66,1],['rain',1.5,2.2,2]];
+const PILE=[];{let n=0;const hAt=x=>1080-(560-Math.pow(Math.abs(x-960)/960,2)*330);for(let r=0;r<9;r++)for(let q=0;q<13;q++){const x=-20+q*165+(r%2?82:0)+(rnd(n+3)-.5)*70,y=1110-r*72+(rnd(n+9)-.5)*40;if(y<hAt(x)+40){n++;continue}PILE.push({k:KINDS[Math.floor(rnd(n*3.7+1)*KINDS.length)],x,y,r:(rnd(n+21)-.5)*.95,t:2.78+(1110-y)/620*.95+rnd(n+5)*.28,s:1.12+rnd(n+8)*.3,seed:n+2,w:(rnd(n+2)-.5)*2});n++}}
+function render(t){start(t);bg(K.bg);
+ const drop=P(t,0,.3),land=t>.3?sp((t-.3)/.5,1.4,5):0;
+ const A={y:HY,mouth:'o',brow:-1};
+ const keys=[[.3,pose({hl:[-70,-20],hr:[70,-20],mouth:'grit',brow:-1})],[.62,pose({pitch:-.3,roll:.05,mouth:'flat',brow:-1,look:[-.4,-.8],hl:[-62,60],hr:[62,60]})],[.86,pose({yaw:-.45,pitch:-.35,mouth:'o',look:[-.6,-.8],hl:[-84,-60],hr:[62,52]})],[1.12,pose({yaw:-.55,pitch:-.2,mouth:'o',look:[-.6,-.4],hl:[-104,-64],hr:[62,52],lean:-.06})],[1.24,pose({yaw:-.55,pitch:.05,mouth:'flat',brow:-1,look:[-.6,.2],hl:[-108,8],hr:[62,44],lean:-.13}),out],[1.42,pose({yaw:.5,pitch:-.3,mouth:'o',brow:-1,look:[.6,-.8],hl:[-106,-4],hr:[88,-62],lean:.05})],[1.66,pose({yaw:.55,pitch:-.2,mouth:'o',brow:-1,look:[.6,-.4],hl:[-106,-4],hr:[106,-60],lean:.07})],[1.78,pose({yaw:.5,pitch:.05,mouth:'grit',brow:-1,look:[.6,.3],hl:[-104,0],hr:[112,14],lean:.13}),out],[1.98,pose({yaw:0,pitch:-.4,mouth:'wob',brow:-1,look:[0,-1],hl:[-106,2],hr:[108,8]})],[2.2,pose({yaw:0,pitch:-.4,mouth:'wob',brow:-1,look:[0,-1],hl:[-106,2],hr:[108,8]})],[2.3,pose({yaw:0,pitch:.1,mouth:'flat',brow:-1,look:[0,-.2],hl:[-106,14],hr:[108,18],sq:.14}),out],[2.44,pose({pitch:0,mouth:'flat',brow:-1,look:[0,0],hl:[-106,4],hr:[108,8]})],[2.76,pose({pitch:-.1,mouth:'flat',brow:-1,look:[0,-.4],hl:[-106,4],hr:[108,8]})],[2.98,pose({pitch:0,mouth:'yell',brow:-1,look:[0,-.6],hl:[-106,-20],hr:[108,-20]})]];
+ let p=act(keys,t);p.x=CX;p.y=HY-(1-drop)*(1-drop*.2)*1200;p.blink=t>2.36&&t<2.6?1:autoBlink(t,7);p.pl=t>1.1?'flat':'open';p.pr=t>1.64?'flat':'open';if(t>=.3&&t<.62)p.sq=.24*Math.exp(-(t-.3)*11)*Math.cos((t-.3)*22);p.fl=[-30,94];p.fr=[30,94];
+ if(t<.3){p=pose({x:CX,y:p.y,r:(1-drop)*-.5,mouth:'yell',brow:-1,hl:[-86,-60],hr:[86,-60],fl:[-44,80],fr:[44,80],kl:1,kr:-1})}
+ const buried=t>3.72;
+ if(!buried)digby(p,S);
+ // three slow papers
+ for(const[k,a,b,i]of SMALL){if(t<a)continue;const u=P(t,a,b);let x,y,r;const hp=i==2?[CX+6,p.y-400+(t>2.2&&t<2.45?26*Math.sin((t-2.2)/.25*Math.PI):0)]:handAt(p,S,i);const tx=i==2?hp[0]:hp[0]+(i?28:-28),ty=i==2?hp[1]:hp[1]-78;
+  if(u<1){const sw=Math.sin(u*9+i)*(1-u);x=tx+sw*190;y=mix(-160,ty,u*u*.35+u*.65);r=sw*.7+(i?.12:-.1)}else{x=tx;y=ty;r=(i==2?-.06:i?.16:-.14)}
+  if(!buried)at(x,y,r,i==2?1.05:1.15,()=>paper(k,i+3))}
+ // the peeking head and the flag
+ if(t>4.05){const u=back(P(t,4.1,4.45)),f=back(P(t,4.48,4.75)),q=pose({x:CX,y:1000-u*195+(1-u)*200,pitch:.05,look:[Math.sin(t*3)*.5,0],mouth:'flat',brow:-1,blink:(t>4.8&&t<4.96)?1:0,roll:.05*Math.sin(t*4),hl:[-60,60],hr:[92,mix(40,-96,f)],pr:'fist',ar:-1.45});q.look=[t>4.5?.8:-.5,t>4.5?-.3:0];q.yaw=t>4.5?.25*f:-.1;
+  digby(q,S);if(f>.02){const h=handAt(q,S,1);at(h[0],h[1],.12+Math.sin((t-4.5)*13)*.16*f,1,()=>{fill(rect(-4,-190,8,200),K.pe,700);const w=Math.sin(t*13)*8,g=smooth([[4,-190],[50,-198+w],[112,-184-w],[108,-120-w],[54,-128+w],[4,-118]]);fill(g,K.wh,701);line(g,K.ink,2,701,{closed:true})})}}
+ for(const o of PILE){const d=.34,u=P(t,o.t-d,o.t);if(u<=0)continue;const e=u<1?u*u:1,bo=t>o.t?-Math.exp(-(t-o.t)*9)*Math.abs(Math.sin((t-o.t)*16))*16:0,shake=t>4.05&&t<4.5?Math.sin(t*40+o.seed)*2:0;if(o.y<760&&Math.abs(o.x-960)<130)continue;
+  at(o.x+(1-e)*o.w*120+shake,mix(-260,o.y,e)+bo,o.r+(1-e)*o.w*1.6,o.s,()=>paper(o.k,o.seed))}
+}
+
+</script>

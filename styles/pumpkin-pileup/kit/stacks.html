@@ -1,0 +1,23 @@
+<!doctype html><meta charset=utf-8><canvas id=main></canvas><script src=pp.js></script><script>
+
+// Stacks: a small figure in a city of file stacks that keeps growing until it closes over him. 3.8 s
+const U=150,iso=(x,y,z=0)=>[(x-y)*.866*U,(x+y)*.5*U-z];
+const COL=['#FFFFFF',K.or,K.pe,K.li,K.bg];
+const ST=[];{let n=0;for(let gx=-5;gx<=5;gx++)for(let gy=-5;gy<=5;gy++){n++;const d=Math.max(Math.abs(gx),Math.abs(gy));if(d<1||(gx==1&&gy==1)||(gx==0&&gy==1)||(gx==1&&gy==0)||(gx==2&&gy==2)||(gx==2&&gy==1)||(gx==1&&gy==2)){if(d>=1)ST.push({x:gx,y:gy,n0:0,n1:gx+gy>=3?15:9,late:1,s:n});continue}if(rnd(n*2.3)<.4)continue;const front=gx+gy>2;ST.push({x:gx,y:gy,n0:front?2+Math.floor(rnd(n)*3):5+Math.floor(rnd(n)*11),n1:4+Math.floor(rnd(n+4)*9),s:n})}ST.sort((a,b)=>(a.x+a.y)-(b.x+b.y))}
+const LAB=[[-2.1,.2,210,'fete_plan_v1',.35],[.6,-2.3,300,'fete_plan_FINAL',.6],[2.6,-.9,150,'fete_plan_FINAL_2',.9],[-.9,2.9,120,'who_has_the_keys',1.2]];
+function slab(x,y,z,col,seed,off){const a=.43,P0=[[-a,-a],[a,-a],[a,a],[-a,a]].map(v=>[v[0]+off[0],v[1]+off[1]]);
+ // folder outline with a tab on the back edge
+ const sh=[[-a,-a+.12],[-a+.05,-a],[a-.42,-a],[a-.34,-a-.12],[a-.08,-a-.12],[a,-a],[a,a-.06],[a-.06,a],[-a+.06,a],[-a,a-.06]].map(v=>iso(x+v[0]+off[0],y+v[1]+off[1],z));
+ const lo=sh.map(v=>[v[0],v[1]+9]);const h=hull([...sh,...lo]);const dk=col==K.bg;fill(lo,dk?'#1D191C':col=='#FFFFFF'?'#D9D5DC':col==K.or?'#C8541A':col==K.pe?'#E08F50':'#B9AEDD',seed,{amp:.7,boil:false});fill(sh,col,seed,{amp:.9,boil:false});line(sh,dk?K.wh:K.ink,1.6,seed,{closed:true,amp:.6,boil:false})}
+function render(t){start(t);bg(K.bg);
+ const z=1.2+.14*io(P(t,0,3))+.5*inn(P(t,2.75,3.8)),pan=mix(-120,60,io(P(t,0,2.6)));c.translate(W/2,H/2+60);c.scale(z,z);c.translate(-pan,-mix(-10,-40,P(t,0,3.8)));
+ const keys=[[0,pose({yaw:-.7,pitch:-.1,brow:-1,mouth:'flat',look:[-.7,-.3],hl:[-40,66],hr:[40,66]})],[.55,pose({yaw:-.8,pitch:-.2,brow:-1,mouth:'flat',look:[-.8,-.6],hl:[-40,66],hr:[40,66]})],[.98,pose({yaw:.75,brow:-1,mouth:'o',look:[.7,-.4],hl:[-30,50],hr:[48,-66]})],[1.35,pose({yaw:.75,brow:-1,mouth:'flat',look:[.7,-.4],hl:[-30,50],hr:[48,-70]})],[1.62,pose({yaw:-.8,brow:-1,mouth:'flat',look:[-.7,-.4],hl:[-30,52],hr:[44,-70]})],[2.0,pose({yaw:-.8,brow:-1,mouth:'wob',look:[-.7,-.5],hl:[-30,52],hr:[44,-70]})],[2.24,pose({pitch:-.35,brow:-1,mouth:'o',look:[0,-.9],hl:[-60,50],hr:[60,50]})],[2.55,pose({pitch:-.35,brow:-1,mouth:'o',look:[0,-.9],hl:[-60,50],hr:[60,50]})],[2.75,pose({pitch:-.2,brow:-1,mouth:'yell',look:[0,-.6],hl:[-64,-110],hr:[64,-110]}),back],[3.8,pose({pitch:-.2,brow:-1,mouth:'yell',look:[0,-.6],hl:[-64,-110],hr:[64,-110]})]];
+ const p=act(keys,t);if(t>2.75){const w=Math.sin(t*22)*16;p.hl=[-60+w,-110];p.hr=[60+w,-112]}if(t>.95&&t<2)p.hr=[p.hr[0]+Math.sin(t*24)*5,p.hr[1]];p.fl=[-22,95];p.fr=[22,95];p.blink=autoBlink(t+.2,5);if(p.pr)p.pr=t<2?'flat':'open';const m=iso(.25,.25);p.x=m[0];p.y=m[1]-90-inn(P(t,3,3.8))*0;
+ let done=false;const me=()=>{if(!done){done=true;at(p.x,p.y+72,0,1,()=>{c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(0,0,46,16,0,0,TAU);c.fill()});digby(p,.95)}};
+ for(const s of ST){if(s.x+s.y>=1)me();const n=s.n0*1+0,grow=s.late?0:Math.min(s.n1,Math.max(0,(t-.35-rnd(s.s+2)*.7)*s.n1/1.6)),late=s.late?s.n1*P(t,2.62+rnd(s.s)*.25,3.45):s.n1*.9*P(t,2.3+rnd(s.s+6)*.75,3.7),tot=n+grow+late;
+  for(let i=0;i<tot;i++){const f=cl(tot-i),dz=(1-back(f))*70;slab(s.x,s.y,i*17+dz,COL[Math.floor(rnd(s.s*7+i*1.7)*5)],s.s*13+i,[(rnd(s.s+i*3)-.5)*.09,(rnd(s.s*2+i*5)-.5)*.09])}}
+ me();
+ for(const[x,y,h,s,a]of LAB){const k=back(P(t,a,a+.22))*(1-P(t,2.75,2.9));if(k<=0)continue;const q=iso(x,y,h),n=Math.floor(P(t,a+.15,a+.65)*s.length);c.font='600 23px SG';const w=c.measureText(s).width+44;at(q[0],q[1],0,k,()=>{const r=rect(-w/2,-23,w,46,10);fill(r,K.wh,60+a*10,{amp:.7});line(r,K.ink,2.6,61+a*10,{closed:true,amp:.7});text(s.slice(0,n),-w/2+22,8,23,K.bg,600)})}
+}
+
+</script>
