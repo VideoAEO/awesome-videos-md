@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body><script src=sb.js></script><script>
+const DUR=2.6;window.FACEON=false;
+function SCENE(t){page();O={x:905,y:400,s:1.35};const G="#D5D8DC";
+ solid(rsq(0,0,250,250,10),-16,16,G);[[-60,-60],[60,-60],[-60,60],[60,60]].forEach(([x,y])=>hole(rsq(x,y,96,96,4),0,9,G));
+ [[-60,-60,CORAL,.15],[60,-60,GREEN,.35],[-60,60,AMBER,.55],[60,60,COBALT,.75]].forEach(([x,y,c,t0])=>{const d=drop(t,t0);withO(d.o,()=>solid(rsq(x,y,86,86),-8+d.dz,86,c))});
+ typed([[["Books closed.",INK]],[["On the first.",COBALT]]],96,330,68,80,(t-.5)*30);bar(96,454,440,8,eio(lin(t,1.2,1.6)));txt("Tallyhutch",96,516,24,{w:700,c:INK,o:lin(t,1.5,1.75)})}
+</script>

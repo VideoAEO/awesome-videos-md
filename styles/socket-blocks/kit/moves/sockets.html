@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><body><script src=sb.js></script><script>
+const DUR=3.8;FT0=5.9;const T=[.45,1.0,1.55],NM=["Invoices","Receipts","Payroll"],X=[-120,30,180],R=[2.05,2.75];
+function SCENE(t){stage(()=>{O={x:776,y:364,s:.92};const G="#D5D8DC";
+ // track: two rails with four sockets, running down to the right
+ solid(rsq(80,-17,690,15),0,14,G);solid(rsq(80,17,690,15),0,14,G);
+ const sq=x=>rsq(x,0,104,104,6),sqi=x=>rsq(x,0,82,82,4);
+ solid(sq(X[0]),0,15,G);hole(sqi(X[0]),15,9,G);
+ solid(ngon(X[1],0,60,48),0,15,G);hole(ngon(X[1],0,48,48),15,9,G);
+ solid(ngon(X[2],0,62,6),0,15,G);hole(ngon(X[2],0,50,6),15,9,G);
+ solid(rsq(X[2]+150,0,116,116,6),0,15,G);hole(rsq(X[2]+150,0,92,92,4),15,9,G);
+ const p=lin(t,...R),L=eio(p);
+ wire([[-300,0,16],[X[2]+110,0,16]],L,8,"#C9D4FF","butt");
+ const s=drop(t,.12);withO(s.o,()=>{solid(rsq(-318,0,70,70),4+s.dz,70,COBALT);glyphTop("cal",-318,0,74+s.dz,42)});
+ const put=(i,o,h,c,ic)=>{const d=drop(t,T[i]);withO(d.o,()=>{const hit=lin(L*3.35,i+.55,i+.75)*(1-lin(L*3.35,i+.9,i+1.5));solid(o,7+d.dz,h,c,{top:.2+.35*hit});glyphTop(ic,X[i],0,7+h+d.dz,38);})};
+ put(0,rsq(X[0],0,72,72),66,CORAL,"doc");put(1,ngon(X[1],0,42,48),50,AMBER,"card");put(2,ngon(X[2],0,45,6),66,GREEN,"people");
+ // the last block rises out of its own socket
+ const u=eout(lin(t,2.72,3.05));if(u>0){const o=rsq(X[2]+150,0,82,82,4);withO(lin(t,2.72,2.82),()=>{solid(o,7,Math.max(1,58*u),"#F2F4F7",{top:.6,left:-.06,right:-.24});withO(lin(t,2.98,3.1),()=>glyphTop("check",X[2]+150,0,7+58,58,GREEN,3.4))})}
+ const lab=(x,h,s,o)=>{const q=iso(x,0,h);txt(s,q[0]+62,q[1]+2,20,{w:500,o})};
+ NM.forEach((s,i)=>lab(X[i],[74,62,74][i],s,lin(t,T[i]+.15,T[i]+.4)));lab(-318,74,"The 1st",lin(t,.25,.5));{const q=iso(X[2]+150,0,60);txt("Closed",q[0]+66,q[1]-4,20,{w:600,o:lin(t,3,3.2)})}
+ })}
+</script>

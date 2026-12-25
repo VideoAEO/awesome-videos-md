@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><body><script src=sb.js></script><script>
+const DUR=3.4;FT0=.2;const L=[["Tax","$96.00",GREEN,"pct",2.05],["Amount","$480.00",AMBER,"card",1.55],["Supplier","Fernhill Print",CORAL,"people",1.05]];
+function SCENE(t){stage(()=>{txt("Inside one invoice",P.x+P.w/2,148,34,{w:700,a:"center",o:lin(t,.05,.25)});O={x:650,y:446,s:.98};
+ const a=drop(t,.2,.35);withO(a.o,()=>{solid(rsq(0,0,220,220,8),-46+a.dz,56,COBALT);hole(rsq(0,0,172,172,14),10+a.dz,10,COBALT)});
+ // thin plates lift out of the block one above the other, top plate first
+ L.slice().forEach(([n,v,c,ic,t0],i)=>{const z1=50+i*72,p=eout(lin(t,t0,t0+.45)),z=mix(2,z1,p);if(p<=0)return;const o=lin(t,t0,t0+.12);
+  withO(o,()=>{solid(rsq(0,0,140,140,14),z,12,c,{top:.1});});});
+ L.forEach(([n,v,c,ic,t0],i)=>{const z1=50+i*72,q=iso(70,-70,z1+6),k=eio(lin(t,t0+.35,t0+.65));wire([[q[0]+4,q[1]],[930,q[1]]],k,1.4,LINE);const o=lin(t,t0+.5,t0+.75);withO(o,()=>glyph(ic,964,q[1],34,shade(c,.12),2));txt(n,996,q[1]-5,18,{c:"#B9BDC4",o});txt(v,996,q[1]+20,24,{w:700,o})});
+ const q=iso(110,-110,-18),k=eio(lin(t,.5,.8));wire([[q[0]+5,q[1]],[930,q[1]]],k,1.4,LINE);withO(lin(t,.65,.9),()=>glyph("doc",964,q[1],34,"#8FA6FF",2));txt("Invoice 0417",996,q[1]+8,24,{w:700,o:lin(t,.65,.9)});
+ })}
+</script>

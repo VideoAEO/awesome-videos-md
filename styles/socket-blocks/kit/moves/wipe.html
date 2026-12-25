@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><body><script src=sb.js></script><script>
+const DUR=4.9;const OUT0=1.35,IN0=2.05,FACE0=2.0;FT0=3.1-FACE0;
+const H=180,off=[.0,.1,.05,.15],COL=[AMBER,COBALT,CORAL,GREEN];
+const Q=[[["What does ","#fff"],["closing",COBALT2()]],[["the books",COBALT2()],[" mean?","#fff"]]];function COBALT2(){return "#7C97FF"}
+function cover(){page();O={x:250,y:560,s:1.75};const c=(x,y,z,k)=>solid(rsq(x,y,96,96),z,96,k);
+ c(0,0,0,"#C3C8CF");c(96,0,0,COBALT);c(0,96,0,AMBER);c(96,96,0,"#D9DCE1");c(0,0,96,CORAL);
+ txt("How month-end",662,322,66,{w:700,c:INK});txt("closes itself",662,398,66,{w:700,c:COBALT})}
+function SCENE(t){const n=clamp((t-2.95)*30,0,99);
+ page();
+ if(t<OUT0+.6){cover();for(let i=0;i<4;i++){const e=eio(lin(t,OUT0+off[i],OUT0+off[i]+.4))*1280;g.fillStyle=PAGE;g.fillRect(0,i*H,e,H)}}
+ // the finished stage comes in row by row behind the bars
+ for(let i=0;i<4;i++){const e=eio(lin(t,IN0+off[i],IN0+off[i]+.42))*1290;if(e>0){g.save();g.beginPath();if(t>IN0+.7)g.rect(0,0,1280,720);else g.rect(0,i*H,e,H);g.clip();page();
+   panel(()=>{typed(Q,P.x+48,P.y+104,64,74,n);bar(P.x+48,P.y+P.h-64,P.w-96,8,eio(lin(t,2.7,3.2)))});faceCard();g.restore()}}
+ for(let i=0;i<4;i++){const a=eio(lin(t,OUT0+off[i]+.02,OUT0+off[i]+.42))*1440,b=eio(lin(t,IN0+off[i]-.02,IN0+off[i]+.40))*1300;const x1=Math.min(1280,a),x0=b;if(a>0&&x1>x0){g.fillStyle=COL[i];g.fillRect(x0,i*H+H/2-7,x1-x0,14)}}}
+</script>

@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><body><script src=sb.js></script><script>
+const DUR=3.5;FT0=9.5;const K=[[-68,-68,COBALT,"search"],[68,-68,CORAL,"doc"],[68,68,GREEN,"cal"],[-68,68,AMBER,"pct"]],T=[.55,.85,1.15,1.45];
+function SCENE(t){stage(()=>{O={x:672,y:348,s:.98};const a=drop(t,.08,.35);
+ withO(a.o,()=>{solid(rsq(0,0,300,300,10),a.dz-26,30,"#E9EBEF",{top:.5,left:-.14,right:-.3})});
+ // wires on the board, clockwise from chip to chip
+ [[0,1],[1,2],[2,3]].forEach(([i,j],k)=>wire([[K[i][0],K[i][1],5],[K[j][0],K[j][1],5]],eio(lin(t,T[j]-.05,T[j]+.25)),7,"#A3A9B1"));
+ K.forEach(([x,y,c,ic],i)=>{const d=drop(t,T[i]),pr=2.4+i*.14,dn=Math.sin(Math.PI*lin(t,pr,pr+.26));withO(d.o,()=>{const h=20-11*dn;solid(rsq(x,y,104,104,18),4+d.dz,h,c,{top:.08+.22*dn});
+   const f=lin(t,pr+.1,pr+.2);if(f<1)withO(1-f,()=>glyphTop(ic,x,y,4+h+d.dz,56));withO(f,()=>glyphTop("check",x,y,4+h+d.dz,60,"#fff",3))})});
+ // the plug: a cube at the far right, wired to the board
+ const B=[322,-146],b=drop(t,1.75);
+ wire([[B[0],B[1]+20,-20],[B[0],70,-20],[150,70,-20]],eio(lin(t,1.95,2.35)),7,"#A3A9B1");wire([[151,70,-20],[151,70,4],[120,70,4]],lin(t,2.33,2.45),7,"#A3A9B1");
+ withO(b.o,()=>{solid(rsq(B[0],B[1],84,84),-26+b.dz,84,COBALT);glyphTop("bank",B[0],B[1],58+b.dz,54)});
+ const q=iso(B[0],B[1],-26);txt("Your bank",q[0],q[1]+70,20,{a:"center",o:lin(t,1.9,2.15)});const m=iso(-150,150,-26);txt("Tallyhutch board",m[0]+64,m[1]+98,20,{a:"center",o:lin(t,.3,.55)});
+ })}
+</script>

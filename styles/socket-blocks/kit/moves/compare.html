@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><body><script src=sb.js></script><script>
+// one scene that changes: loose threads pull back, a hub drops in, tidy pipes take their place
+const DUR=4;FT0=13;
+const SRC=[["Bank",COBALT,"bank"],["Invoices",CORAL,"doc"],["Receipts",AMBER,"card"],["Payroll",GREEN,"people"]],Y=[206,308,410,512],SX=520,HX=812,LX=1090,LY=359;
+const CC=["#6F8BFF",CORAL,AMBER,GREEN,"#A9AFB7"],sd=i=>{const v=Math.sin(i*91.7)*43758.5;return v-Math.floor(v)};
+const T1=[.5,.7,.9,1.1],OFF=[1.9,2.2],HUB=2.15,T2=[2.4,2.55,2.7,2.85],LAST=3.15;
+function rope(y0,a,b,c,k){const x0=SX+44,x1=LX-54;g.save();g.beginPath();g.rect(x0+(x1-x0)*a,0,Math.max(0,(x1-x0)*(b-a)),720);g.clip();g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(x0,y0+(sd(k+5)-.5)*10);
+ g.bezierCurveTo(mix(x0,x1,.35),y0+(sd(k)-.5)*330,mix(x0,x1,.6),LY+(sd(k+9)-.5)*330,x1,LY+(sd(k+3)-.5)*56);g.stroke();g.restore()}
+function SCENE(t){stage(()=>{const h1=1-lin(t,1.95,2.1),h2=lin(t,2.1,2.3);
+ txt("By hand",P.x+P.w/2,150,34,{w:700,a:"center",o:h1});txt("With Tallyhutch",P.x+P.w/2,150,34,{w:700,a:"center",o:h2});
+ const back=eio(lin(t,...OFF));SRC.forEach((s,i)=>{const p=eio(lin(t,T1[i],T1[i]+.45));if(p>0&&back<1)for(let k=0;k<3;k++)rope(Y[i],back,p,CC[(i+k*2)%5],i*11+k*3+2)});
+ // tidy pipes: each source joins the hub, one pipe leaves it
+ SRC.forEach((s,i)=>{const y=LY+(i-1.5)*18,bx=i==0||i==3?700:664;wire([[SX+40,Y[i]],[bx,Y[i]],[bx,y],[HX-50,y]],eio(lin(t,T2[i],T2[i]+.35)),8,"#CFF1E3","butt")});
+ wire([[HX+48,LY],[LX-48,LY]],eio(lin(t,LAST,LAST+.25)),12,"#CFF1E3","butt");
+ const d=drop(t,HUB);if(d.o>0)box(HX,LY-d.dz,100,100,GREY,{o:d.o,icon:"check"});txt("One board",HX+8,LY+80,20,{a:"center",o:lin(t,HUB+.1,HUB+.3)});
+ SRC.forEach((s,i)=>{const o=lin(t,.08+i*.07,.3+i*.07);box(SX,Y[i],58,58,s[1],{o,icon:s[2]});txt(s[0],SX-46,Y[i]+7,18,{a:"right",o})});
+ const o=lin(t,.35,.55),k=lin(t,LAST+.2,LAST+.4);box(LX,LY,96,120,"#B4B9C0",{o:o,icon:"doc",d:.2});if(k>0)box(LX,LY,96,120,GREEN,{o:k,icon:"check",d:.2});
+ txt("Your books",LX+8,LY+90,20,{a:"center",o})
+ })}
+</script>
