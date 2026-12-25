@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="ft.js"></script><script>
+// the line worth keeping: a black card beside the presenter fills in one word at a time
+const R={x:72,y:70,w:520,h:580},g=cv(3),T0=.5,GAP=.15;
+const TXT="If a job turns up every Monday, it isn't a task.|It's a habit nobody has handed over.";let n=0;
+$('#s').insertAdjacentHTML('beforeend',`<div class=a id=cd style="left:652px;top:150px;width:556px;height:400px;border-radius:20px;background:#050505;box-shadow:0 22px 50px rgba(0,0,0,.28);z-index:4;font-family:IN;color:#fff;padding:36px 40px">
+<div style="height:58px"></div><div style="font-size:33px;line-height:1.38;font-weight:450;letter-spacing:-.01em;margin-top:26px">${TXT.split('|').map(p=>`<p style="margin-bottom:22px">${p.split(' ').map(w=>`<span class=w id=k${n++} style="display:inline-block;margin-right:.26em">${w}</span>`).join('')}</p>`).join('')}</div></div>`);
+write('Worth keeping',{x:762,y:190,size:34,t0:.16,dur:.3,c:'#fff',wt:560,rot:-1,align:'left',z:9});
+const h=cv(8);
+function SCENE(t){faceAt(10.4+t,R,{cx:.482,cy:.5,z:1.02+.01*t});wipe(g);outline(g,R);const p=lin(t,.06,.26);S($('#cd'),{opacity:p,transform:`translateY(${(1-eout(p))*10}px)`});
+ wipe(h);doodle(h,['M706 188 L738 186 L739 228 L722 214 L708 230 Z'],t,.16,.3,{c:'#fff',w:4.5});
+ for(let i=0;i<n;i++){const a=T0+i*GAP+(i>10?.18:0),q=lin(t,a,a+.22);S($('#k'+i),{opacity:q,transform:`translateY(${(1-eout(q))*7}px)`})}}
+</script>

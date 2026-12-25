@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="ft.js"></script><script>
+// a blank page fills with six small drawings round one question; three get the green loop
+const g=cv(3);
+const IT=[['Emails','mail',150,58,1.05,.55],['Invoices','bill',590,48,1.05,1.2],['Phone calls','phone',1006,50,1.02,1.85],['Bookings','cal',158,440,1.1,2.5],['Stock count','shelf',560,446,1,3.15],['Price tags','tag',1000,456,1.12,3.8]];
+const HX=[222,640,1062,226,636,1068],LP=[[222,118,116,86],null,[1062,110,112,92],null,[636,498,124,96],null];
+write('What ate it?',{x:640,y:292,size:84,t0:.05,dur:.45,wt:760,rot:-1.5});
+IT.forEach((k,i)=>write(k[0],{x:HX[i],y:i<3?206:602,size:42,t0:k[5]+.02,dur:.34,wt:760,rot:i%2?1.5:-2}));
+function SCENE(t){wipe(g);doodle(g,['M446 386 Q640 372 838 378'],t,.42,.18,{w:7,c:GREEN});IT.forEach((k,i)=>{doodle(g,DR[k[1]],t,k[5]+.12,.72,{x:k[2],y:k[3],s:k[4],w:6.6});if(LP[i])loop(g,t,k[5]+.85,...LP[i])})}
+</script>

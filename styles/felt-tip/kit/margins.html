@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="ft.js"></script><script>
+// presenter in the middle of a white page; a drawing is written on in each margin, then the right one is swapped for a better ending
+const R={x:384,y:70,w:512,h:580},g=cv(3),SW=2.95;
+write('You at|7am',{x:180,y:92,size:54,t0:.25,dur:.45,wt:760,rot:-4});
+write('You at|7pm',{x:1096,y:92,size:54,t0:1.45,dur:.45,wt:760,rot:3}).off=SW;
+write('With|a helper',{x:1096,y:92,size:54,t0:SW,dur:.45,wt:760,rot:-2});
+function SCENE(t){faceAt(3.6+t,R,{cx:.482,cy:.5,z:1.02+.008*t});wipe(g);outline(g,R);
+ doodle(g,DR.carry,t,.6,.85,{x:44,y:312,s:1.32,w:8});
+ if(t<SW)doodle(g,DR.desk,t,1.8,.85,{x:962,y:318,s:1.38,w:8});else{doodle(g,DR.rest,t,SW+.32,.85,{x:1004,y:346,s:.94,w:7.2});loop(g,t,SW+1.2,1096,424,162,152,{dur:.38})}}
+</script>

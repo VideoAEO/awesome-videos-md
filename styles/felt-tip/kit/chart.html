@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="ft.js"></script><script>
+// a full-page chart drawn live: black axes, green and red ends, blue curve and notes, green loop on the answer
+const g=cv(3);
+write('Useful work',{x:112,y:322,size:32,t0:.35,dur:.35,wt:640,rot:-90});
+write('Hours at your desk',{x:660,y:640,size:32,t0:.55,dur:.4,wt:640,rot:0});
+write('Lots',{x:96,y:84,size:42,t0:.8,dur:.25,c:GREEN,rot:-4,wt:720});write('None',{x:92,y:566,size:42,t0:.9,dur:.25,c:RED,rot:-4,wt:720});
+write('One',{x:226,y:634,size:42,t0:1.0,dur:.2,c:INK,rot:-2,wt:720});write('Twelve',{x:1140,y:634,size:42,t0:1.1,dur:.28,c:INK,rot:-2,wt:720});
+write('1',{x:372,y:436,size:32,t0:1.75,dur:.1,c:BLUE,wt:640,rot:0});write('Coffee',{x:402,y:432,size:38,t0:1.8,dur:.25,c:BLUE,wt:640,align:'left'});
+write('2',{x:512,y:206,size:32,t0:2.2,dur:.1,c:BLUE,wt:640,rot:0});write('The good|hours',{x:542,y:202,size:38,t0:2.25,dur:.35,c:BLUE,wt:640,align:'left'});
+write('3',{x:930,y:368,size:32,t0:2.7,dur:.1,c:BLUE,wt:640,rot:0});write('Just|email',{x:962,y:364,size:38,t0:2.75,dur:.35,c:BLUE,wt:640,align:'left'});
+write('The long day',{x:960,y:50,size:62,t0:3.2,dur:.4,wt:760,rot:-1});
+function SCENE(t){wipe(g);
+ doodle(g,['M176 612 L170 78','M154 104 L170 74 L188 102'],t,.05,.35,{w:7.5});doodle(g,['M174 612 L1216 606','M1192 590 L1220 606 L1194 624'],t,.25,.4,{w:7.5});
+ doodle(g,['M186 590 C300 540 320 146 580 140 C840 134 800 420 930 505 C1010 556 1090 578 1180 584'],t,1.15,.75,{w:8.5,c:BLUE});
+ [[372,455,1.7],[512,225,2.15],[930,387,2.65]].forEach(([x,y,a])=>loop(g,t,a,x,y,22,22,{w:4,c:BLUE,dur:.18}));
+ doodle(g,['M762 122 Q940 112 1160 116'],t,3.55,.2,{w:7,c:GREEN});loop(g,t,4.0,594,246,146,74,{dur:.42,w:7})}
+</script>

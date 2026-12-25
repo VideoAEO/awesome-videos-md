@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="ft.js"></script><script>
+// opening line: big white words land one by one low over the presenter, hold across a punch-in, then a green loop picks the word that matters
+const W=[['WHERE',.45,0],['DID',.68,0],['TUESDAY',.95,1],['GO?',1.35,1]],CUT=1.8,LOOP=2.25;
+const st=document.createElement('style');st.textContent=`.big{font-family:AR;font-weight:860;font-stretch:112%;font-size:104px;line-height:1;letter-spacing:-.03em;color:#fff;text-shadow:0 5px 22px rgba(0,0,0,.45);white-space:nowrap;left:0;right:0;text-align:center;z-index:5}.big span{display:inline-block;margin:0 .13em}#w2{margin-right:.46em!important}`;document.head.appendChild(st);
+[0,1].forEach(r=>$('#s').insertAdjacentHTML('beforeend',`<div class="a big" style="top:${r?592:476}px">${W.map((w,i)=>w[2]==r?`<span id=w${i}>${w[0]}</span>`:'').join('')}</div>`));
+const g=cv(8);
+function SCENE(t){faceAt(t,{x:0,y:0,w:1280,h:720},t<CUT?{cx:.5,cy:.5,z:1.0+.012*t}:{cx:.485,cy:.47,z:1.2+.012*(t-CUT)});
+ W.forEach((w,i)=>S($('#w'+i),{opacity:lin(t,w[1],w[1]+.1),transform:`translateY(${(1-eout(lin(t,w[1],w[1]+.2)))*10}px)`}));
+ wipe(g);const b=$('#w2').getBoundingClientRect();loop(g,t,LOOP,b.x+b.width/2,b.y+b.height/2-2,b.width/2+48,60,{w:8,dur:.38,rot:-.02})}
+</script>
