@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="pt.js"></script><script>
+// A forest panel rises under him behind a rolling band of half circles. Three slips tear open side by side, then each turns orange as its line types itself.
+const SRC=4.2,Y=458,s=$('#s'),IT=[['Fix 1','Show the seats','People move when it is nearly full'],['Fix 2','Ask for a deposit','It stops most of the no-shows'],['Fix 3','Nudge the waitlist','One text fills a late gap']],ON=[1.25,2.35,3.45],X=i=>62+i*406;
+const P=document.createElement('div');P.className='a';S(P,{left:0,top:0,width:'1280px',height:'720px'});s.append(P);
+P.insertAdjacentHTML('beforeend','<div class="a bg-forest" style="left:0;right:0;top:'+Y+'px;bottom:0"><div class=a style="right:0;top:0;width:250px;bottom:0;background:linear-gradient(rgba(191,217,208,.2) 1px,transparent 1px) 0 14px/31px 31px,linear-gradient(90deg,rgba(191,217,208,.2) 1px,transparent 1px) 8px 0/31px 31px"></div><i class=tex></i></div>');
+const bd=band(P,Y-46,58);
+const h=strip(P,{x:44,y:Y-84,w:432,h:88,fill:SLIP,grid:true,rot:-1.8,seed:21,rag:28,html:'<div class=ser style="font-size:44px">Fill every seat<span class=dot>.</span></div>'});
+const R=IT.map((r,i)=>{const x=X(i),q=strip(P,{x:x-8,y:Y+38,w:132,h:56,fill:MINT,rot:i%2?2:-2.6,seed:31+i*4,rag:12,html:'<div class=ser style="font-size:27px" id=l'+i+'>'+r[0]+'</div>'});
+ P.insertAdjacentHTML('beforeend','<div class="a ser" id=a'+i+' style="left:'+x+'px;top:'+(Y+110)+'px;font-size:36px;color:#fff;white-space:nowrap"></div><div class=a id=b'+i+' style="left:'+x+'px;top:'+(Y+162)+'px;font-size:23px;color:#dbe9e4;white-space:nowrap">'+r[2]+'</div>');return q});
+const ln=svg(P),L=[1,2].map(i=>pen(ln,'M'+(X(i)-40)+' '+(Y+40)+'c-2 34 2 62 0 92s2 46 0 74','rgba(214,230,224,.75)',2));
+const s2=spark(P,X(2)+300,Y+66,.9);
+function SCENE(t){const p=eio(lin(t,.1,.62));faceFull(SRC+t,{s:1.05,dx:0,dy:Math.round(mix(0,-17,p)*3)/3});
+ P.style.transform='translateY('+((1-p)*390).toFixed(1)+'px)';bd.at(t+.4);
+ h.tearAt(lin(t,.45,.9));s2.at(t,ON[2]+.65,.8);L.forEach((l,i)=>l.at(eio(lin(t,.6+i*.08,1.0+i*.08))));
+ R.forEach((q,i)=>{q.tearAt(lin(t,.55+i*.1,.9+i*.1));const on=lin(t,ON[i]-.05,ON[i]+.18),k=1+.1*Math.sin(Math.PI*on);q.style.transform='rotate('+q.rot+'deg) scale('+k+')';q.color(on<=0?MINT:on<1?'color-mix(in srgb,'+PER+' '+on*100+'%,'+MINT+')':PER);$('#l'+i).style.color=on>.5?'#fff':FOR;
+  typeAt($('#a'+i),IT[i][1],t,ON[i]+.05,30);S($('#b'+i),{opacity:lin(t,ON[i]+.62,ON[i]+.8),transform:'translateX('+(1-eout(lin(t,ON[i]+.62,ON[i]+.85)))*12+'px)'})})}
+</script>

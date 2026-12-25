@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="pt.js"></script><script>
+// Five rows of fat pills roll in from both sides, close over him, hold for a few frames and roll back out on a dark page with one big question.
+const SRC=9.2,s=$('#s');const g=document.createElement('div');g.className='a bg-forest';g.style.inset=0;g.style.overflow='hidden';s.append(g);
+g.insertAdjacentHTML('beforeend','<div class=a style="inset:0;background:linear-gradient(rgba(191,217,208,.13) 1px,transparent 1px) 0 40px/80px 80px,linear-gradient(90deg,rgba(191,217,208,.13) 1px,transparent 1px) 0 0/80px 80px"></div>');sheet(g,'70% 0,100% 0,100% 46%,84% 34%',PLUM);g.insertAdjacentHTML('beforeend','<i class=tex></i><div class="a lt" style="left:120px;top:218px;font-size:112px;line-height:1.12;color:#F4F7F5;white-space:nowrap"><div id=q1></div><div id=q2></div></div>');
+words($('#q1'),'What does an');words($('#q2'),'empty seat cost');$('#q2').lastElementChild.innerHTML+='<span class=dot>?</span>';
+const v=svg(g),rg=pen(v,ring(279,408,192,74,{turns:1.25,seed:22}),PER,5),rl=toy(g,'coil',1010,90,190,{f:3});const w=pills(s);
+function SCENE(t){faceFull(SRC+t,{s:1.12,dx:0,dy:34});g.style.display=t>=1.24?'block':'none';w.at(t<1.24?lin(t,.35,1.24):1+lin(t,1.24,2.0));rl.at(t);wordsAt($('#q1'),t,1.7,{step:.13,dx:34});wordsAt($('#q2'),t,2.1,{step:.13,dx:34});rg.at(eio(lin(t,2.7,3.25)))}
+</script>

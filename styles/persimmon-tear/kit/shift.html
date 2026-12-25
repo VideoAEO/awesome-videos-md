@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="pt.js"></script><script>
+// The one line to remember: a forest strip unrolls beside him, words land one at a time, an orange scrap rips open behind the word that matters, then a paper tag lands on the lower corner.
+const SRC=11.4,s=$('#s');
+const D=document.createElement('div');D.className='a';S(D,{left:84,top:'496px',width:'640px',height:'172px',left:'84px',filter:'drop-shadow(0 12px 12px rgba(20,30,48,.5))',willChange:'transform',transform:'rotate(-1.2deg)'});s.append(D);
+D.innerHTML='<div class="a bg-forest" id=pn style="inset:0"><div class=a style="right:0;bottom:0;width:220px;height:70px;background:linear-gradient(rgba(191,217,208,.22) 1px,transparent 1px) 0 8px/24px 24px,linear-gradient(90deg,rgba(191,217,208,.22) 1px,transparent 1px) 8px 0/24px 24px"></div><div class="a lt" style="left:56px;top:32px;font-size:48px;line-height:1.14;color:#F4F7F5;white-space:nowrap"><div id=x1></div><div id=x2></div></div><i class=tex></i></div>';
+const bar=rollbar($('#pn'),0,157,640,16);words($('#x1'),'No advert can fix');words($('#x2'),'a class people forget');
+const hl=(()=>{const e=strip($('#pn').querySelector('.lt'),{x:290,y:58,w:168,h:58,fill:PER,rot:1.4,seed:83,rag:12});e.style.zIndex=0;$('#x2').style.position='relative';$('#x2').style.zIndex=1;return e})();
+const tag=strip(s,{x:404,y:650,w:320,h:54,fill:'#E7ECEF',grid:true,rot:2.2,seed:41,rag:18,html:'<div class=ser style="font-size:29px;color:#0B3A3A;font-weight:600">Write this one down</div>'});
+function SCENE(t){faceFull(SRC+t,t<1.36?{s:1.22,dx:138,dy:46}:{s:1.32,dx:204,dy:70});
+ const p=eio(lin(t,.42,.85));$('#pn').style.clipPath='polygon(0 3%,'+(p*99)+'% 0,'+(p*100)+'% 86%,'+(p*97)+'% 100%,2% 98%,.5% 60%)';D.style.visibility=p>0?'visible':'hidden';bar.at(t);
+ wordsAt($('#x1'),t,.62,{step:.17,dx:26});wordsAt($('#x2'),t,1.36,{step:.17,dx:26});hl.tearAt(lin(t,2.05,2.5));tag.tearAt(lin(t,2.6,3.0))}
+</script>

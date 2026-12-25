@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="pt.js"></script><script>
+// Punched in, he sits left. "Before" tears open on the right, a pen ring goes round it, its question pops up; then the pen swings down and rings "Now", which answers in forest.
+const SRC=0,T={a:.2,ra:.45,qa:.95,swing:2.15,b:2.55,rb:2.6,qb:3.0};const s=$('#s');
+const pin=svg(s);
+const A=strip(s,{x:800,y:62,w:220,h:74,fill:SLIP,grid:true,rot:-3,seed:11,rag:18,html:'<div class=ser style="font-size:38px">Before</div>'});
+const qa=bub(812,162,LIL,FOR,'“Any space on<br>Thursday?”',-2);
+const B=strip(s,{x:930,y:392,w:200,h:76,fill:PER,rot:3,seed:15,rag:18,html:'<div class=ser style="font-size:40px;color:#fff">Now</div>'});
+const qb=bub(842,494,FOR,'#fff','“Two seats left.<br>Saved you one.”',2);
+function bub(x,y,c,ink,h,rot){const e=document.createElement('div');e.className='a';S(e,{left:x+'px',top:y+'px',width:'366px',height:'158px',filter:'drop-shadow(0 10px 10px rgba(38,58,82,.45))',transformOrigin:rot<0?'10% 0':'80% 0'});
+ e.innerHTML='<div class=a style="inset:0;clip-path:polygon('+(rot<0?'3% 0,14% 16%,95% 13%,100% 22%,98% 92%,95% 100%,5% 98%,1% 91%':'5% 15%,70% 16%,84% 0,83% 14%,96% 16%,100% 26%,99% 95%,94% 100%,3% 98%,0 90%,2% 20%')+');background:'+c+'"><div class="a ser" style="left:30px;top:42px;font-size:35px;color:'+ink+'">'+h+'</div><i class=tex></i></div>';
+ e.bar=rollbar(e.firstChild,0,141,366,20);s.append(e);e.rot=rot;e.at=(t,a)=>{const p=lin(t,a,a+.32);S(e,{transform:'rotate('+rot+'deg) scale('+(p>0?mix(.35,1,back(p,1.5)):0)+')',opacity:Math.min(1,p*5)});e.bar.at(t)};return e}
+const over=svg(s);
+const ra=pen(over,ring(910,99,142,55,{turns:2.55,seed:4}),PER,5),sw=pen(pin,'M1046 78C1190 88 1262 190 1236 286 1214 366 1130 352 1060 372',PER,5),rb=pen(over,ring(1030,430,140,58,{turns:2.6,seed:9,start:-.6}),PER,5);
+const sp=spark(s,1196,380,.95,'#fff');
+function SCENE(t){faceFull(SRC+t,t<T.b-.05?{s:1.4,dx:-250,dy:112}:{s:1.5,dx:-300,dy:146});
+ A.tearAt(lin(t,T.a,T.a+.4));ra.at(eio(lin(t,T.ra,T.ra+.55)),1-eio(lin(t,T.swing,T.swing+.4))*1);qa.at(t,T.qa);
+ sw.at(eio(lin(t,T.swing+.05,T.b+.1)),1);if(t<T.swing+.05)sw.at(0);B.tearAt(lin(t,T.b,T.b+.4));rb.at(eio(lin(t,T.rb,T.rb+.6)));qb.at(t,T.qb);sp.at(t,3.25,.9)}
+</script>

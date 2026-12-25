@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf8><body><div id=s></div><script src="pt.js"></script><script>
+// End card: the half-circle column rolls down the right, a lilac sheet slides in, the made-up name tears open and gets its ring.
+const s=$('#s'),bg=stage('paper');sheet(bg,'0 0,44% 0,36% 21%,0 34%',LIL);sheet(bg,'0 100%,0 78%,20% 70%,50% 100%',MINT);bg.insertAdjacentHTML('beforeend','<i class=tex></i>');const col=column(s,1130,150,144);
+const h=strip(s,{x:214,y:236,w:640,h:168,fill:PER,rot:-1.6,seed:91,rag:46,html:'<div class=ser style="font-size:104px;color:#fff">Hobnel</div>'});
+const q=strip(s,{x:330,y:412,w:480,h:70,fill:SLIP,grid:true,rot:1,seed:95,rag:24,html:'<div style="font-size:26px;font-weight:600">A booking desk for small classes</div>'});
+const nt=toy(s,'nut',860,96,180),co=toy(s,'coil',110,470,170,{f:6}),sp=spark(s,892,436,1.2);
+function SCENE(t){col.at(t);nt.at(t);co.at(t);h.tearAt(lin(t,.1,.55));q.tearAt(lin(t,.6,.95));sp.at(t,.75,1.2)}
+</script>
