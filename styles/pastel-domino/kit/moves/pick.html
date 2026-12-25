@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset=utf8><script src="pd.js"></script><body><div id=s></div><script type=module>
+// a panel pushes up over the presenter; the finished dominoes keep their words; the next one steps forward, grows, and its dots turn into its words
+import {stage,tile,paint,shadow,SET,fonts} from './domino.js';
+const FROM=0,PUSH=[.35,.95],GROW=[1.0,1.5],PIPS=[1.15,1.4],WORD=1.38,WGAP=.2,HOT=2;
+await fonts();const f=add('<div class=a style="inset:0"></div>');faceIn(f,1280,720,[0,0,1920,1080]);
+const pn=add(`<div class=a style="left:0;top:0;width:1280px;height:720px;background:${C.bg};overflow:hidden"></div>`);wave(1,pn);
+const st=stage(pn);const X0=[-345,-115,115,345],Y0=[-6,14,14,-6],RY=[.32,.12,-.12,-.32],X1=[-455,-250,65,390],RZ=[.09,.04,0,-.05];
+const T=SET.map(s=>tile(st,{...s,W:160,H:282,T:34})),SH=T.map(()=>shadow(st,200,34));
+window.SCENE=t=>{if(t<1)faceAt(FROM+t);const p=eio(lin(t,...PUSH));S(pn,{transform:`translateY(${(1-p)*720}px)`,visibility:p>0?'visible':'hidden'});S(f,{transform:`translateY(${-p*190}px)`});
+ const g=back(lin(t,...GROW),1.2);T.forEach((d,i)=>{const h=i==HOT,k=h?mix(1,1.5,g):mix(1,.84,clamp(g));const x=mix(X0[i],X1[i],g),y=mix(Y0[i],h?14:[-34,-28,0,-30][i],g);d.o.position.set(x,y,h?20*g:0);d.o.scale.setScalar(k);d.o.rotation.set(.03,mix(RY[i],h?-.2:RY[i]*1.25,g),RZ[i]*g);SH[i].position.set(x,y-141*k-26,-20);SH[i].scale.set(k,k,1)});
+ if(!window.D0){window.D0=1;[0,1].forEach(i=>paint(T[i],{pips:0,w:[1,1]}))}
+ paint(T[HOT],{pips:1-eio(lin(t,...PIPS)),w:[0,1].map(j=>eout(lin(t,WORD+j*WGAP,WORD+j*WGAP+.24)))});st.draw()};
+window.GO=1;
+</script>

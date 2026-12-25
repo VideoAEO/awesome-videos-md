@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf8><script src="pd.js"></script><body><div id=s></div><script type=module>
+// end card: the dominoes tip into each other one by one, and the name lands beside them
+import {stage,tile,shadow,THREE,SET,fonts} from './domino.js';
+const START=.5,STEP=.17,LAST=.5,NAME=1.75;
+await fonts();wave();const st=stage($('#s'));const H=250,TT=34,GAP=118;
+const G=new THREE.Group();st.sc.add(G);G.position.set(-265,-150,-60);G.rotation.set(.34,-1.0,0,'XYZ');
+const T=SET.map((s,i)=>{const t=tile(st,{...s,W:142,H,T:TT});const pv=new THREE.Group();pv.position.set(0,0,-(i-1.5)*GAP);t.o.position.set(0,H/2,TT/2);pv.add(t.o);G.add(pv);const sh=shadow(st,250,230);G.add(sh);sh.rotation.x=-Math.PI/2;sh.position.set(0,-1,-(i-1.5)*GAP);return {pv,sh}});
+const touch=Math.asin((GAP-TT)/H),end=Math.PI/2;
+// pivot = leading bottom edge. A tile leaning on the next (angle f) sits at f + asin((GAP cos f - T)/H)
+const lean=f=>f+Math.asin((GAP*Math.cos(f)-TT)/H);
+window.SCENE=t=>{const A=[0,0,0,0];let u=t-START;const n=T.length;let k=u<0?0:Math.min(n-1,Math.floor(u/STEP));const r=u<0?0:u-k*STEP;
+ A[k]=k<n-1?touch*Math.pow(clamp(r/STEP),k?1.1:1.8):end*(p=>p<1?p*p*(1.0):1-.02*Math.sin((p-1)*14)*Math.exp(-(p-1)*7))(r/LAST);A[k]=Math.min(A[k],end);
+ for(let i=k-1;i>=0;i--)A[i]=lean(A[i+1]);
+ T.forEach((d,i)=>{d.pv.rotation.x=-A[i];d.sh.position.z=-(i-1.5)*GAP-Math.sin(A[i])*H*.45});st.draw();
+ say($('#n'),t,NAME,.1);up($('#u'),t,NAME+.3)};
+add(`<div class=a style="left:800px;top:262px"><div id=n class=fr style="font-size:104px;line-height:1"></div><div id=u style="font-size:26px;font-weight:500;margin-top:20px;color:${C.grey}">Short meetings, set up for you</div></div>`);words($('#n'),'Hushby');
+window.GO=1;
+</script>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><script src="pd.js"></script><body><div id=s></div><script type=module>
+// presenter full frame, as filmed. Four dominoes rise at his sides, then flip from dots to letters; the line lands word by word on a card
+import {stage,tile,paint,SET,fonts} from './domino.js';
+const FROM=6.9,RISE=.35,GAP=.17,DUR=.75,FLIP=1.55,FG=.13,CARD=.95,SAY=1.05;
+await fonts();const f=add('<div class=a style="inset:0"></div>');faceIn(f,1280,720,[0,0,1920,1080]);
+const st=stage($('#s'));const X=[-545,-405,405,545],Y=[22,72,72,22],RY=[.3,.2,-.2,-.3];
+const T=SET.map(s=>{const t=tile(st,{...s,W:118,H:208,T:26});t.backFace();return t});
+const cd=add(`<div class=card style="left:300px;top:586px;width:680px;height:84px;background:${C.bg};display:flex;align-items:center;justify-content:center"><div id=l class=fr style="font-size:35px"></div></div>`);words($('#l'),'Four small moves, one calm meeting',[4]);
+window.SCENE=t=>{faceAt(FROM+t);T.forEach((d,i)=>{const p=back(lin(t,RISE+i*GAP,RISE+i*GAP+DUR),.9),q=eio(lin(t,FLIP+i*FG,FLIP+i*FG+.5));d.o.position.set(X[i],mix(-520,Y[i],p),0);d.o.rotation.set(.04,Math.PI*(1-q)+RY[i]*(q),0);if(q<.02)d.o.rotation.y=Math.PI-RY[i]*-1*1});st.draw();
+ up(cd,t,CARD,.3,14);say($('#l'),t,SAY,.13)};
+window.GO=1;
+</script>

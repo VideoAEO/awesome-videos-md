@@ -1,0 +1,18 @@
+<!DOCTYPE html><meta charset=utf8><script src="pd.js"></script><body><div id=s></div><script type=module>
+// face card at the right; a dotted grey lane against a solid orange one, then the numbers count and a tag names the gap
+const FROM=10.5,A=[.55,1.35],B=[1.65,2.2],N=[2.35,2.95],TAG=3.1;
+wave(1);faceCard('r');
+const h=add(`<div class=card style="left:60px;top:86px;border-radius:14px;background:linear-gradient(#fff,#FAF3F0);padding:14px 26px 17px"><div id=h class=fr style="font-size:33px;white-space:nowrap"></div></div>`);words($('#h'),'How long one decision takes');
+const ax=add(`<div class=a style="left:66px;top:214px;width:3px;height:0;background:#4A4541;border-radius:2px"></div>`);
+const dots=`radial-gradient(circle,#6E6763 0 2.6px,transparent 3.1px) 0 0/13px 13px,#DDD5D0`;
+const lane=(y,l)=>[add(`<div class=a style="left:92px;top:${y}px;font-weight:600;font-size:24px">${l}</div>`),add(`<div class=a style="left:69px;top:${y+38}px;height:91px;width:0;border-radius:0 12px 12px 0"></div>`),add(`<div class="a fr" style="top:${y+54}px;font-size:46px;white-space:nowrap">0 min</div>`)];
+const a=lane(226,'No agenda'),b=lane(396,'Agenda sent first');a[1].style.background=dots;b[1].style.background=`linear-gradient(90deg,${C.orange[0]},#FF8B55)`;
+const tg=add(`<div class=a style="left:350px;top:572px"><svg width=328 height=16 style="position:absolute;left:0;top:-20px"><path d="M2 0V9H326V0" fill=none stroke="${C.green[2]}" stroke-width=3 stroke-linejoin=round /></svg><div class=fr style="position:absolute;left:79px;top:4px;background:#CDEBD4;color:#2B7446;border-radius:10px;padding:6px 18px 9px;font-size:26px;white-space:nowrap">28 min back</div></div>`);
+const src=add(`<div class=a style="left:66px;top:636px;font-size:20px;font-weight:500;color:${C.grey}">Made-up numbers, Hushby example</div>`);
+const K=11.7; // pixels a minute
+window.SCENE=t=>{faceAt(FROM+t);up(h,t,0,.3);say($('#h'),t,.08,.09);ax.style.height=350*eio(lin(t,.25,.7))+'px';const p=eout(lin(t,...A)),q=eout(lin(t,...B)),n=eout(lin(t,...N));
+ b[1].style.width=24*K*q+'px';a[1].style.width=52*K*p+'px';up(a[0],t,A[0]-.1);up(b[0],t,B[0]-.1);
+ [[a,52],[b,24]].forEach(([l,v])=>{l[2].textContent=Math.round(v*n)+' min';S(l[2],{opacity:lin(t,N[0],N[0]+.2),left:69+v*K+18+'px'})});
+ up(tg,t,TAG,.3);up(src,t,.9,.3)};
+window.GO=1;
+</script>

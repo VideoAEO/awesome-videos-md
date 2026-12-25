@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><script src="pd.js"></script><body><div id=s></div><script type=module>
+// face card at the left; two vague invites get a red strike and are rewritten; green checks confirm
+const FROM=.9,IN=[.1,.32],STRIKE=[1.15,2.35],SW=.28,NEW=[1.62,2.82],TAG=[3.35,3.5,3.65];
+wave();faceCard('l');
+const R=[['cal',C.green,'#E3EFE1','Tuesday','Catch up about pricing','Pick one of two prices',110],['bell',C.blue,'#E0F3FB','Thursday','Quick sync with design','Agree the launch date',306]];
+const E=R.map(([ic,c,bg,d,o,n,y],i)=>{const e=add(`<div class=a style="left:${372+i*56}px;top:${y}px;width:800px;height:168px"><div class=card style="left:0;top:0;width:800px;height:160px;background:${bg}"></div><div class=a style="right:26px;top:36px;width:88px;height:88px;border-radius:24px;box-sizing:border-box;border:2.5px solid ${c[1]};background:linear-gradient(#fff,${bg});display:grid;place-items:center">${ICON[ic]('#fff')}</div><div class=pill style="position:absolute;left:30px;top:18px;background:linear-gradient(${c[1]},${c[2]})">${d}</div><div class="a fr o" style="left:30px;top:76px;font-size:36px;white-space:nowrap">${o}<i style="position:absolute;left:-5px;top:27px;height:5px;width:0;border-radius:3px;background:${C.red}"></i></div><div class="a fr n" style="left:30px;top:76px;font-size:36px;white-space:nowrap"></div></div>`);words(e.querySelector('.n'),n);return e});
+const G=['One decision','A clear result','Easy to finish'].map((s,i)=>add(`<div class=card style="left:${[372,596,824][i]}px;top:516px;border-radius:14px;background:#fff;padding:12px 18px 12px 13px;display:flex;gap:9px;align-items:center;font-weight:600;font-size:22px;white-space:nowrap">${ICON.ok}${s}</div>`));
+window.SCENE=t=>{faceAt(FROM+t);E.forEach((e,i)=>{up(e,t,IN[i],.4,16);const o=e.querySelector('.o'),k=eio(lin(t,STRIKE[i],STRIKE[i]+SW));o.querySelector('i').style.width=`calc(${k*100}% + ${10*k}px)`;o.style.opacity=1-lin(t,NEW[i]-.12,NEW[i]+.04);say(e.querySelector('.n'),t,NEW[i])});G.forEach((g,i)=>up(g,t,TAG[i],.3,12))};
+window.GO=1;
+</script>
