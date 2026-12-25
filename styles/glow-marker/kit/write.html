@@ -1,0 +1,13 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="glyphs.js"></script><script src="gm.js"></script><script>
+// the title writes itself letter by letter over the presenter, then a wavy underline; doodles are drawn, small words fade up whole
+word('The 4 pm fridge',640,108,74,'violet',.15,{live:true,dur:1.7,w:4.2,align:'c'});
+line('M438 134 q26 -13 52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t52 0 t40 0','peach',1.95,.45);
+// fridge
+line(['M120 262 L262 256 L268 560 L116 566 Z','M119 366 L264 362','M144 300 L144 334','M142 396 L143 452','M136 566 L136 584 M246 562 L246 580'],'mint',.7,1.5);
+word('still full',192,628,40,'mint',2.45,{align:'c'});
+// what is inside
+line(['M182 452 q24 -20 40 -8 q-2 26 -40 60 q-14 -26 0 -52','M206 442 q2 -22 16 -28 M210 443 q14 -14 26 -12','M190 470 l12 4 M190 486 l9 3'],'peach',2.2,.7,{w:2.8});
+word('9 kg',1082,300,78,'peach',2.6,{live:true,dur:.6,w:4.2,align:'c'});
+word('in the bin',1082,384,44,'violet',3.2,{align:'c'});word('every single day',1082,434,44,'violet',3.45,{align:'c'});
+function SCENE(t){FACE_T=.0+t}
+</script>

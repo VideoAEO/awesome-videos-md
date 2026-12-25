@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="glyphs.js"></script><script src="gm.js"></script><script>
+// three numbered items, a bracket gathers them, and one long line runs across the presenter to the result
+word('What you write down',1050,78,50,'peach',.05,{align:'c',w:3.3});
+[['made',150],['sold',216],['left over',282]].forEach(([s,y],i)=>{word(String(i+1),962,y,52,'violet',.15+i*.22,{live:true,dur:.22,w:3.6});word(s,1004,y,46,'mint',.35+i*.22,{w:3.3})});
+line('M1180 132 q22 2 20 34 l2 44 q0 12 14 14 q-14 2 -14 16 l0 38 q0 26 -22 28','violet',1.35,.4);
+line(arrow('M1218 226 C1268 330 1230 470 1110 520 C960 590 850 470 700 560 C560 640 440 500 312 486',3.2,308,485,15),'indigo',1.75,1.25,{w:3.6});
+// the result: a shopping list
+line(['M96 366 L250 358 L258 610 L92 616 Z','M150 348 L196 344 L198 374 L150 378 Z'],'mint',2.85,.5);
+word('tomorrow',174,428,38,'peach',3.2,{align:'c',w:2.9});
+line(['M120 466 L226 462','M120 506 L206 503','M120 546 L218 542'],'mint',3.4,.3,{w:2.6});
+function SCENE(t){FACE_T=11.75+t}
+</script>

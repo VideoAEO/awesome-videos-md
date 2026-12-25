@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="glyphs.js"></script><script src="gm.js"></script><script>
+// two lists in two inks, one each side: heading, underline, then items fade up in step with the talk
+word('Guess',186,150,66,'violet',.05,{live:true,dur:.5,align:'c',w:4});line('M106 172 L268 166','peach',.6,.2);
+[['cook too much',250],['hope',322],['bin the rest',394]].forEach(([s,y],i)=>{line(`M52 ${y-20} l12 9 l-12 11`,'peach',.75+i*.3,.15,{w:3});word(s,80,y,52,'violet',.8+i*.3,{w:3.2})});
+word('Check',1080,150,66,'mint',1.8,{live:true,dur:.45,align:'c',w:4});line('M1000 172 L1166 166','peach',2.3,.2);
+[['count at 4',250],['cook to the list',322],['sell out by 6',394]].forEach(([s,y],i)=>{line(tick(936,y-16,.95),'peach',2.45+i*.3,.18,{w:3.4});word(s,970,y,50,'mint',2.5+i*.3,{w:3.2})});
+line('M966 418 q34 -12 66 0 t66 0 t66 0 t52 -2','violet',3.5,.35);
+function SCENE(t){FACE_T=3.0+t}
+</script>

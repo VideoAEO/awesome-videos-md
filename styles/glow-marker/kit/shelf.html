@@ -1,0 +1,17 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="glyphs.js"></script><script src="gm.js"></script><script>
+// a cupboard is drawn, small doodles fade up shelf by shelf, one is crossed out
+word('Friday stock',206,88,56,'peach',0,{align:'c',w:3.8});line('M92 108 L318 102','violet',.35,.25);
+line(['M66 160 L346 152 L352 590 L62 598 L66 158','M65 302 L348 296','M64 448 L350 442'],'violet',.55,1.0);
+const D=(d,t,c='peach')=>line(d,c,t,.45,{fade:true,w:2.9});
+D(['M108 286 l-4 -62 q0 -12 14 -20 l0 -18 l22 0 l0 18 q14 8 14 20 l-2 62 Z','M106 244 l46 -1'],1.5);           // bottle
+D(['M196 284 q-24 -30 2 -52 q14 -10 26 0 q26 22 2 52 q-16 8 -30 0','M210 230 q-2 -18 12 -24'],1.6);            // apple
+D(['M268 284 l-4 -76 l50 -2 l2 76 Z','M266 226 l50 -2','M278 254 l24 0'],1.7);                               // jar
+D(['M96 430 q-14 -46 30 -54 q50 -4 56 20 q6 24 -6 34 Z','M120 388 l8 14 M142 382 l8 14'],2.05);               // loaf
+D(['M218 402 q30 -34 66 0 q-34 32 -66 0','M284 402 l28 -20 l-4 40 Z','M234 398 l1 1','M250 388 q8 14 0 27'],2.15); // fish
+D(['M92 530 l6 50 q30 8 62 0 l6 -50 Z','M86 529 l86 -2','M122 526 q8 -14 16 0','M90 546 q-16 0 -10 12 M168 545 q16 0 9 12','M112 508 q-6 -8 0 -16 M144 508 q-6 -8 0 -16'],2.55); // pot
+D(['M222 576 q36 14 84 -2 q6 -34 -40 -42 q-50 4 -44 44','M246 552 l2 0 M268 548 l2 0 M284 560 l2 0'],2.65);    // bun
+line(['M212 370 L318 434','M312 366 L216 438'],'mint',3.05,.35,{w:4});
+word('fish: skip it',1070,418,54,'mint',3.4,{align:'c',w:3.6});
+word('7 things',1070,250,70,'violet',.9,{live:true,dur:.9,w:4.2,align:'c'});word('one list',1070,338,48,'violet',2.0,{align:'c'});
+function SCENE(t){FACE_T=5.6+t}
+</script>
