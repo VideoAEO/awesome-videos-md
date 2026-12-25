@@ -1,0 +1,45 @@
+# Tools for Brass Bezel
+
+<!-- glance:start -->
+## Required or optional, free or paid
+
+The only thing you have to pay for is Claude. Claude Code comes with the Claude Pro plan ($20 a month). Every other required tool is free.
+
+The optional paid tools are HeyGen, if you want an AI presenter, and ElevenLabs, if you want an AI voice.
+
+| Job | Tool | Do you need it? | Cost |
+|---|---|---|---|
+| Runs the whole video | Claude Code | Required | Paid (Claude Pro plan, $20 a month) |
+| The 3D demos | three.js | Included | Free |
+| Frames, panels, titles and typing | JavaScript canvas, filmed in Chrome with Playwright | Required | Free |
+| Presenter | HeyGen (your digital twin or a stock presenter) | Optional. Without it: your own camera footage, or no face | Paid |
+| Voice-over | ElevenLabs | Optional. Without it: your own recorded voice | Paid |
+| Fonts | Hanken Grotesk and JetBrains Mono (Google Fonts) | Included | Free |
+| Encoding and sound mix | ffmpeg | Required | Free |
+
+Required: the style can't be made without it. Included: comes in this folder. Optional: the video still gets made without it. Claude price from its own site, 23 Dec 2026. Setup details are in the table below.
+<!-- glance:end -->
+
+How each tool was chosen, its pros and cons, and what to use for a job this style doesn't cover: [`tools.md`](../../tools.md) at the top of the repo. The rule there: always the tool that gives the highest-quality result.
+
+No image or video model is needed.
+
+| Tool | What it does here | Free or paid | Without it |
+|------|-------------------|--------------|------------|
+| [Claude Code](https://claude.com/claude-code) | The agent. Writes the script, builds the demos and scenes in code, films and mixes. The example was made on Claude Opus 5.6 | Paid | Required |
+| [three.js](https://threejs.org) | Draws the small 3D scenes (`kit/moves/demos.js`) | Free | Required (MIT licence). Included in `kit/moves/` |
+| [Chrome](https://www.google.com/chrome/) with [Playwright](https://playwright.dev/python/) | Draws and films every scene, frame by frame | Free | Required. `pip install playwright` |
+| [ffmpeg](https://ffmpeg.org) | Encodes the video and mixes the sound | Free | Required. `brew install ffmpeg` on a Mac |
+| [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk) and [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) | Every word on screen | Free | Required (Open Font License). Included in `kit/moves/` |
+| [HeyGen](https://www.heygen.com) | The presenter, as your digital twin or a stock presenter | Paid, optional | Your own webcam or camera footage. No face: make the demo frame full width |
+| [ElevenLabs](https://elevenlabs.io) | The voice (recommended: "Bill - Warm, Trusted, Authoritative", ID `qPESHlSSuE2QWQXMt6DT`, a public library voice) | Paid, optional | Your own voice from the face footage |
+
+## Set up
+
+1. Install Claude Code, Google Chrome, ffmpeg and Python 3, then run `pip install playwright`.
+2. Optional: connect HeyGen and ElevenLabs to Claude Code.
+3. Paste the one-line prompt: `Make a Brass Bezel video with https://github.com/VideoAEO/awesome-videos-md`
+
+## What it costs
+
+The drawing costs nothing beyond Claude. Our 35 second example reused a HeyGen clip we already had. A new AI face or voice costs what HeyGen or ElevenLabs charge for your script's length.

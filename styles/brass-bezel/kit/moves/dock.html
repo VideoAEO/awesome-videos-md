@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body><script src="bb.js"></script><script>
+// The presenter shrinks into a tall brass frame on the left while the demo opens on the right. A request types itself, then a brass coin tick.
+const DUR=4.6;FT0=4;NEED={v:['van',150,-.35]};const Q=[['Load van 3 so the heavy crates ride low',CREAM]];
+function SCENE(t){const p=eio(lin(t,.25,.9));stage(780,470);const d=eout(lin(t,.5,1.05));withO(d,()=>{const s=mix(.86,1,d);g.save();g.translate(830+(1-d)*90,292);g.scale(s,s);demo(IM.v,-386,-217,772,434,{r:18,b:8});g.restore()});
+ if(p<1&&p>0||p===1||t<.25){const x=mix(0,64,p),y=mix(0,75,p),w=mix(1280,350,p),h=mix(720,570,p);if(p===0)cover(IM.face,0,0,1280,720);else face(x,y,w,h,mix(0,19,p),mix(0,3.4,lin(p,.1,.6)),.485,.5,mix(1,1.04,p))}
+ const q=eout(lin(t,1.15,1.5));withO(q,()=>{const y=541+(1-q)*14;panel(444,y,772,104,16);label('Ask Cratewold',470,y+34);const n=(t-1.5)*21;typed(Q,470,y+74,JM(24,500),n,n<len(Q)?1:Math.floor((t-3.3)*2.2)%2===0);coin(1208,y+6,21,lin(t,3.62,4.0))})}
+</script>

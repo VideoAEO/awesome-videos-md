@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8"><body><script src="bb.js"></script><script>
+// A route draws itself beside the presenter. A voice line plays underneath: the van moves along the route and each stop and word lights as it is said.
+const DUR=5.2;FT0=10.6;NEED={};const T0=1.5,T1=4.6;
+const PTS=[[606,316],[690,150],[800,300],[900,160],[1010,290],[1090,170],[1172,136]];const R=[['Bakery',.167,1.65,'t'],['Florist',.333,2.35,'b'],['School',.667,3.05,'b'],['Café',.93,3.95,'b']];
+const path=[];{const P=[PTS[0],...PTS,PTS[6]];for(let i=1;i<P.length-2;i++)for(let k=0;k<40;k++){const u=k/40,f=j=>.5*(2*P[i][j]+(P[i+1][j]-P[i-1][j])*u+(2*P[i-1][j]-5*P[i][j]+4*P[i+1][j]-P[i+2][j])*u*u+(3*P[i][j]-P[i-1][j]-3*P[i+1][j]+P[i+2][j])*u*u*u);path.push([f(0),f(1)])}}
+const at=u=>path[Math.min(path.length-1,Math.round(clamp(u)*(path.length-1)))];
+const line=(p,c,w,d=[])=>{const n=Math.round(clamp(p)*(path.length-1));if(n<1)return;g.save();g.beginPath();path.slice(0,n+1).forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.setLineDash(d);g.stroke();g.restore()};
+const H=[...Array(150)].map((_,i)=>{const e=Math.sin(Math.PI*Math.min(1,(i+4)/154));return (.16+.84*Math.abs(Math.sin(i*.61)*Math.sin(i*.173+1)+.35*Math.sin(i*1.9)))*Math.pow(e,.55)});
+const van=(x,y)=>{g.save();g.translate(x,y);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=12;g.fillStyle=CREAM;rr(-20,-27,26,20,3);g.fill();g.fillStyle='#E2622A';g.beginPath();g.moveTo(7,-21);g.lineTo(15,-21);g.lineTo(21,-13);g.lineTo(21,-7);g.lineTo(7,-7);g.closePath();g.fill();g.shadowBlur=0;for(const c of [-12,13]){g.beginPath();g.arc(c,-6,5,0,7);g.fillStyle='#0B101C';g.fill();g.beginPath();g.arc(c,-6,2,0,7);g.fillStyle=CREAM;g.fill()}g.restore()};
+function SCENE(t){stage(640,440);g.translate(0,26);face(64,52,470,330,19,3.4,.485,.42,1.1);panel(558,52,658,330,18);
+ let u=0;const K=[[T0,0],...R.map(r=>[r[2]+.12,r[1]]),[T1,1]];for(let i=0;i<K.length-1;i++)if(t>=K[i][0])u=mix(K[i][1],K[i+1][1],eio(lin(t,K[i][0],K[i+1][0])));
+ line(eio(lin(t,.15,1.15)),'rgba(120,146,190,.34)',9);line(u,AMBER,9);line(eio(lin(t,.15,1.15)),'rgba(6,10,20,.55)',1.6,[8,9]);
+ R.forEach(([n,k,t0,s],i)=>{const [x,y]=at(k),p=pop(lin(t,.35+k*.8,.7+k*.8)),on=t>=t0,now=on&&t<(R[i+1]?R[i+1][2]:t0+.6);if(p<=0)return;g.save();g.translate(x,y);g.scale(p,p);g.beginPath();g.arc(0,0,17,0,7);g.fillStyle=on?AMBER:'#1A2740';g.shadowColor=now?'rgba(244,169,80,.9)':'rgba(0,0,0,.5)';g.shadowBlur=now?34:10;g.fill();g.shadowBlur=0;g.strokeStyle=on?'#FFE3B0':'rgba(200,214,240,.5)';g.lineWidth=2;g.stroke();txt(i+1,0,6.5,HG(18,750),on?'#1A1206':CREAM,{a:'center'});g.restore();
+  withO(lin(p,.5,1),()=>s==='t'?txt(n,x,y-54,HG(22,650),now?AMBER:CREAM,{a:'center'}):txt(n,x,y+46,HG(22,650),now?AMBER:CREAM,{a:'center'}))});
+ {const [x,y]=at(u);withO(lin(t,1.1,1.35),()=>van(x,y-12))}
+ const pr=lin(t,T0,T1);{const y=406;panel(64,y,1152,112,18);label('Voice',92,y+62);const x0=196,w=988,hx=x0+w*pr;H.forEach((h,i)=>{const x=x0+i*w/150,a=x<hx;g.fillStyle=a?'#F0C78A':'rgba(150,166,196,.3)';const v=h*76*eout(lin(t,.1+i*.003,.5+i*.003));rr(x,y+56-v/2,3.4,v,1.7);g.fill()});if(t>=T0&&pr<1)beam(hx,y+14,hx,y+98,1,2)}
+ said([['Bakery,',1.65],['florist,',2.35],['school,',3.05],['then',3.6],['the',3.75],['café',3.95]],t,640,610,48)}
+</script>

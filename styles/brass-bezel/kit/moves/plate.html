@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><body><script src="bb.js"></script><script>
+// The picture closes from the top and bottom to one flat line of light. The line draws in, then unfolds into the chapter plate.
+const DUR=3.2;FT0=8.6;NEED={};
+function SCENE(t){const s=eio(lin(t,.12,.62)),h=720*(1-s);stage(640,370,lin(t,.1,.6));if(h>3){g.save();g.beginPath();g.rect(0,360-h/2,1280,h);g.clip();cover(IM.face,0,0,1280,720);g.restore();if(s>.03){beam(-20,360-h/2,1300,360-h/2,lin(s,.03,.3),2.4);beam(-20,360+h/2,1300,360+h/2,lin(s,.03,.3),2.4)}}
+ const k=1+.03*lin(t,.9,3.2);g.save();g.translate(640,360);g.scale(k,k);const o=eout(lin(t,.98,1.42)),P=[['Weight goes ',CREAM],['low',AMBER]],[W]=plate(0,0,P,0,70);const half=mix(660,W/2,eio(lin(t,.6,.98)));if(h<=3&&o<=0)beam(-half,0,half,0,1,3);if(o>0)plate(0,0,P,o,70);
+ const q=eout(lin(t,1.3,1.65));label('Part two of four',0,-88-6*(1-q),'center',q);withO(q,()=>{for(let i=0;i<4;i++){const x=-66+i*36,on=i<2,p=i===1?eout(lin(t,1.75,2.1)):1;rr(x,86,24,5,3);g.fillStyle='rgba(159,195,242,.22)';g.fill();if(on){rr(x,86,24*p,5,3);g.fillStyle=AMBER;g.fill()}}});g.restore()}
+</script>
