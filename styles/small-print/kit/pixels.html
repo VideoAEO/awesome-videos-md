@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="sp.js"></script><script src="plants.js"></script><script>
+// four plants rise as blocks of colour. One at a time comes into focus while the rest step back
+const P=[['pothos',335],['snake',540],['cactus',742],['monstera',948]], BASE=455, S=.88;
+const FOC=[[2.0,3.2,0,'water on sunday'],[3.2,4.9,2,'leave it alone']];
+function SCENE(t){
+ P.forEach(([k,x],i)=>{const q=eout(lin(t,.1+i*.28,1.05+i*.28),5);let f=0,dim=0;
+  FOC.forEach(([a,b,j])=>{const on=eio(lin(t,a,a+.34))*(b>3.9?1-0*t:1-eio(lin(t,b,b+.34)));if(j==i)f=Math.max(f,lin(t,a+.05,a+.5)*(b>3.9?1:1-lin(t,b,b+.34)));else dim=Math.max(dim,on)});
+  g.save();g.globalAlpha=1-.74*dim;plant(k,x,mix(BASE+560,BASE,q),S*(1-.13*dim),f);g.restore()});
+ FOC.forEach(([a,b,j,s])=>{if(t<a+.3||t>=b)return;const n=typed(s.length,t,a+.3,20);line(s.slice(0,n),P[j][1],BASE+62,{size:24,cur:n<s.length||blink(t)})});
+}
+</script>

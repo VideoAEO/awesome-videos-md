@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="sp.js"></script><script src="plants.js"></script><script>
+// the presenter shrinks from full frame into a rounded card, a row of phones comes up beside them, the arrow taps, the row slides on
+const PW=262, PH=548, PX=880, PY=86, GAP=330;
+const N=[['Pothos','3 days dry','Thirsty','pothos','#C9682E'],['Snake plant','9 days dry','Fine until Friday','snake','#4C7A4F'],['Cactus','22 days dry','Leave it alone','cactus','#4C7A4F']];
+const tx=(s,x,y,z,w,c,al='left')=>{g.font=`${w} ${z}px IN`;g.letterSpacing=(-z*.015)+'px';g.fillStyle=c;g.textAlign=al;g.fillText(s,x,y);g.textAlign='left';g.letterSpacing='0px'};
+function phone(x,y,i,a,tap){const [n,d,st,k,col]=N[i];g.save();g.globalAlpha=a;g.save();g.shadowColor='rgba(0,0,0,.26)';g.shadowBlur=26*DPR;g.shadowOffsetY=8*DPR;g.fillStyle='#fff';g.beginPath();g.roundRect(x,y,PW,PH,34);g.fill();g.restore();
+ g.fillStyle='#000';g.beginPath();g.roundRect(x+PW/2-38,y+11,76,21,11);g.fill();g.textBaseline='middle';tx('9:41',x+28,y+22,12,650,'#111');tx('5G',x+PW-28,y+22,11,650,'#111','right');
+ tx('Today',x+20,y+62,21,680,'#111');tx(`${i+1} of 3`,x+PW-20,y+62,13,500,'#8a8a8a','right');
+ g.fillStyle='#EDEFE8';g.beginPath();g.roundRect(x+16,y+86,PW-32,252,18);g.fill();plant(k,x+PW/2,y+326,.76,1);
+ tx(n,x+20,y+364,20,680,'#111');const wet=i==0&&tap>.12,kc=wet?'#4C7A4F':col;tx(wet?'Watered today':d,x+20,y+390,14,500,'#7b7b7b');g.fillStyle=kc;g.beginPath();g.arc(x+26,y+418,4.5,0,7);g.fill();tx(wet?'Happy':st,x+38,y+418,14,600,kc);
+ const by=y+450,main=i==0;g.save();g.translate(x+PW/2,by+24);const pr=main?Math.sin(Math.PI*lin(tap,0,.28)):0;g.scale(1-.05*pr,1-.05*pr);const done=main&&tap>.12;g.fillStyle=done||!main?'#E4E4E4':'#0A0A0A';g.beginPath();g.roundRect(-PW/2+16,-24,PW-32,48,14);g.fill();tx(main?(done?'Watered':'Mark as watered'):'Nothing to do',0,1,15,620,done||!main?'#555':'#fff','center');g.restore();
+ g.fillStyle='#111';g.beginPath();g.roundRect(x+PW/2-46,y+PH-13,92,4,2);g.fill();g.restore()}
+function SCENE(t){
+ const q=eio(lin(t,.75,1.4)), up=eout(lin(t,1.16,1.95),5), sl=eio(lin(t,3.05,3.75)), TAP=2.6;
+ face(7.0+t,I=>{
+  if(q>0){N.forEach((_,i)=>{const o=i-sl,x=PX+o*GAP,near=clamp(1-Math.abs(o));if(x<W+10)phone(x,PY+i*0+mix(720,0,up),i,o<0?near*near:mix(.28,1,near),t-TAP)})}
+  shot(I,mix(0,96,q),mix(0,132,q),mix(W,456,q),mix(H,456,q),{cx:.5,cy:mix(.45,.44,q),z:mix(1.1,1.08,q)+.01*t,r:q>.001?mix(4,54,q):0});
+  if(t>1.7){const c=eout(lin(t,1.75,2.5),3),e=eio(lin(t,3.3,4.1));arrow(mix(mix(1300,1096,c),1150,e),mix(mix(760,574,c),470,e),.98-.07*Math.sin(Math.PI*lin(t,TAP-.06,TAP+.2)))}
+ });
+}
+</script>

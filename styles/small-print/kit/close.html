@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="sp.js"></script><script>
+// end card: letters fade in one by one, the first thought goes pale as the second arrives
+const A=['plants cannot tell you to stop.'], B='dovemoor can.';
+function fade(s,x,y,t,t0,cps,a){g.font=F(30);g.letterSpacing='2.1px';let u=x;g.textBaseline='middle';[...s].forEach((c,i)=>{g.globalAlpha=a*lin(t,t0+i/cps,t0+i/cps+.13);g.fillStyle=INK;g.fillText(c,u,y);u+=g.measureText(c).width});g.globalAlpha=1;g.letterSpacing='0px'}
+function SCENE(t){fade(A[0],352,328,t,.15,19,1-.76*lin(t,1.95,3.55));fade(B,352,400,t,1.95,17,1)}
+</script>

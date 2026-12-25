@@ -1,0 +1,21 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="sp.js"></script><script>
+// a paragraph from an article sits on the page. Black runs along one sentence, then the words around it fade
+const S=26, LH=39, X=330, Y=226, MAX=620;
+const TXT="The careful owner never forgets a plant. They do the opposite and pour a little every day, to be safe. ";
+const HIT="Roots that never dry out cannot breathe, and the plant drowns in a full pot.";
+const TAIL=" The leaves turn yellow, which looks like thirst, so the owner reaches for the can again.";
+let L=null;window.INIT=()=>{L=null};
+function lay(){g.font=`400 ${S}px SF`;const out=[];let x=0,y=0;const all=(TXT+HIT+TAIL).split(/(?<= )/);let c=0;for(const w of all){const ww=g.measureText(w).width;if(x+g.measureText(w.trimEnd()).width>MAX){x=0;y++}out.push({w,x,y,ww,hit:c>=TXT.length&&c<TXT.length+HIT.length});x+=ww;c+=w.length}return out}
+function SCENE(t){
+ L=L||lay();g.save();g.font=`400 ${S}px SF`;g.textBaseline='middle';
+ const rows={};L.filter(q=>q.hit).forEach(q=>{const last=q.w.endsWith('pot. ');const w=g.measureText(last?q.w.trimEnd():q.w).width;(rows[q.y]=rows[q.y]||{a:q.x,b:0}).b=q.x+w});
+ const R=Object.entries(rows).map(([y,r])=>({y:+y,...r})), tot=R.reduce((s,r)=>s+r.b-r.a,0);
+ // starts slow, runs, slows down again
+ const p=lin(t,.55,3.65), run=tot*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2), rest=1-.79*eio(lin(t,4.0,4.7));
+ const ink=(clipHit)=>L.forEach(q=>{g.globalAlpha=q.hit?1:rest;g.fillStyle=clipHit?'#fff':'#141414';if(!clipHit||q.hit)g.fillText(q.w,X+q.x,Y+q.y*LH)});
+ ink(false);
+ let left=run;g.beginPath();const boxes=[];for(const r of R){const w=Math.min(left,r.b-r.a);if(w>0)boxes.push([X+r.a-5,Y+r.y*LH-LH/2+1,w+10*Math.min(1,w/12),LH+.5]);left-=w;if(left<=0)break}
+ g.globalAlpha=1;g.fillStyle='#050505';boxes.forEach(b=>g.fillRect(...b));
+ g.save();g.beginPath();boxes.forEach(b=>g.rect(...b));g.clip();ink(true);g.restore();g.restore();
+}
+</script>

@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="sp.js"></script><script>
+// the presenter talks, the picture cuts to an empty page, a line types itself, then takes one word back
+const CUT=1.7, A='your plant is dying of neglect', KEEP='your plant is dying of ', B='kindness';
+function SCENE(t){
+ if(t<CUT){face(.75+t,I=>shot(I,0,0,W,H,{cx:.5,cy:.44,z:1.12+.012*t}));return}
+ const n=typed(A.length,t,CUT+.05,17), back=4.05, m=A.length-KEEP.length;
+ let s=A.slice(0,n), moving=n<A.length;
+ if(t>back){const d=Math.min(m,Math.floor((t-back)*24)+1);s=A.slice(0,A.length-d);moving=d<m;const t2=back+m/24+.18;if(t>t2){const k=typed(B.length,t,t2,13);s=KEEP+B.slice(0,k);moving=k<B.length}}
+ line(s,W/2,H/2,{cur:moving||blink(t+.35)});
+}
+</script>

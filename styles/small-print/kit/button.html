@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="sp.js"></script><script>
+// a black box grows as its words are typed, the big arrow comes in and presses it, and we are back with the presenter
+const T='see which plant is thirsty', PRESS=2.55, CUT=2.95;
+function SCENE(t){
+ if(t>=CUT){face(2.45+t-CUT,I=>shot(I,0,0,W,H,{cx:.5,cy:.42,z:1.28+.012*(t-CUT)}));return}
+ const n=typed(T.length,t,.2,17), s=T.slice(0,n), size=32;g.font=F(size);g.letterSpacing=(size*.07)+'px';const m=g.measureText(s).width;g.letterSpacing='0px';
+ const w=m+74, h=84, pr=Math.sin(Math.PI*lin(t,PRESS-.1,PRESS+.18));
+ g.save();g.translate(W/2,H/2);g.scale(1-.045*pr,1-.045*pr);g.fillStyle='#050505';g.fillRect(-w/2,-h/2,w,h);line(s,-w/2+34,1,{size,align:'left',col:'#fff',cur:n<T.length||blink(t+.2)});g.restore();
+ const q=eout(lin(t,1.0,2.35),3);arrow(mix(-60,470,q),mix(640,384,q)+5*pr,1.2-.08*pr);
+}
+</script>
