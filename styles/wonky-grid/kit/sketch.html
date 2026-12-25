@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script src="art.js"></script><script>
+// a new stranger every half second: the sketchbook page is on the left, the split line jumps each time, the caption stays in a black strip
+const SQ=[['aunt',.45,900],['fish',1.0,820],['dentist',1.5,960],['dog',2.0,860],['lift',2.5,940],['queue',3.0,830]],ALL=3.55,LOW=['lift','aunt','queue'];
+const NEED=t=>4.3+t;
+function DRAW(t){if(t>=ALL){wood(G);const z=1.05-.03*eout((t-ALL)/1.1);G.save();G.translate(960,540);G.rotate(-.025);G.scale(z,z);G.translate(-960,-540);G.save();G.shadowColor='rgba(0,0,0,.5)';G.shadowBlur=40;G.shadowOffsetY=14;G.fillStyle='#fff';G.fillRect(230,50,1470,980);G.restore();paper(G,230,50,1470,980);['aunt','dog','fish','queue','dentist','lift'].forEach((k,i)=>G.drawImage(page(k),318+(i%3)*458,70+(i/3|0)*476,430,464));rings(G,250,50,1030,42);G.restore();return}
+ let s=null,n=0;SQ.forEach((q,i)=>{if(t>=q[1]){s=q;n=i+1}});if(!s)face(0,0,W,H,{z:1});else{const w=s[2],k=w/1000*.98,y=LOW.includes(s[0])?H-1080*k+4:(H-1080*k)/2;face(w,0,W-w,890,{z:1.1,cx:.487,cy:.42});paper(G,0,0,w,H);G.drawImage(page(s[0]),w*.01,y,1000*k,1080*k);shade(G,0,0,w,H);
+  G.fillStyle='#000';G.fillRect(w,890,W-w,190);typed([['THE REGULARS',.45]],t,w+50,1008,86,60);G.font='86px ShareTechMono';G.fillStyle='#8f8b3a';G.textAlign='right';G.fillText(n+'/6',W-50,1008);G.textAlign='left'}}
+</script>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script>
+// the chart sits beside the face: place names are coloured first, then each column of nerve, then the title gets its frame
+const HT=[.35,.9,1.45,2.0],CT=[2.75,3.2,3.65],C=mk(900,1080);
+const NEED=t=>t;
+function DRAW(t){face(0,0,1020,H,{z:1.12,cx:.487,cy:.44});chart(C.getContext('2d'),{heads:HT.map(a=>lin(t,a,a+.32)),cols:CT.map(a=>lin(t,a,a+.42)),frame:lin(t,4.3,4.55),txt:()=>0,light:.1+t*.09});G.drawImage(C,1020,0)}
+</script>

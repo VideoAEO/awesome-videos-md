@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script>
+// four thin-lettered tags count the steps around the face; the picture cuts closer on every second one
+const NEED=t=>2.4+t,TG=[['look up',.35,64,790,'#7A2F8F','#F6E36B'],['small nod',1.15,1240,64,'#F08A1D','#10304A'],['one question',1.95,64,930,'#B9D8F2','#B3331F'],['wave, leave',2.75,1240,790,'#1F5E4A','#FFC4DD']];
+function DRAW(t){face(0,0,W,H,t<1.15?{z:1}:t<2.75?{z:1.22,cy:.46}:{z:1.06});
+ G.font='112px PoiretOne';G.textBaseline='alphabetic';G.textAlign='left';for(const [s,a,x,y,b,f] of TG){if(t<a)continue;const w=G.measureText(s).width+56,X=x<900?x:W-64-w;G.globalAlpha=lin(t,a-.04,a+.08)*.92;G.fillStyle=b;G.fillRect(X,y,w,126);G.globalAlpha=lin(t,a-.04,a+.08);G.fillStyle=G.strokeStyle=f;G.lineWidth=3;G.fillText(s,X+28,y+92);G.strokeText(s,X+28,y+92);G.globalAlpha=1}}
+</script>

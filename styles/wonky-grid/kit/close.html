@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script>
+// end card: a paper card on black while a patch of rainbow light crosses it
+const cl=t=>eout(lin(t,0,.35));
+function DRAW(t){murk(G,0,0,W,H,t*.6,[34,30,58]);const x=400,y=230,w=1120,h=620;G.save();G.shadowColor='rgba(0,0,0,.7)';G.shadowBlur=60;G.shadowOffsetY=20;G.fillStyle='#F6F4F8';G.beginPath();G.roundRect(x,y,w,h,34);G.fill();G.restore();
+ G.save();G.beginPath();G.roundRect(x,y,w,h,34);G.clip();
+ G.fillStyle='#17151C';G.textAlign='left';G.textBaseline='alphabetic';G.font='150px LibreBaskerville';G.fillText('Mumblet',x+76,y+232);G.font='54px LibreBaskerville';['Forty small cards for','talking to anyone,','anywhere, badly.'].forEach((s,i)=>G.fillText(s,x+80,y+344+i*80));
+ G.globalCompositeOperation='multiply';const p=mix(-.15,.75,t/3.4),q=G.createLinearGradient(x+w*p,y,x+w*(p+.55),y+260);[[0,'#fff'],[.14,'#FFC4D6'],[.3,'#FFF2A0'],[.46,'#B9FFC4'],[.62,'#A8E4FF'],[.8,'#D3BEFF'],[1,'#fff']].forEach(([a,c])=>q.addColorStop(a,c));G.fillStyle=q;G.fillRect(x,y,w,h);G.globalCompositeOperation='screen';const q2=G.createLinearGradient(x+w*p,y,x+w*(p+.55),y+260);[[0,'#000'],[.3,'#5a3a10'],[.62,'#0c3f7a'],[.8,'#4a1c86'],[1,'#000']].forEach(([a,c])=>q2.addColorStop(a,c));G.fillStyle=q2;G.fillRect(x,y,w,h);G.restore();
+ typed([['wonky grid',.5]],t,64,1010,60,24)}
+</script>

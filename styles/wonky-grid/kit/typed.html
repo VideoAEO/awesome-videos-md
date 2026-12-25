@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script>
+// hard punch-in on the first word, then the sentence is typed one word per line in the empty side of the frame
+const NEED=t=>7.2+t;
+function DRAW(t){t<.4?face(0,0,W,H,{z:1.0}):face(0,0,W,H,{z:1.42,cx:.615,cy:.42});
+ const w=['nobody','at the','bus stop','is thinking','about','your hair'];let s=.44;typed(w.map(x=>{const a=s;s+=x.length/24+.03;return [x,a]}),t,1200,140,104,24,{lh:1.2,out:2.95})}
+</script>

@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script>
+// chapter card: the chart leans in on the current row and glows in its colour, two stickers pop, then the stickers sit over the face
+const C=mk(900,1080),CUT=2.5;
+const NEED=t=>t<CUT?null:5.2+t-CUT;
+function DRAW(t){if(t<CUT){murk(G,0,0,W,H,t+3,[60,74,16]);
+  chart(C.getContext('2d'),{txt:(i,c)=>c==0?1:c==1?(i<1?1:i==1?lin(t,.2,.45):0):0,light:.2+t*.14});
+  const col=t<.75?'#FF8CC6':'#BFE036',z=mix(.99,1.025,eout(t/2.5));G.save();G.translate(1420,540);G.rotate(.035);G.scale(z,z);G.shadowColor=col;G.shadowBlur=90;G.fillStyle=col;G.fillRect(-462,-552,924,1104);G.shadowBlur=0;G.drawImage(C,-450,-540,900,1080);G.restore();
+  if(t>=.75){const a=back(lin(t,.75,.97));sticker(G,'dog',470,430,.35+.65*a,lin(t,.75,.83))}if(t>=1.15){const a=back(lin(t,1.15,1.37));sticker(G,'bold',400,650,.35+.75*a,lin(t,1.15,1.23))}
+ }else{face(0,0,W,H,{z:1.0});sticker(G,'dog',300,150,.64);sticker(G,'bold',228,296,.62)}}
+</script>

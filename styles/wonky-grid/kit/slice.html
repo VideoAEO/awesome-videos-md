@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="wg.js"></script><script>
+// the face shrinks to a tall slice between black panels; the same two words are typed down both sides until they fill
+const NEED=t=>.6+t;
+function DRAW(t){G.fillStyle='#000';G.fillRect(0,0,W,H);if(t<.4)return face(0,0,W,H,{z:1.12,cy:.46});
+ face(640,0,640,H,{z:1.36,cx:.487,cy:.36});const n=9,L=[],R=[];for(let i=0;i<n;i++){L.push(['SAY HELLO',.55+i*.17]);R.push(['SAY HELLO',.55+(i+.5)*.17])}
+ typed(L,t,46,106,110,64,{lh:1.09});typed(R,t,1324,106,110,64,{lh:1.09})}
+</script>
