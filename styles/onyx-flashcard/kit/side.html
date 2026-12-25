@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body><script src=of.js></script><script>
+window.HASFACE=true;const DUR=5.2;F0=0;
+function SCENE(t){const p=eio(lin(t,.35,.95)),z=mix(1,1.3,p);face(z,443*p,18*p);
+ const X=1130;sweep([["A quote that","#fff"]],X,250,76,t,.75,{a:"l",shadow:26});sweep([["gets a ","#fff"],["yes",GREEN]],X,342,76,t,.9,{a:"l",shadow:26});
+ const R=[["One clear total",1.3],["A real start date",2.1]];R.forEach(([s,a],i)=>{const y=490+i*116;tick(X+34,y-19,76,lin(t,a,a+.3));letters([[s,"#fff"]],X+100,y,57,t,a+.06,{shadow:22})});
+ // the last row starts wrong and is put right
+ const y=722,s=3.75;withO(1-lin(t,s,s+.2),()=>cross(X+34,y-19,62,lin(t,2.9,3.15),"#FF4A55"));letters([["Three pages long","#fff"]],X+100,y,57,t,2.95,{shadow:22,out:s});
+ tick(X+34,y-19,76,lin(t,s+.12,s+.42));letters([["One plain page","#fff"]],X+100,y,57,t,s+.18,{shadow:22})}
+</script>

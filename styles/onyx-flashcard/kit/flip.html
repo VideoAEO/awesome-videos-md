@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><body><script src=of.js></script><script>
+const DUR=5.6;const N=["house","tag","cal","brush","phone","pen"];let A,B;
+function PREP(){A=N.map(n=>cardArt(()=>icon(n,125,168,104)));B=cardArt(()=>{rr(0,0,250,74,[7,7,0,0]);g.fillStyle=GREEN;g.fill();put("MARCH",125,48,29,{w:700,c:"#fff",a:"center",ls:.06});put("14",125,226,136,{w:700,a:"center",ls:-.05});put("We start at 8",125,290,24,{w:600,a:"center",c:"#55565A"})})}
+const PX=i=>960+(i%3-1)*282,PY=i=>540+(i<3?-1:1)*184;
+function SCENE(t){const f=eio(lin(t,2.25,2.95)),h=lin(t,3.35,4.1),tip=h<=0?0:180*eio(h);black(1+f*.12+t*.004,.13+.07*f);
+ N.forEach((n,i)=>{if(i==2)return;const a=.15+i*.28,p=eout(lin(t,a,a+.34));card(A[i],PX(i),PY(i)+(1-p)*34,1,{o:lin(t,a,a+.34),dim:.55*f+.41*lin(t,4.05,4.45),blur:f*5})});
+ {const a=.15+2*.28,p=eout(lin(t,a,a+.34)),u=eio(lin(t,3.95,4.45)),x=mix(PX(2),960,f)-u*330,y=mix(PY(2)+(1-p)*34,540,f),s=mix(1,1.86,f)*(1+.05*Math.sin(Math.PI*clamp(h))),r=mix(0,-5,eout(lin(t,3.8,4.5)));
+  withO(lin(t,a,a+.34),()=>{if(tip<=90)card(A[2],x,y,s,{tip,shadow:.75*f});else card(B,x,y,s,{tip:tip-180,rot:r,shadow:.75})});
+  sweep([["Give them","#fff"]],1010,515,96,t,4.35,{a:"l",shadow:18});sweep([["a ","#fff"],["real date",GREEN]],1010,628,96,t,4.55,{a:"l",shadow:18})}}
+</script>

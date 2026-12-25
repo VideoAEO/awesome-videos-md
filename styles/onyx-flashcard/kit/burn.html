@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><body><script src=of.js></script><script>
+window.HASFACE=true;const DUR=5.4;F0=9;let PG;const B0=.85;
+function PREP(){PG=[INK,"p"].map(k=>cardArt(()=>{const r=rnd(5);for(let i=0;i<9;i++){const y=44+i*28;g.save();g.strokeStyle=k=="p"&&(i==5||i==6)?PINK:k=="p"?"#C9CACE":"#2A2A2D";g.lineWidth=4;g.lineCap="round";g.beginPath();const w=i==8?90:i%3==2?150:190;for(let x=0;x<=w;x+=3){const yy=y+Math.sin(x*.55+i)*4.2*Math.sin(x*.13+i*2)+r()*1.6;x?g.lineTo(30+x,yy):g.moveTo(30+x,yy)}g.stroke();g.restore()}}))}
+function leak(t){const u=t-B0,fr=Math.round(t*30);if(u<0||u>.62)return;g.save();
+ if(u<.26){const a=lin(u,0,.2);g.globalCompositeOperation="screen";for(const [x,y,r,c,k] of [[1500,180,1150,"255,170,60",1],[200,900,1000,"255,70,120",.9],[1750,900,1100,"255,240,150",1],[600,100,900,"255,120,60",.7]]){const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${c},${Math.min(1,a*k*1.2)})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(0,0,1920,1080)}
+  g.globalCompositeOperation="source-over";g.fillStyle=`rgba(255,253,246,${Math.pow(lin(u,.08,.24),1.6)})`;g.fillRect(0,0,1920,1080);g.restore();grain(.35*a,fr);return}
+ const k=1-lin(u,.30,.6);if(u<.3){g.fillStyle="#FFFDF6";g.fillRect(0,0,1920,1080)}else{g.globalAlpha=k;let q=g.createLinearGradient(0,0,1920,300);q.addColorStop(0,"#C4351F");q.addColorStop(.24,"#5B1F3A");q.addColorStop(.42,"#1B1A4E");q.addColorStop(.75,"#23245E");q.addColorStop(1,"#7E8FA8");g.fillStyle=q;g.fillRect(0,0,1920,1080);g.globalAlpha=1;g.restore();g.save();grain(.32*k,fr)}g.restore()}
+function SCENE(t){if(t<B0+.27){face(1.12,140,10);leak(t);return}black(1+.01*t);leak(t);const X=300,o={f:"DM",w:400,a:"l",ls:-.015};
+ const wo=(s,y,t0,c)=>{const L=lay([[s,"#fff"]],X,60,o);withO(lin(t,t0,t0+.35),()=>put(s,X,y+(1-eout(lin(t,t0,t0+.4)))*10,60,{w:400,f:"DM",c:"#fff",ls:-.015}));return L};
+ wo("Nobody minds a clear price.",430,1.4);letters([["They say no to","#fff"]],X,540,60,t,2.35,{...o});letters([["the part they can't read.",PINK]],X,622,60,t,2.7,{...o});
+ const e=lin(t,1.55,2);card(PG[0],1430,540+(1-eout(e))*36,1.75,{o:e,rot:3});const h=lin(t,3.0,3.4);if(h>0)card(PG[1],1430,540,1.75,{o:h,rot:3})}
+</script>

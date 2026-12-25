@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body><script src=of.js></script><script>
+const DUR=5.4;let A;
+function PREP(){A=[cardArt(()=>{icon("house",125,150,118);g.strokeStyle=INK;g.lineWidth=5;g.lineCap="round";g.beginPath();g.moveTo(58,262);g.lineTo(192,262);g.moveTo(58,248);g.lineTo(58,276);g.moveTo(192,248);g.lineTo(192,276);for(let i=1;i<6;i++){g.moveTo(58+i*22.3,256);g.lineTo(58+i*22.3,262)}g.stroke()}),
+ cardArt(()=>{[["","140"],["","380"],["","60"]].forEach((r,i)=>{const y=78+i*52;rr(30,y-6,[86,104,70][i],9,4);g.fillStyle=INK;g.fill();put(r[1],220,y+9,30,{w:700,a:"right"})});g.fillStyle="#BFC0C4";g.fillRect(30,216,190,3);put("580",220,276,52,{w:700,a:"right"})}),
+ cardArt(()=>{icon("mail",125,146,122);tick(125,262,74,1)})]}
+const T=[.15,1.0,1.9],X=[430,960,1490],H=["Morning","Midday","By five"],S=["See the job","Add it up","Send it"];
+function SCENE(t){const p=eio(lin(t,3.05,3.8)),z=mix(1.0,.72,p);black(1-.06*p);g.save();g.translate(mix(960,600,p),mix(505,508,p));g.scale(z,z);g.translate(-960,-566);
+ T.forEach((a,i)=>{const dy=(i-1)*120*(1-p);const e=lin(t,a+.05,a+.55),q=eout(e),x=mix(960+(X[i]-960)*.78,X[i]*.93+67,p);letters([[H[i],"#fff"]],x,815+dy,50,t,a,{a:"c",w:700});letters([[S[i],"#fff"]],x,866+dy,34,t,a+.12,{a:"c",w:500,gap:.02});card(A[i],x,570+dy+(1-q)*36,1,{o:e});
+  if(i<2){const ax=mix(960+((X[i]+X[i+1])/2-960)*.78,(X[i]+X[i+1])/2*.93+67,p),k=lin(t,a+.6,a+.9);withO(k*.8,()=>{g.translate(ax,570+dy+60*(1-p)+(1-eout(k))*-22);g.rotate(.32*(1-p));g.fillStyle="#fff";g.beginPath();g.moveTo(-25,-9);g.lineTo(3,-9);g.lineTo(3,-24);g.lineTo(28,0);g.lineTo(3,24);g.lineTo(3,9);g.lineTo(-25,9);g.fill()})}});g.restore();
+ // the brace closes the group on the right
+ const b=eout(lin(t,3.55,4.05));withO(b,()=>{g.translate(mix(1190,1130,b),560);g.strokeStyle="#fff";g.lineWidth=11;g.lineCap=g.lineJoin="round";g.beginPath();g.moveTo(-34,-215);g.bezierCurveTo(14,-206,12,-160,12,-110);g.bezierCurveTo(12,-40,16,-14,50,0);g.bezierCurveTo(16,14,12,40,12,110);g.bezierCurveTo(12,160,14,206,-34,215);g.stroke()});
+ sweep([["The same-day","#fff"]],1232,542,76,t,3.95,{a:"l",shadow:0});sweep([["quote",GREEN]],1232,630,76,t,4.2,{a:"l",shadow:0})}
+</script>
