@@ -1,0 +1,15 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// three sticky notes on a desk get written on, one after the other, by a marker
+const DUR=4.7;window.PICS=['desk.jpg','pen.png'];
+const NOTE=[[330,330,-4,'DAY 1',['SAY HELLO,','ONE TASK'],.3],[645,398,2.5,'DAY 3',['SEND ONE','QUICK TIP'],1.6],[955,322,-2,'DAY 7',['CHEER THE','FIRST WIN'],2.9]],CPS=17;
+const jig=(i,k)=>{const v=Math.sin(i*91.7+k*37.3)*43758.5;return v-Math.floor(v)-.5};
+function SCENE(t){g.drawImage(PIC['desk.jpg'],0,0,1280,720);let pen=null;
+ NOTE.forEach(([cx,cy,a,h,L,s],q)=>{g.save();g.translate(cx,cy);g.rotate(a*Math.PI/180);const f='400 37px FH';txt(h,-112,-88,'400 24px FH','#1c1c22');g.fillStyle='#1c1c22';g.fillRect(-112,-81,58,2.4);
+  const n=(t-s)*CPS;let k=0;L.forEach((l,r)=>{let x=-wid(l,f)*.5,y=-10+r*52;for(const ch of l){const w=wid(ch,f),p=clamp(n-k);if(p>0){g.save();g.beginPath();g.rect(x-3,y-40,(w+6)*p,60);g.clip();g.translate(x+w/2,y+jig(k,q)*4);g.rotate(jig(k,q+5)*.09);txt(ch,-w/2,0,f,'#1c1c22');g.strokeStyle='#1c1c22';g.lineWidth=.9;g.lineJoin='round';g.strokeText(ch,-w/2,0);g.restore();
+    if(p<1&&ch!=' '){const up=.5+.5*Math.sin(p*Math.PI*2+k),r0=a*Math.PI/180,lx=x+w*p,ly=y-24*up;pen=[cx+lx*Math.cos(r0)-ly*Math.sin(r0),cy+lx*Math.sin(r0)+ly*Math.cos(r0),1]}}x+=w;k++}});g.restore()});
+ // the marker rides on the line being written, and glides between notes
+ const tip=PEN(t,pen);if(tip){const [x,y,o]=tip,S=560,lift=(1-o)*22;g.save();g.globalAlpha=.3;g.filter='blur(9px) brightness(0)';g.drawImage(PIC['pen.png'],x-.0444*S+12+lift,y-.9555*S+16+lift,S,S);g.restore();g.drawImage(PIC['pen.png'],x-.0444*S,y-.9555*S-lift,S,S)}}
+let last=[250,300];
+function PEN(t,pen){const E=NOTE.map(n=>n[5]+n[4].join('').length/CPS),KEY=[[0,1420,-60],[NOTE[0][5],245,305],[E[0],412,378],[NOTE[1][5],565,372],[E[1],728,468],[NOTE[2][5],868,302],[E[2],1040,366],[E[2]+.45,1500,-120]];
+ if(pen){return pen}for(let i=0;i<KEY.length-1;i++)if(t>=KEY[i][0]&&t<=KEY[i+1][0]){if(i%2)return [mix(KEY[i][1],KEY[i+1][1],lin(t,KEY[i][0],KEY[i+1][0])),mix(KEY[i][2],KEY[i+1][2],lin(t,KEY[i][0],KEY[i+1][0])),1];const p=eio(lin(t,KEY[i][0],KEY[i+1][0]));return [mix(KEY[i][1],KEY[i+1][1],p),mix(KEY[i][2],KEY[i+1][2],p),1-Math.sin(p*Math.PI)]}return null}
+</script>

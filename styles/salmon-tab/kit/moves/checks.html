@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// four boxes on a page tick off one by one; a ticked box takes its own pale colour
+const DUR=3.9;
+const IT=[[[['USE THEIR '],['NAME',BLUE]],BLUE,.5,1.25],[[['ASK A '],['QUESTION',TEAL]],TEAL,.65,1.8],[[['MAKE IT '],['WARM',PINK]],PINK,.8,2.35],[[['SEND '],['ONE THING',YELLOW]],YELLOW,.95,2.9]];
+function SCENE(t){page();O(fade(t,.05),()=>{tab('BEFORE YOU SEND');IT.forEach((q,i)=>{const x=56+(i%2)*594,y=182+(i/2|0)*250,k=lin(t,q[3]+.12,q[3]+.32);card(x,y,574,220,22);if(k>0)O(k*.42,()=>{rr(x,y,574,220,22);g.fillStyle=PALE[q[1]];g.fill()});
+  box(x+36,y+80,60,q[1],lin(t,q[3],q[3]+.2));O(fade(t,q[2],.35),()=>rich(q[0],x+130,y+128,B(44)))})});
+ const n=IT.filter(q=>t>=q[3]+.08).length;O(fade(t,.3),()=>txt(`${n} / 4`,1222,84,N(50),n==4?TEAL:'#B4B9C0','right'))}
+</script>

@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// a thick outlined table fills in with pills, one column at a time, then one row gets a red loop
+const DUR=4.4;
+const X=90,Y=70,W=1100,H=432,CW=[176,356,248,320],HH=84,RH=(H-HH)/3;
+const COL=[['THEY ASK',TEAL,['WHERE DO I START?','AM I DOING IT RIGHT?','WHAT COMES NEXT?'],.7],['THEY FEEL',PINK,['LOST','UNSURE','PROUD'],1.55],['YOU SEND',YELLOW,['ONE SMALL TASK','ONE QUICK TIP','A HIGH FIVE'],2.25]];
+function SCENE(t){page();O(fade(t,.05),()=>{g.save();rr(X,Y,W,H,20);g.fillStyle='#fff';g.fill();g.clip();g.fillStyle=SKY;g.fillRect(X,Y+HH,CW[0],H);let x=X+CW[0];COL.forEach((c,i)=>{g.fillStyle=c[1];g.fillRect(x,Y,CW[i+1]+1,HH);x+=CW[i+1]});g.restore();
+  g.strokeStyle=INK;g.lineWidth=5;rr(X,Y,W,H,20);g.stroke();g.beginPath();x=X;for(let i=0;i<3;i++){x+=CW[i];g.moveTo(x,Y);g.lineTo(x,Y+H)}for(let i=0;i<3;i++){g.moveTo(X,Y+HH+i*RH);g.lineTo(X+W,Y+HH+i*RH)}g.stroke();
+  ['DAY 1','DAY 3','DAY 7'].forEach((s,i)=>txt(s,X+CW[0]/2,Y+HH+(i+.5)*RH+14,N(38),INK,'center'));x=X+CW[0];COL.forEach((c,i)=>{txt(c[0],x+CW[i+1]/2,Y+56,N(38),'#fff','center');x+=CW[i+1]})});
+ let x=X+CW[0];COL.forEach((c,i)=>{c[2].forEach((s,r)=>O(fade(t,c[3]+r*.16,.35),()=>pill(s,x+CW[i+1]/2,Y+HH+(r+.5)*RH,27,PALE[c[1]],{a:'center',px:22})));x+=CW[i+1]});
+ O(fade(t,3.0,.35),()=>{rich([['ANSWER THE '],['QUESTION',TEAL],[' BEFORE']],640,586,B(48),'center');rich([['THEY HAVE TO '],['ASK IT',TEAL]],640,642,B(48),'center')});
+ loop(X+10,Y+HH+6,W-20,RH-12,eio(lin(t,3.45,3.95)),RED,6)}
+</script>

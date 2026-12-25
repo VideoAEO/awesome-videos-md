@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// big white words over the face, a step closer with each one, then a cut to a small card on the page
+const DUR=4.3;FT0=0;window.FACEON=1;
+const CAP=[[.45,1.35,1.07,['THEY','SIGNED','UP'],.2],[1.35,2.1,1.16,['THEN…'],0],[2.1,3.05,1.27,['HELLO?'],0]],CUT=3.05;
+const SAY=[[[['WIN THEM']],3.15],[[['BACK IN']],3.35],[[['WEEK ONE',PINK]],3.6]];
+function SCENE(t){if(t<CUT){let z=1,c;for(const q of CAP)if(t>=q[0]&&t<q[1]){z=q[2];c=q}face(0,0,1280,720,0,z,.5,.44);
+  if(c){const f=N(128,900),full=c[3].join(' '),x=640-wid(full,f)/2,n=c[4]?Math.min(c[3].length,1+Math.floor((t-c[0])/c[4]+1e-6)):c[3].length;shadow('rgba(0,0,0,.8)',14,5,()=>txt(c[3].slice(0,n).join(' '),x,672,f,'#fff'))}}
+ else{page();face(70,190,604,340,0,1.0,.5,.5);SAY.forEach(([s,a],i)=>{if(t>=a)rich(s,730,298+i*98,B(92))})}}
+</script>

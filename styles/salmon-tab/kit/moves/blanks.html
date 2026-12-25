@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// a sentence with gaps; coloured words leave the word bank and land on the lines
+const DUR=4.6;
+const F=B(66),LH=112,X=96,Y=236,ROWS=[['HI ',0,', TODAY YOU'],['ONLY NEED ',1,'.'],['IT WILL FEEL ',2,'.']];
+const WORDS=[['SAM',BLUE,1.0],['ONE THING',YELLOW,1.95],['EASY',PINK,2.9]],GAP=[170,390,230],BX=[96,330,722],BW=[190,348,348],BY=588,ORD=[1,2,0];
+const slot=[];
+function SCENE(t){page();O(Math.max(.002,fade(t,.05)),()=>{tab('THE DAY 1 NOTE');ROWS.forEach((r,i)=>{let x=X;const y=Y+i*LH;for(const q of r){if(typeof q=='number'){slot[q]=[x+GAP[q]/2,y];g.strokeStyle=INK;g.lineWidth=6;g.beginPath();g.moveTo(x,y+12);g.lineTo(x+GAP[q],y+12);g.stroke();x+=GAP[q]}else{txt(q,x,y,F);x+=wid(q,F)}}});
+  g.save();g.setLineDash([10,9]);g.strokeStyle='#C9CDD2';g.lineWidth=3;rr(64,534,1152,132,20);g.stroke();g.restore();txt('WORD BANK',1184,612,N(26),'#A9AEB5','right')});
+ // the bank shows the words in a different order from the sentence
+ const wf=s=>wid(s,F)*.72+44,pos=[96+wf('ONE THING')+wf('EASY')+56,96,96+wf('ONE THING')+28];WORDS.forEach(([s,c,a],i)=>{const o=fade(t,.25+i*.08),p=eio(lin(t,a,a+.45)),w0=wid(s,F)*.72+44,bx=pos[i],by=BY+12,k=mix(.72,1,p),w=w0*k/.72,cx=mix(bx+w0/2,slot[i][0],p),cy=mix(by,slot[i][1]-23,p)-Math.sin(p*Math.PI)*26;
+  O(o,()=>{if(p<1)O((1-p)*4,()=>card(cx-w/2,cy-34*k/.72,w,68*k/.72,14,PALE[c]));if(p>0){g.save();g.globalAlpha*=.5;g.setLineDash([]);rr(bx,by-34,w0,68,14);g.fillStyle='#F3F4F6';g.fill();g.restore();if(p<1)O((1-p)*4,()=>card(cx-w/2,cy-34*k/.72,w,68*k/.72,14,PALE[c]))}
+   g.save();g.translate(cx,cy+23*k);g.scale(k,k);txt(s,0,0,F,p>.75?c:INK,'center');g.restore()})})}
+</script>

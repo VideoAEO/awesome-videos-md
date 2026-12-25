@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// the quiet page: plain black, small book type, the words that matter in red
+const DUR=2.9;
+const L=[['they did not ',"dislike it.",.15],['they just ','forgot you.',1.35]],CPS=24;
+function SCENE(t){page('#000');const f='400 46px FS';let cur=null;L.forEach(([a,b,s],i)=>{const n=Math.floor((t-s)*CPS);if(n<0)return;const y=344+i*70,p=a.slice(0,n),r=b.slice(0,Math.max(0,n-a.length));txt(p,352,y,f,'#F4F4F4');txt(r,352+wid(a,f),y,f,i?'#D8130F':'#F4F4F4');cur=[352+(r?wid(a,f)+wid(r,f):wid(p,f))+4,y]});
+ if(cur){g.fillStyle='#BDBDBD';g.fillRect(cur[0],cur[1]-38,2,48)}}
+</script>

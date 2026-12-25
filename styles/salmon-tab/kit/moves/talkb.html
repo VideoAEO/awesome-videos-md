@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body><script src=st.js></script><script>
+// back to the face, with three small header cards down the side for the recap
+const DUR=3.3;FT0=8.9;window.FACEON=1;
+const IC={ask:(x,y)=>txt('?',x,y+36,B(104),TEAL,'center'),feel:(x,y)=>{g.save();g.translate(x-34,y-34);g.scale(2.83,2.83);g.fillStyle=PINK;g.fill(new Path2D('M12 21C5 15.5 2 12 2 8a5 5 0 0 1 10-1.6A5 5 0 0 1 22 8c0 4-3 7.500-10 13z'));g.restore()},send:(x,y)=>{rr(x-44,y-30,88,60,8);g.fillStyle=PALE[YELLOW];g.fill();g.lineWidth=5;g.strokeStyle=YELLOW;g.stroke();g.lineJoin='round';g.beginPath();g.moveTo(x-42,y-24);g.lineTo(x,y+8);g.lineTo(x+42,y-24);g.stroke()}};
+const CARDS=[['ASK','ask',TEAL,.5],['FEEL','feel',PINK,1.05],['SEND','send',YELLOW,1.6]];
+function SCENE(t){face(0,0,1280,720,0,1.14,.6,.45);CARDS.forEach(([s,k,c,a],i)=>O(fade(t,a,.3),()=>{const x=1000,y=36+i*220,w=236,h=204;card(x,y,w,h,14);g.save();rr(x,y,w,h,14);g.clip();g.fillStyle=c;g.fillRect(x,y,w,56);g.restore();txt(s,x+w/2,y+41,N(34),'#fff','center');IC[k](x+w/2,y+128)}))}
+</script>
