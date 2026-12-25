@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><body><script src=mp.js></script><script>
+const DUR=4.3,FT0=.6;
+function bar(x,y,w,h,c,p,s,sh){if(p<=0)return;const W=Math.max(12,w*p);box(x,y,W,h,c,SH*sh);g.save();g.beginPath();g.rect(x+LINE,y,W-2*LINE,h);g.clip();txt(s,x+W-19,y+h/2+15,42,{c:WHITE,a:'right'});g.restore()}
+function SCENE(t){paper();dots(1120,30,8,8);faceCard(980,64,232,232,1.75,.49,.34);
+ placard('COST OF ONE SALE',62,72,500,74,MUSTARD,t,.08,{size:39});
+ wave([["To win someone ",INK],["new",TOMATO]],64,232,35,t,.55);
+ const a=eio(lin(t,.85,1.75));bar(62,256,864,98,TOMATO,a,'£'+(9*a).toFixed(2),eout(lin(t,1.75,2.25)));
+ wave([["To bring someone ",INK],["back",BLUE]],64,436,35,t,1.75);
+ const b=eio(lin(t,2.15,2.55));bar(62,460,144,98,BLUE,b,b>.98?'£1.50':'',eout(lin(t,2.55,3.05)));
+ // the gap between the two bars gets measured
+ const m=eio(lin(t,2.75,3.15));if(m>0){g.save();g.strokeStyle=INK;g.lineWidth=5;g.setLineDash([14,10]);g.beginPath();g.moveTo(226,509);g.lineTo(mix(226,924,m),509);g.stroke();g.setLineDash([]);if(m>.97){g.beginPath();g.moveTo(924,482);g.lineTo(924,536);g.stroke()}g.restore()}
+ badge(572,509,66,MUSTARD,t,3.0,()=>{txt('6×',571,519,52,{a:'center',w:800});txt('LESS',572,547,23,{a:'center'})});
+ withO(lin(t,.6,1),()=>txt('Made-up shop, made-up numbers',64,650,22,{w:500,c:'#5B5C61'}))}
+</script>

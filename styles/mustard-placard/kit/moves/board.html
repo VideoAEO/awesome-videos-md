@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body><script src=mp.js></script><script>
+const DUR=4.4,FT0=3.2;const T=[1.0,1.75,2.5];
+const L=[["Use their name once","At the till, not at the door"],["Hand over the card","With two stamps already on it"],["Give a reason to return","“Try the plum one on Friday”"]];
+function SCENE(t){slant(t,.3,.75,()=>face(0,0,1280,720,1.16,.49,.4),()=>{paper();dots(1098,560,9,7);
+ faceCard(778,196,440,414,1.42,.485,.36);
+ placard('BEFORE THEY LEAVE',62,66,1156,84,TOMATO,t,.72,{size:46});
+ L.forEach((l,i)=>{const y=246+i*122;pennant(68,y-11,MUSTARD,t,T[i]);withO(lin(t,T[i]+.12,T[i]+.55),()=>txt(l[0],116,y,35));withO(lin(t,T[i]+.3,T[i]+.75),()=>txt(l[1],116,y+37,26,{w:500}))});
+ placard('20 SECONDS, DONE',606,580,352,66,BLUE,t,3.3,{size:33})})}
+</script>

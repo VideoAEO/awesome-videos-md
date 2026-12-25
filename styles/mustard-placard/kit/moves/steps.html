@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body><script src=mp.js></script><script>
+const DUR=3.9,FT0=5.6;const S=[["VISIT 1",BLUE,48,592,.4],["VISIT 2",TOMATO,196,500,1.15],["REGULAR",MUSTARD,344,408,1.9]];
+function SCENE(t){face(0,0,1280,720,1.32,.40,.42);
+ for(const [s,c,x,y,a] of S)placard(s,x,y,236,68,c,t,a,{size:35,flash:true});
+ // a token hops from step to step, one hop for each visit
+ const P=[[64,-60],[130,592-38],[284,500-38],[462,408-38]],H=[.55,1.3,2.05];let i=H.filter(h=>t>=h).length;if(i>0){const p=lin(t,H[i-1],H[i-1]+.42),a=P[i-1],b=P[i];let x=mix(a[0],b[0],p),y=mix(a[1],b[1],p)-Math.sin(Math.PI*p)*(i>1?95:0);if(i==1)y=mix(a[1],b[1],p*p);
+  g.fillStyle=INK;g.beginPath();g.arc(x+4,y+4,33,0,7);g.fill();g.fillStyle=WHITE;g.strokeStyle=INK;g.lineWidth=LINE;g.beginPath();g.arc(x,y,31,0,7);g.fill();g.stroke();icon('star',x,y,36,INK,2.2,i==3&&p==1?MUSTARD:null);
+  if(i==3){const q=lin(t,2.47,2.9);if(q>0&&q<1){g.save();g.lineWidth=6;g.lineCap='round';for(let k=0;k<7;k++){const u=-Math.PI+k*Math.PI/6,r0=48+44*eout(q),r1=48+44*eout(lin(q,.25,1));g.strokeStyle=INK;g.beginPath();g.moveTo(x+Math.cos(u)*r0,y+Math.sin(u)*r0);g.lineTo(x+Math.cos(u)*r1,y+Math.sin(u)*r1);g.stroke()}g.restore()}}}}
+</script>

@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><body><script src=mp.js></script><script>
+const DUR=4.5,FT0=1.4;const SP=[.95,1.15,1.75,1.97,2.19,2.41,2.63,2.95];
+function SCENE(t){const p=eio(lin(t,.2,1.0)),X=mix(-8,600,p);
+ g.save();g.beginPath();g.rect(X,0,1280,720);g.clip();const w=1280-X;face(X,0,w,720,mix(1.06,1.12,p),mix(.49,.472,p),.42);g.restore();
+ if(X>0){g.save();g.beginPath();g.rect(0,0,X,720);g.clip();g.translate(X-600,0);paper();g.restore();
+  g.save();g.translate(X-600,0);
+  const gx=i=>104+(i%4)*132,gy=i=>262+(i>>3?0:(i/4|0))*136;
+  for(let i=0;i<8;i++){g.save();g.strokeStyle='#8A8B90';g.lineWidth=3.5;g.setLineDash([8,8]);g.beginPath();g.arc(gx(i),gy(i),47,0,7);g.stroke();g.restore();
+   const a=SP[i];if(t>=a){const q=lin(t,a,a+.16),s=mix(1.7,1,eout(q)),last=i==7;withO(q*2,()=>{g.save();g.translate(gx(i),gy(i));g.rotate([-.12,.1,.06,-.1,.14,-.05,.09,0][i]);g.scale(s,s);g.fillStyle=INK;if(q>=1){g.beginPath();g.arc(4,4,51,0,7);g.fill()}g.fillStyle=last?MUSTARD:i<2?BLUE:TOMATO;g.strokeStyle=INK;g.lineWidth=LINE;g.beginPath();g.arc(0,0,49,0,7);g.fill();g.stroke();icon(last?'star':'cup',0,0,54,last?INK:WHITE,2.2);g.restore()})}}
+  wave([["Start them on ",INK],["two",BLUE],[".",INK]],58,536,38,t,1.25);
+  wave([["Nobody likes a card",INK]],58,586,38,t,2.55);wave([["left half full.",INK]],58,634,38,t,2.95);
+  g.fillStyle=INK;g.fillRect(597,0,6,720);g.restore();
+  placard('8 STAMPS, FREE CUP',X-520,86,588,76,MUSTARD,t,.62,{size:42})}}
+</script>
