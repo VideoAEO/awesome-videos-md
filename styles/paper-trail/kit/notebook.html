@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="pt.js"></script><script>
+// three suspects on a ruled page: the third is drawn, two get crossed out, one gets ringed
+const BK=need('book.jpg'),D3=[.25,1.5],X1=[1.95,2.2],X2=[2.38,2.62],R3=[2.95,3.5];
+const HEAD=letters('WHO DID IT?',560,250,118,3);
+// paint brush, mayor's hat with a chain, tin with a drip (100-unit drawings)
+const BR='M40 0C34 30 36 60 38 92L62 92C64 60 66 30 60 0C54 -10 46 -10 40 0M28 92L74 92L76 122L26 122L28 92M27 104L75 103M28 122C24 150 20 170 26 200C32 190 34 204 42 196C48 208 54 194 60 204C68 192 72 202 78 196C80 170 78 150 75 122M40 126L38 186M52 126L52 190M64 126L66 184';
+const HT='M34 20C60 8 100 8 126 20L122 100C96 112 64 112 38 100L34 20M8 104C40 128 120 128 152 104C156 92 140 92 123 96M8 104C4 92 22 92 37 96M36 74C66 87 96 87 122 74M35 88C66 101 96 101 122 88';
+const TN='M16 28C16 8 124 8 124 28C124 48 16 48 16 28M16 28L18 158C22 178 118 178 122 158L124 28M17 66C30 84 112 84 123 66M18 132C32 150 110 150 122 132M4 60C-14 0 40 -26 70 -26C104 -26 152 0 136 60';
+const DR='M44 44L44 92C44 104 58 104 58 92L58 46M78 46L78 72C78 82 90 82 90 72L90 45';
+const C=letters('A CRAZE?',470,1090,66,7),M=letters('THE MAYOR?',1070,1090,66,11),N=letters('THE TIN?',1840,1090,66,21);
+const S1=doodle(BR,560,560,2.15),S2=doodle(HT,1085,690,2.2),S3=doodle(TN,1840,610,2.1).concat(N),S4=doodle(DR,1840,610,2.1);
+const XA=[[[500,1000],[830,560]],[[520,580],[840,1010]]],XB=[[[1090,1000],[1440,560]],[[1100,580],[1450,1000]]];
+const RG=[Array.from({length:240},(_,i)=>{const a=-2.2+i/239*7.0,e=1+i*.0003;return[1995+345*e*Math.cos(a),865+385*e*Math.sin(a)]})];
+function SCENE(t){const v={cx:1395-8*t,cy:790-5*t,z:.80+.008*t,r:-6.5};g.fillStyle='#d3d1ca';g.fillRect(0,0,W,H);let tip,rt=null;
+ view(v,()=>{g.drawImage(BK,0,0);pencil(HEAD,1,'50,50,56',8,1);pencil(S1,1,'50,50,56',6,2);pencil(C,1,'50,50,56',6.5,3);pencil(S2,1,'50,50,56',6,4);pencil(M,1,'50,50,56',6.5,5);
+  tip=pencil(S3,lin(t,...D3)||.0001,'50,50,56',6,6);if(t>1.5)pencil(S4,lin(t,1.5,1.72),'176,30,28',11,8);if(t>1.5)rt=pencil(S4,lin(t,1.5,1.72),'176,30,28',9,9);
+  if(t>X1[0])rt=pencil(XA,sio(lin(t,...X1)),'186,32,30',15,10);if(t>X2[0])rt=pencil(XB,sio(lin(t,...X2)),'186,32,30',15,12);if(t>R3[0])rt=pencil(RG,sio(lin(t,...R3)),'186,32,30',13,14)});
+ lens(7,.6,.24);
+ const s=p=>toScreen(v,...p);
+ if(t<1.62){let p=t<D3[0]?key(t,[[0,1700,1250],[D3[0],...s(S3[0][0])]]):t<1.45?s(tip):key(t,[[1.45,...s(tip)],[1.62,2050,1300]],x=>x*x);prop('lead',...p,138,.66)}
+ if(t>1.5){const q=[[1.72,...s(S4[1].at(-1))],[X1[0],...s(XA[0][0])]],q2=[[X1[1],...s(XA[1].at(-1))],[X2[0],...s(XB[0][0])]],q3=[[X2[1]+.05,...s(XB[1].at(-1))],[R3[0],...s(RG[0][0])]];
+  const p=t<1.72?s(rt):t<X1[0]?key(t,q):t<X1[1]?s(rt):t<X2[0]?key(t,q2):t<X2[1]+.05?s(rt):t<R3[0]?key(t,q3):t<R3[1]+.06?s(rt):key(t,[[R3[1]+.06,...s(RG[0].at(-1))],[R3[1]+.4,2300,1350]],x=>x*x);
+  if(t<R3[1]+.4)prop('red',...p,134,.66)}}
+</script>

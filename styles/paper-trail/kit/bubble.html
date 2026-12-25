@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="pt.js"></script><script>
+// a tall slice of the presenter beside a doodle that answers back
+window.FACE_AT=1.0;const BK=need('book.jpg'),M1=.35,M2=1.9;
+const DOOR='M0 0L150 -3L153 330L-2 332L0 0M-20 334L-20 -22L172 -24L174 334M-40 336L196 334L198 356L-42 358L-40 336M-20 -22C10 -70 140 -72 172 -24';
+const EY='M22 60C22 34 62 34 62 60C62 86 22 86 22 60M90 60C90 34 130 34 130 60C130 86 90 86 90 60M46 62L50 64M110 62L114 64M14 26L58 14M96 14L140 28';
+const MO='M26 150L128 148L130 180L28 182L26 150M40 158L115 157L116 170L41 171L40 158M36 182L46 200L112 199L122 181';
+const KN='M132 214C142 206 150 220 140 226C130 230 124 220 132 214';const AR='M-22 130C-70 150 -92 190 -72 224M-72 224L-90 236M-72 224L-72 246M-72 224L-56 238M176 130C224 120 240 80 224 46M224 46L212 26M224 46L228 22M224 46L244 32';
+const S=[DOOR,EY,MO,KN,AR].flatMap(d=>doodle(d,2080,640,2.0));const H1=hatch(2094,980,276,300,12,4),H2=hatch(2094,650,276,20,2,8);
+const BUB=doodle('M210 0C70 -6 -6 70 -2 176C2 300 96 356 226 352C330 348 388 316 414 262L498 236L426 196C436 60 340 4 210 0',1130,560,1.55);
+const L1=['NOBODY','ASKED ME.'],L2=['I WAS MEANT','TO BE','OATMEAL.'];
+function lines(L,t0,t,red){L.forEach((s,i)=>{const k=lin(t,t0+i*.09-.07,t0+i*.09+.07);if(!k)return;g.save();g.globalAlpha=k;g.font='800 74px FG';g.letterSpacing='2px';g.textAlign='center';g.textBaseline='middle';g.fillStyle=i===red?'#BA201E':'#12827C';g.fillText(s,1450,835+(i-(L.length-1)/2)*88);g.restore()})}
+function SCENE(t){const v={cx:1738,cy:905,z:.90+.006*t,r:-3.5,sx:1240,sy:540};g.fillStyle='#d3d1ca';g.fillRect(0,0,W,H);
+ view(v,()=>{g.drawImage(BK,0,0);pencil(H1,1,'186,38,34',12,3,.75);pencil(H2,1,'186,38,34',12,5,.75);pencil(S,1,'50,50,56',6.5,7);pencil(BUB,1,'50,50,56',6,9);t<M2?lines(L1,M1,t,-1):lines(L2,M2,t,2)});lens(6,.62,.2,.62,.36);
+ g.save();g.shadowColor='rgba(20,18,30,.45)';g.shadowBlur=26;g.shadowOffsetX=8;g.fillStyle='#222';g.fillRect(0,0,560,H);g.restore();faceSlice(0,560,1.06)}
+</script>

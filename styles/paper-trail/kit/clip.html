@@ -1,0 +1,11 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="pt.js"></script><script>
+// presenter, hard cut, a whip across the newspaper, two highlighter strokes
+window.FACE_AT=.2;const PG=need('news.jpg'),CUT=1.4,S1=[2.05,2.5],S2=[3.05,3.4];
+const L1=[[938,398],[1690,392]],L2=[[566,556],[1010,553]];
+function shot(t){const u=t-CUT,w=eo5(lin(u,-.035,.39));const v={cx:mix(-250,1040,w),cy:mix(760,452,w),z:.93+.018*u,r:7.5-.25*u};
+ g.fillStyle='#c9c7bd';g.fillRect(0,0,W,H);view(v,()=>{g.drawImage(PG,0,0);hilite(L1,sio(lin(t,...S1)),168,undefined,3);hilite(L2,sio(lin(t,...S2)),74,undefined,9)});return v}
+function SCENE(t){if(t<CUT)return faceFull(1.12+.035*t);const u=t-CUT;let v;smear(t,u<.4?30:1,1/45,q=>{v=shot(q)});lens(8,.55,.3);v={cx:1040,cy:452,z:.93+.018*u,r:7.5-.25*u};
+ const a=toScreen(v,...along(L1,sio(lin(t,...S1)))),b=toScreen(v,...along(L2,sio(lin(t,...S2))));
+ const k=key(t,[[1.72,2150,1250],[2.0,...toScreen(v,...L1[0])]]);let p=t<S1[0]?k:t<S1[1]+.12?a:t<S2[0]?key(t,[[S1[1]+.12,...a],[S2[0]-.05,...b]]):t<S2[1]+.2?b:key(t,[[S2[1]+.2,...b],[S2[1]+.6,1500,1500]],x=>x*x);
+ if(t>1.72&&t<S2[1]+.6)prop('marker',p[0],p[1],128+(t<S1[1]?0:4*lin(t,S1[1],S2[0])),.62);faceCircle()}
+</script>

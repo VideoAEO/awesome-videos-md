@@ -1,0 +1,6 @@
+@font-face{font-family:TI;src:url(../fonts/Tinos-Regular.ttf)}@font-face{font-family:TI;src:url(../fonts/Tinos-Bold.ttf);font-weight:700}@font-face{font-family:TI;src:url(../fonts/Tinos-Italic.ttf);font-style:italic}
+@font-face{font-family:OS;src:url(../fonts/OldStandard-Bold.ttf);font-weight:700}@font-face{font-family:OS;src:url(../fonts/OldStandard-Regular.ttf)}
+@font-face{font-family:LF;src:url(../fonts/libre.ttf);font-weight:100 900}@font-face{font-family:CP;src:url(../fonts/courier.ttf)}@font-face{font-family:CP;src:url(../fonts/courierb.ttf);font-weight:700}
+@font-face{font-family:IN;src:url(../fonts/inter.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}body{background:#fff;color:#111;position:relative;overflow:hidden}
+.a{position:absolute}.col{position:absolute;font:29px/34px TI;text-align:justify;hyphens:auto;overflow:hidden}.col p{text-indent:1em}.by{font:700 24px/30px LF;text-indent:0!important;text-align:center;margin-bottom:10px}

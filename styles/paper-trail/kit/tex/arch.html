@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang=en><meta charset=utf8><link rel=stylesheet href=t.css><script src=text.js></script><script>const Q=1</script><body style="width:2400px;height:2900px"><script>
+const X0=1010,Y0=1290,W=1150,H=560,V=[30,38,34,96,980,1010,1024],M=['Jan','Feb','Mar','Apr','May','Jun','Jul'];
+const px=i=>X0+W*i/6,py=v=>Y0+H-H*v/1100;
+window.PTS=V.map((v,i)=>[px(i),py(v)]);
+const hit=s=>s.replace(/\b(red doors?)\b/gi,'<b class=h>$1</b>');
+document.body.innerHTML=`<style>.h{font-weight:inherit;background:#FFE500;outline:3px solid #FFE500}</style>
+<div class=a style="left:70px;top:40px;width:2260px;border-bottom:3px solid #111;font:27px/50px TI;display:flex;justify-content:space-between"><span>Page Two</span><span style="font-family:OS">THE HARROWMERE COURIER</span><span>Friday, August 2, 1957</span></div>
+<div class=a style="left:70px;top:110px;width:2260px;text-align:center;font:700 190px/210px OS;letter-spacing:-.01em">The Red Door Count</div>
+<div class=a style="left:70px;top:330px;width:2260px;text-align:center;font:italic 58px/70px TI">A clerk with a notebook walks every street, and one month stands out</div>
+<div class=a style="left:70px;top:430px;width:2260px;height:3px;background:#111"></div>
+<img class=a src=../art/door-ht.png style="left:70px;top:480px;width:810px;height:972px;border:2px solid #111">
+<div class=a style="left:70px;top:1464px;width:810px;font:700 27px/34px LF">Number nine, Tanner Row, after its new coat.</div>
+${hit(col(70,1560,390,1280,0))}${hit(col(490,1560,390,1280,7))}
+${hit(col(930,480,430,600,12,'By WALTER GEDGE<br>Courier Staff'))}${hit(col(1400,480,430,600,18))}${hit(col(1870,480,460,600,24))}
+<div class=a style="left:910px;top:1110px;width:1420px;height:880px;border:3px solid #111"></div>
+<div class=a style="left:950px;top:1135px;font:800 60px/70px LF;letter-spacing:-.02em">Red doors in Harrowmere</div><div class=a style="left:950px;top:1205px;font:500 32px/40px LF">1957, running total</div>
+<svg class=a style="left:0;top:0" width=2400 height=2900>${[0,250,500,750,1000].map(v=>`<line x1=${X0} x2=${X0+W} y1=${py(v)} y2=${py(v)} stroke=#777 stroke-width=${v?1.6:4} /><text x=${X0-18} y=${py(v)+10} text-anchor=end font-family=LF font-size=28 font-weight=600>${v.toLocaleString()}</text>`).join('')}
+${M.map((m,i)=>`<text x=${px(i)} y=${Y0+H+50} text-anchor=middle font-family=LF font-size=32 font-weight=600>${m}</text>`).join('')}
+<polyline points="${PTS.map(p=>p.join()).join(' ')}" fill=none stroke=#111 stroke-width=9 stroke-linejoin=round />${PTS.map(p=>`<circle cx=${p[0]} cy=${p[1]} r=11 />`).join('')}</svg>
+<div class=a style="left:950px;top:1930px;font:500 28px/40px LF">Source: Town clerk's street count</div>
+${hit(col(930,2030,430,810,3))}${hit(col(1400,2030,430,810,3))}${hit(col(1870,2030,460,810,8))}`;
+</script>

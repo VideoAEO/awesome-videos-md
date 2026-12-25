@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="pt.js"></script><script>
+// the tin through a magnifier, hard cut to the label, one swipe over the lot number
+window.FACE_AT=8.1;const A1=need('tin-wide.jpg'),A2=need('tin-tight.jpg'),CUT=2.05,HL=[2.5,2.8];let HP=[[436,574],[1016,584]];
+function SCENE(t){if(t<CUT){const z=1.02+.012*t;const pic=()=>{g.drawImage(A1,960-960*z,540-540*z,W*z,H*z)};pic();
+  const [x,y]=key(t,[[0,1500,1330],[.42,800,540],[.95,640,560],[1.4,478,744],[2.0,466,748]]);const R=222,m=1.95;
+  g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();g.translate(x,y);g.scale(m,m);g.translate(-x,-y);pic();g.restore();
+  g.save();g.beginPath();g.arc(x,y,R,0,7);g.clip();const s=g.createRadialGradient(x-60,y-80,R*.2,x,y,R);s.addColorStop(0,'rgba(255,255,255,.10)');s.addColorStop(.75,'rgba(255,255,255,0)');s.addColorStop(1,'rgba(10,12,40,.38)');g.fillStyle=s;g.fillRect(x-R,y-R,2*R,2*R);g.restore();
+  prop('loupe',x,y,-40,R/372)}
+ else{const u=t-CUT,z=1.0+.014*u,X=x=>960+(x-960)*z,Y=y=>540+(y-540)*z;g.drawImage(A2,960-960*z,540-540*z,W*z,H*z);const P=HP.map(([x,y])=>[X(x),Y(y)]);const k=sio(lin(t,...HL));hilite(P,k,96*z,'rgba(255,230,30,.84)',5);
+  const e=along(P,k),p=t<HL[0]?key(t,[[CUT+.05,900,1500],[HL[0]-.08,...P[0]]],eo):t<3.5?e:key(t,[[3.5,...e],[3.85,1700,1500]],x=>x*x);if(t<3.85)prop('marker',p[0],p[1],132,.72)}
+ faceCircle()}
+</script>

@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="pt.js"></script><script>
+// case folder slides in from the side, gets stamped, jump cut closer to the title being finished, one highlighter swipe
+const FD=need('folder.png'),DK=need('desk.jpg'),JUMP=1.2,HL=[2.05,2.4],ST=.62;
+const T=letters('THE RED DOORS',745,740,96,5,.92),HP=[[735,792],[1690,786]];
+function folder(v,extra){g.drawImage(DK,0,0,W,H);view(v,()=>{g.save();g.shadowColor='rgba(40,38,30,.5)';g.shadowBlur=46;g.shadowOffsetX=16;g.shadowOffsetY=22;g.drawImage(FD,0,0);g.restore();extra&&extra()})}
+function stamp(k){if(k<=0)return;const s=mix(1.35,1,eo(k));g.save();g.translate(2110,1395);g.rotate(-.13);g.scale(s,s);g.globalAlpha=.8*k;g.globalCompositeOperation='multiply';g.strokeStyle=g.fillStyle='#A8201C';g.lineWidth=11;g.beginPath();g.roundRect(-250,-92,500,184,16);g.stroke();g.font='800 122px LF';g.textAlign='center';g.textBaseline='middle';g.fillText('OPEN',0,8);g.restore()}
+function SCENE(t){if(t<JUMP){smear(t,t<.5?36:1,1/42,q=>{const w=eo5(lin(q,-.04,.36));folder({cx:mix(-1500,1500,w),cy:mix(1040,965,w),z:.90+.012*q,r:mix(-9,2.5,w)},()=>stamp(lin(q,ST,ST+.1)))});return lens(6,.6,.22)}
+ const u=t-JUMP,v={cx:1195,cy:800,z:1.14+.012*u,r:-3.5};let tip;
+ folder(v,()=>{hilite(HP,sio(lin(t,...HL)),128,undefined,4);tip=pencil(T,lin(t,JUMP-.7,1.8),'38,36,44',9,2);stamp(1)});lens(6,.6,.22);
+ if(t<1.88){const p=toScreen(v,...tip);prop('lead',p[0],p[1],136,.62)}
+ else{const e=toScreen(v,...along(HP,sio(lin(t,...HL)))),p=t<HL[0]?key(t,[[1.88,2100,1300],[HL[0],...e]]):t<HL[1]+.08?e:key(t,[[HL[1]+.08,...e],[HL[1]+.42,2300,1250]],x=>x*x);if(t<HL[1]+.42)prop('marker',...p,130,.62)}}
+</script>

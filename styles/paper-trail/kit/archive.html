@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="pt.js"></script><script>
+// an old-newspaper viewer: hits on the page, a snap zoom to the printed chart, the marker traces the jump
+window.FACE_AT=4.8;const PG=need('arch.jpg'),Z=[1.05,1.42],TR=[2.05,3.0];
+const PT=[[1393,1833],[1585,1801],[1777,1351],[1968,1336],[2160,1329]];
+const CV=(()=>{const o=[];for(let i=0;i<PT.length-1;i++){for(let k=0;k<12;k++){const q=k/12;o.push([mix(PT[i][0],PT[i+1][0],q),mix(PT[i][1],PT[i+1][1],q)])}}o.push(PT.at(-1));const s=o.map((p,i)=>{let a=0,b=0,n=0;for(let j=-3;j<=3;j++){const q=o[clamp(i+j,0,o.length-1)];a+=q[0];b+=q[1];n++}return[a/n,b/n]});return s})();
+const tx=(s,x,y,f,c,al='left')=>{g.font=f;g.fillStyle=c;g.textAlign=al;g.textBaseline='middle';g.fillText(s,x,y)};
+function ui(){g.fillStyle='#22313A';g.fillRect(0,0,W,96);g.fillStyle='#fff';tx('Harrowmere Library',48,49,'700 34px IN','#fff');tx('Old newspapers',400,50,'400 28px IN','#A9BDC7');
+ g.fillStyle='#fff';g.beginPath();g.roundRect(660,22,520,52,26);g.fill();tx('red door',694,49,'500 27px IN','#1b2429');tx('23 found',1150,49,'500 24px IN','#6b7a82','right');
+ g.fillStyle='#F4F6F6';g.fillRect(0,96,W,64);g.fillStyle='#D5DBDD';g.fillRect(0,159,W,1.5);tx('The Harrowmere Courier',48,129,'600 25px IN','#1b2429');tx('Friday, August 2, 1957   Page 2 of 8',372,129,'400 25px IN','#5d6b72');
+ ['+','−'].forEach((c,i)=>{g.save();g.shadowColor='rgba(0,0,0,.18)';g.shadowBlur=10;g.shadowOffsetY=3;g.fillStyle='#fff';g.beginPath();g.roundRect(1812,880+i*74,64,64,10);g.fill();g.restore();tx(c,1844,914+i*74,'500 40px IN','#1b2429','center')})}
+const V=t=>{const k=eio(lin(t,...Z)),u=Math.max(0,t-Z[1]);return{cx:mix(1450,1857,k),cy:mix(605+46*Math.min(t,1.05),1552,k),z:mix(.74,.95,k)+.006*u,r:0,sx:960,sy:620}};
+function SCENE(t){const mv=t>Z[0]-.02&&t<Z[1]+.02;smear(t,mv?26:1,1/50,q=>{const v=V(q);g.fillStyle='#3a4146';g.fillRect(0,0,W,H);view(v,()=>{g.drawImage(PG,0,0);hilite(CV,sio(lin(t,...TR)),64,'rgba(255,236,20,.88)',6,null)})});ui();
+ const v=V(t),e=toScreen(v,...along(CV,sio(lin(t,...TR)))),p=t<TR[0]?key(t,[[1.45,1500,1350],[1.85,...toScreen(v,...CV[0])]],eo):t<3.95?e:key(t,[[3.95,...e],[4.3,2250,1400]],x=>x*x);if(t>1.45&&t<4.3)prop('marker',p[0],p[1],t<TR[0]?126:126+8*lin(t,...TR),.5);
+ faceCircle({x:1696,y:276,r:222})}
+</script>
