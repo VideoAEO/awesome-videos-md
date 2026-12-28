@@ -1,0 +1,46 @@
+<!doctype html><meta charset="utf-8"><title>Ring Reveal</title><style>
+@font-face{font-family:B;src:url(fonts/Bricolage.woff2);font-weight:200 800}@font-face{font-family:H;src:url(fonts/Hanken.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;font-family:H;color:var(--dark)}
+#stage,.full{position:absolute;inset:0;overflow:hidden}
+.plate{position:absolute;left:-60px;top:-34px;width:2040px;height:1148px;background:url(work/room.jpg) center/cover}
+#light{background:radial-gradient(1000px 760px at 90% 6%,#fff,transparent 70%),radial-gradient(1000px 800px at 0% 100%,color-mix(in srgb,var(--brand) 18%,transparent),transparent 70%),var(--light)}
+#persp{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 40%}
+#wall{position:absolute;left:0;top:0;width:1920px;height:1000px;transform-style:preserve-3d}
+.post{position:absolute;width:330px;height:270px;background:#fffffff2;border-radius:16px;padding:26px 28px;box-shadow:0 20px 60px #03103055}
+.post b{font:700 31px/1.1 B;display:block;letter-spacing:-.02em}.ln{height:12px;border-radius:6px;background:#d5dcec;margin-top:17px}
+#pl{position:absolute;left:0;top:0;overflow:hidden;background:var(--dark)}
+#plin{position:absolute;left:0;top:0;width:560px;height:315px;color:#fff;text-align:center}
+#plin i{position:absolute;left:236px;top:76px;width:88px;height:88px;border-radius:50%;border:4px solid #ffffff66}
+#plin i:after{content:"";position:absolute;left:31px;top:21px;border-left:32px solid #ffffff8c;border-top:19px solid transparent;border-bottom:19px solid transparent}
+#plin p{position:absolute;left:0;right:0;top:192px;font:600 38px B;letter-spacing:-.015em}#plin u{position:absolute;left:28px;right:28px;bottom:26px;height:7px;border-radius:4px;background:#ffffff40}
+#me,#me2,#raw img{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:930px 330px}
+#who{position:absolute;left:1196px;top:372px;white-space:nowrap}.mask{overflow:hidden}
+#n1{font:700 112px/1.12 B;letter-spacing:-.035em}#n2{display:flex;align-items:center;gap:20px;font:600 50px/1.5 B;letter-spacing:-.02em;padding-top:6px}#n2 img{width:60px;height:60px}
+#page{position:absolute;left:150px;top:120px;width:560px;height:710px;background:#fff;border-radius:22px;padding:50px 52px;box-shadow:0 30px 80px #0b2a7033}
+#page b{font:700 58px/1.05 B;letter-spacing:-.03em;display:block;margin-bottom:34px}.pl{position:absolute;height:18px;border-radius:9px;background:#d5dcec;overflow:hidden}.pl:after{content:""}.pl div{position:absolute;inset:0;background:var(--brand);transform-origin:0 50%}
+.fly{position:absolute;left:0;top:0;height:14px;border-radius:7px;background:var(--brand)}
+#bar{position:absolute;height:9px;border-radius:5px;background:#ffffff59}#bar div{height:100%;border-radius:5px;background:#ff2b3d}
+.chip{position:absolute;top:762px;height:72px;border-radius:36px;background:#fff;display:flex;align-items:center;gap:15px;padding:0 30px 0 14px;font:650 33px H;box-shadow:0 12px 34px #0b2a7026;white-space:nowrap}
+.chip svg{width:46px;height:46px}
+#sub{position:absolute;left:0;right:0;top:914px;text-align:center}#sub>span{display:inline-block;background:color-mix(in srgb,var(--dark) 92%,transparent);color:#fff;border-radius:18px;padding:14px 32px 17px;font:600 43px/1.25 H;box-shadow:0 8px 30px var(--dark)33}
+#raw img{transform-origin:930px 330px}
+#ring{position:absolute;border:14px solid color-mix(in srgb,var(--brand) 45%,#fff);border-radius:50%;box-shadow:0 0 70px 20px var(--brand),inset 0 0 70px 10px var(--brand)}
+#stack .post{left:0;top:0;transform-origin:0 0}
+#end{position:absolute;left:1190px;top:318px;white-space:nowrap}#lock{display:flex;align-items:center;gap:26px;height:128px}
+#lock img{width:112px;height:112px;position:relative;z-index:1}#word{overflow:hidden;padding:8px 6px 8px 82px;margin-left:-82px}#word div{font:700 108px/1 B;letter-spacing:-.04em}
+#tag{font:500 41px/1.3 B;letter-spacing:-.015em;margin-top:22px}#web{font:600 42px/1.3 H;color:var(--link);margin-top:14px}
+</style>
+<div id=stage>
+ <div id=room class=full><div class=plate id=p1></div><div id=persp><div id=wall></div></div></div>
+ <div id=raw class=full><img id=rawi></div><div id=ring></div>
+ <div id=light class=full></div>
+ <div id=page><b></b></div>
+ <div id=pc class=full><div id=proom class=plate></div></div>
+ <div id=pl><div id=plin><i></i><p></p><u></u></div></div>
+ <div id=pm class=full><img id=me><img id=me2></div>
+ <div id=flies></div><div id=bar><div></div></div><div id=chips></div>
+ <div id=who><div class=mask><div id=n1></div></div><div class=mask><div id=n2><img><span></span></div></div></div>
+ <div id=end><div id=lock><img><div id=word><div></div></div></div><div class=mask><div id=tag></div></div><div class=mask><div id=web></div></div></div>
+ <div id=sub></div>
+</div>
+<script src="brand.js"></script><script src="scene.js"></script>
