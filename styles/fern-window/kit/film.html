@@ -1,0 +1,103 @@
+<!doctype html><meta charset=utf-8><style>
+@font-face{font-family:"Albert Sans";font-weight:400;src:url(fonts/albert-sans-latin-400-normal.woff2)}
+@font-face{font-family:"Albert Sans";font-weight:500;src:url(fonts/albert-sans-latin-500-normal.woff2)}
+@font-face{font-family:"Albert Sans";font-weight:600;src:url(fonts/albert-sans-latin-600-normal.woff2)}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:"DM Mono";font-weight:500;src:url(fonts/dm-mono-latin-500-normal.woff2)}
+body{margin:0}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script src=fw.js></script><script>
+const LEN=31.6;
+// ---- the whole film on one clock. No cuts: every change is something moving on the green. ----
+const T={push:1.5,narrow:3.8,d:[4.6,5.3,6.0,6.7],row:7.6,tray:8.0,cover:8.9,lane:10.2,go:10.75,open:11.8,c1:13.0,c2:14.0,yes:14.85,back:16.0,tag:[16.9,17.6,18.3],chart:19.4,fall:20.0,in2:22.8,mid:24.4,r1:26.0,r2:26.95,close:28.2};
+// which second of the presenter clip is showing
+function faceSec(t){if(t>=T.push&&t<T.open+.8)return t-T.push;if(t>=T.in2&&t<T.close+.9)return t-T.in2+4.6;return null}
+window.faceFrame=t=>{const s=faceSec(t);return s==null?null:Math.min(279,Math.round(s*25))+1};
+const CAP=[[2.45,3.8,'It lands on a Monday.'],
+ [4.5,5.25,'Someone opens it,',1425],[5.25,5.95,'checks the sums,',1425],[5.95,6.65,'gives it a nod',1425],[6.65,7.5,'and pays it.',1425],
+ [7.6,8.85,'That was the plan.',1425],[8.85,10.2,'Then it went missing.',1425],
+ [10.45,11.8,'So give it one lane.',1425],
+ [12.65,13.95,'Did we order it?',960,960],[13.95,14.8,'Did it turn up?',960,960],[14.8,15.9,'Two yeses? Pay it.',960,960],
+ [16.75,17.5,'Who ordered it?',960,960],[17.5,18.2,'When is it due?',960,960],[18.2,19.3,'What was it for?',960,960],[19.75,22.75,'So the wait shrinks every month.',960,960],
+ [23.5,24.6,'Here is a good week.'],[25.15,26.55,'Monday, the lamps turn up.'],[26.55,28.15,'Friday, the bill is paid.']];
+const STAIR=[[180,250],[370,430],[560,610],[750,790]],SI=['mail','look','stamp','coin'],SC=[GREEN,VIO,ORG,BLUE],SL=['OPEN','CHECK','NOD','PAY'];
+// the lane: a thick S for the invoice to travel, sampled once
+const LP=new Path2D('M190 240H690A150 150 0 0 1 690 540H330A150 150 0 0 0 330 840H790');
+const el=document.createElementNS('http://www.w3.org/2000/svg','path');el.setAttribute('d','M190 240H690A150 150 0 0 1 690 540H330A150 150 0 0 0 330 840H790');const LL=el.getTotalLength(),lp=p=>{const q=el.getPointAtLength(LL*p);return [q.x,q.y]};
+const STOPS=[.13,.405,.6,.86];
+const DAYS=[31,28,26,23,20,17,14,11,9];
+function render(t){
+ g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle=GREEN;g.fillRect(0,0,1920,1080);
+ // 1 title panel pushed out by the presenter's window
+ const push=at(t,T.push,.75);
+ if(push<1){const x=60-1860*push;box(x,60,1800,960,28,PANEL);
+  txt('The slow life of',x+130,440,SANS(104,500),WHITE,'left','-2px');txt('an unpaid invoice',x+124,600,SERIF(168),WHITE,'left','-2px');
+  mark(x+158,858,56,1);txt('Tillimoor',x+206,874,SANS(44,500),WHITE,'left','-.5px');
+  g.save();rr(x,60,1800,960,28);g.clip();g.translate(x+1545,790);g.rotate(.12);invoice(0,0,1.12);g.restore()}
+ // 2 tray, stair and lane live on the left; the window narrows to the right edge
+ const out=at(t,T.open,.75);
+ if(t>T.narrow&&t<T.open+.8){g.save();g.translate(-1000*out,0);left(t);g.restore()}
+ const nar=at(t,T.narrow,.75);
+ if(push>0&&out<1)face(mix(60,990,nar)+1860*(1-push)+960*out,60,mix(1800,870,nar),960,mix(.5278,.5,nar));
+ // 3 the invoice leaves the lane, comes to the middle, meets two circles
+ if(t>=T.lane&&t<T.in2+.9)middle(t);
+ // 4 the window comes back over the chart, then narrows to the middle with a disc each side
+ if(t>=T.in2&&t<T.close+.9){const i=at(t,T.in2,.75),n=at(t,T.mid,.8),c=at(t,T.close,.75);
+  const k=1;for(const s of [-1,1]){const X=960+s*mix(420,668,n)+s*c*620;if(n>.02){
+    if(s<0)roll('cart','parcel',X,470,150,VIO,VIO,at(t,T.r1,.42,ez));else roll('cal','coin',X,470,150,BLUE,BLUE,at(t,T.r2,.42,ez));
+    pill(s<0?'MONDAY':'FRIDAY',X,712,{h:84,w:330,size:36})}}
+  const w=mix(mix(1800,870,n),150,c),h=mix(960,150,c),x=mix(960,CX,c)-w/2,y=mix(60,CY-75,c);
+  g.globalAlpha=1;face(x+1860*(1-i),y,w,h,mix(.5278,.5,n),mix(.9375,.3,c),mix(28,36,c),950,.22*c);
+  if(c>.6){g.globalAlpha=lin(c,.6,.97);box(x,y,w,h,mix(28,36,c),WHITE);g.globalAlpha=1}}
+ if(t>=T.close+.3)close(t);
+ caption(t,CAP)}
+// brand mark: a window with a wider half and a narrower half
+function mark(x,y,s,p=1,c=WHITE){const w=s*.92;scaled(x,y,1,()=>{const a=w*.56*p,b=w*.3*p;box(-w/2,-s/2,a,s,s*.16,c);box(-w/2+w-b,-s/2,b,s,s*.16,c)})}
+function left(t){
+ const row=at(t,T.row,.55),tr=at(t,T.tray,.6,pop),co=at(t,T.cover,.5),fade=1-lin(t,T.lane,T.lane+.25);
+ // stair: thin tan line, one disc at a time, then it folds into a row
+ if(t<T.lane){const pos=STAIR.map(([x,y],i)=>[mix(x,285+i*150,row),mix(y,320-20*tr+40*co,row)]),R=mix(82,60,row);
+  if(co<1){for(let i=1;i<4;i++){const p=at(t,T.d[i]-.28,.3,ez)*(1-lin(row,0,.35));if(p>0){const [a,b]=pos[i-1],[c,d]=pos[i];g.beginPath();g.moveTo(a,b);g.lineTo(a,mix(b,d,Math.min(1,p*2)));if(p>.5)g.lineTo(mix(a,c,(p-.5)*2),d);g.strokeStyle=TAN;g.lineWidth=4;g.stroke()}}
+  SI.forEach((k,i)=>{const p=at(t,T.d[i],.28,pop);disc(k,...pos[i],R,SC[i],p);const lp_=lin(t,T.d[i]+.12,T.d[i]+.3)*(1-lin(row,0,.3));if(lp_>0){g.globalAlpha=lp_;txt(SL[i],pos[i][0]+112,pos[i][1]+12,MONO(36),WHITE,'left','4px');g.globalAlpha=1}})}}
+ // tray of four hiding places: grows underneath, then rides up over the row
+ if(tr>0&&fade>0){g.globalAlpha=fade;const y=mix(715,540,co);scaled(510,y,mix(.35,1,tr)*mix(.94,1,co),()=>{g.globalAlpha=fade*Math.min(1,tr*3);box(-335,-300,670,600,54,DEEP);
+   ['inbox','chat','papers','bag'].forEach((k,i)=>{const x=(i%2?1:-1)*150,yy=(i>1?1:-1)*132;lift(x-128,yy-112,256,224,40,WHITE);icon(k,x,yy,124,GREEN,1.5)})});g.globalAlpha=1}
+ // the lane
+ const L=at(t,T.lane+.15,.6,ez);if(L>0){g.globalAlpha=1;g.lineCap='round';g.lineJoin='round';g.lineWidth=196;g.strokeStyle=DEEP;g.setLineDash([LL*L,LL*2]);g.stroke(LP);g.setLineDash([]);
+  const go=laneP(t);STOPS.forEach((s,i)=>{const [x,y]=lp(s),p=at(t,T.lane+.25+i*.09,.28,pop);if(p<=0)return;const hit=lin(go,s-.02,s+.05);disc(SI[i],x,y,66,SC[i],p);
+   if(hit>0){circ(x,y,66*pop(hit),SC[i]==GREEN?TAN:SC[i]);if(hit>.4)icon('tick',x,y,74,WHITE,2.2)}})}}
+const laneP=t=>mix(0,1,bez(.45,.05,.4,1)(lin(t,T.go,T.open-.05)));
+function middle(t){
+ const o=at(t,T.open,.8),c1=at(t,T.c1,.45,pop),c2=at(t,T.c2,.45,pop),b=at(t,T.back,.5),ch=at(t,T.chart+.25,.6),i2=at(t,T.in2,.75);
+ // circles
+ const s1=c1*(1-b),s2=c2*(1-b),r=270,cy=mix(490,455,s1);
+ const A=[mix(960,775,s1),cy],B=[mix(960,1145,s2),cy];
+ if(s1>0)circ(...A,r*s1,VIO);if(s2>0)circ(...B,r*s2,BLUE);
+ if(s1>0&&s2>0){g.save();g.beginPath();g.arc(...A,r*s1,0,7);g.clip();circ(...B,r*s2,MIX);g.restore()}
+ if(s1>.3)scaled(A[0]-78,A[1],s1,()=>{icon('cart',0,-30,120,WHITE,1.5);txt('ORDERED',0,84,MONO(32),WHITE,'center','3px')});
+ if(s2>.3)scaled(B[0]+78,B[1],s2,()=>{icon('parcel',0,-30,120,WHITE,1.5);txt('ARRIVED',0,84,MONO(32),WHITE,'center','3px')});
+ // tags: thin line out of the page, tan bar opens from its centre, tag pops, row on the page takes the same colour
+ const ret=1-at(t,T.chart,.25,ez),D=[960,cy],TG=[[-1,0,'MAYA ORDERED IT',VIO,396,1],[1,1,'DUE ON FRIDAY',ORG,474+15,5],[-1,2,'12 DESK LAMPS',BLUE,538,3]];
+ if(t>T.tag[0]-.35&&ret>0){for(const side of [-1,1]){const t0=side<0?T.tag[0]:T.tag[1],l=at(t,t0-.3,.18,ez)*ret,q=at(t,t0-.16,.3,pop)*ret,x0=960+side*DW/2,x1=x0+side*78;
+   if(l>0){g.strokeStyle=TAN;g.lineWidth=4;g.lineCap='butt';g.beginPath();g.moveTo(x0,cy);g.lineTo(mix(x0,x1,l),cy);g.stroke()}
+   if(q>0)box(x1-(side<0?18:0),cy-(side<0?140:76)*q,18,(side<0?280:152)*q,9,TAN)}
+  for(const [side,i,s,c] of TG){const p=at(t,T.tag[i],.28,pop)*ret;const y=side>0?cy:cy+(i?70:-70);pill(s,960+side*(DW/2+78+40),y,{h:104,bg:c,size:36,k:p,al:side<0?'right':'left'})}}
+ const M=[[1,VIO,at(t,T.tag[0],.4,ez),'l'],[5,ORG,at(t,T.tag[1],.4,ez),'r'],[3,BLUE,at(t,T.tag[2],.4,ez),'l']];
+ // the invoice itself: rides the lane, grows, shrinks for the circles, grows again, widens into the chart
+ if(ch<1){let x,y,k;if(t<T.open){[x,y]=lp(laneP(t));k=.36*at(t,T.go-.2,.25,pop)}else{x=mix(790,960,o);y=mix(840,cy,o);k=mix(.36,1,o)*mix(1,.5,Math.max(s1))}
+  if(ch<=0)invoice(x,y,k,M);else{g.globalAlpha=1}}
+ if(t>T.yes){const p=at(t,T.yes,.28,pop)*(1-lin(t,T.back-.05,T.back+.15));scaled(1062,cy+118,p,()=>{circ(0,0,54,ORG);icon('tick',0,0,66,WHITE,2.4)})}
+ if(ch>0){const k=mix(1,.93,i2),w=mix(DW,1240,ch),h=mix(DH,660,ch);scaled(960,mix(cy,470,ch),k,()=>{
+   lift(-w/2,-h/2,w,h,34,WHITE);g.globalAlpha=lin(ch,.1,.7);box(-w/2,-h/2,w,h,34,PAPER);g.globalAlpha=1;const d=1-lin(ch,0,.12);if(d>0)invoice(0,0,1,M,d,1);
+   const q=lin(ch,.93,1);if(q<=0)return;g.globalAlpha=q;txt('DAYS TO PAY A BILL',-550,-236,MONO(32),'#6B7480','left','3px');box(-550,236,1100,4,2,LINE);g.globalAlpha=1;
+   const cur=clamp((t-T.fall)/.2,0,DAYS.length);let shown=DAYS[0];
+   DAYS.forEach((v,i)=>{const p=at(t,T.fall+i*.2,.45,ez);if(p<=0)return;if(p>.3)shown=v;const H=v*11.2*p,last=i==8;box(-538+i*124,236-H,84,H,Math.min(16,H/2),last?ORG:VIO);if(H>14)box(-538+i*124,236-Math.min(14,H),84,Math.min(14,H),0,last?ORG:VIO);
+    g.globalAlpha=lin(p,.2,.8);txt('JAN FEB MAR APR MAY JUN JUL AUG SEP'.split(' ')[i],-496+i*124,290,MONO(26),'#6B7480','center','2px');g.globalAlpha=1});
+   g.globalAlpha=q;txt(String(shown),550,-120,SANS(170,600),INK,'right','-5px');g.globalAlpha=1})}}
+// end card: the window shrinks into the mark on the left, the paid invoice stands on the right
+const CX=235,CY=400;
+function close(t){const k=at(t,T.close+.55,.35,pop),sh=at(t,T.close+1.0,.55,slide),W=wid('Tillimoor',SANS(112,500),'-2px');
+ const v=at(t,T.close+.75,.8);if(v>0){g.save();g.translate(1470,mix(1500,560,v));g.rotate(.1);invoice(0,0,1.35);const q=at(t,T.close+1.7,.3,pop);scaled(170,300,q,()=>{circ(0,0,92,ORG,1);icon('tick',0,0,112,WHITE,2.3)});g.restore()}
+ if(t>=T.close+.86)lift(CX-75,CY-75,150,150,36,WHITE);if(k>0)mark(CX,CY,84,k,GREEN);
+ if(sh>0){g.save();g.beginPath();g.rect(CX+95,CY-120,(W+40)*sh,260);g.clip();txt('Tillimoor',CX+119-30*(1-sh),CY+40,SANS(112,500),WHITE,'left','-2px');g.restore()}
+ const a=at(t,T.close+1.5,.45,pop);if(a>0){g.globalAlpha=a;txt('No bill goes missing.',CX-75,mix(620,600,a),SANS(60,400),WHITE,'left');g.globalAlpha=1}
+ const u=at(t,T.close+1.85,.35,pop);if(u>0)pill('TILLIMOOR.EXAMPLE',CX-75,735,{h:92,size:36,k:u,al:'left'})}
+</script>
