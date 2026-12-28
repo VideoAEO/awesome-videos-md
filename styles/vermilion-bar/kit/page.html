@@ -1,0 +1,26 @@
+<!doctype html><meta charset=utf-8><body><script src=vb.js></script><script>
+window.HASFACE=true;const DUR=7.2;F0=9.9;
+const IN=.35,DOWN=3.75,GAP=1500;
+const RX=170,RW=980;
+const PPL=[['TA','Tom Adair','Head of design','#C9D7D2'],['JB','Jon Beck','Chief executive','#D9CFE0'],['MF','Maya Ferris','Accounts payable','#F6CFA8']];
+function rows(t,oy){const pick=eio(lin(t,2.2,2.6));
+ // a frame looks down the list and stops on the right person
+ const at=t<1.75?mix(0,1,eio(lin(t,1.35,1.6))):mix(1,2,eio(lin(t,1.9,2.15)));
+ PPL.forEach((p,i)=>{const y=oy+176+i*252;withO(i==2?1:1-.68*pick,()=>{g.save();g.shadowColor='rgba(90,50,20,.13)';g.shadowBlur=30;g.shadowOffsetY=8;box(RX,y,RW,208,'#fff');g.restore();
+  g.fillStyle=p[3];g.beginPath();g.arc(RX+114,y+104,62,0,7);g.fill();put(p[0],RX+114,y+120,46,{w:600,a:'center'});put(p[1],RX+220,y+94,56,{w:700});put(p[2],RX+220,y+156,42,{w:400,c:'#56514C'});
+  g.strokeStyle='#B9B2AA';g.lineWidth=3;g.beginPath();g.roundRect(RX+RW-222,y+66,176,76,38);g.stroke();put('Email',RX+RW-134,y+116,36,{w:600,c:'#3A3632',a:'center'})})});
+ const y=oy+176+at*252;withO(lin(t,1.0,1.1),()=>{g.strokeStyle=V;g.lineWidth=9;g.strokeRect(RX-4.5,y-4.5,RW+9,217)});
+ if(t>=2.4)bar('She pays the bills',RX+RW-22,oy+176+504+46,78,t,2.4,{})}
+function inv(t,oy){g.save();g.shadowColor='rgba(90,50,20,.16)';g.shadowBlur=50;g.shadowOffsetY=10;box(300,oy+96,1000,1200,'#fff');g.restore();
+ box(364,oy+160,44,44,INK);put('Hallam & Wick',430,oy+198,44,{w:600});put('Invoice 2071',364,oy+330,86);
+ g.fillStyle='#DAD5CF';g.fillRect(364,oy+382,872,2);
+ [['Shop sign, painted','$1,150'],['Window lettering','$490']].forEach(([a,b],i)=>{put(a,364,oy+456+i*70,42,{w:400,c:'#3A3632'});put(b,1236,oy+456+i*70,42,{w:400,c:'#3A3632',a:'right'})});
+ g.fillStyle='#DAD5CF';g.fillRect(364,oy+566,872,2);put('Total',364,oy+652,58);put('$1,640',1236,oy+652,58,{a:'right'});
+ const p=eio(lin(t,4.7,5.12)),w=wid('Pay by Friday 14 May',68)+28,y=oy+806;const d=c=>put('Pay by Friday 14 May',364,y,68,{c});d(INK);sweep(350,y-76,w,106,p);clip(350,0,w*p,1080,()=>d('#fff'));
+ put('Bank details are at the bottom of this page.',364,y+96,40,{w:400,c:'#56514C'});
+ if(t>=5.3)bars(['Say the day'],1235,oy+710,96,t,5.3)}
+const pos=t=>t<DOWN?1080*(1-eout(lin(t,IN,IN+.42))):-GAP*eio(lin(t,DOWN,DOWN+.42));
+function SCENE(t){const a=pos(t),b=pos(t-1/45);if(t<IN+.42)face(1);
+ whip(b,a,y=>{const top=t<DOWN?y:-PADY;warm(top,1480-top);rows(t,y);if(t>DOWN)inv(t,y+GAP)});
+ mark()}
+</script>

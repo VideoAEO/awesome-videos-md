@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><body><script src=vb.js></script><script>
+const DUR=8;
+const S=50,LH=72,X=330,Y0=446,L=['Hi Tom,','Just checking in about the invoice we sent you','a while back. You still haven\u2019t paid it, and that is','making things hard for us this month.','','Please could you sort it as soon as you can?'];
+const O={w:400,c:'#fff',ls:.004},A={s:'You still haven\u2019t paid it',l:2,at:1.75},B={s:'as soon as you can',l:5,at:2.85};
+let P;function PREP(){P=[A,B].map(o=>{const i=L[o.l].indexOf(o.s);o.x=X+wid(L[o.l].slice(0,i)+'|',S,400,.004)-wid('|',S,400,.004);o.w=wid(o.s,S,400,.004);o.y=Y0+o.l*LH;return o})}
+const TO=[{y:300,n:'Sounds like blame. Open with the invoice number.'},{y:632,n:'Nobody can act on that. Name a day.'}];
+// t: once a marked phrase lifts off, its words leave the message too
+function mail(o,t){withO(o,()=>{put('Quick reminder',X,262,66,{c:'#fff'});put('Priya at Hallam & Wick',X,336,38,{w:500,c:'#F79A2E'});put('to Tom Adair',X+452,336,38,{w:400,c:'rgba(255,255,255,.55)'});g.fillStyle='rgba(255,255,255,.2)';g.fillRect(X,368,1290,2);L.forEach((s,i)=>{const p=P.find((q,j)=>q.l==i&&t>=4.05+j*.12-1e-6);if(!p)return put(s,X,Y0+i*LH,S,O);const a=s.indexOf(p.s);put(s.slice(0,a),X,Y0+i*LH,S,O);put(s.slice(a+p.s.length),p.x+p.w,Y0+i*LH,S,O)})})}
+function SCENE(t){dark();const s=on15(t),RX=286,top=196,H=656,full=1390;
+ // a block grows out of the left edge, covers the email, then shrinks back to the side rule
+ const a=eio(lin(s,.1,.5)),b=eio(lin(s,.5,.95)),w=b>0?mix(full,12,b):full*a,go=eio(lin(t,4.05,4.6));
+ if(b>0)clip(RX+w,0,1920,1080,()=>{mail(1-go,t);
+  P.forEach((o,i)=>{const p=lin(t,o.at,o.at+.42);if(p<=0)return;const k=eio(lin(t,4.05+i*.12,4.65+i*.12)),z=mix(S,92,k),x=mix(o.x,X,k),y=mix(o.y,TO[i].y+92*.845,k),ww=wid(o.s,z,k>0?mix(400,700,0):400,.004),pad=mix(5,22,k),h=mix(62,138,k);
+   box(x-(k>0?pad*(1-k):pad),y-z*.345-h/2,(ww+pad*2)*eio(p),h,V);clip(x-pad,0,(ww+pad*2)*eio(p)+pad,1080,()=>put(o.s,x+pad*k,y,z,O))});
+  TO.forEach((o,i)=>typed(o.n,X+4,o.y+212,48,lin(s,4.95+i*.95,5.45+i*.95)*o.n.length,{w:500,c:'#fff'}))});
+ if(w>0){const q=g.createLinearGradient(0,top,w*.3,top+H);q.addColorStop(0,'#FBB257');q.addColorStop(.35,AMB);q.addColorStop(1,V);g.fillStyle=q;g.fillRect(RX,top,Math.round(w),H)}
+ mark()}
+</script>

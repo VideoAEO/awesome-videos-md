@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><body><script src=vb.js></script><script>
+window.HASFACE=true;const DUR=5;F0=5.9;
+const R=[['The right person',1.35],['One clear amount',2.05],['A real date',2.75]];
+function after(t){dark();clip(0,0,960,1080,()=>face(1.12,440,0,0,960));
+ const X=1060,p=eout(lin(t,.8,1.15));withO(p,()=>put('Check three things',X+34*(1-p),300,74,{c:'#fff'}));
+ R.forEach(([s,a],i)=>{const e=eout(lin(t,a,a+.3)),y=452+i*124,x=X-46*(1-e);withO(e,()=>{const h=i==2&&on15(t)>=3.6-1e-6;if(!h){box(x+2,y-34,24,24,V);put(s,x+62,y,62,{w:400,c:'#fff'})}})});
+ const b=452+2*124;bar('A real date',X-2,b-72,68,t,3.6)}
+function SCENE(t){wipe(t,.3,()=>face(1),()=>after(t),1);mark()}
+</script>

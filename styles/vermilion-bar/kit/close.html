@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body><script src=vb.js></script><script>
+const DUR=2.8;
+function SCENE(t){dark();const s=on15(t),a=eio(lin(s,.05,.35)),b=eio(lin(s,.35,.7)),w=b>0?mix(1100,14,b):1100*a;
+ clip(330+w,0,1920,1080,()=>{if(b>0)put('Dunnifold',392,560,190,{c:'#fff',ls:-.01})});
+ const q=g.createLinearGradient(0,360,w*.3,740);q.addColorStop(0,'#FBB257');q.addColorStop(.35,AMB);q.addColorStop(1,V);g.fillStyle=q;g.fillRect(330,380,Math.round(w),360);
+ if(t>.85)bar('Reminders people answer',392,630,72,t,.87);mark()}
+</script>

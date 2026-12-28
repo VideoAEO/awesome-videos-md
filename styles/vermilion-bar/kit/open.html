@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><body><script src=vb.js></script><script>
+window.HASFACE=true;const DUR=5.2;F0=-2.75;
+const OPEN=2.75;                                   // the slot starts to open
+function SCENE(t){
+ const X=905,cy=540;
+ if(t<OPEN+.75){warm();
+  // guide lines slide in, then snap round the bar, then round the slot
+  const s=eio(lin(t,1.05,1.45)),q=eio(lin(t,2.35,2.7));
+  const l=mix(mix(150,330,s),950,q),r=mix(mix(1640,1590,s),970,q),u=mix(mix(170,430,s),430,q),d=mix(mix(905,650,s),650,q),g0=eout(lin(t,0,.35));
+  if(t<1.12){const x=mix(150,60,lin(t,.2,1.12));clip(0,0,1920,1080,()=>{g.save();g.strokeStyle='rgba(244,80,12,.4)';g.lineWidth=2;g.font=font(560);g.strokeText('late',1000-60*t,300);g.restore();
+    typed('Unpaid',x,905,690,lin(on15(t),.12,.5)*6,{ls:-.03})})}
+  hair([l*g0-2*(1-g0),1920-(1920-r)*g0],[u*g0-2*(1-g0),1080-(1080-d)*g0]);
+  box(l-26,u-26,26,26,V);box(r+2,d+2,20,20,INK);
+  const f=eio(lin(t,1.3,1.62));if(f>0){clip(l+2,u+2,(r-l-2)*f,d-u-2,()=>flame(l,u,r-l,d-u));if(t<2.42)clip(l,u,r-l,d-u,()=>typed('Paid on the day',l+84,579,146,lin(on15(t),1.5,1.85)*15*(1-lin(on15(t),2.2,2.4)),{c:'#fff'}))}}
+ // slot opens: black, then red, then the presenter
+ if(t>=OPEN-.12){const w=a=>1920*eio(lin(t,OPEN+a,OPEN+.52+a));const b=Math.max(20,w(-.12)),v=w(0),p=w(.1);
+  box(960-b/2,0,b,1080,INK);clip(960-v/2,0,v,1080,()=>flame());clip(960-p/2,0,p,1080,()=>face(1))}
+ // name tag
+ if(t>3.6){const x=1090,y=752,e=eio(lin(t,3.6,3.95)),W=640;box(x,y,W*e,16,V);clip(x,y+16,W,190*eio(lin(t,3.75,4.1)),()=>{box(x,y+16,W,190,'#fff');put('Your name',x+36,y+108,74);put('What you do, in five words',x+38,y+166,39,{w:500})});if(e>.9)box(x-18,y-18,18,18,INK)}
+ mark()}
+</script>
