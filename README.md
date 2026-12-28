@@ -7,9 +7,11 @@
   </picture>
 </a>
 
-**Copy a prompt. Get a video in that style.**
+**Video editing styles for your AI agent.**
 
-A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
+Copy a style, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
+
+A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style. Most of the example videos were made with Claude Opus 5.6.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 ![Styles](https://img.shields.io/badge/styles-145-0b5cff)
