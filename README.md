@@ -11,7 +11,6 @@
 
 Copy a template, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
 
-[![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 ![Templates](https://img.shields.io/badge/templates-156-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
