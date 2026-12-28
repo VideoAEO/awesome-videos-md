@@ -13,7 +13,7 @@
 | `scene3d.py` | the 3D scene |
 | `lib.py` | shared Blender helpers |
 
-Run it from this folder.
+Set it up first: the steps are in `../tools.md`. Then run it from this folder.
 
 ```
 python3 film.py still intro 0.4,1.2   # pictures first

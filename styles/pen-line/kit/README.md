@@ -11,7 +11,7 @@
 | `logo.svg` | The example logo |
 | `fonts/` | Bricolage Grotesque and Hanken Grotesk (SIL Open Font License) |
 
-Run it from this folder.
+Set it up first: the steps are in `../tools.md`. Then run it from this folder.
 
 ```
 python3 film.py still intro 0.3,1.3,2.8    # pictures at those seconds, in stills/

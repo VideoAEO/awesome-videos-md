@@ -36,7 +36,7 @@ The job has five stages. Do not skip one or merge two.
 2. **Redraw the logo.** Put it into `kit/brand.js` as "Any logo" below describes. Show me your drawing beside my original at the same size. They must match: shape, proportions, colour. How to set up and run the code is in `tools.md` and `kit/README.md`.
 3. **Show me the pictures.** Make six stills with my logo, one for each key frame below, on one sheet. The metal comes first, small and quick. Inside `kit/`, run `SC=40 SPP=16 python plate.py intro 24,72,108`, then `SC=40 SPP=16 python plate.py outro 24`. Then run `python3 film.py still intro 0.4,1.2,1.8,2.6` and `python3 film.py still outro 0.4,5`. Say that this costs nothing extra.
 4. **Wait for my yes on the pictures.** Ask what to change. Do not film until I approve them.
-5. **Film it.** Make the intro and the outro as two files, with sound. Delete the folder `kit/plate/` first, because frames that are already there are skipped. Inside `kit/`, run `python plate.py intro` and `python plate.py outro` in full, then `python3 film.py intro` and `python3 film.py outro`. The clips land in `kit/out/`. Check them as "Checks" describes, hand me both, and tell me what it cost.
+5. **Film it.** Filming the 3D can take over an hour, so tell me how long before you start (see `tools.md`). Make the intro and the outro as two files, with sound. Delete the folder `kit/plate/` first, because frames that are already there are skipped. Inside `kit/`, run `python plate.py intro` and `python plate.py outro` in full, then `python3 film.py intro` and `python3 film.py outro`. The clips land in `kit/out/`. Check them as "Checks" describes, hand me both, and tell me what it cost.
 
 ## Recommended tools
 
