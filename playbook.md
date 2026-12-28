@@ -79,7 +79,7 @@ Every style lists which of these types it makes, in its "Video type and assets" 
 | Thought leadership | Makes an argument or shares a point of view, often from a blog post | None; the source link if there is one |
 | Social short | One quick point for Shorts, Reels or TikTok | None. Screenshots only if they choose to show their own product |
 | Testimonial | A customer's story and results | The customer's exact quote, their name and company, the result figures, and their permission to use them |
-| Logo animation | A short logo intro and outro to put on either end of another video. Not a whole video, so there is no script or storyboard: follow the stages in that style's own `VIDEO.md` | Their logo, brand name and web address |
+| Intro and Outro videos | A short logo intro and outro to put on either end of another video. Not a whole video, so there is no script or storyboard: follow the stages in that style's own `VIDEO.md` | Their logo, brand name and web address |
 
 The style's own table decides what is required for that style; this table is only the usual case.
 

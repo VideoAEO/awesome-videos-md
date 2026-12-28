@@ -12,7 +12,7 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-144-0b5cff)
+![Styles](https://img.shields.io/badge/styles-143-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [**Browse the styles →**](https://videoaeo.com/awesome-videos-md/) · [Request a style](../../issues/new/choose)
@@ -51,7 +51,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 ## Collection
 
 > [!TIP]
-> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 144 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
+> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 143 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
 
 ### Featured styles
 
@@ -123,11 +123,11 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 </table>
 
 <details>
-<summary><b>Browse all 144 styles (with GIFs & prompts)</b></summary>
+<summary><b>Browse all 143 styles (with GIFs & prompts)</b></summary>
 
 <br>
 
-- [**Tile Chain**](https://videoaeo.com/awesome-videos-md/tile-chain/) - A curving chain of 3D icon tiles snaps into your logo, which grows until its colour fills the screen. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only (Blender is free). Sound effects included.
+- [**Tile Chain**](https://videoaeo.com/awesome-videos-md/tile-chain/) - A curving chain of 3D icon tiles snaps into your logo, which grows until its colour fills the screen. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only (Blender is free). Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands that do one simple thing. The chain promises many.
 
@@ -137,7 +137,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Tile Chain logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Engraved Metal**](https://videoaeo.com/awesome-videos-md/engraved-metal/) - A light sweeps over a dark metal plate and shows your logo, cut into the steel. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only (Blender is free). Sound effects included.
+- [**Engraved Metal**](https://videoaeo.com/awesome-videos-md/engraved-metal/) - A light sweeps over a dark metal plate and shows your logo, cut into the steel. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only (Blender is free). Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: playful or very colourful brands, and pages with a white background.
 
@@ -147,7 +147,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make an Engraved Metal logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Black Hole**](https://videoaeo.com/awesome-videos-md/black-hole/) - A glowing disc tips up into a bright ring, the ring rushes past, and your logo is left in the dark. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Black Hole**](https://videoaeo.com/awesome-videos-md/black-hole/) - A glowing disc tips up into a bright ring, the ring rushes past, and your logo is left in the dark. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: friendly, homely or playful brands.
 
@@ -157,7 +157,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Black Hole logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Firefly Orbit**](https://videoaeo.com/awesome-videos-md/firefly-orbit/) - Points of light circle a dark glass logo, meet in the middle and switch it on. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Firefly Orbit**](https://videoaeo.com/awesome-videos-md/firefly-orbit/) - Points of light circle a dark glass logo, meet in the middle and switch it on. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: light, airy brands, or a video that opens on a white screen.
 
@@ -167,7 +167,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Firefly Orbit logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Cursor Flash**](https://videoaeo.com/awesome-videos-md/cursor-flash/) - A glowing pointer flies at the camera, and the blue it leaves behind shrinks into your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Cursor Flash**](https://videoaeo.com/awesome-videos-md/cursor-flash/) - A glowing pointer flies at the camera, and the blue it leaves behind shrinks into your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands with nothing on a screen, or viewers who should not see a bright flash.
 
@@ -177,7 +177,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Cursor Flash logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Sticker Field**](https://videoaeo.com/awesome-videos-md/sticker-field/) - Your logo pulls back into a huge field of small 3D stickers, then only the logo is left. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Sticker Field**](https://videoaeo.com/awesome-videos-md/sticker-field/) - Your logo pulls back into a huge field of small 3D stickers, then only the logo is left. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands that want a strict, quiet look, or that only do one thing.
 
@@ -187,7 +187,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Sticker Field logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Petal Bloom**](https://videoaeo.com/awesome-videos-md/petal-bloom/) - Small seeds open into a flower that fills the screen, then the petals fold in behind your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Petal Bloom**](https://videoaeo.com/awesome-videos-md/petal-bloom/) - Small seeds open into a flower that fills the screen, then the petals fold in behind your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: hard, technical or very serious brands.
 
@@ -197,7 +197,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Petal Bloom logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Paper Unfold**](https://videoaeo.com/awesome-videos-md/paper-unfold/) - A small folded paper opens fold by fold, then a white paper strip folds itself into your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Paper Unfold**](https://videoaeo.com/awesome-videos-md/paper-unfold/) - A small folded paper opens fold by fold, then a white paper strip folds itself into your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: loud, fast brands, or a mark so detailed that a fold through it looks messy.
 
@@ -207,7 +207,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Paper Unfold logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Dot Scatter**](https://videoaeo.com/awesome-videos-md/dot-scatter/) - Your logo breaks into glossy beads that fly around the room, then gather and melt back into it. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Dot Scatter**](https://videoaeo.com/awesome-videos-md/dot-scatter/) - Your logo breaks into glossy beads that fly around the room, then gather and melt back into it. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: dark brands, or a logo with very fine detail.
 
@@ -217,7 +217,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Dot Scatter logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Pixel Stretch**](https://videoaeo.com/awesome-videos-md/pixel-stretch/) - Long blocks shoot in, snap together into a chunky pixel logo, then sharpen into the real one. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Pixel Stretch**](https://videoaeo.com/awesome-videos-md/pixel-stretch/) - Long blocks shoot in, snap together into a chunky pixel logo, then sharpen into the real one. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands with a soft, natural or luxury look.
 
@@ -227,7 +227,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Pixel Stretch logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Wave Wash**](https://videoaeo.com/awesome-videos-md/wave-wash/) - Waves and bubbles flood the screen, then drain away and leave your logo dripping. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Wave Wash**](https://videoaeo.com/awesome-videos-md/wave-wash/) - Waves and bubbles flood the screen, then drain away and leave your logo dripping. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: law, finance and other very serious brands.
 
@@ -237,7 +237,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Wave Wash logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Iris Spin**](https://videoaeo.com/awesome-videos-md/iris-spin/) - Big rounded panels spin shut like a camera, then open on your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Iris Spin**](https://videoaeo.com/awesome-videos-md/iris-spin/) - Big rounded panels spin shut like a camera, then open on your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: viewers who are sensitive to spinning, or a very calm brand film.
 
@@ -247,7 +247,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make an Iris Spin logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Stripe Run**](https://videoaeo.com/awesome-videos-md/stripe-run/) - Five thick stripes race across the screen, loop round, and get pulled into your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Stripe Run**](https://videoaeo.com/awesome-videos-md/stripe-run/) - Five thick stripes race across the screen, loop round, and get pulled into your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: quiet, serious or very traditional brands.
 
@@ -257,7 +257,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Stripe Run logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Dot Matrix**](https://videoaeo.com/awesome-videos-md/dot-matrix/) - A wall of dots flips in waves, spells your logo, then the dots join up into the real thing. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Dot Matrix**](https://videoaeo.com/awesome-videos-md/dot-matrix/) - A wall of dots flips in waves, spells your logo, then the dots join up into the real thing. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: soft, natural or hand-made brands.
 
@@ -267,7 +267,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Dot Matrix logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Pen Line**](https://videoaeo.com/awesome-videos-md/pen-line/) - One thick line flies in, loops, and writes your logo without lifting. Its ink then fills the tile. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Pen Line**](https://videoaeo.com/awesome-videos-md/pen-line/) - One thick line flies in, loops, and writes your logo without lifting. Its ink then fills the tile. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: logos with dozens of small parts, or a hard, technical look.
 
@@ -277,7 +277,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Pen Line logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Voice Bars**](https://videoaeo.com/awesome-videos-md/voice-bars/) - A loud row of voice bars rushes in and closes up into your logo. In the outro the bars turn into your name. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Voice Bars**](https://videoaeo.com/awesome-videos-md/voice-bars/) - A loud row of voice bars rushes in and closes up into your logo. In the outro the bars turn into your name. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands that have nothing to do with sound, voice or talking.
 
@@ -287,7 +287,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Voice Bars logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Flip Card**](https://videoaeo.com/awesome-videos-md/flip-card/) - A bright card flips from icon to icon, each with its own colour, and the last flip lands on your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Flip Card**](https://videoaeo.com/awesome-videos-md/flip-card/) - A bright card flips from icon to icon, each with its own colour, and the last flip lands on your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: serious or formal brands, and brands that do only one thing.
 
@@ -297,7 +297,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Flip Card logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Circle Swallow**](https://videoaeo.com/awesome-videos-md/circle-swallow/) - A ball in your colour swells over the whole scene, with your logo cut out of it, then shrinks and takes the scene with it. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Circle Swallow**](https://videoaeo.com/awesome-videos-md/circle-swallow/) - A ball in your colour swells over the whole scene, with your logo cut out of it, then shrinks and takes the scene with it. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: very quiet, minimal brands. It is loud and playful.
 
@@ -307,7 +307,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Circle Swallow logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Button Press**](https://videoaeo.com/awesome-videos-md/button-press/) - A cursor clicks a button. A wave runs through a wall of soft keys and the button turns into your logo. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Button Press**](https://videoaeo.com/awesome-videos-md/button-press/) - A cursor clicks a button. A wave runs through a wall of soft keys and the button turns into your logo. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands with nothing to click: food, places, events.
 
@@ -317,7 +317,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Button Press logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Deep Pullback**](https://videoaeo.com/awesome-videos-md/deep-pullback/) - Starts deep inside your logo, then pulls back until it is a small tile on a clean page. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Deep Pullback**](https://videoaeo.com/awesome-videos-md/deep-pullback/) - Starts deep inside your logo, then pulls back until it is a small tile on a clean page. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: brands with a black or white logo and no colour. There is nothing to fill the screen with.
 
@@ -327,7 +327,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Deep Pullback logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Toy Orbit**](https://videoaeo.com/awesome-videos-md/toy-orbit/) - Glossy 3D icons circle, get pulled into the middle, and your logo spins out in 3D. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
+- [**Toy Orbit**](https://videoaeo.com/awesome-videos-md/toy-orbit/) - Glossy 3D icons circle, get pulled into the middle, and your logo spins out in 3D. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. A tagline and font if you have them. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: serious topics, and brands with a flat, strict look.
 
@@ -337,7 +337,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Toy Orbit logo intro and outro with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Glow Trace**](https://videoaeo.com/awesome-videos-md/glow-trace/) - A glowing search bar shrinks to a dot, and the dot draws your logo in light. A logo intro and a matching outro, 16:9. Types: logo animation. Assets you send: your logo as an SVG, your brand name, colours and web address. Your font if you have one. Needs: Claude only. Sound effects included.
+- [**Glow Trace**](https://videoaeo.com/awesome-videos-md/glow-trace/) - A glowing search bar shrinks to a dot, and the dot draws your logo in light. A logo intro and a matching outro, 16:9. Types: intro and outro videos. Assets you send: your logo as an SVG, your brand name, colours and web address. Your font if you have one. Needs: Claude only. Sound effects included.
 
   Good for: The start and end of YouTube videos, product demos, courses and podcasts. Not good for: light, airy brands, or a video that opens on a white screen.
 
@@ -1167,16 +1167,6 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
   Make a Backlit Black video with https://github.com/VideoAEO/awesome-videos-md
   ```
 
-- [**Ribbon Mist**](https://videoaeo.com/awesome-videos-md/ribbon-mist/) - A product film with almost no words. Teal dust settles into ribbons of light that trace the product, a lamp switches on and the room glows red, a glowing outline turns into a window, a black room fills with pale mint light, a speed dial becomes a wheel, and the product races out onto a pale misty track before the camera tilts down from the sky to its name, 16:9. Types: promo. Assets you send: product name and logo, and the product's shape (a 3D file, or clear photos from the front, side, back and top). Needs: Claude (use Opus 5.6) and Blender (free); no image or video model. Professional: no. Music included, no sound effects.
-
-  Good for: Hardware and design launches, 40 to 90 seconds, where the shape of the product is the story. Not good for: Software, tutorials, talking heads and anything that needs explaining in words.
-
-  <a href="https://videoaeo.com/awesome-videos-md/ribbon-mist/"><img src="styles/ribbon-mist/examples/preview.gif" width="420" alt="Ribbon Mist style (our own example)"></a>
-
-  ```
-  Make a Ribbon Mist video with https://github.com/VideoAEO/awesome-videos-md
-  ```
-
 - [**Pinlight Glider**](https://videoaeo.com/awesome-videos-md/pinlight-glider/) - A software launch told in light: a paper dart leads thin coloured trails across a dark stage, each trail opens into a glowing white card, lit words land one per beat and get bigger, the trails rise like a sun and flood the frame white, tiles fly in orbit, switches flip on, and a dot of light drops onto a floor of tiny lights before the dart lands as the logo, 16:9. Types: promo, thought leadership, social short. Assets you send: product name, a logo, four jobs it does and three to five true promises. Needs: Claude and Chrome (free); no image or video model. Professional: no. Music included.
 
   Good for: Launching software that does work for people, 30 to 60 seconds. Not good for: Detailed tutorials, physical products, talking-head videos.
@@ -1577,11 +1567,11 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 | Primary type | Styles |
 | --- | --- |
 | Product demo (18) | [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Neon UI](https://videoaeo.com/awesome-videos-md/neon-ui/), [Orb Showcase](https://videoaeo.com/awesome-videos-md/orb-showcase/), [Daylight Desktop](https://videoaeo.com/awesome-videos-md/daylight-desktop/), [Marble Flow](https://videoaeo.com/awesome-videos-md/marble-flow/), [Ripple Pill](https://videoaeo.com/awesome-videos-md/ripple-pill/), [Aurora Prompt](https://videoaeo.com/awesome-videos-md/aurora-prompt/), [Linen Focus](https://videoaeo.com/awesome-videos-md/linen-focus/), [Bento Pop](https://videoaeo.com/awesome-videos-md/bento-pop/), [Blush Glass](https://videoaeo.com/awesome-videos-md/blush-glass/), [Haze Canvas](https://videoaeo.com/awesome-videos-md/haze-canvas/), [Icon Deck](https://videoaeo.com/awesome-videos-md/icon-deck/), [Wireframe Line](https://videoaeo.com/awesome-videos-md/wireframe-line/), [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/), [Ivory Player](https://videoaeo.com/awesome-videos-md/ivory-player/), [Lamplight](https://videoaeo.com/awesome-videos-md/lamplight/), [Callout Walkthrough](https://videoaeo.com/awesome-videos-md/callout-walkthrough/) |
-| Promo (60) | [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Swirl Portal](https://videoaeo.com/awesome-videos-md/swirl-portal/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Cloud Dive](https://videoaeo.com/awesome-videos-md/cloud-dive/), [Tangerine Monolith](https://videoaeo.com/awesome-videos-md/tangerine-monolith/), [Twin Hue](https://videoaeo.com/awesome-videos-md/twin-hue/), [Charcoal Fold](https://videoaeo.com/awesome-videos-md/charcoal-fold/), [Pearl Meridian](https://videoaeo.com/awesome-videos-md/pearl-meridian/), [Jelly Lens](https://videoaeo.com/awesome-videos-md/jelly-lens/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Volt Cursor](https://videoaeo.com/awesome-videos-md/volt-cursor/), [Dash Weave](https://videoaeo.com/awesome-videos-md/dash-weave/), [Pinlight Glider](https://videoaeo.com/awesome-videos-md/pinlight-glider/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Fog Capsule](https://videoaeo.com/awesome-videos-md/fog-capsule/), [Pinned Press](https://videoaeo.com/awesome-videos-md/pinned-press/), [Bead Swarm](https://videoaeo.com/awesome-videos-md/bead-swarm/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Pixel Porthole](https://videoaeo.com/awesome-videos-md/pixel-porthole/), [Silver Macro](https://videoaeo.com/awesome-videos-md/silver-macro/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Glass Wafer](https://videoaeo.com/awesome-videos-md/glass-wafer/), [Midnight Console](https://videoaeo.com/awesome-videos-md/midnight-console/), [Steel Stretch](https://videoaeo.com/awesome-videos-md/steel-stretch/), [Champagne Rings](https://videoaeo.com/awesome-videos-md/champagne-rings/), [Ribbon Mist](https://videoaeo.com/awesome-videos-md/ribbon-mist/), [Lavender Hinge](https://videoaeo.com/awesome-videos-md/lavender-hinge/), [Rim Atlas](https://videoaeo.com/awesome-videos-md/rim-atlas/), [Blob Valley](https://videoaeo.com/awesome-videos-md/blob-valley/), [Endless Take](https://videoaeo.com/awesome-videos-md/endless-take/), [Opal Ring](https://videoaeo.com/awesome-videos-md/opal-ring/), [Stark Gallery](https://videoaeo.com/awesome-videos-md/stark-gallery/), [Cyan Halo](https://videoaeo.com/awesome-videos-md/cyan-halo/), [Frosted Icon](https://videoaeo.com/awesome-videos-md/frosted-icon/), [Horizon Beam](https://videoaeo.com/awesome-videos-md/horizon-beam/), [Plum Frost](https://videoaeo.com/awesome-videos-md/plum-frost/), [Bounce Tiles](https://videoaeo.com/awesome-videos-md/bounce-tiles/), [Sunset Grain](https://videoaeo.com/awesome-videos-md/sunset-grain/), [Glyph Trail](https://videoaeo.com/awesome-videos-md/glyph-trail/), [Spectrum Edge](https://videoaeo.com/awesome-videos-md/spectrum-edge/), [Morph Type](https://videoaeo.com/awesome-videos-md/morph-type/), [Sky Hero](https://videoaeo.com/awesome-videos-md/sky-hero/), [Ember Cloud](https://videoaeo.com/awesome-videos-md/ember-cloud/), [Black Silk](https://videoaeo.com/awesome-videos-md/black-silk/), [White Studio](https://videoaeo.com/awesome-videos-md/white-studio/), [Primary Pop](https://videoaeo.com/awesome-videos-md/primary-pop/), [Doodle Mascot](https://videoaeo.com/awesome-videos-md/doodle-mascot/), [Living Sketchbook](https://videoaeo.com/awesome-videos-md/living-sketchbook/), [Magenta Dawn](https://videoaeo.com/awesome-videos-md/magenta-dawn/), [Lilac Pane](https://videoaeo.com/awesome-videos-md/lilac-pane/), [Cobalt Comet](https://videoaeo.com/awesome-videos-md/cobalt-comet/), [Night Relay](https://videoaeo.com/awesome-videos-md/night-relay/), [Cinder Glass](https://videoaeo.com/awesome-videos-md/cinder-glass/), [Terracotta Relay](https://videoaeo.com/awesome-videos-md/terracotta-relay/), [Vellum Desk](https://videoaeo.com/awesome-videos-md/vellum-desk/), [Graphite Plane](https://videoaeo.com/awesome-videos-md/graphite-plane/), [Coral Dust](https://videoaeo.com/awesome-videos-md/coral-dust/), [Tide Glow](https://videoaeo.com/awesome-videos-md/tide-glow/), [Backlit Black](https://videoaeo.com/awesome-videos-md/backlit-black/) |
+| Promo (59) | [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Swirl Portal](https://videoaeo.com/awesome-videos-md/swirl-portal/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Cloud Dive](https://videoaeo.com/awesome-videos-md/cloud-dive/), [Tangerine Monolith](https://videoaeo.com/awesome-videos-md/tangerine-monolith/), [Twin Hue](https://videoaeo.com/awesome-videos-md/twin-hue/), [Charcoal Fold](https://videoaeo.com/awesome-videos-md/charcoal-fold/), [Pearl Meridian](https://videoaeo.com/awesome-videos-md/pearl-meridian/), [Jelly Lens](https://videoaeo.com/awesome-videos-md/jelly-lens/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Volt Cursor](https://videoaeo.com/awesome-videos-md/volt-cursor/), [Dash Weave](https://videoaeo.com/awesome-videos-md/dash-weave/), [Pinlight Glider](https://videoaeo.com/awesome-videos-md/pinlight-glider/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Fog Capsule](https://videoaeo.com/awesome-videos-md/fog-capsule/), [Pinned Press](https://videoaeo.com/awesome-videos-md/pinned-press/), [Bead Swarm](https://videoaeo.com/awesome-videos-md/bead-swarm/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Pixel Porthole](https://videoaeo.com/awesome-videos-md/pixel-porthole/), [Silver Macro](https://videoaeo.com/awesome-videos-md/silver-macro/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Glass Wafer](https://videoaeo.com/awesome-videos-md/glass-wafer/), [Midnight Console](https://videoaeo.com/awesome-videos-md/midnight-console/), [Steel Stretch](https://videoaeo.com/awesome-videos-md/steel-stretch/), [Champagne Rings](https://videoaeo.com/awesome-videos-md/champagne-rings/), [Lavender Hinge](https://videoaeo.com/awesome-videos-md/lavender-hinge/), [Rim Atlas](https://videoaeo.com/awesome-videos-md/rim-atlas/), [Blob Valley](https://videoaeo.com/awesome-videos-md/blob-valley/), [Endless Take](https://videoaeo.com/awesome-videos-md/endless-take/), [Opal Ring](https://videoaeo.com/awesome-videos-md/opal-ring/), [Stark Gallery](https://videoaeo.com/awesome-videos-md/stark-gallery/), [Cyan Halo](https://videoaeo.com/awesome-videos-md/cyan-halo/), [Frosted Icon](https://videoaeo.com/awesome-videos-md/frosted-icon/), [Horizon Beam](https://videoaeo.com/awesome-videos-md/horizon-beam/), [Plum Frost](https://videoaeo.com/awesome-videos-md/plum-frost/), [Bounce Tiles](https://videoaeo.com/awesome-videos-md/bounce-tiles/), [Sunset Grain](https://videoaeo.com/awesome-videos-md/sunset-grain/), [Glyph Trail](https://videoaeo.com/awesome-videos-md/glyph-trail/), [Spectrum Edge](https://videoaeo.com/awesome-videos-md/spectrum-edge/), [Morph Type](https://videoaeo.com/awesome-videos-md/morph-type/), [Sky Hero](https://videoaeo.com/awesome-videos-md/sky-hero/), [Ember Cloud](https://videoaeo.com/awesome-videos-md/ember-cloud/), [Black Silk](https://videoaeo.com/awesome-videos-md/black-silk/), [White Studio](https://videoaeo.com/awesome-videos-md/white-studio/), [Primary Pop](https://videoaeo.com/awesome-videos-md/primary-pop/), [Doodle Mascot](https://videoaeo.com/awesome-videos-md/doodle-mascot/), [Living Sketchbook](https://videoaeo.com/awesome-videos-md/living-sketchbook/), [Magenta Dawn](https://videoaeo.com/awesome-videos-md/magenta-dawn/), [Lilac Pane](https://videoaeo.com/awesome-videos-md/lilac-pane/), [Cobalt Comet](https://videoaeo.com/awesome-videos-md/cobalt-comet/), [Night Relay](https://videoaeo.com/awesome-videos-md/night-relay/), [Cinder Glass](https://videoaeo.com/awesome-videos-md/cinder-glass/), [Terracotta Relay](https://videoaeo.com/awesome-videos-md/terracotta-relay/), [Vellum Desk](https://videoaeo.com/awesome-videos-md/vellum-desk/), [Graphite Plane](https://videoaeo.com/awesome-videos-md/graphite-plane/), [Coral Dust](https://videoaeo.com/awesome-videos-md/coral-dust/), [Tide Glow](https://videoaeo.com/awesome-videos-md/tide-glow/), [Backlit Black](https://videoaeo.com/awesome-videos-md/backlit-black/) |
 | Social short (13) | [Cloud Dive](https://videoaeo.com/awesome-videos-md/cloud-dive/), [Tangerine Monolith](https://videoaeo.com/awesome-videos-md/tangerine-monolith/), [Twin Hue](https://videoaeo.com/awesome-videos-md/twin-hue/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Pixel Porthole](https://videoaeo.com/awesome-videos-md/pixel-porthole/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Mono Collage](https://videoaeo.com/awesome-videos-md/mono-collage/), [Violet Glow](https://videoaeo.com/awesome-videos-md/violet-glow/), [Red Dot Poster](https://videoaeo.com/awesome-videos-md/red-dot-poster/), [Kinetic Swiss](https://videoaeo.com/awesome-videos-md/kinetic-swiss/), [Acid Tablet](https://videoaeo.com/awesome-videos-md/acid-tablet/) |
 | Explainer (43) | [Thumbprint Slab](https://videoaeo.com/awesome-videos-md/thumbprint-slab/), [Countertop Cast](https://videoaeo.com/awesome-videos-md/countertop-cast/), [Broken Contour](https://videoaeo.com/awesome-videos-md/broken-contour/), [Bargain Aisle](https://videoaeo.com/awesome-videos-md/bargain-aisle/), [Indigo Jumper](https://videoaeo.com/awesome-videos-md/indigo-jumper/), [Lantern Cut](https://videoaeo.com/awesome-videos-md/lantern-cut/), [Mood Swatch](https://videoaeo.com/awesome-videos-md/mood-swatch/), [Crimson Thread](https://videoaeo.com/awesome-videos-md/crimson-thread/), [Paprika Stipple](https://videoaeo.com/awesome-videos-md/paprika-stipple/), [Blacklight Zoo](https://videoaeo.com/awesome-videos-md/blacklight-zoo/), [Maple Tabletop](https://videoaeo.com/awesome-videos-md/maple-tabletop/), [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Plush Leap](https://videoaeo.com/awesome-videos-md/plush-leap/), [Rival Halves](https://videoaeo.com/awesome-videos-md/rival-halves/), [Marigold Cutout](https://videoaeo.com/awesome-videos-md/marigold-cutout/), [Pumpkin Pileup](https://videoaeo.com/awesome-videos-md/pumpkin-pileup/), [Lemon Nib](https://videoaeo.com/awesome-videos-md/lemon-nib/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Pastel Domino](https://videoaeo.com/awesome-videos-md/pastel-domino/), [Brass Bezel](https://videoaeo.com/awesome-videos-md/brass-bezel/), [Small Print](https://videoaeo.com/awesome-videos-md/small-print/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Persimmon Tear](https://videoaeo.com/awesome-videos-md/persimmon-tear/), [Wonky Grid](https://videoaeo.com/awesome-videos-md/wonky-grid/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Paper Trail](https://videoaeo.com/awesome-videos-md/paper-trail/), [Salmon Tab](https://videoaeo.com/awesome-videos-md/salmon-tab/), [Mint Asphalt](https://videoaeo.com/awesome-videos-md/mint-asphalt/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Glow Marker](https://videoaeo.com/awesome-videos-md/glow-marker/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Glass 3D](https://videoaeo.com/awesome-videos-md/glass-3d/), [Grid Noir](https://videoaeo.com/awesome-videos-md/grid-noir/), [Clay Paper](https://videoaeo.com/awesome-videos-md/clay-paper/), [Oat Board](https://videoaeo.com/awesome-videos-md/oat-board/), [Blue Memo](https://videoaeo.com/awesome-videos-md/blue-memo/), [Orchid Tutor](https://videoaeo.com/awesome-videos-md/orchid-tutor/) |
 | Thought leadership (14) | [Maple Tabletop](https://videoaeo.com/awesome-videos-md/maple-tabletop/), [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Eclipse Orbit](https://videoaeo.com/awesome-videos-md/eclipse-orbit/), [Quiet Mono](https://videoaeo.com/awesome-videos-md/quiet-mono/) |
-| Logo animation (22) | [Tile Chain](https://videoaeo.com/awesome-videos-md/tile-chain/), [Engraved Metal](https://videoaeo.com/awesome-videos-md/engraved-metal/), [Black Hole](https://videoaeo.com/awesome-videos-md/black-hole/), [Firefly Orbit](https://videoaeo.com/awesome-videos-md/firefly-orbit/), [Cursor Flash](https://videoaeo.com/awesome-videos-md/cursor-flash/), [Sticker Field](https://videoaeo.com/awesome-videos-md/sticker-field/), [Petal Bloom](https://videoaeo.com/awesome-videos-md/petal-bloom/), [Paper Unfold](https://videoaeo.com/awesome-videos-md/paper-unfold/), [Dot Scatter](https://videoaeo.com/awesome-videos-md/dot-scatter/), [Pixel Stretch](https://videoaeo.com/awesome-videos-md/pixel-stretch/), [Wave Wash](https://videoaeo.com/awesome-videos-md/wave-wash/), [Iris Spin](https://videoaeo.com/awesome-videos-md/iris-spin/), [Stripe Run](https://videoaeo.com/awesome-videos-md/stripe-run/), [Dot Matrix](https://videoaeo.com/awesome-videos-md/dot-matrix/), [Pen Line](https://videoaeo.com/awesome-videos-md/pen-line/), [Voice Bars](https://videoaeo.com/awesome-videos-md/voice-bars/), [Flip Card](https://videoaeo.com/awesome-videos-md/flip-card/), [Circle Swallow](https://videoaeo.com/awesome-videos-md/circle-swallow/), [Button Press](https://videoaeo.com/awesome-videos-md/button-press/), [Deep Pullback](https://videoaeo.com/awesome-videos-md/deep-pullback/), [Toy Orbit](https://videoaeo.com/awesome-videos-md/toy-orbit/), [Glow Trace](https://videoaeo.com/awesome-videos-md/glow-trace/) |
+| Intro and Outro videos (22) | [Tile Chain](https://videoaeo.com/awesome-videos-md/tile-chain/), [Engraved Metal](https://videoaeo.com/awesome-videos-md/engraved-metal/), [Black Hole](https://videoaeo.com/awesome-videos-md/black-hole/), [Firefly Orbit](https://videoaeo.com/awesome-videos-md/firefly-orbit/), [Cursor Flash](https://videoaeo.com/awesome-videos-md/cursor-flash/), [Sticker Field](https://videoaeo.com/awesome-videos-md/sticker-field/), [Petal Bloom](https://videoaeo.com/awesome-videos-md/petal-bloom/), [Paper Unfold](https://videoaeo.com/awesome-videos-md/paper-unfold/), [Dot Scatter](https://videoaeo.com/awesome-videos-md/dot-scatter/), [Pixel Stretch](https://videoaeo.com/awesome-videos-md/pixel-stretch/), [Wave Wash](https://videoaeo.com/awesome-videos-md/wave-wash/), [Iris Spin](https://videoaeo.com/awesome-videos-md/iris-spin/), [Stripe Run](https://videoaeo.com/awesome-videos-md/stripe-run/), [Dot Matrix](https://videoaeo.com/awesome-videos-md/dot-matrix/), [Pen Line](https://videoaeo.com/awesome-videos-md/pen-line/), [Voice Bars](https://videoaeo.com/awesome-videos-md/voice-bars/), [Flip Card](https://videoaeo.com/awesome-videos-md/flip-card/), [Circle Swallow](https://videoaeo.com/awesome-videos-md/circle-swallow/), [Button Press](https://videoaeo.com/awesome-videos-md/button-press/), [Deep Pullback](https://videoaeo.com/awesome-videos-md/deep-pullback/), [Toy Orbit](https://videoaeo.com/awesome-videos-md/toy-orbit/), [Glow Trace](https://videoaeo.com/awesome-videos-md/glow-trace/) |
 
 Each style is listed under its primary video type (matching the filters on [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/)). Many styles can also be adapted to other types — see [`playbook.md`](playbook.md#video-types) and [`styles/index.md`](styles/index.md).
 

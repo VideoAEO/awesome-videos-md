@@ -50,11 +50,11 @@ No image, video or voice model is needed. Setup is in `tools.md`.
 
 ## Video type and assets
 
-**Types:** logo animation.
+**Types:** intro and outro videos.
 
 | Type | Required assets | Optional assets |
 |------|-----------------|-----------------|
-| Logo animation | One logo, the brand name, the web address | Brand font, brand colours if the logo does not show them |
+| Intro and Outro videos | One logo, the brand name, the web address | Brand font, brand colours if the logo does not show them |
 
 **Does not make:** whole videos. For those, suggest another style from `styles/index.md`. This intro and outro can go on either end of it.
 
