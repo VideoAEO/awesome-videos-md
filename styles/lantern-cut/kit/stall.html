@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf-8><body><script src="lc.js"></script><script src="bram.js"></script><script>
+// Colour lives in the piles, never in the puppet. Bram sniffs one leaf too many
+let bg,backs,mids,front,strs=[],heap,dent,L=[];
+const basket=(w,h,cols,seed,pk=1)=>sheet(w+60,h*2.3+60,w/2+30,h*1.3+30,(g,cut)=>{const r=rng(seed);g.save();const P=snip([[-w*.45,10,1],[-w*.34,-h*.42*pk],[-w*.12,-h*.95*pk],[w*.06,-h*1.12*pk],[w*.24,-h*.7*pk],[w*.4,-h*.2*pk],[w*.45,10,1]],{step:24,j:3,seed});path(g,P);g.clip();g.drawImage(tinted(T.tissue,w+60,h*2,TIS[cols[0]]),-w/2-30,-h*1.3);for(let i=0;i<w*h/420;i++)stack(g,leaf(['beech','maple','oak'][i%3],58+r()*34,cols[r()*cols.length|0],1+i%4,r()<.3?1:0),(r()-.5)*w*.95,20-r()*h*1.15*pk,r()*360);g.restore();g.lineWidth=6;path(g,P);g.stroke();
+  black(g,[[-w*.5,-8,1],[-w*.3,14],[0,20],[w*.3,14],[w*.5,-8,1],[w*.46,h*.55],[w*.38,h*.86],[0,h*.94],[-w*.38,h*.86],[-w*.46,h*.55]],{seed,step:26});
+  cut(g=>{slit(g,[[-w*.47,10],[-w*.2,32],[w*.2,32],[w*.47,10]],7,1);const n=Math.round(w/44);for(let i=0;i<n;i++){const x=(i+.5)/n*w*.86-w*.43;slit(g,[[x-14,h*.34],[x,h*.52],[x+14,h*.34]],6,i+3);slit(g,[[x-14,h*.6],[x,h*.76],[x+14,h*.6]],6,i+33)}})});
+SETUP=()=>{bg=table('#fdeae0','paper1');const g=bg.getContext('2d');g.globalCompositeOperation='multiply';soft(g,layer([[-30,470],[400,450],[900,476],[1400,452],[1950,470],[1950,1110],[-30,1110]],'#e3c8a4','paper2'),5);
+  backs=cv(W,H);{const g=backs.getContext('2d');g.filter='blur(5px)';put(g,basket(420,190,['yellow','amber'],3),200,500);put(g,basket(460,200,['red','orange'],4),700,520);put(g,basket(420,190,['green','lime'],6),1530,510);put(g,basket(400,190,['orange','amber'],7),1900,520)}
+  heap=basket(620,250,['amber','yellow','amber'],8);dent=basket(620,250,['amber','yellow','amber'],8,.5);mids=basket(520,230,['red','red','plum'],9);
+  front=cv(W,H);{const g=front.getContext('2d');g.filter='blur(9px)';put(g,basket(700,250,['green','deep','lime'],10,.8),190,1050);put(g,basket(720,250,['orange','rust'],11,.75),1010,1090);put(g,basket(620,240,['yellow','amber'],12,.8),1720,1070)}
+  const r=rng(9);for(const[x,n,cs]of[[70,6,['red','plum']],[250,4,['amber','orange']],[560,5,['rust','orange']],[800,3,['yellow','lime']],[1640,5,['red','orange']],[1820,7,['amber','yellow']]])strs.push({x,b:Array.from({length:n},(_,i)=>[i*46+30,leaf(i%2?'beech':'maple',96+r()*26,cs[i%2],1+i%4),150+r()*60+(i%2)*20-10,(i%2?1:-1)*12])});
+  for(let i=0;i<80;i++)L.push({a:-1.25+(r()-.5)*2.0,v:900+r()*900,s:leaf(['beech','maple','oak'][i%3],66+r()*30,['amber','yellow','orange'][i%3],1+i%4),r:r()*360,w:(r()-.5)*700,x:(r()-.5)*380})};
+function render(t0){const t=twos(t0),g=G;g.drawImage(bg,0,0);const puff=ei(seg(t,2.5,2.75))*(1-ease(seg(t,2.75,3.6)));
+  strs.forEach((s,i)=>{g.save();g.translate(s.x,-10);g.rotate(rad(Math.sin(t*1.7+i)*1.6+(s.x<900?puff*13:0)));g.strokeStyle=INK;g.lineWidth=4;g.beginPath();g.moveTo(0,0);g.lineTo(0,s.b.length*46+20);g.stroke();for(const[y,l,r,x]of s.b)stack(g,l,x*.4,y,r);g.restore()});
+  g.drawImage(backs,0,0);const[na,nb]=nudge(t,1);
+  // dip, lift, sniff, hold it... sneeze
+  const ln=key(t,[[0,0],[.25,0],[.6,17],[.8,18],[1.2,-3],[1.75,2],[2.4,-13],[2.5,-15],[2.67,24,eo],[2.95,20],[3.4,0]]),hd=key(t,[[0,0],[.25,0],[.6,-8],[1.2,4],[1.6,-6],[1.75,-3],[2.4,24],[2.5,26],[2.67,-20,eo],[2.95,-14],[3.4,5]]);
+  const up=key(t,[[0,14],[.25,14],[.6,52],[.8,50],[1.25,84],[1.75,82],[2.4,66],[2.67,96,eo],[3.0,60],[3.5,40]]),be=key(t,[[0,20],[.6,-8],[.8,-4],[1.25,52],[1.75,58],[2.4,50],[2.67,8,eo],[3.4,30]]),got=t>=.75&&t<2.62;
+  const q=t-2.6;const fly=()=>{if(q>0)L.forEach((l,i)=>{const v=1-Math.exp(-q*3.2),u=Math.min(q,3),x=820+l.x+Math.cos(l.a)*l.v*v*.5*1.0-v*330,y0=q=>640+Math.sin(l.a)*l.v*(1-Math.exp(-q*3.2))*.5+q*q*640;let y=y0(q)+Math.sin(q*6+l.r)*10;
+    // most pieces settle on whatever is under them: a heap, a rim or the floor
+    const h=(c,w,b,k)=>Math.abs(x-c)<w?b-k*(1-((x-c)/w)**2):0,fl=h(820,300,905,120)||h(280,250,880,190)||(930+(i%5)*14);let r=l.r+l.w*v*.5;if(q>.35&&y>fl){y=fl;r=l.r+l.w*.5}
+    stack(g,l.s,x,y,r)});if(q>0&&q<1.4)stack(g,leaf('maple',150,'amber',3),1130-q*620,560-q*330+q*q*560,-34-q*420)};
+  bram(g,{x:1330+na,y:1010+nb,s:1.42,lean:ln,head:hd,legs:[9,6,-9,5],arms:[up,be,lerp(-12,-40,seg(t,2,2.5))+puff*30,18],paws:['grip',t>2.0&&t<3?'wave':'flat'],
+    eye:swap(t,[[0,'open'],[1.42,'shut'],[1.75,'open'],[1.92,'wide'],[2.17,'shut'],[2.92,'wide']]),mouth:swap(t,[[0,'smile'],[2.08,'open'],[2.92,'smile'],[3.17,'open'],[3.6,'smile']]),
+    hold:g=>{if(got){g.save();g.translate(-8,14);g.rotate(rad(-(ln+up+be)));putLeaf(g,leaf('maple',150,'amber',3),0,0,-34);g.restore()}}});
+  put(g,mids,280,850);put(g,q>.08?dent:heap,820,880);fly();
+  g.drawImage(front,0,0);expose(g,t)}
+</script>

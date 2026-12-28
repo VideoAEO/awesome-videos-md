@@ -1,0 +1,24 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="bz.js"></script><script>
+// the whole stage flips to red, Nib gets cross, and one ring of light washes the red away
+const F=.75,BANG=2.35,SCARED={top:'#5a1cff',bot:'#e0147f',ear:'#c4108c',tip:'#ff5a6e',pool:'#ff1f6a'};
+function DRAW(t){const r=eo(lin(t,F,.24)),X=960,Y=560;const wash=eo(lin(t,BANG,1.15))*1900;
+ const base=(c,p)=>{G.fillStyle='#000';G.fillRect(0,0,W,H);glow(G,960,1180,1650,c,1,.62)};
+ base(cm(P.floor,'#7a0410',r));
+ if(r>0&&t<BANG+1.2){glow(G,960,540,1500,'#5a0008',.55*r,.7);// teeth closing in from both sides, almost black
+  const j=mix(-210,0,eo(lin(t,F+.05,.5)))+mix(0,80,io(lin(t,F+.6,1.2)))-260*eo(lin(t,BANG+.1,.5));for(const sd of[0,1]){G.save();if(sd){G.translate(W,H);G.rotate(Math.PI)}const gy=j+70;for(let i=0;i<13;i++){const x=i*158-20+rnd(i+sd*20)*40,w=50+rnd(i+3+sd)*22,h=(i%2?150:250)*(.8+.4*rnd(i*3+sd))*(1-.3*Math.exp(-(((x-960)/430)**2))),ln=(rnd(i+8+sd*5)-.5)*50;const q=G.createLinearGradient(0,gy-30,0,gy+h);q.addColorStop(0,'#2a0008');q.addColorStop(.45,'#a30a24');q.addColorStop(1,'#ff8a8f');G.fillStyle=q;G.globalAlpha=r;G.beginPath();G.moveTo(x-w,gy-60);G.quadraticCurveTo(x-w*.25,gy+h*.5,x+ln,gy+h);G.quadraticCurveTo(x+w*.45,gy+h*.45,x+w,gy-60);G.fill()}const m=G.createLinearGradient(0,gy-90,0,gy+24);m.addColorStop(0,'#0a0002');m.addColorStop(1,'#3a000c');G.globalAlpha=1;G.fillStyle=m;G.beginPath();G.moveTo(-10,-400);G.lineTo(-10,gy-20);for(let i=0;i<=12;i++)G.quadraticCurveTo(i*160-20,gy+24+10*(i%2),i*160+70,gy-12);G.lineTo(W+10,-400);G.fill();G.restore()}}
+ if(t>BANG){G.save();G.beginPath();G.arc(X,Y,Math.max(1,wash),0,TAU);G.clip();base('#0a4f8a');glow(G,X,Y,900,'#1030c0',.5);G.restore();
+  add(G,()=>{for(let i=0;i<5;i++){const u=lin(t,BANG+i*.28,1.15);if(u<=0||u>=1)continue;const R=eo(u)*1500+60,a=(1-u);[[46,.16],[22,.35],[8,1]].forEach(([w,q])=>{G.strokeStyle=col(i%2?'#5dffab':P.cyan,a*q);G.lineWidth=w*(1-u*.4);G.beginPath();G.ellipse(X,Y-40,R,R,0,0,TAU);G.stroke()})}})}
+ const on=eo(lin(t,BANG,.2)),k=r*(1-on),C={};for(const q in NIB)C[q]='#'+cm(NIB[q],SCARED[q],k).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+ const gl=mix(1,.35,k)+on*.6,z=mix(1,1.13,io(lin(t,F+.5,1.3)))+ring(t,BANG,.05,1.6,4);G.save();G.translate(960,640);G.scale(z,z);G.translate(-960,-640);
+ pool(G,985,858,330*(1+on*.25),C.pool,.95);if(on>0)add(G,()=>glow(G,955,480,620,P.cyan,.55*on*(1-.6*lin(t,BANG+.2,1.2))));
+ const E=ears(t,[[0,'soft'],[F-.05,'soft'],[F+.14,'flat',eo],[1.55,'droop',io],[1.8,'droop'],[2.1,'flat',io],[BANG-.02,[[-60,-226],[60,-226]],io],[BANG+.14,[[-44,-240],[44,-240]],back],[3.3,[[-50,-250],[50,-250]]],[3.65,[[-96,-226],[84,-238]],back]]);const sh=t>F&&t<1.7?Math.sin(t*42)*2.4:0,sw=ring(t,BANG+.1,24,2.4,3)+ring(t,3.6,14,2,4);E[0][0]+=sw+sh;E[1][0]+=sw+sh;
+ bits(G,t+2,960,440,460,330,18,cm(P.pink,cm('#ff1f3a',P.cyan,on),r),{seed:21,s:1.5,hollow:1});
+ nib(G,t,{x:940,y:752+Math.sin(t*2)*8*(1-k)+sh*.6-kf(t,[[2.1,0],[BANG-.05,-22],[BANG+.12,30,eo],[BANG+.5,0]]),s:2.0,ears:E,C,tipl:cl(gl,0,1.5),
+  sq:ring(t,F,.13,2.4,5)+kf(t,[[2.08,0],[BANG-.05,.15],[BANG+.08,-.12,eo],[BANG+.4,0]]),
+  look:kf(t,[[F,[0,0]],[F+.12,[-.9,-.7]],[1.15,[-.9,-.7]],[1.3,[.9,-.6]],[1.6,[.9,-.6]],[1.8,[0,.05]]]),pup:kf(t,[[F,.46],[F+.12,.22,eo],[1.7,.22],[1.95,.38],[BANG+.05,.62,eo],[3,.46]]),open:blinks(t,[.35,1.66,3.45]),
+  brow:kf(t,[[F,0],[F+.15,-.7],[1.65,-.7],[1.95,.85,io],[BANG+.6,.85],[3.0,0]]),mouth:kf(t,[[F,.8],[F+.12,-1,eo],[1.7,-1],[1.95,-.35],[BANG,.3],[BANG+.1,1]]),mo:kf(t,[[BANG-.02,0],[BANG+.1,1,eo],[4.1,.9]]),mw:mix(15,19,on),
+  eglow:k>.5?'#ffb0c0':'#8ffff2',rot:kf(t,[[F,0],[F+.15,-.05],[1.8,0]])});
+ G.restore();
+ const s=t-BANG;if(s>.3){say(G,1410,232,470,112,'#0a8f8a','#1c5cff',back(lin(s,.3,.22)),-1);typed(G,'Over here, big one!',1645,304,37,s,.42,{cps:30})}
+ tag(G,'The burglar alarm trick',960,960,42,'#0a8f8a','#1c5cff',eo(lin(s,.95,.32)))}
+</script>

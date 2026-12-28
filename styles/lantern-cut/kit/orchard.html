@@ -1,0 +1,36 @@
+<!doctype html><meta charset=utf-8><body><script src="lc.js"></script><script src="bram.js"></script><script>
+// Three depths: hazy hills, Bram in focus, and a neighbour walking past close to the lens, out of focus
+let back0,mid,tree,umb,hog,rake,pile,L=[];
+SETUP=()=>{back0=table('#efe6f1','paper1','rgba(120,90,130,.42)');const g=back0.getContext('2d');g.globalCompositeOperation='multiply';
+  soft(g,layer([[-40,420],[200,330],[460,250],[700,330],[960,400],[1240,290],[1500,220],[1760,310],[1980,360],[1980,1100],[-40,1100]],'#ddd2e2'),12);
+  soft(g,layer([[-40,560],[260,500],[560,540],[900,500],[1240,450],[1600,500],[1980,440],[1980,1100],[-40,1100]],'#d3c6d6','paper1'),8);g.filter='blur(8px)';
+  const bt=(x,y,s)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle='#8d7f92';path(g,snip([[-9,0,1],[-7,-170],[-60,-250],[-52,-256],[-3,-200],[0,-290],[7,-290],[8,-210],[60,-270],[66,-262],[10,-170],[12,0,1]],{step:20}));g.fill();const r=rng(x);for(let i=0;i<46;i++)putLeaf(g,leaf('beech',46,['#d9b48a','#d6a07e','#c9a6a0'][i%3],1+i%3,1),(r()-.5)*230,-190-r()*190,r()*360);g.restore()};bt(330,590,.9);bt(1660,560,1);bt(1450,520,.6);
+  g.filter='none';mid=layer([[-40,868],[300,846],[700,860],[1100,842],[1500,856],[1980,836],[1980,1120],[-40,1120]],'#cdb9b4','paper2');
+  tree=cv(W,H);{const g=tree.getContext('2d');g.fillStyle=INK;black(g,[[96,900,1],[118,600],[104,300],[60,-30,1],[190,-30,1],[182,200],[196,420],[186,650],[222,900,1]],{seed:3,step:30});for(const P of[[[180,330],[330,210],[480,170],[660,120]],[[330,205],[420,250],[540,290]],[[170,140],[340,60],[520,30]],[[480,168],[560,210],[640,250]]]){const q=snip(P,{closed:false,step:18,j:2});q.forEach((p,i)=>{if(!i)return;g.lineCap='round';g.strokeStyle=INK;g.lineWidth=lerp(24,5,i/q.length)*(P[0][0]>200?.6:1);g.beginPath();g.moveTo(...q[i-1]);g.lineTo(...p);g.stroke()})}
+    g.globalCompositeOperation='destination-out';const r=rng(6);for(let i=0;i<26;i++){const y=60+r()*800,x=122+r()*50;slit(g,[[x,y],[x+6,y+30],[x+2,y+66]],5,i)}
+    g.globalCompositeOperation='source-over';[[660,130],[600,140],[540,160],[470,172],[400,190],[330,212],[540,292],[480,272],[420,252],[640,252],[580,222],[520,32],[450,44],[380,54],[300,84],[250,270],[280,120],[560,60],[610,190],[450,230]].forEach(([x,y],i)=>stack(g,leaf(i%3?'beech':'maple',118+r()*50,['amber','orange','yellow','red','orange'][i%5],1+i%4),x,y,140+r()*80))}
+  umb=sheet(760,420,380,360,(g,cut)=>{g.save();const P=snip([[-350,0,1],[-300,-130],[-180,-250],[0,-300],[180,-250],[300,-130],[350,0,1],[290,-34],[232,-4,1],[170,-40],[116,-6,1],[58,-44],[0,-8,1],[-58,-44],[-116,-6,1],[-170,-40],[-232,-4,1],[-290,-34]],{step:24});path(g,P);g.clip();g.drawImage(tinted(T.tissue,760,420,'#e8701c'),-380,-360);g.restore();g.lineWidth=9;path(g,P);g.stroke();for(const x of[-232,-116,0,116,232]){g.beginPath();g.moveTo(0,-300);g.quadraticCurveTo(x*.95,-230,x,-6);g.stroke()}g.fillRect(-7,-345,14,60)});
+  hog=sheet(420,760,210,600,(g,cut)=>{ // hedgehog in a headscarf and long skirt
+    black(g,[[-60,-230],[-88,-120],[-140,60],[-150,118,1],[-60,126],[30,122],[130,114,1],[104,-60],[66,-230]],{seed:3,step:26});
+    black(g,[[-30,-232],[-72,-262],[-118,-276],[-168,-300],[-176,-318],[-150,-330],[-112,-344],[-84,-390],[-30,-424],[30,-418],[70,-384],[96,-392,1],[88,-352],[128,-346,1],[104,-312],[142,-292,1],[108,-272],[140,-236,1],[100,-228],[122,-180,1],[84,-184],[92,-140,1],[56,-160],[20,-210]],{seed:5,step:18});
+    cut(g=>{g.beginPath();g.arc(-102,-318,8,0,TAU);g.fill();slit(g,[[-60,-400],[-40,-320],[-30,-240]],6,1);for(let i=0;i<5;i++)slit(g,[[-90+i*40,-60],[-100+i*46,30],[-110+i*52,96]],7,2+i);for(let i=0;i<8;i++)fur(g,[20+i%2*40,-380+i*24],[60+i%2*30,-370+i*24],2,30,6,30,20+i)})});
+  rake=sheet(260,640,130,40,(g,cut)=>{black(g,[[-6,95],[6,95],[8,480],[-8,480]],{seed:3,step:40});black(g,[[-96,486,1],[-20,470],[20,470],[96,486,1],[96,504,1],[-96,504,1]],{seed:3});for(let i=0;i<9;i++)black(g,[[-92+i*23,498,1],[-84+i*23,498,1],[-90+i*23,556,1]],{seed:i,step:30})});
+  const r=rng(12);pile=[];for(let i=0;i<150;i++){const a=(r()+r()+r())/3*2-1;pile.push([a*250,-(1-a*a)*110*r(),r()*360,leaf(['beech','maple','oak'][i%3],64+r()*30,['amber','orange','red','yellow','rust'][r()*5|0],1+i%3)])}
+  for(let i=0;i<150;i++)L.push({x:120+r()*640,y:r(),d:r()*.5,r:r()*360,w:r()*6,s:leaf(['beech','maple','oak'][i%3],74+r()*34,['amber','orange','red','yellow'][i%4],1+i%4)})};
+function render(t0){const t=twos(t0),g=G;g.drawImage(back0,0,0);lay(g,mid);
+  const[na,nb,nc]=nudge(t,1);
+  // Bram rakes, sees her coming, waves, then the tree drops its leaves on his tidy pile
+  const work=t<1.42,c=t*TAU/.72,rk=work?Math.sin(c):0,wave=t>=1.5&&t<2.75,sad=ease(seg(t,3.35,3.6));
+  for(const[x,y,r,l]of pile)stack(g,l,600+x,884+y,r);
+  for(const l of L){const q=t-2.75-l.d;if(q<=0)continue;const land=872-l.y*250*(1-((l.x-440)/330)**2),y=60+q*q*560+q*420,on=y>land,yy=on?land:y;stack(g,l.s,(on?lerp(l.x,610+(l.x-440)*.62,.9):lerp(l.x,610+(l.x-440)*.62,yy/land*.9))+(on?0:Math.sin(q*8+l.w)*22),yy,l.r+(on?0:q*160))}
+  const BX=1010,ln=work?10+8*rk:lerp(-4,16,sad),ar=work?[2+rk*12,58+rk*6,0,0]:[lerp(34,22,sad),34,wave?key(t,[[1.5,30],[1.7,84]]):lerp(84,34,seg(t,2.75,3.0)),wave?34+Math.sin(t*15)*22:16];
+  bram(g,{x:BX+na,y:906+nb,s:1.12,lean:ln,head:key(t,[[1.3,-2],[1.55,13],[2.8,12],[2.95,14],[3.3,10],[3.6,-20]]),legs:[13,8,-13,6],arms:ar,paws:['grip',wave?'wave':work?'grip':'flat'],
+    eye:swap(t,[[0,'open'],[.5,'shut'],[.67,'open'],[1.42,'wide'],[1.75,'open'],[2.2,'shut'],[2.33,'open'],[2.92,'wide'],[3.42,'shut']]),mouth:swap(t,[[0,'smile'],[1.5,'open'],[2.7,'smile'],[2.92,'open'],[3.42,'smile']]),
+    halo:1,grip:work?[34+rk*7,112]:0,hold:g=>{if(!work)g.rotate(rad(-(ln+ar[0]+ar[1])+12));put(g,rake,0,-222)}});
+  g.drawImage(tree,0,0);
+  // the neighbour, close to the lens
+  const k=seg(t,.95,3.15);if(k>0&&k<1){const x=lerp(2360,-460,k),w=walk(t*2.6,20),b=w.bob*2;g.save();g.filter='blur(13px)';g.translate(x,1130+b);g.scale(1.42,1.42);
+    g.save();g.translate(-96,-390);g.rotate(rad(-7+Math.sin(t*8)*2.5));g.fillStyle=INK;g.fillRect(-6,-250,12,330);put(g,umb,0,-250);g.restore();
+    g.save();g.rotate(rad(Math.sin(t*8)*1.2));put(g,hog,0,0);g.restore();g.fillStyle=INK;path(g,snip([[-30,-196],[-90,-250],[-118,-330],[-86,-338],[-50,-270],[20,-220]]));g.fill();g.restore()}
+  expose(g,t)}
+</script>

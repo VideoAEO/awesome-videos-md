@@ -1,0 +1,10 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="ba.js"></script><script>
+// Pressure: see-through banners slap on, one every third of a second, and each one pushes her deeper into her shell
+const BN=[['HURRY HURRY',1560,205,-.1,740,'#FFFB1C','#7E2849',.75,.88],['ENDS TONIGHT',400,190,.08,830,COB,'#FFF4DC',1.1,.86],['GO ON, GO BIG',1560,560,.09,760,'#C6F763','#1D3F8C',1.45,.84],['ONLY 2 LEFT',345,540,-.1,720,'#F58A12','#3A1140',1.8,.84],['YOU EARNED IT',470,800,.06,860,'#8FE0D0','#7E2849',2.12,.82],['LAST ONE EVER',1390,935,-.06,1000,'#FFF4DC','#D81E3C',2.42,.88]];
+function DRAW(t){G.fillStyle='#EE5F8E';G.fillRect(0,0,W,H);for(const [x,y,r,c] of[[180,400,.5,'#FFFB1C'],[300,330,-.4,'#C6F763'],[1700,400,.9,'#FFF4DC'],[1810,130,-.6,'#C6F763'],[700,70,.3,'#FFF4DC'],[1180,90,-.8,'#FFFB1C'],[90,740,.8,'#FFF4DC'],[1840,720,-.3,'#FFFB1C']])at(x,y,r,1,()=>poly([[-34,-13],[34,-10],[32,13],[-32,11]],c));
+ const hit=BN.map(b=>[b[7],{}]),h0={turn:0,body:0,neck:205,lid:.5,wide:1,px:0,py:0,mouth:'flat',L:[-205,-245],R:[205,-245],Lh:'hang',Rh:'hang',brow:0,browT:0};
+ const p=live([[0,h0],[.78,{px:.9,neck:190,turn:.35,lid:.2,lean:-34,body:.3,wide:1.1},.2],[1.12,{px:-.9,neck:165,turn:-.35,lean:34,body:-.3},.2],[1.47,{px:.9,py:.2,neck:140,turn:.3,lean:-30,body:.3,mouth:'wob'},.2],[1.82,{px:-.9,neck:95,turn:-.3,lean:26,body:-.3,lid:0},.2],[2.14,{px:0,neck:45,turn:0,lean:0,body:0},.22],[2.46,{neck:-190,hx:0,L:[-205,-240],R:[205,-240]},.26,.6],[2.8,{sq:.955},.1,0],[2.92,{sq:1.03},.1,0],[3.02,{sq:1},.12,0],[3.25,{neck:28,px:-.8,py:-.1,lid:.35,wide:1},.35,1.4],[3.75,{px:.8},.2]],t,[.45,3.6]);
+ mabel(960,1500,1.95,p,{tail:p.TAIL,legs:0});
+ for(const [s,x,y,r,w,c,f,k,a] of BN){const d=t-k;if(d<0)continue;const q=clamp(d/.17),z=q<1?mix(.35,1.05,eout(q)):1;at(x,y,r+(1-eout(q))*-1.1,z,()=>{G.globalAlpha=a;poly([[-w/2,-78],[w/2-14,-84],[w/2+10,74],[-w/2-18,80]],c);G.globalAlpha=1;G.font='900 108px Outfit';{const m=G.measureText(s).width;if(m>w-80)G.font=`900 ${108*(w-80)/m|0}px Outfit`}word(s,0,38,f)})}
+}
+</script>

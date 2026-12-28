@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf-8><body><script src="lc.js"></script><script src="bram.js"></script><script>
+// Painted water in strips. A leaf drifts down and turns into a sail
+let PM,sky,hills,s1,sm,s2,s3,hull,pad,lamp,far;
+SETUP=()=>{sky=table('#fdf3ee','paper1','rgba(200,120,110,.30)');
+  hills=cv(W,H);{const g=hills.getContext('2d');soft(g,layer([[-20,470],[160,440],[380,380],[560,300],[760,330],[900,410],[1100,440],[1300,400],[1500,330],[1700,290],[1940,350],[1940,620],[-20,620]],'#e6cdb4'),7);g.globalCompositeOperation='multiply';soft(g,layer([[-20,520],[240,480],[460,430],[700,480],[980,520],[1300,490],[1560,430],[1940,470],[1940,640],[-20,640]],'#dcb893','paper1'),7)}
+  s1=water('sea1',60,0,2);sm=water('sea2',56,96,11);s2=water('sea2',50,74,5);const f=water('sea3',60,120,7);s3=cv(2500,620);{const g=s3.getContext('2d');g.filter='blur(9px)';g.drawImage(f,0,0)}
+  hull=sheet(860,260,430,60,(g,cut)=>{black(g,[[-400,-52,1],[-330,-10],[-150,14],[150,14],[330,-14],[392,-60,1],[380,20],[330,90],[230,120],[-240,120],[-340,84],[-392,10]],{seed:4,step:28});cut(g=>{slit(g,[[-372,-8],[-150,38],[150,38],[366,-12]],7,1);slit(g,[[-352,46],[-150,74],[150,74],[344,42]],5,2);for(let i=0;i<11;i++)slit(g,[[-280+i*56,48],[-278+i*56,56],[-280+i*56,66]],5,3+i)})});
+  pad=sheet(120,560,60,280,(g,cut)=>{black(g,[[-7,-270],[7,-270],[8,130],[30,160],[34,230],[16,270],[-16,270],[-34,230],[-30,160],[-8,130]],{seed:4,step:24});cut(g=>slit(g,[[0,150],[2,200],[0,250]],5,2))});
+  lamp=sheet(120,150,60,20,(g,cut)=>{black(g,[[-6,-14],[6,-14],[8,6],[26,18],[32,34],[34,104],[26,122],[-26,122],[-34,104],[-32,34],[-26,18],[-8,6]],{seed:4,step:14});cut(g=>{for(const d of[-1,0,1]){path(g,[[d*18-7,38],[d*18+7,38],[d*18+7,98],[d*18-7,98]]);g.fill()}})})};
+function render(t0){const t=twos(t0),g=G;g.drawImage(sky,0,0);lay(g,hills,0,0);
+  const rock=Math.sin(t*2.6),gust=ease(seg(t,2.95,3.6));
+  lay(g,s1,-240+t*22,470+Math.sin(t*1.6)*5,0,1,'source-over');lay(g,sm,-360-t*16,610+Math.sin(t*1.9+.6)*6,0,1,'source-over');
+  const bx=1240-t*70-ei(seg(t,2.9,4.6))*330,by=742+rock*9,br=rock*1.7-gust*4+back(seg(t,2.92,3.3))*0,[na,nb,nc]=nudge(t,1);
+  g.save();g.translate(bx+na,by+nb);g.rotate(rad(br+nc*.5));
+  // mast and lamp
+  g.save();g.translate(-432,-256);{const v=g.createRadialGradient(0,66,6,0,66,150);v.addColorStop(0,'rgba(255,205,110,.75)');v.addColorStop(1,'rgba(255,205,110,0)');g.save();g.fillStyle=v;g.fillRect(-160,-90,320,320);g.restore();}g.restore();
+  g.fillStyle=INK;path(g,snip([[-206,20,1],[-201,-500,1],[-191,-500,1],[-192,20,1]],{step:40}));g.fill();const mast=()=>{g.fillStyle=INK;path(g,snip([[-206,20,1],[-201,-500,1],[-191,-500,1],[-192,20,1]],{step:40}));g.fill()};path(g,snip([[-350,20,1],[-366,-250,1],[-440,-262,1],[-440,-270,1],[-357,-262,1],[-340,20,1]],{step:40}));g.fill();
+  const sw=Math.sin(t*2.6-.7)*7+gust*10;g.save();g.translate(-432,-256);g.rotate(rad(sw));{g.fillStyle='#ffbd3a';g.fillRect(-27,34,54,68)}put(g,lamp);g.restore();
+  // the falling leaf becomes the sail
+  const k=seg(t,.5,2.7),lx=lerp(240,-196,ease(k))+Math.sin(k*9.5)*190*(1-k),ly=lerp(-1240,-140,Math.pow(k,.92)),lr=Math.sin(k*9.5+1.2)*46*(1-k),land=k>=1?1-back(seg(t,2.7,3.05)):0;
+  const sail=leaf('maple',340,'orange',6);
+  if(k>0)put(g,sail,lx+(k>=1?gust*-14:0),ly+land*26,k<1?lr:-3-gust*3+Math.sin(t*9)*1.2,1+gust*.14,1-.05*gust);
+  if(k<1)mast();else{g.save();g.globalAlpha=1;g.beginPath();g.rect(-260,-600,130,190);g.rect(-260,-170,130,200);g.clip();mast();g.restore()}
+  // paddling
+  const up=t>1.9,c=t*TAU/1.35,st=up?0:1,pa=up?lerp(8,-10,ease(seg(t,1.9,2.2))):24*Math.sin(c),lift=up?0:Math.max(0,-Math.cos(c));
+    const ln=up?-7*ease(seg(t,1.9,2.15))+gust*13:9+7*Math.sin(c),A=[30+pa*.8*st+lift*10,22,64+pa*.6*st+lift*8,16];
+  bram(g,{x:210,y:226,s:1.02,nolegs:1,lean:ln,head:key(t,[[1.7,0],[1.95,10],[2.7,-2],[2.95,4],[3.2,-6]]),arms:A,paws:['grip','grip'],grip:[up?lerp(20,58,ease(seg(t,1.9,2.2))):22+pa*1.1,-108],halo:1,hold:g=>{put(g,pad,0,92);PM=g.getTransform()},eye:swap(t,[[0,'open'],[.75,'shut'],[.92,'open'],[1.92,'wide'],[3.25,'shut'],[3.5,'open']]),mouth:swap(t,[[0,'smile'],[2.08,'open'],[2.92,'smile'],[3.0,'open']])});
+  put(g,hull,0,0);g.save();g.setTransform(PM);g.beginPath();g.rect(-80,70,160,500);g.clip();put(g,pad,0,92);g.restore();g.restore();
+  lay(g,s2,-300-t*30-gust*40,790+Math.sin(t*2.1+1)*7,0,1,'source-over');lay(g,s3,-420+t*44,930+Math.sin(t*2.4+2)*9,0,1,'source-over');expose(g,t)}
+</script>

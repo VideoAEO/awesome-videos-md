@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="bz.js"></script><script>
+// end card
+function DRAW(t){stage(G,P.floor,1);glow(G,420,620,700,'#12105a',.6);const b=Math.sin(t*2)*7;
+ const E=ears(t,[[0,'soft'],[.5,'waveA'],[.7,'waveB'],[.9,'waveA'],[1.1,'waveB'],[1.3,'waveA'],[1.6,'soft'],[2.2,'soft'],[2.45,'cover',io]]);const sw=ring(t,1.6,12,2,4);E[0][0]+=sw;E[1][0]+=sw;const off=io(lin(t,2.28,.3));
+ bits(G,t+3,460,430,330,280,Math.round(16*(1-off)),P.pink,{seed:4,s:1.3,hollow:1});
+ pool(G,480,800,260,cm(NIB.pool,'#0e5a86',off),mix(.95,.4,off));nib(G,t,{x:450,y:716+b*(1-off),s:1.6,ears:E,earsFront:t>2.3,look:kf(t,[[0,[.2,0]],[1.4,[.2,0]],[1.6,[.95,-.1]],[2.1,[.95,-.1]],[2.3,[0,0]]]),open:blinks(t,[.4,1.5])*(1-lin(t,2.34,.14)),mouth:1,mo:kf(t,[[.3,0],[.45,.9,eo],[1.4,.9],[1.6,0]]),lit:mix(1,.22,off),tipl:mix(1,.15,off),rim:'#37b6e8',rima:off*.9,sq:ring(t,2.4,.08,2,4)});
+ neon(G,'Murkle',1250,560,210,'#1fb8ff',eo(lin(t,.25,.4)),8);typed(G,'small stories from the deep',1250,690,44,t,.8,{c:'#a8f2ff',cps:30,ls:2})}
+</script>

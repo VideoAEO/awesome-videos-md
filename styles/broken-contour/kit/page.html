@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><style>@font-face{font-family:Delius;src:url(fonts/Delius-Regular.ttf)}body{margin:0;background:#fff}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas>
+<script src=bc.js></script><script src=hound.js></script><script src=scenes.js></script>
+<script>X=document.getElementById('c').getContext('2d');
+function frame(s,f){const d=Math.floor(f/2);BOIL=d;M=[1,0,0,1,0,0];ST.length=0;P=1;PEN=9;REF=1;HALO=0;DIM=1;BAMP=1.5;PRE=s;X.globalAlpha=1;X.filter='none';S[s].draw(d*2/24);}
+function shot(s,f,q=.95,w=0){frame(s,f);const c=document.getElementById('c');if(!w)return c.toDataURL('image/jpeg',q);const k=document.createElement('canvas');k.width=w;k.height=w*9/16;const x=k.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,k.width,k.height);return k.toDataURL('image/jpeg',q);}</script>

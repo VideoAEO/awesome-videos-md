@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="ba.js"></script><script>
+// Inside her head: soft wavy rings pour outwards, thoughts pop in one by one
+const RC=['#2A2FC9','#F3B23A','#D94F70','#8CC63F','#1FA39A','#B0286A','#5B2A86','#F28A3C','#F7B7D8'];
+const TH=[['DO I EVEN',"DRINK TEA?",470,215,-.08,.5],['BE','SENSIBLE',1480,235,.07,.95],['MY OLD ONE','STILL WORKS',330,560,.05,1.4],['BUT IT','WHISTLES',1590,560,-.06,1.8],['WHERE DID I','PARK?',310,835,-.04,2.2],['SOUP FOR','DINNER?',1620,835,.05,2.55]],END=3.7;
+const SY=690;const LC=mk(480,270);
+function DRAW(t){const u=two(t),g=G;G=LC.getContext('2d');G.setTransform(.25,0,0,.25,0,0);const off=u*.42;G.fillStyle=RC[0];G.fillRect(0,0,W,H);
+ const n=11,base=Math.floor(off);for(let i=n;i>=0;i--){const r=(i+(off-base))/n,R=150+Math.pow(r,1.25)*1250,id=(((i-base)%RC.length)+RC.length)%RC.length,P=[];for(let k=0;k<=120;k++){const a=k/120*6.2832,w=1+(.055*Math.sin(a*9+id*1.7+u*.8)+.03*Math.sin(a*5-id*2.1-u*.6));P.push([960+Math.cos(a)*R*1.12*w,690+Math.sin(a)*R*w])}poly(P,RC[id])}
+ G=g;G.save();G.imageSmoothingQuality='high';G.filter='blur(3px)';G.drawImage(LC,-6,-6,W+12,H+12);G.restore();
+ const C={skin:'#B9A6EE',skin2:'#9A85DC',shell:'#6E59C4',shell2:'#5B47AE',belly:'#D6CAF7',ink:'#27247F',eye:'#FFF9E8',scarf:'#5B47AE',scarf2:'#F7B7D8'};
+ const p=live([[0,{turn:0,body:0,neck:215,lid:1,px:0,py:0,mouth:'smile',L:[-190,-200],R:[190,-200]}],[.42,{turn:-.35,px:-.9,py:-.4,lid:.35,mouth:'flat'},.25],[.95,{turn:.35,px:.9,py:-.4},.3],[1.4,{turn:-.45,px:-.9,py:.1},.3],[1.8,{turn:.45,px:.9,py:.1,mouth:'wob'},.3],[2.2,{turn:-.35,px:-.8,py:.7},.3],[2.55,{turn:.35,px:.8,py:.7,lid:.15},.3],[3.15,{turn:0,px:0,py:0,lid:1,mouth:'flat',neck:195},.3],[END,{lid:0,wide:1.3,mouth:'grin',neck:120,brow:1.2},.25,2.4]],t,[1.65]);
+ mabel(960,1540,1.75,p,{C,tail:p.TAIL});
+ if(t<END)for(const [a,b,x,y,r,k] of TH){const s=pop(t,k,.18);if(s>0)at(x,y,r,s,()=>{arch(62,125);G.lineJoin='round';G.strokeStyle='#27247F';G.lineWidth=16;for(const [s,y] of[[a,-6],[b,58]]){G.textAlign='center';G.strokeText(s,4,y+5)}word(a,0,-6,CREAM);word(b,0,58,CREAM)})}
+ else{const s=back((t-END)/.2,2);arch(210,125);const txt='SO SHINY';G.textAlign='center';for(let i=0;i<9;i++){G.save();G.beginPath();const y=62+SY+i*22;G.rect(0,y,W,22.6);G.clip();const d=Math.sin(i*2.2+Math.floor(t*6)*1.3)*0+[14,-10,22,-18,8,-22,16,-8,12][i]*(.6+(1-clamp(s))*8);G.strokeStyle='#27247F';G.lineWidth=18;G.lineJoin='round';G.strokeText(txt,960+d,232+SY);word(txt,960+d+8,232+SY+9,'#27247F');word(txt,960+d,232+SY,CREAM);G.restore()}}
+}
+</script>

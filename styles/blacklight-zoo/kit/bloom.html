@@ -1,0 +1,33 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="bz.js"></script><script>
+// one spark travels out through a branching web; pull back and the web is a creature
+const NODES=[],ED=[];(()=>{const A=14,R0=95;let prev=[];for(let i=0;i<A;i++){const a=i/A*TAU+.06;NODES.push({a,r:R0,d:0});prev.push(i);ED.push([-1,i,0])}
+ for(let d=1;d<6;d++){const nx=[];const step=[0,120,135,150,170,190][d];prev.forEach((pi,j)=>{const p=NODES[pi],kids=d<3?2:(rnd(pi*3+d)<.42?2:1),sp=TAU/prev.length;for(let c=0;c<kids;c++){const a=p.a+(kids==1?(rnd(pi+d*31)-.5)*.35:(c-.5)*.92)*sp*.62+(rnd(pi*7+c+d)-.5)*.2*sp,r=p.r+step*(.82+.36*rnd(pi*11+c*5+d));NODES.push({a,r,d,b:rnd(pi+c*13+d*7)<.3});ED.push([pi,NODES.length-1,d]);nx.push(NODES.length-1)}});prev=nx}})();
+const WC=document.createElement('canvas');WC.width=W;WC.height=H;const WG=WC.getContext('2d');
+function BELL(R,hh,t){G.beginPath();G.moveTo(-R,hh*.56);G.bezierCurveTo(-R*1.12,-hh*1.25,R*1.12,-hh*1.25,R,hh*.56);const n=9;for(let i=0;i<n;i++){const x1=R-(i+1)*2*R/n;G.quadraticCurveTo(x1+R/n,hh*(.76+.03*Math.sin(t*2.4+i)),x1,hh*.56)}}
+const XY=(n,sq)=>[Math.cos(n.a)*n.r,Math.sin(n.a)*n.r*sq];
+const T0=.15,ST=.27,tn=d=>T0+d*ST;
+function DRAW(t){const pb=io(lin(t,2.2,1.25)),zz=mix(kf(t,[[0,2.0],[2.2,1.0,io]]),.43,pb),cy=mix(540,560,pb),sq=1;G.fillStyle='#000';G.fillRect(0,0,W,H);glow(G,960,cy,1250*mix(eo(lin(t,0,1.8)),1,pb),'#2a0f6e',.8,.8);if(pb>0)glow(G,960,cy,1250,'#063f66',.8*pb,.8);
+ const tl=Math.sin(t*1.7);
+ // the big jelly: bell, frill and arms fade up round the web
+ if(pb>0){const a=pb,R=960*zz*1.0+8*tl,hh=R*.86;G.save();G.translate(960,cy);G.lineCap='round';
+  for(let i=0;i<13;i++){const u=(i-6)/6,x=u*R*.8,c=cm('#19c7c0',i%3==1?'#e0147f':'#5a1cff',.6);const L=(520+rnd(i)*260)*a,q=G.createLinearGradient(0,hh*.5,0,hh*.5+L);q.addColorStop(0,col(c,.95*a));q.addColorStop(1,col(c,0));G.strokeStyle=q;G.lineWidth=(i%3==1?26:13);G.beginPath();G.moveTo(x,hh*.55);for(let k=1;k<=12;k++){const v=k/12;G.lineTo(x*(1+.12*v)+Math.sin(v*5+t*2.3+i)*26*v,hh*.55+L*v)}G.stroke()}
+  BELL(R,hh,t);const q=G.createLinearGradient(0,-hh,0,hh*.8);q.addColorStop(0,`rgba(18,70,160,${.55*a})`);q.addColorStop(.6,`rgba(12,120,150,${.5*a})`);q.addColorStop(1,`rgba(93,255,171,${.75*a})`);G.fillStyle=q;G.fill();const e=G.createLinearGradient(-R,0,R,0);e.addColorStop(0,col('#5dffab',a));e.addColorStop(.5,col('#3fc4ff',a));e.addColorStop(1,col('#a24bff',a));G.strokeStyle=e;G.lineWidth=9;G.stroke();G.restore()}
+ const MAIN=G;G=WG;G.setTransform(1,0,0,1,0,0);G.clearRect(0,0,W,H);G.save();G.translate(960,cy);G.scale(zz*mix(1,.86,pb),zz*mix(1,.7,pb));G.lineCap='round';
+ const fit=n=>{const m=mix(1,.98,pb);return n};
+ ED.forEach(([p,c,d],i)=>{const n=NODES[c],q=p<0?[0,0]:XY(NODES[p],sq),e=XY(n,sq),u=eo(lin(t,tn(d)-.02+rnd(i)*.06,ST*1.15));if(u<=0)return;const mx=(q[0]+e[0])/2,my=(q[1]+e[1])/2,dx=e[0]-q[0],dy=e[1]-q[1],s=(i%2?1:-1)*.2,cx=mx-dy*s,cY=my+dx*s;const ed=mix(1,.35,lin(n.r,520,420)*(1-pb)),c1=n.b?'#e0147f':'#0f8f9a',c2=n.b?'#a24bff':'#1c9be8';
+  const g=G.createLinearGradient(q[0],q[1],e[0],e[1]);g.addColorStop(0,col(d<1?'#ffb84a':'#5a1cff',ed));g.addColorStop(1,col(n.b?'#7ed957':'#8a4bff',ed));G.strokeStyle=g;G.lineWidth=mix(13,6.5,d/5);G.beginPath();G.moveTo(q[0],q[1]);const P2=[];for(let k=1;k<=10;k++){const v=k/10*u;G.lineTo((1-v)**2*q[0]+2*v*(1-v)*cx+v*v*e[0],(1-v)**2*q[1]+2*v*(1-v)*cY+v*v*e[1])}G.stroke();
+  // pulses keep running outward
+  const w=((t-.9)*1.25-d*.2-(rnd(i)*.05))%1.25/.24;if(t>1.2&&w>0&&w<1){const x=(1-w)**2*q[0]+2*w*(1-w)*cx+w*w*e[0],y=(1-w)**2*q[1]+2*w*(1-w)*cY+w*w*e[1];add(G,()=>glow(G,x,y,42,'#fff0c8',.95))}});
+ NODES.forEach((n,i)=>{const u=back(lin(t,tn(n.d)+ST*.7+rnd(i)*.08,.22));if(lin(t,tn(n.d)+ST*.7+rnd(i)*.08,.22)<=0)return;const[x,y]=XY(n,sq);G.fillStyle=n.b?'#c8ff6a':n.d<1?'#ffe27a':'#ff9a2e';const r=mix(23,11,n.d/5)*u;G.beginPath();G.moveTo(x,y-r);G.lineTo(x+r,y);G.lineTo(x,y+r);G.lineTo(x-r,y);G.closePath();G.fill()});
+ G.restore();
+ if(pb>0){G.save();G.globalCompositeOperation='destination-out';glow(G,960,cy+100,330,'#000000',.9*pb,.5);G.restore()}G=MAIN;
+ // while the camera pulls back, the part of the web outside the bell fades and the rest stays inside it
+ G.save();G.globalAlpha=1-pb;G.drawImage(WC,0,0);G.restore();if(pb>0){const R=960*zz+8*tl,hh=R*.86;G.save();G.translate(960,cy);BELL(R,hh,t);G.clip();G.translate(-960,-cy);G.globalAlpha=pb;G.drawImage(WC,0,0);G.restore()}
+ // sleepy eyes open on the bell
+ const eo2=eo(lin(t,3.55,.3))*blinks(t,[4.35]);if(pb>.6){const a=lin(pb,.6,.4);[-1,1].forEach(s=>{G.save();G.globalAlpha=a;glow(G,960+s*212,cy+72,150,'#02040e',.75*eo2);eye(G,960+s*212,cy+72,58,{open:eo2,look:kf(t,[[3.8,[0,-.2]],[4.05,[-s*.55,-.75]]]),glow:'#8ffff2'});G.restore()});G.save();G.globalAlpha=a;G.strokeStyle='#02040e';G.lineWidth=11;G.lineCap='round';G.beginPath();const m=eo(lin(t,3.8,.3));G.moveTo(925,cy+132);G.quadraticCurveTo(960,cy+132+30*m,995,cy+132);G.stroke();G.restore()}
+ // Nib, the spark in the middle, ends up standing on top of the bell
+ const top=t>2.9,s0=top?.5:kf(t,[[0,1.15],[2.2,.52,io],[2.62,0,io]]),ny=top?mix(cy-120,cy-297,back(lin(t,3.42,.38))):540+s0*78;if(!top)glow(G,960,mix(540,ny-30,pb),mix(150*s0,100,pb),'#000208',mix(.95,0,pb));
+ const E=ears(t,[[0,'perk'],[.2,'perk'],[.5,'soft',back],[2.3,'soft'],[2.6,'droop',io],[3.4,'soft',back],[4.0,'soft'],[4.15,'waveA'],[4.35,'waveB'],[4.55,'waveA'],[4.75,'waveB'],[5,'waveA']]);const sw=ring(t,.3,18,2.2,4)+ring(t,3.4,18,2.2,4);E[0][0]+=sw;E[1][0]+=sw;
+ G.save();if(top){G.beginPath();G.rect(0,0,W,cy-292);G.clip()}if(s0>.02&&(!top||t>3.42))nib(G,t,{x:955,y:ny+(top?0:3*Math.sin(t*2)),s:s0,ears:E,look:kf(t,[[0,[0,-.4]],[.6,[-.9,-.2]],[1.2,[.9,.1]],[1.9,[0,.8]],[3.2,[0,.95]],[4.1,[0,.95]],[4.3,[0,0]]]),open:blinks(t,[1,2.1,3.9]),mouth:t<2.4||t>3.9?1:0,mo:kf(t,[[0,.7],[2.3,.4],[2.5,.9,eo],[3.3,.6],[4,.9]]),pup:kf(t,[[2.4,.46],[2.6,.3],[4,.46]]),sq:ring(t,3.7,.14,2.4,4)});G.restore();
+ bits(G,t,960,1040,1700,900,24,P.cyan,{seed:77,s:1.4,hollow:1,a:.5});tag(G,'Help arrives',960,952,46,'#0a8f8a','#7a12ff',eo(lin(t,4.2,.32)))}
+</script>

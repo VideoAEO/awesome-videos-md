@@ -1,0 +1,17 @@
+<!doctype html><meta charset=utf-8><body><script src="lc.js"></script><script src="bram.js"></script><script>
+// A word made of leaf scraps. The green ones drop off and the yellow was underneath
+const ONES=1;let bg,B=[];
+SETUP=()=>{bg=table('#fffdfc','paper3','rgba(200,150,150,.22)');const S='YELLOW',sz=330;const c=cv(W,H),g=c.getContext('2d',{willReadFrequently:true});g.font=`700 ${sz}px Head`;g.letterSpacing='14px';let x=(W-g.measureText(S).width)/2+7;
+  [...S].forEach((ch,L)=>{g.clearRect(0,0,W,H);g.fillStyle='#000';g.fillText(ch,x,650);const w=g.measureText(ch).width,D=g.getImageData(0,0,W,H).data,r=rng(L*9+4),inn=(a,b)=>D[((b|0)*W+(a|0))*4+3]>128;
+    const pts=[];for(let i=0;i<9000&&pts.length<175;i++){const a=x+r()*w,b=395+r()*270;if(!inn(a,b)||!inn(a-7,b)||!inn(a+7,b)||!inn(a,b-7)||!inn(a,b+7))continue;if(pts.some(p=>Math.hypot(p[0]-a,p[1]-b)<12.5))continue;pts.push([a,b])}
+    const cx=x+w/2;
+    for(const lay of[0,1])pts.forEach((p,i)=>{const q=r();const col=lay?['green','green','deep','lime'][q*4|0]:['yellow','yellow','yellow','amber'][q*4|0];
+      B.push({L,lay,x:p[0]+(r()-.5)*4,y:p[1]+(r()-.5)*4,s:leaf(['beech','maple','beech','oak'][r()*4|0],[34,40,46][r()*3|0],col,1+(r()*4|0),r()<(lay?.35:.6)?1:0),r:r()*360,d:r(),e:r(),sx:W+80+r()*420,sy:560+(r()-.5)*760,sr:(r()-.5)*500,sz:r()})});x+=w});
+  B.sort((a,b)=>a.lay-b.lay)};
+const IN=L=>-.1+L*.24,OUT=L=>2.15+L*.13;
+function render(t){const g=G;g.drawImage(bg,0,0);
+  for(const b of B){const k=seg(t,IN(b.L)+b.d*.16,IN(b.L)+.55+b.d*.16);if(k<=0)continue;const e=eo(k);let x=lerp(b.sx,b.x,e)+0,y=lerp(b.sy,b.y,e)+Math.sin(e*Math.PI*1.6)*(1-e)*(150+b.e*150),r=b.r+b.sr*(1-e),s=lerp(.8+b.sz*.8,1,e);
+    if(b.lay){const q=t-OUT(b.L)-b.d*.38;if(q>0){y+=q*q*1500-q*90;x+=Math.sin(q*7+b.e*6)*26+(b.e-.5)*120*q;r+=(b.e-.5)*520*q}if(y>H+80)continue}
+    g.save();g.translate(x,y);g.rotate(rad(r));g.scale(s,s*(b.lay&&t>OUT(b.L)+b.d*.38?Math.cos((t-OUT(b.L)-b.d*.38)*9):1));g.drawImage(b.s.c,-b.s.ox,-b.s.oy+18);g.restore()}
+  expose(g,t,{bloom:.1})}
+</script>

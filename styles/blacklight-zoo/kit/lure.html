@@ -1,0 +1,35 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="bz.js"></script><script>
+// a friendly little light turns out to belong to something enormous
+const ON=2.55;
+function teeth(g,k){} 
+function giant(g,t,k){ // rim-lit hunter, mostly darkness: outline, one eye, teeth. Origin at its mouth corner area
+ const br=Math.sin(t*1.6)*6,op=kf(t,[[ON,.0],[ON+.45,1,eo],[4.3,1],[4.75,2.1,io]]),jaw=mix(0,120,cl(op/2));
+ add(g,()=>glow(g,1420,520,980,'#067a63',.5*k,.9));
+ const top=()=>{g.moveTo(860,600-br);g.bezierCurveTo(880,430,990,250,1190,150+br);g.bezierCurveTo(1330,80,1560,60,1760,130);g.bezierCurveTo(1860,170,1960,250,2010,330)};
+ const low=()=>{g.moveTo(930,690+jaw+br);g.bezierCurveTo(1010,890+jaw,1240,1010+jaw*.6,1500,1010+jaw*.4);g.bezierCurveTo(1720,1010,1880,960,2010,880)};
+ g.save();g.globalAlpha=k;g.beginPath();top();g.lineTo(2010,1100);g.lineTo(1500,1010+jaw*.4);g.bezierCurveTo(1240,1010+jaw*.6,1010,890+jaw,930,690+jaw+br);g.quadraticCurveTo(1100,650+jaw*.4,1400,700);g.quadraticCurveTo(1080,640,860,600-br);const q=g.createLinearGradient(860,200,1900,1000);q.addColorStop(0,'#03201f');q.addColorStop(.5,'#020c1a');q.addColorStop(1,'#010208');g.fillStyle=q;g.fill();
+ // dark mouth
+ g.beginPath();g.moveTo(872,606-br);g.quadraticCurveTo(1090,640,1420,706);g.quadraticCurveTo(1110,660+jaw*.4,936,692+jaw+br);g.closePath();g.fillStyle='#19000d';g.fill();
+ // teeth: long, uneven, glassy
+ const tq=g.createLinearGradient(860,0,1420,0);tq.addColorStop(0,'#eafff6');tq.addColorStop(1,'#1b8f7c');g.fillStyle=tq;for(let i=0;i<11;i++){const u=i/11,x=mix(884,1380,u),y=mix(606-br,694,u*u*.4+u*.6),h=(i%2?74:122)*(1-u*.75)*(.55+.45*cl(op));g.beginPath();g.moveTo(x-15*(1-u*.5),y-6);g.quadraticCurveTo(x+2,y+h*.5,x-9,y+h);g.quadraticCurveTo(x+16,y+h*.5,x+17*(1-u*.5),y+2);g.fill()}
+ for(let i=0;i<9;i++){const u=i/9,x=mix(952,1360,u),y=mix(698+jaw+br,712+jaw*.12,u),h=(i%2?100:62)*(1-u*.72)*(.55+.45*cl(op));g.beginPath();g.moveTo(x-14*(1-u*.5),y+4);g.quadraticCurveTo(x-8,y-h*.5,x-14,y-h);g.quadraticCurveTo(x+10,y-h*.5,x+16*(1-u*.5),y+4);g.fill()}
+ // green edge light, thick at the brow, thin at the back
+ g.lineCap='round';const e=g.createLinearGradient(860,560,1900,120);e.addColorStop(0,'#7dffb8');e.addColorStop(.35,'#25f08e');e.addColorStop(.75,'#12c9c0');e.addColorStop(1,'rgba(10,120,160,0)');g.strokeStyle=e;g.lineWidth=16;g.shadowColor='#25f08e';g.shadowBlur=34;g.beginPath();top();g.stroke();const e2=g.createLinearGradient(930,0,1800,0);e2.addColorStop(0,'#5dffab');e2.addColorStop(1,'rgba(10,120,160,0)');g.strokeStyle=e2;g.lineWidth=10;g.beginPath();low();g.stroke();g.shadowBlur=0;
+ // gill marks
+ for(let i=0;i<3;i++){g.strokeStyle=`rgba(20,200,170,${.42-.11*i})`;g.lineWidth=9;g.beginPath();g.moveTo(1610+i*70,560);g.quadraticCurveTo(1660+i*72,690,1590+i*72,820);g.stroke()}
+ // eye: a big pale disc like a moon, dark pupil that rolls down to Nib
+ const o=eo(lin(t,ON+.42,.3))*blinks(t,[3.75]);g.translate(1255,400);g.beginPath();g.ellipse(0,0,82,Math.max(3,82*o),0,0,TAU);const z=g.createRadialGradient(-20,-24,10,0,0,86);z.addColorStop(0,'#f2ffe0');z.addColorStop(.6,'#c9f58a');z.addColorStop(1,'#4f9a4a');g.fillStyle=z;g.fill();g.clip();const lx=kf(t,[[ON+.5,26],[ON+.95,26],[ON+1.15,-34]]),ly=kf(t,[[ON+.5,-6],[ON+.95,-6],[ON+1.15,20]]);g.fillStyle='#03110f';g.beginPath();g.arc(lx,ly,33,0,TAU);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(lx-10,ly-12,8,0,TAU);g.fill();g.restore()}
+function DRAW(t){const k=eo(lin(t,ON,.7)),lvl=mix(.55,1,k);G.fillStyle='#000';G.fillRect(0,0,W,H);glow(G,900,1120,1500,'#06263f',.9,.45);
+ const sx=ring(t,ON,0),lx=760+Math.sin(t*1.3)*26,ly=430+Math.sin(t*1.9)*20;
+ if(k>0)giant(G,t,k);
+ // the stalk only shows once the light is up
+ G.save();G.globalAlpha=mix(.0,1,k);G.strokeStyle='#17b98c';G.lineWidth=12;G.lineCap='round';G.beginPath();G.moveTo(1130,190);G.bezierCurveTo(1010,30,800,70,lx,ly-24);G.stroke();G.restore();
+ const nx=kf(t,[[0,210],[.25,210],[1.75,452,io],[2.6,452],[2.95,330,eo],[5.2,318]]),hop=t<1.75&&t>.25?Math.abs(Math.sin((t-.25)*TAU*1.0))*26:0,sc=t>ON;
+ // the lure throws three flat, breathing halos; the nearest edge just reaches Nib
+ const bk=mix(.42,1,k);add(G,()=>{[[560,.10],[400,.13],[250,.17]].forEach(([r,a],i)=>{const R=r*mix(.62,1,k)*(1+.025*Math.sin(t*2.2-i*.8));G.fillStyle=`rgba(255,150,50,${a*bk})`;G.beginPath();G.arc(lx,ly,R,0,TAU);G.fill()})});pool(G,nx+20,908,250,'#ff9a3c',.75*bk);
+ add(G,()=>{glow(G,lx,ly,mix(150,330,k)*(1+.04*Math.sin(t*9)),'#ffb23a',.9);glow(G,lx,ly,mix(64,110,k),'#fff3c8',1)});G.fillStyle='#fffbe8';G.beginPath();G.arc(lx,ly,mix(24,34,k),0,TAU);G.fill();
+ const E=ears(t,[[0,'soft'],[.3,'soft'],[.55,'lean',back],[1.7,'lean'],[2.0,'point',back],[ON,'point'],[ON+.14,'perk',eo],[ON+.5,'perk'],[ON+.85,'flat',io],[5.2,'droop']]);const sw=(t<1.8?Math.sin(t*TAU)*9*lin(t,.3,.3):0)+ring(t,ON+.1,24,3,4)+(t>3.2?Math.sin(t*34)*2.2:0);E[0][0]+=sw;E[1][0]+=sw;
+ nib(G,t,{x:nx,y:880-hop,s:1.12,ears:E,rim:'#ffd98a',rimx:1,rima:mix(.6,1,k),look:kf(t,[[0,[.7,-.5]],[ON+.05,[.75,-.7]],[ON+.6,[.75,-.7]],[ON+.85,[1,-.95]],[4.4,[1,-.95]],[4.55,[-.1,-.1]],[4.8,[-.1,-.1]],[4.95,[1,-.8]]]),pup:kf(t,[[ON,.5],[ON+.2,.22,eo]]),open:blinks(t,[.9,1.95,4.42]),brow:sc?-.55*eo(lin(t,ON+.3,.3)):0,mouth:sc?mix(.0,-1,eo(lin(t,ON+.55,.2))):1,mo:sc?kf(t,[[ON,.2],[ON+.12,1,eo],[ON+.5,.9],[ON+.7,.0]]):kf(t,[[1.9,.2],[2.05,.9,eo]]),mw:15,sq:ring(t,ON,.2,2.4,4.5)-Math.min(0,0)+(hop?.05*Math.cos((t-.25)*TAU*2):0),rot:sc?-.06*eo(lin(t,ON,.25)):.05,lit:mix(1,.82,lin(t,ON+.8,.8))});
+ bits(G,t,nx+10,640,190,200,7,P.pink,{seed:3,a:.9});bits(G,t,1500,980,900,900,k>0?26:0,'#20e0b0',{seed:60,s:1.7,hollow:1,a:.55*k,t0:ON});
+ if(t<ON+.12){say(G,150,330,360,112,'#ff6a24','#d3118f',back(lin(t,1.35,.22)),1);typed(G,'New friend?',330,402,46,t,1.5,{cps:20})}}
+</script>

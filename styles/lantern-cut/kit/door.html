@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><body><script src="lc.js"></script><script src="bram.js"></script><script>
+// A cut-paper diagram: ink lines draw along the leaf, then a paw brings the last label
+let bg,lf,twig,lb={},cork,hand;
+const lab=s=>{const c=cv(60+s.length*37,100),g=c.getContext('2d');g.drawImage(tinted(T.kraft,c.width,100,'#c9ab93'),0,0);g.strokeStyle='rgba(60,35,25,.5)';g.lineWidth=2;g.strokeRect(1,1,c.width-2,98);g.font='62px Label';g.letterSpacing='9px';g.textAlign='center';g.fillStyle=INK;g.fillText(s,c.width/2+4,71);return c};
+const WTR=[[250,1100],[318,900],[372,740],[520,640],[760,545],[1040,455],[1330,372],[1610,300]],SUG=[[1560,372],[1300,440],[1030,520],[770,606],[540,690],[430,772],[384,920],[330,1110]];
+const side=[[[800,533],[850,400],[960,290]],[[1010,466],[1070,330],[1180,232]],[[1230,402],[1290,300],[1380,220]]],side2=[[[1180,474],[1290,560],[1330,660]],[[960,542],[1070,650],[1090,770]],[[770,604],[850,710],[850,800]]];
+SETUP=()=>{bg=table('#fbeae4','paper1');
+  const P=[[470,672,1],[560,540],[720,360],[930,222],[1190,140],[1460,140],[1720,236,1],[1640,430],[1470,640],[1230,800],[960,870],[720,836],[560,752]];
+  lf=layer(P,'#d9b093','kraft',{seed:4,step:30});
+  const g=lf.getContext('2d');g.strokeStyle='rgba(50,28,18,.75)';g.lineWidth=5;path(g,snip(P,{step:30,j:2.2,seed:4}));g.stroke();
+  twig=sheet(W,H,0,0,(g,cut)=>{black(g,[[150,1120,1],[214,960],[262,800],[250,640],[190,480],[170,300],[214,290],[250,460],[322,610],[372,690],[474,640,1],[498,700,1],[420,760],[396,900],[372,1120,1]],{seed:5,step:30});black(g,[[196,470],[110,380],[60,330],[76,318],[150,360],[214,430]],{seed:6});
+    cut(g=>{const r=rng(3);for(let i=0;i<12;i++){const y=560+i*44;slit(g,[[258+r()*18-(y-560)*.06,y],[270-(y-560)*.08,y+26],[264-(y-560)*.1,y+52]],6,i)}slit(g,[[208,330],[224,420],[256,500]],6,20)})});
+  for(const s of['WATER IN','SUGAR OUT','DOOR SHUT'])lb[s]=lab(s);
+  cork=sheet(120,170,60,85,(g)=>{const P=snip([[-28,-72],[24,-76],[34,0],[30,72],[-26,76],[-36,4]],{seed:3,step:18});g.save();path(g,P);g.clip();g.drawImage(tinted(T.kraft,120,170,'#e9c79c'),-60,-85);g.restore();g.lineWidth=6;path(g,P);g.stroke();for(let i=0;i<5;i++)slit(g,[[-24,-50+i*24],[0,-54+i*24],[24,-48+i*24]],5,i)});
+  hand=sheet(1700,520,120,240,(g,cut)=>{ // paw reaching in from the right
+    black(g,[[150,-92],[190,-104],[214,96],[166,104]],{seed:2});black(g,[[196,-84],[1560,-210,1],[1560,250,1],[204,78]],{seed:3,step:40});
+    black(g,[[10,-66],[90,-86],[164,-74],[170,70],[90,86],[24,66],[-4,10]],{seed:4});
+    for(const[x,y,r]of[[14,-52,-104],[-2,-18,-94],[2,18,-86],[18,50,-74]]){g.save();g.translate(x,y);g.rotate(rad(r));black(g,[[-19,40],[-20,0],[-9,-44],[0,-70,1],[10,-44],[20,0],[19,40]],{seed:x+9,step:14});g.restore()}
+    black(g,[[60,66],[22,96],[-20,116,1],[-24,96],[0,64],[40,36]],{seed:9});
+    cut(g=>{for(const y of[-36,0,34])slit(g,[[-6,y],[22,y+1],[52,y+3]],6,y+50);slit(g,[[30,70],[64,46],[104,44]],6,90);for(const[x,y]of[[-34,-60],[-52,-20],[-48,22],[-24,62]])slit(g,[[x,y-9],[x-5,y],[x,y+9]],4.5,x+99);
+      for(let i=0;i<8;i++)slit(g,[[164,-84+i*23],[184,-84+i*23.5],[204,-84+i*24]],7,20+i);for(let i=0;i<28;i++)for(const d of[-1,1])slit(g,[[230+i*46,16+d*26],[244+i*46,16+d*10],[268+i*46,16+d*3]],8,30+i);for(const d of[-1,1])for(let i=0;i<14;i++)slit(g,[[222+i*92,14+d*(58+i*6)],[258+i*92,14+d*(60+i*7)],[296+i*92,14+d*(63+i*8)]],5,60+i)})})};
+function ink(g,P,k,col,w,seed,arrow){if(k<=0)return;const q=snip(P,{closed:false,step:16,j:1.5,seed}),n=q.length-1,m=Math.max(1,Math.floor(n*clamp(k))),r=rng(seed+5);g.save();g.globalCompositeOperation='multiply';g.strokeStyle=col;g.lineCap='round';for(let i=1;i<=m;i++){g.lineWidth=w*(.8+r()*.35);g.beginPath();g.moveTo(...q[i-1]);g.lineTo(...q[i]);g.stroke()}
+  if(arrow&&k>=1){const a=q[n],b=q[n-3],t=Math.atan2(a[1]-b[1],a[0]-b[0]);g.lineWidth=w;for(const d of[-1,1]){g.beginPath();g.moveTo(...a);g.lineTo(a[0]-Math.cos(t+d*.6)*40,a[1]-Math.sin(t+d*.6)*40);g.stroke()}}g.restore()}
+function render(t0){const t=twos(t0),g=G;g.drawImage(bg,0,0);lay(g,lf);put(g,twig);
+  ink(g,WTR.slice(3),seg(t,.35,1.35),'#3f83e0',13,3,1);side.forEach((s,i)=>ink(g,s,seg(t,.75+i*.2,1.2+i*.2),'#3f83e0',9,4+i));
+  side2.forEach((s,i)=>ink(g,[...s].reverse(),seg(t,1.53+i*.17,1.93+i*.17),'#c04a1e',9,8+i));ink(g,SUG.slice(0,5),seg(t,1.6,2.55),'#c04a1e',13,12,1);
+  if(t>=.5)g.drawImage(lb['WATER IN'],545,196);if(t>=1.75)g.drawImage(lb['SUGAR OUT'],1240,700);
+  // the paw pushes the cork in, lets go and leaves. Then the label is there
+  const set=3.08,on=t>=set,[a,b,c]=nudge(t,4),d=key(t,[[2.55,1500],[set,0,eo],[3.3,0],[3.42,40],[3.9,1500,ei]]),A=rad(30),dx=d*Math.cos(A),dy=d*Math.sin(A);
+  if(t>=2.55){put(g,cork,466+(on?0:dx),684+(on?0:dy),20);if(t<3.9)put(g,hand,552+dx+a,722+dy+b,30+c+(t>3.3&&t<3.5?-5:0))}
+  if(t>=3.58)g.drawImage(lb['DOOR SHUT'],520,880);
+  expose(g,t)}
+</script>

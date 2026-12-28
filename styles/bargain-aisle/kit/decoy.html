@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="ba.js"></script><script>
+// The term card: slanted grey words, a real-looking object drops on them, a sunburst fires
+const HIT=1.0;
+function DRAW(t){G.fillStyle=SKY;G.fillRect(0,0,W,H);grid(120,'rgba(120,180,205,.42)',4,-.13,lin(t,0,4)*40,0,1.2);
+ const d=t-HIT,s=pop(t,HIT,.16);if(s>0)at(960,520,-.05,s,()=>{poly(star(11,1000,560,4,.42).map(([x,y])=>[x*1.02,y*.66]),LIME)});
+ const sq=d<0?1:1-.42*Math.exp(-d*7)*Math.cos(d*20),tl=d<0?0:mix(0,-.055,back(d/.3,3));
+ const wy=d<0?600:mix(600,835,eout(d/.13));G.save();G.translate(960,wy);G.rotate(tl);G.scale(1+(1-sq)*.22,sq);arch(286,75);
+ if(d>=0)word('THE DECOY',7,9,ORG);const a=lin(t,.12,.34);G.globalAlpha=1;const w='THE DECOY',L=G.measureText(w).width;let x=-L/2;for(let i=0;i<w.length;i++){const k=eout(lin(t,.05+i*.035,.3+i*.035));G.textAlign='left';G.fillStyle='#69747E';G.save();G.globalAlpha=k>0?1:0;G.fillText(w[i],x,(1-k)*-0+0);G.restore();x+=G.measureText(w[i]).width}G.restore();
+ const im=IM.duck,wd=880,hd=wd*im.height/im.width;if(t>HIT-.3){const f=lin(t,HIT-.3,HIT),y=d<0?mix(10,387,f*f):wy-213-Math.abs(Math.sin(Math.min(d,.62)*5.07))*70*Math.exp(-d*3)+(1-sq)*70,r=d<0?.12:-.055+.16*Math.exp(-d*4)*Math.sin(d*17);at(960,y,r,[1+(d>=0?(1-sq)*.25:0),1-(d>=0?(1-sq)*.35:0)],()=>{G.drawImage(im,-wd*.47,-hd*.985,wd,hd);if(d>=0&&d<.12){G.filter='brightness(20)';G.drawImage(im,-wd*.47,-hd*.985,wd,hd);G.filter='none'}})}
+ const k=pop(t,HIT+.75);tag(960,965,-.03,k,980,92,'#FFF8E8',()=>{arch(50,87);word('A PRICE THAT IS ONLY THERE FOR SHOW',0,17,RED)});
+}
+</script>

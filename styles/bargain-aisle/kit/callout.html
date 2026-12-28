@@ -1,0 +1,15 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="ba.js"></script><script>
+// Two kettles, one in each hand. Thin green lines grow out of them and price cards pop on the ends
+const GR='#22B12B';
+function DRAW(t){G.fillStyle=CREAM;G.fillRect(0,0,W,H);const z=mix(1,1.25,eio(lin(t,.9,2.3)))+lin(t,2.3,5)*.02,fx=mix(960,880,eio(lin(t,.9,2.3))),fy=mix(540,480,eio(lin(t,.9,2.3)));
+ G.save();G.translate(W/2,H/2);G.scale(z,z);G.translate(-fx,-fy);
+ G.save();G.translate(960,540);G.rotate(.16);G.strokeStyle='rgba(120,112,84,.32)';G.lineWidth=4;for(let i=-1500;i<1500;i+=118){G.beginPath();G.moveTo(i,-1300);G.lineTo(i+90,1300);G.moveTo(-1500,i);G.lineTo(1500,i+30);G.stroke()}
+ const q=(i,j,c)=>poly([[i*118+j*5.4,j*118+i*1.2],[(i+1)*118+j*5.4,j*118+i*1.2+2],[(i+1)*118+j*5.4+5,(j+1)*118+i*1.2+2],[i*118+j*5.4+5,(j+1)*118+i*1.2]],c);[[-5,-4,COB],[-4,-4,PINK],[-3,-4,MINT],[-2,-4,'#F5CF3A'],[2,-5,MINT],[3,-5,COB],[1,4,PINK],[2,4,'#F5CF3A']].forEach((c,i)=>{const s=pop(t,.05+i*.07);if(s>0)q(...c)});G.restore();
+ const base={turn:-.6,body:.0,neck:230,L:[-345,-300],R:[345,-320],Lh:'grip',Rh:'grip',Lr:0,Rr:0,Lb:1,Rb:1,lid:.42,px:-.7,py:.5,mouth:'flat',browT:-.5,brow:.3};
+ const p=live([[0,base],[.7,{turn:.7,px:.7,py:.5,hx:26,tilt:.05},.42],[1.35,{turn:-.65,px:-.7,hx:-22,tilt:-.05,lid:.3},.42],[2.75,{turn:.7,px:.8,py:.4,lid:.1,wide:1.1,hx:40,tilt:.1,mouth:'o',R:[355,-372],L:[-345,-270]},.4,1.6],[3.6,{turn:0,px:0,py:.1,lid:.35,wide:1,mouth:'wob',hx:0,tilt:0,neck:120,brow:1,browT:-1.2,L:[-350,-315],R:[350,-315]},.35,1.6]],t,[.55,2.0,3.5,4.4]);
+ const c=(k,x0,y0,x1,y1,rot,w,l,s)=>{const a=eout(lin(t,k,k+.22));if(a>0)line([[x0,y0],[mix(x0,x1,a),mix(y0,y1,a)]],5,GR);tag(x1,y1-50,rot,pop(t,k+.2),w,132,'#FBE7A6',()=>{arch(84,75);word(s,0,46,INK);arch(30,87);word(l,0,-30,'#9A6A12')},GR,.12)};
+ c(1.9,410,740,300,440,-.1,220,'SMALL','$20');c(2.25,1270,740,1370,400,.09,220,'BIG','$45');
+ ell(820,1006,330,26,'rgba(120,100,60,.22)');
+ mabel(800,1010,1.12,p,{tail:p.TAIL,hold:(k,p)=>{if(k=='L')0;if(k=='Lb')at(p.L[0]-4,p.L[1]+10,-.06,1,()=>{G.translate(0,118);miniKettle(1.0,'#8CC4DC')});if(k=='Rb'){const i=IM.kettle,h=250,w=h*i.width/i.height;G.drawImage(i,p.R[0]-w*.375,p.R[1]-14,w,h)}}});
+ G.restore()}
+</script>

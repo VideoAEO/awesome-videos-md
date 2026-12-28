@@ -1,0 +1,32 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="ba.js"></script><script>
+// The camera drops down the shelves, lands on one shiny thing, tags pop, and Mabel's neck rises into frame
+const Y=[[0,0],[2.0,1760]],K=1.55; // K = when the hero lands
+const doodle={toast:()=>{blob([[-70,40],[-74,-20],[-50,-50],[50,-50],[74,-20],[70,40]],null,4,TEAL);curve([[-40,-50],[-36,-92],[36,-92],[40,-50]],4,TEAL);line([[74,-6],[92,-6]],4,TEAL)},
+ whisk:()=>{line([[0,110],[0,20]],9,'#3E9FA6');for(const k of[-46,-16,16,46])curve([[0,20],[k,-40],[k*.6,-90],[0,-104]],5,'#3E9FA6')},
+ cup:()=>{blob([[-56,-40],[56,-40],[44,50],[-44,50]],null,4,TEAL);curve([[52,-22],[92,-20],[86,24],[48,24]],4,TEAL);for(const k of[-24,4,30])curve([[k,-60],[k+10,-78],[k-6,-94],[k+4,-112]],4,TEAL)},
+ fan:()=>{ell(0,-20,74,74,null,5,'#3E9FA6');for(let i=0;i<4;i++)at(0,-20,i*1.57+.3,1,()=>curve([[0,0],[26,-20],[16,-58],[-6,-50],[0,0]],5,'#3E9FA6'));line([[0,54],[0,100]],6,'#3E9FA6');line([[-46,102],[46,102]],6,'#3E9FA6')},
+ pan:()=>{ell(-20,0,66,50,null,4,TEAL);line([[44,-14],[118,-46]],8,TEAL)},ket:()=>at(0,70,0,1,()=>miniKettle(1.35,'#9CC9DE'))};
+function box(x,y,w,h,c,k,d,sk=0){const q=[[x-w/2+sk,y-h],[x+w/2,y-h+12],[x+w/2-6,y],[x-w/2-8,y-4]];poly(q,c);const o=d*34;line([[q[0][0]+o,q[0][1]-20],[q[1][0]+o,q[1][1]-24],[q[2][0]+o*.8,q[2][1]-18]],4,'#152A6B');line([q[0],[q[0][0]+o,q[0][1]-20]],4,'#152A6B');line([q[1],[q[1][0]+o,q[1][1]-24]],4,'#152A6B');at(x,y-h*.45,0,1.25,doodle[k])}
+function plank(y){G.fillStyle=STEEL;poly([[-60,y],[W+60,y+8],[W+60,y+74],[-60,y+62]],STEEL);line([[-60,y+30],[W+60,y+40]],4,'#1B2236')}
+const small=(s,x,y)=>tag(x,y,0,1,150,56,'#D8D9CE',()=>{arch(38,87);word(s,2,14,STEEL)});
+function DRAW(t){const cy=mix(0,1500,eio(lin(t,0,K+.25)))+eout(lin(t,K+.25,4.6))*26,u=two(t);
+ G.fillStyle=COB;G.fillRect(0,0,W,H);G.save();G.translate(0,-cy);
+ for(const [x,y,w,h] of[[120,60,300,220],[1500,-60,280,260],[700,980,360,150],[1650,900,240,240],[60,1010,200,190],[1700,1800,320,210],[-30,1840,250,170]])poly([[x,y],[x+w,y+14],[x+w-10,y+h],[x+12,y+h-10]],'#4169CE');
+ plank(560);plank(1300);
+ box(330,560,300,330,MINT,'cup',1,10);box(900,560,260,380,TEAL,'whisk',-1);box(1450,560,330,300,MINT,'toast',1);small('$12',900,596);small('$30',1450,600);
+ box(230,1300,300,360,TEAL,'fan',1);box(800,1300,320,290,MINT,'pan',-1,8);box(1380,1300,290,370,TEAL,'whisk',1);small('$9',800,1336);small('$26',1380,1340);
+ G.translate(0,-260);poly([[-60,2440],[W+60,2450],[W+60,2560],[-60,2540]],STEEL);line([[-60,2486],[W+60,2500]],5,'#1B2236');
+ // the plain one, and the shiny one
+ box(330,2440,330,370,'#5FA3A8','ket',-1);tag(330,2496,0,1,190,74,'#D8D9CE',()=>{arch(50,87);word('$20',2,18,'#4C5863')});
+ poly([[650,1960],[1215,1936],[1246,2436],[668,2446]],SAND);poly([[620,1990],[1180,1906],[1266,2470],[640,2462]],null,5,'#0F1A4A');
+ kettle(925,2420,455,0);
+ G.restore();
+ const y0=2236-cy;
+ tag(960,y0+20,-.01,pop(t,K+.35),400,128,YEL,()=>{arch(96,112);word('$45',68,34,RED);arch(56,100);word('$60',-122,20,'#6E4B00');at(-122,0,-.42,1,()=>strike(0,0,124,RED,6,lin(t,K+.65,K+.85)))});
+ tag(920,y0-72,-.02,pop(t,K+.6),270,74,'#FFF8E8',()=>{arch(54,112);word('SHINY!',0,19,RED)});
+ const s1=pop(t,K+.95);if(s1>0)at(690,y0-520,-.14+(1-s1)*-.7,s1,()=>{poly(star(13,150,118),YEL);arch(35,100);word('IT',0,-22,RED);word('WHISTLES',0,13,RED);word('A TUNE',0,48,RED)});
+ // Mabel
+ const p=live([[0,{neck:-150,turn:-.7,body:-.4,lid:.55,px:-.7,py:0,mouth:'flat',lean:0,L:[-150,-250],R:[190,-250]}],[2.55,{neck:330,lean:-40},.5,1.5],[3.2,{lid:.0,wide:1.18,mouth:'o',py:.1,brow:1,lean:-70,hx:-10},.25,2],[3.85,{lid:.3,wide:1.05,mouth:'grin',tilt:-.1,brow:.6,L:[-150,-470],Lh:'open'},.3,1.5]],t,[2.95]);
+ if(t>2.5)mabel(1590,1420,1.5,p,{tail:p.TAIL});
+}
+</script>

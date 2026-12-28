@@ -1,0 +1,9 @@
+<!DOCTYPE html><meta charset=utf8><body><script src="ba.js"></script><script>
+// The pay-off: she keeps the small one
+function DRAW(t){G.fillStyle='#F9B9C1';G.fillRect(0,0,W,H);grid(120,'rgba(255,255,255,.4)',4,.12,0,0,.8);const s=pop(t,.12,.22);if(s>0)at(540,470,.1,s,()=>poly(star(14,640,450,3,.25),'#FFF4DC'));
+ const p=live([[0,{turn:.3,body:.2,neck:-150,L:[-170,-240],R:[240,-170],Rh:'grip',Rr:3.14,lid:.6,px:.3,py:.1,mouth:'flat'}],[.1,{neck:225,lid:.5},.4,1.7],[.6,{R:[215,-470],Rh:'grip',Rr:3.14,turn:.6,px:.8,py:.2,mouth:'smile'},.32,1.6],[1.5,{turn:.1,px:0,py:0,lid:.45,tilt:.06},.35]],t,[.5,1.4]);
+ mabel(520,1330,1.5,p,{tail:p.TAIL,hold:(k,p)=>{if(k=='Rb')at(p.R[0],p.R[1]+12,.04,1,()=>miniKettle(1.35,'#8CC4DC'))}});
+ tag(1440,350,-.04,pop(t,.85),640,160,YEL,()=>{arch(112,87);word('JUST THE',0,40,RED)});tag(1500,525,.025,pop(t,1.05),800,190,'#FFF8E8',()=>{arch(118,87);word('SMALL ONE.',0,46,RED)});
+ tag(1600,715,-.05,pop(t,1.3),300,120,'#EF3009',()=>{arch(80,100);word('$20',0,28,'#FFF4DC')});
+}
+</script>

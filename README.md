@@ -12,7 +12,7 @@
 A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-111-0b5cff)
+![Styles](https://img.shields.io/badge/styles-122-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 [**Browse the styles →**](https://videoaeo.com/awesome-videos-md/) · [Request a style](../../issues/new/choose)
@@ -51,7 +51,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 ## Collection
 
 > [!TIP]
-> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 111 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
+> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 122 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
 
 ### Featured styles
 
@@ -123,9 +123,119 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 </table>
 
 <details>
-<summary><b>Browse all 111 styles (with GIFs & prompts)</b></summary>
+<summary><b>Browse all 122 styles (with GIFs & prompts)</b></summary>
 
 <br>
+
+- [**Thumbprint Slab**](https://videoaeo.com/awesome-videos-md/thumbprint-slab/) - A clay explainer filmed from straight above: a big-faced character on slabs full of thumb dents, two rival gangs of blobs that crowd in, smear into a split screen and steal each other's seats, one big word rolled from clay ropes, and a cut to a dim real-looking room, 12 drawings a second, 16:9. Types: explainer. Assets you send: a topic or script. Needs: Claude only (Blender is free, ElevenLabs optional for the voice). Professional: no. Quiet music.
+
+  Good for: Health, science, food and habits, or any idea with two sides fighting over one place, 30 second to 6 minute videos. Not good for: Showing a real product or app screen, charts with exact numbers, or a serious, formal brand.
+
+  <a href="https://videoaeo.com/awesome-videos-md/thumbprint-slab/"><img src="styles/thumbprint-slab/examples/preview.gif" width="420" alt="Thumbprint Slab style (our own example)"></a>
+
+  ```
+  Make a Thumbprint Slab video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Countertop Cast**](https://videoaeo.com/awesome-videos-md/countertop-cast/) - Tiny sitcom explainers: everyday objects with big eyes, clay lips and pipe-cleaner arms, acting on a real-looking kitchen counter, 16:9. Types: explainer. Assets you send: your topic or script. Needs: Claude (Opus 5.6) and Blender, which is free. Professional: no. Music included, no sound effects.
+
+  Good for: Explaining how something works to people who are not experts, and friendly brand stories, 30 seconds to three minutes. Not good for: App demos, breaking news and very serious topics.
+
+  <a href="https://videoaeo.com/awesome-videos-md/countertop-cast/"><img src="styles/countertop-cast/examples/preview.gif" width="420" alt="Countertop Cast style (our own example)"></a>
+
+  ```
+  Make a Countertop Cast video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Broken Contour**](https://videoaeo.com/awesome-videos-md/broken-contour/) - A character drawn in one black pen line that keeps breaking into dashes and dots, on white, with a single flat turquoise. Feelings turn into objects: a letter gets heavier, time fills up like water, a head pops open on a spring, 16:9. Types: explainer. Assets you send: your topic or script. Needs: Claude only. Professional: no. Music included, no sound effects.
+
+  Good for: Feelings, habits, health, psychology and other ideas you cannot film, 1 to 5 minutes. Not good for: Product demos, screen recordings and videos full of numbers.
+
+  <a href="https://videoaeo.com/awesome-videos-md/broken-contour/"><img src="styles/broken-contour/examples/preview.gif" width="420" alt="Broken Contour style (our own example)"></a>
+
+  ```
+  Make a Broken Contour video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Bargain Aisle**](https://videoaeo.com/awesome-videos-md/bargain-aisle/) - Loud cartoon explainers in a bright shop: one deadpan thick-lined character, crooked price tags, rippling thoughts, see-through sale banners and slanted headlines, one flat colour per idea, 16:9. Types: explainer. Assets you send: your topic or script. A product photo and a character idea if you have them. Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Silent example; music and voice optional.
+
+  Good for: Explaining why people buy, choose, waste or overpay: pricing, habits, marketing tricks. Videos of 3 to 8 minutes. Not good for: App demos, serious news and calm, elegant brands.
+
+  <a href="https://videoaeo.com/awesome-videos-md/bargain-aisle/"><img src="styles/bargain-aisle/examples/preview.gif" width="420" alt="Bargain Aisle style (our own example)"></a>
+
+  ```
+  Make a Bargain Aisle video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Indigo Jumper**](https://videoaeo.com/awesome-videos-md/indigo-jumper/) - Funny cartoon explainers about feelings: skin, floor and furniture all one deep indigo, black ink lines, only the jumpers bright, and cuts to a black stage for what happens inside a head, 16:9. Types: explainer. Assets you send: your topic or script. A character idea and your brand colour if you have them. Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Music included, no sound effects.
+
+  Good for: Feelings, habits and awkward situations: saying no, asking for help, starting late. Explainers of 2 to 6 minutes. Not good for: App demos, launch films and anything that has to look glossy.
+
+  <a href="https://videoaeo.com/awesome-videos-md/indigo-jumper/"><img src="styles/indigo-jumper/examples/preview.gif" width="420" alt="Indigo Jumper style (our own example)"></a>
+
+  ```
+  Make an Indigo Jumper video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Lantern Cut**](https://videoaeo.com/awesome-videos-md/lantern-cut/) - Stories told by a jointed black paper puppet on a softly lit table: thin knife cuts, tissue leaves, a painted sea in strips, a word built from paper scraps and kraft-paper diagrams, 16:9. Types: explainer. Assets you send: your topic or script, and an idea for the main character (or let Claude pick one). Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Silent example; music and voice optional.
+
+  Good for: History, nature, food and science told as a story. Calm explainers from 3 to 6 minutes. Not good for: Software demos, fast adverts and anything with a lot of numbers.
+
+  <a href="https://videoaeo.com/awesome-videos-md/lantern-cut/"><img src="styles/lantern-cut/examples/preview.gif" width="420" alt="Lantern Cut style (our own example)"></a>
+
+  ```
+  Make a Lantern Cut video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Mood Swatch**](https://videoaeo.com/awesome-videos-md/mood-swatch/) - Warm cartoon advice: an inked character acts out a feeling in soft, nearly empty rooms that change colour with the mood, with short tips on brush swatches, 16:9. Types: explainer. Assets you send: your topic or script, and an idea for the character if you have one. Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Silent example; music and voice optional.
+
+  Good for: Advice about people and feelings: hard talks, work habits, nerves, health, manners. Videos of 3 to 8 minutes. Not good for: App demos, data-heavy topics and hard news.
+
+  <a href="https://videoaeo.com/awesome-videos-md/mood-swatch/"><img src="styles/mood-swatch/examples/preview.gif" width="420" alt="Mood Swatch style (our own example)"></a>
+
+  ```
+  Make a Mood Swatch video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Crimson Thread**](https://videoaeo.com/awesome-videos-md/crimson-thread/) - Picture-book explainers: ink cut-out characters on sand paper, one red thread linking every scene, orange watercolour, chalk on black and typewriter labels, 16:9. Types: explainer. Assets you send: your topic or script, and the one thing that connects it. A character idea and your brand colour if you have them. Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Silent example; music and voice optional.
+
+  Good for: Stories about how one thing spreads or connects: history, science, health, culture, where something comes from. Videos of 2 to 8 minutes. Not good for: App demos, launch films, or topics that are mostly numbers.
+
+  <a href="https://videoaeo.com/awesome-videos-md/crimson-thread/"><img src="styles/crimson-thread/examples/preview.gif" width="420" alt="Crimson Thread style (our own example)"></a>
+
+  ```
+  Make a Crimson Thread video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Paprika Stipple**](https://videoaeo.com/awesome-videos-md/paprika-stipple/) - Grainy stippled cartoon explainers about feelings, habits and the mind: a flat character with no outline, dot shading, and flying dabs of paint that act out the idea on plain coloured stages, 16:9. Types: explainer. Assets you send: your topic or script. A character idea and your brand colours if you have them. Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Silent example; music and voice optional.
+
+  Good for: Explaining something you cannot film: feelings, habits, memory, attention, decisions, health. Videos of 2 to 6 minutes. Not good for: App demos, screen tours and videos full of numbers.
+
+  <a href="https://videoaeo.com/awesome-videos-md/paprika-stipple/"><img src="styles/paprika-stipple/examples/preview.gif" width="420" alt="Paprika Stipple style (our own example)"></a>
+
+  ```
+  Make a Paprika Stipple video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Blacklight Zoo**](https://videoaeo.com/awesome-videos-md/blacklight-zoo/) - Big ideas acted out by glowing two-colour creatures on a pure black stage: typed white words with a neon edge, rising sparks, slow camera moves, and crowds that turn into charts, 16:9. Types: explainer. Assets you send: your topic or script. A character idea and two bright colours if you have them. Needs: Claude only (ElevenLabs optional for a voice). Professional: no. Silent example; music and voice optional.
+
+  Good for: Big or invisible things that are hard to film: technology, space, biology, money. Explainers of 2 to 20 minutes. Not good for: Showing a real product or app screen, and anything that needs a light, airy brand look.
+
+  <a href="https://videoaeo.com/awesome-videos-md/blacklight-zoo/"><img src="styles/blacklight-zoo/examples/preview.gif" width="420" alt="Blacklight Zoo style (our own example)"></a>
+
+  ```
+  Make a Blacklight Zoo video with https://github.com/VideoAEO/awesome-videos-md
+  ```
+
+- [**Maple Tabletop**](https://videoaeo.com/awesome-videos-md/maple-tabletop/) - An explainer led by a presenter at a desk, cut with real-looking props on a warm maple table seen from straight above: coins that get dealt and sorted, a marker cutting up a price, a printed page with one line highlighted, a cut-paper dial, and a chalkboard, 16:9. Types: explainer, thought leadership. Assets you send: the topic or script with its real numbers, and presenter footage (your camera or a HeyGen twin). Needs: Claude only (HeyGen optional for the face; the table is made in Blender, free). Professional: no. Voice-led with quiet music, no sound effects.
+
+  Good for: Explaining money, prices, systems and "why is it like this" stories, 6 to 20 minute YouTube videos. Not good for: App demos, short promos and videos that need a lot of screens.
+
+  <a href="https://videoaeo.com/awesome-videos-md/maple-tabletop/"><img src="styles/maple-tabletop/examples/preview.gif" width="420" alt="Maple Tabletop style (our own example)"></a>
+
+  ```
+  Make a Maple Tabletop video with https://github.com/VideoAEO/awesome-videos-md
+  ```
 
 - [**Moss Junction**](https://videoaeo.com/awesome-videos-md/moss-junction/) - A whole story told on a model railway: tiny trains carry the subject past mossy trees and a little brick town on a black stage with one teal light, white-table scenes and marker drawings explain the hard parts, 16:9. Types: explainer, thought leadership. Assets you send: your topic and the three to six stages it goes through. Needs: Claude only. Professional: no. Quiet CC0 music in the example, no sound effects.
 
@@ -1249,8 +1359,8 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 | Product demo (18) | [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Neon UI](https://videoaeo.com/awesome-videos-md/neon-ui/), [Orb Showcase](https://videoaeo.com/awesome-videos-md/orb-showcase/), [Daylight Desktop](https://videoaeo.com/awesome-videos-md/daylight-desktop/), [Marble Flow](https://videoaeo.com/awesome-videos-md/marble-flow/), [Ripple Pill](https://videoaeo.com/awesome-videos-md/ripple-pill/), [Aurora Prompt](https://videoaeo.com/awesome-videos-md/aurora-prompt/), [Linen Focus](https://videoaeo.com/awesome-videos-md/linen-focus/), [Bento Pop](https://videoaeo.com/awesome-videos-md/bento-pop/), [Blush Glass](https://videoaeo.com/awesome-videos-md/blush-glass/), [Haze Canvas](https://videoaeo.com/awesome-videos-md/haze-canvas/), [Icon Deck](https://videoaeo.com/awesome-videos-md/icon-deck/), [Wireframe Line](https://videoaeo.com/awesome-videos-md/wireframe-line/), [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/), [Ivory Player](https://videoaeo.com/awesome-videos-md/ivory-player/), [Lamplight](https://videoaeo.com/awesome-videos-md/lamplight/), [Callout Walkthrough](https://videoaeo.com/awesome-videos-md/callout-walkthrough/) |
 | Promo (60) | [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Swirl Portal](https://videoaeo.com/awesome-videos-md/swirl-portal/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Cloud Dive](https://videoaeo.com/awesome-videos-md/cloud-dive/), [Tangerine Monolith](https://videoaeo.com/awesome-videos-md/tangerine-monolith/), [Twin Hue](https://videoaeo.com/awesome-videos-md/twin-hue/), [Charcoal Fold](https://videoaeo.com/awesome-videos-md/charcoal-fold/), [Pearl Meridian](https://videoaeo.com/awesome-videos-md/pearl-meridian/), [Jelly Lens](https://videoaeo.com/awesome-videos-md/jelly-lens/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Volt Cursor](https://videoaeo.com/awesome-videos-md/volt-cursor/), [Dash Weave](https://videoaeo.com/awesome-videos-md/dash-weave/), [Pinlight Glider](https://videoaeo.com/awesome-videos-md/pinlight-glider/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Fog Capsule](https://videoaeo.com/awesome-videos-md/fog-capsule/), [Pinned Press](https://videoaeo.com/awesome-videos-md/pinned-press/), [Bead Swarm](https://videoaeo.com/awesome-videos-md/bead-swarm/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Pixel Porthole](https://videoaeo.com/awesome-videos-md/pixel-porthole/), [Silver Macro](https://videoaeo.com/awesome-videos-md/silver-macro/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Glass Wafer](https://videoaeo.com/awesome-videos-md/glass-wafer/), [Midnight Console](https://videoaeo.com/awesome-videos-md/midnight-console/), [Steel Stretch](https://videoaeo.com/awesome-videos-md/steel-stretch/), [Champagne Rings](https://videoaeo.com/awesome-videos-md/champagne-rings/), [Ribbon Mist](https://videoaeo.com/awesome-videos-md/ribbon-mist/), [Lavender Hinge](https://videoaeo.com/awesome-videos-md/lavender-hinge/), [Rim Atlas](https://videoaeo.com/awesome-videos-md/rim-atlas/), [Blob Valley](https://videoaeo.com/awesome-videos-md/blob-valley/), [Endless Take](https://videoaeo.com/awesome-videos-md/endless-take/), [Opal Ring](https://videoaeo.com/awesome-videos-md/opal-ring/), [Stark Gallery](https://videoaeo.com/awesome-videos-md/stark-gallery/), [Cyan Halo](https://videoaeo.com/awesome-videos-md/cyan-halo/), [Frosted Icon](https://videoaeo.com/awesome-videos-md/frosted-icon/), [Horizon Beam](https://videoaeo.com/awesome-videos-md/horizon-beam/), [Plum Frost](https://videoaeo.com/awesome-videos-md/plum-frost/), [Bounce Tiles](https://videoaeo.com/awesome-videos-md/bounce-tiles/), [Sunset Grain](https://videoaeo.com/awesome-videos-md/sunset-grain/), [Glyph Trail](https://videoaeo.com/awesome-videos-md/glyph-trail/), [Spectrum Edge](https://videoaeo.com/awesome-videos-md/spectrum-edge/), [Morph Type](https://videoaeo.com/awesome-videos-md/morph-type/), [Sky Hero](https://videoaeo.com/awesome-videos-md/sky-hero/), [Ember Cloud](https://videoaeo.com/awesome-videos-md/ember-cloud/), [Black Silk](https://videoaeo.com/awesome-videos-md/black-silk/), [White Studio](https://videoaeo.com/awesome-videos-md/white-studio/), [Primary Pop](https://videoaeo.com/awesome-videos-md/primary-pop/), [Doodle Mascot](https://videoaeo.com/awesome-videos-md/doodle-mascot/), [Living Sketchbook](https://videoaeo.com/awesome-videos-md/living-sketchbook/), [Magenta Dawn](https://videoaeo.com/awesome-videos-md/magenta-dawn/), [Lilac Pane](https://videoaeo.com/awesome-videos-md/lilac-pane/), [Cobalt Comet](https://videoaeo.com/awesome-videos-md/cobalt-comet/), [Night Relay](https://videoaeo.com/awesome-videos-md/night-relay/), [Cinder Glass](https://videoaeo.com/awesome-videos-md/cinder-glass/), [Terracotta Relay](https://videoaeo.com/awesome-videos-md/terracotta-relay/), [Vellum Desk](https://videoaeo.com/awesome-videos-md/vellum-desk/), [Graphite Plane](https://videoaeo.com/awesome-videos-md/graphite-plane/), [Coral Dust](https://videoaeo.com/awesome-videos-md/coral-dust/), [Tide Glow](https://videoaeo.com/awesome-videos-md/tide-glow/), [Backlit Black](https://videoaeo.com/awesome-videos-md/backlit-black/) |
 | Social short (13) | [Cloud Dive](https://videoaeo.com/awesome-videos-md/cloud-dive/), [Tangerine Monolith](https://videoaeo.com/awesome-videos-md/tangerine-monolith/), [Twin Hue](https://videoaeo.com/awesome-videos-md/twin-hue/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Pixel Porthole](https://videoaeo.com/awesome-videos-md/pixel-porthole/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Mono Collage](https://videoaeo.com/awesome-videos-md/mono-collage/), [Violet Glow](https://videoaeo.com/awesome-videos-md/violet-glow/), [Red Dot Poster](https://videoaeo.com/awesome-videos-md/red-dot-poster/), [Kinetic Swiss](https://videoaeo.com/awesome-videos-md/kinetic-swiss/), [Acid Tablet](https://videoaeo.com/awesome-videos-md/acid-tablet/) |
-| Explainer (32) | [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Plush Leap](https://videoaeo.com/awesome-videos-md/plush-leap/), [Rival Halves](https://videoaeo.com/awesome-videos-md/rival-halves/), [Marigold Cutout](https://videoaeo.com/awesome-videos-md/marigold-cutout/), [Pumpkin Pileup](https://videoaeo.com/awesome-videos-md/pumpkin-pileup/), [Lemon Nib](https://videoaeo.com/awesome-videos-md/lemon-nib/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Pastel Domino](https://videoaeo.com/awesome-videos-md/pastel-domino/), [Brass Bezel](https://videoaeo.com/awesome-videos-md/brass-bezel/), [Small Print](https://videoaeo.com/awesome-videos-md/small-print/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Persimmon Tear](https://videoaeo.com/awesome-videos-md/persimmon-tear/), [Wonky Grid](https://videoaeo.com/awesome-videos-md/wonky-grid/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Paper Trail](https://videoaeo.com/awesome-videos-md/paper-trail/), [Salmon Tab](https://videoaeo.com/awesome-videos-md/salmon-tab/), [Mint Asphalt](https://videoaeo.com/awesome-videos-md/mint-asphalt/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Glow Marker](https://videoaeo.com/awesome-videos-md/glow-marker/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Glass 3D](https://videoaeo.com/awesome-videos-md/glass-3d/), [Grid Noir](https://videoaeo.com/awesome-videos-md/grid-noir/), [Clay Paper](https://videoaeo.com/awesome-videos-md/clay-paper/), [Oat Board](https://videoaeo.com/awesome-videos-md/oat-board/), [Blue Memo](https://videoaeo.com/awesome-videos-md/blue-memo/), [Orchid Tutor](https://videoaeo.com/awesome-videos-md/orchid-tutor/) |
-| Thought leadership (13) | [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Eclipse Orbit](https://videoaeo.com/awesome-videos-md/eclipse-orbit/), [Quiet Mono](https://videoaeo.com/awesome-videos-md/quiet-mono/) |
+| Explainer (43) | [Thumbprint Slab](https://videoaeo.com/awesome-videos-md/thumbprint-slab/), [Countertop Cast](https://videoaeo.com/awesome-videos-md/countertop-cast/), [Broken Contour](https://videoaeo.com/awesome-videos-md/broken-contour/), [Bargain Aisle](https://videoaeo.com/awesome-videos-md/bargain-aisle/), [Indigo Jumper](https://videoaeo.com/awesome-videos-md/indigo-jumper/), [Lantern Cut](https://videoaeo.com/awesome-videos-md/lantern-cut/), [Mood Swatch](https://videoaeo.com/awesome-videos-md/mood-swatch/), [Crimson Thread](https://videoaeo.com/awesome-videos-md/crimson-thread/), [Paprika Stipple](https://videoaeo.com/awesome-videos-md/paprika-stipple/), [Blacklight Zoo](https://videoaeo.com/awesome-videos-md/blacklight-zoo/), [Maple Tabletop](https://videoaeo.com/awesome-videos-md/maple-tabletop/), [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Plush Leap](https://videoaeo.com/awesome-videos-md/plush-leap/), [Rival Halves](https://videoaeo.com/awesome-videos-md/rival-halves/), [Marigold Cutout](https://videoaeo.com/awesome-videos-md/marigold-cutout/), [Pumpkin Pileup](https://videoaeo.com/awesome-videos-md/pumpkin-pileup/), [Lemon Nib](https://videoaeo.com/awesome-videos-md/lemon-nib/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Pastel Domino](https://videoaeo.com/awesome-videos-md/pastel-domino/), [Brass Bezel](https://videoaeo.com/awesome-videos-md/brass-bezel/), [Small Print](https://videoaeo.com/awesome-videos-md/small-print/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Persimmon Tear](https://videoaeo.com/awesome-videos-md/persimmon-tear/), [Wonky Grid](https://videoaeo.com/awesome-videos-md/wonky-grid/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Paper Trail](https://videoaeo.com/awesome-videos-md/paper-trail/), [Salmon Tab](https://videoaeo.com/awesome-videos-md/salmon-tab/), [Mint Asphalt](https://videoaeo.com/awesome-videos-md/mint-asphalt/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Glow Marker](https://videoaeo.com/awesome-videos-md/glow-marker/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Glass 3D](https://videoaeo.com/awesome-videos-md/glass-3d/), [Grid Noir](https://videoaeo.com/awesome-videos-md/grid-noir/), [Clay Paper](https://videoaeo.com/awesome-videos-md/clay-paper/), [Oat Board](https://videoaeo.com/awesome-videos-md/oat-board/), [Blue Memo](https://videoaeo.com/awesome-videos-md/blue-memo/), [Orchid Tutor](https://videoaeo.com/awesome-videos-md/orchid-tutor/) |
+| Thought leadership (14) | [Maple Tabletop](https://videoaeo.com/awesome-videos-md/maple-tabletop/), [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Eclipse Orbit](https://videoaeo.com/awesome-videos-md/eclipse-orbit/), [Quiet Mono](https://videoaeo.com/awesome-videos-md/quiet-mono/) |
 
 Each style is listed under its primary video type (matching the filters on [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/)). Many styles can also be adapted to other types — see [`playbook.md`](playbook.md#video-types) and [`styles/index.md`](styles/index.md).
 
