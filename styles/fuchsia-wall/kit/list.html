@@ -1,0 +1,7 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+// numbered lines roll up beside the presenter; the next one waits as a ghost
+window.HASFACE=true;const DUR=4.6;F0=3.4;const L=['1.  One place to look','2.  A name on every message','3.  Replies that sound like you'];
+function SCENE(t){const cut=2.55;if(t<cut)face(1.28,mix(560,556,t),18);else face(1.6,540,60);const x=t<cut?1050:1062;wall(x);
+ const pos=eio(lin(t,1.55,1.95))+eio(lin(t,3.1,3.5)),i=smooth(lin(t,.25,.6));
+ g.save();g.translate(0,(1-i)*26);roll(L,x+66,424,88,47,pos,i,'left','PJ',600);g.restore();leak(t-.04)}
+</script>

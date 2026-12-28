@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+// frosted tiles drift past in two rows, then all fold into one
+window.HASFACE=true;const DUR=3.6;F0=.7;const X0=1090,A=['mail','star','chat','form','at'],B=['phone','chat','at','mail','star'];
+function tile(n,x,y,s,o,lit=0,io=1){withO(o,()=>{const h=s/2,q=g.createLinearGradient(x-h,y-h,x+h,y+h);q.addColorStop(0,`rgba(255,255,255,${mix(.3,.98,lit)})`);q.addColorStop(1,`rgba(255,225,252,${mix(.13,.92,lit)})`);g.fillStyle=q;rr(x-h,y-h,s,s,s*.24);g.fill();g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1.5;g.stroke();withO(io,()=>icon(n,x,y,s*.5,lit>.5?FUCHSIA:'#fff',6.5))})}
+function SCENE(t){face(1.5,mix(560,548,t/DUR),46);wall(X0);const cx=1505,cy=430,f=eio(lin(t,2.3,2.9));
+ g.save();g.beginPath();g.rect(X0,0,1920,1080);g.clip();
+ [[A,318,-1,0],[B,542,1,.12]].forEach(([L,y,dir,d])=>L.forEach((n,i)=>{const s=178,gap=214,go=eout(lin(t,.25+d,1.25+d)),x=cx+(i-2)*gap+dir*(mix(-560,-46,go)+t*40),e=Math.min(lin(x,X0+40,X0+190),1-lin(x,1770,1905)),X=mix(x,cx,f),Y=mix(y,cy,f);tile(n,X,Y,mix(s,150,f),lin(t,.25+d,.6+d)*mix(e,1,f)*(1-lin(t,2.58,2.78)),0,1-lin(t,2.36,2.54))}));
+ const p=lin(t,2.56,2.98);if(p>0){const s=mix(150,250,eout(p));withO(eout(p),()=>{g.save();g.shadowColor='rgba(60,0,60,.4)';g.shadowBlur=70;g.shadowOffsetY=24;g.fillStyle='#fff';rr(cx-s/2,cy-s/2,s,s,s*.24);g.fill();g.restore()});tile('tray',cx,cy,s,eout(p),1)}
+ g.restore()}
+</script>

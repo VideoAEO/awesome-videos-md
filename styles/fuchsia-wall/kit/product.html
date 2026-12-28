@@ -1,0 +1,41 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+// product close-ups: each piece fades in, hard cuts between very tight and wide, a violet pointer leads
+const DUR=8.4,S=2.6,W=1600,H=900;let U,BG;
+const CUT=[0,1.2,2.7,4.75,6.75];                 // tight list, wide, tight owner, tight reply, answered
+function PREP(){U=mk(W*S,H*S);BG=mk(1920,1080);on(BG.getContext('2d'),()=>{let q=g.createLinearGradient(0,0,1920,1080);q.addColorStop(0,'#FBEFFA');q.addColorStop(.5,'#F6F4FC');q.addColorStop(1,'#EADCF5');g.fillStyle=q;g.fillRect(0,0,1920,1080);g.fillStyle='rgba(150,60,170,.13)';for(let x=20;x<1920;x+=22)for(let y=20;y<1080;y+=22){const o=Math.max(0,Math.sin(x*.004+2)*Math.cos(y*.006+1));if(o<.35)continue;g.globalAlpha=o;g.fillRect(x,y,3,3)}})}
+const MSG=[['Tobias Wren','Refund for a double order','Mail','4 min'],['Ines Calloway','Can I change my delivery day?','Chat','11 min'],['Marek Dunn','Invoice needs a new address','Mail','26 min'],['Odette Finch','Where do I send this back?','Form','38 min'],['Samir Bell','Two boxes, one label','Chat','52 min']];
+const TINT=['#F3D3EF','#DCD0F7','#F9D9DE','#D3E3F8','#F5E3C8'],TXT=['#8E1C7E','#5A35A8','#A83552','#2A5C96','#8A5B12'];
+const ini=s=>s.split(' ').map(x=>x[0]).join('');
+function av(s,x,y,r,i){g.fillStyle=TINT[i];g.beginPath();g.arc(x,y,r,0,7);g.fill();put(ini(s),x,y+r*.36,r*.92,{w:600,c:TXT[i],a:'center'})}
+const inn=(t,a,f)=>{const p=eout(lin(t,a,a+.32));if(p>0)withO(p,()=>{g.save();g.translate(0,(1-p)*9);f();g.restore()})};
+function ui(t){g.setTransform(S,0,0,S,0,0);g.clearRect(0,0,W,H);
+ g.fillStyle='#fff';rr(0,0,W,H,16);g.fill();g.save();g.clip();g.fillStyle='#FAF8FC';g.fillRect(0,0,230,H);g.fillStyle=LINE;g.fillRect(230,0,1,H);g.fillRect(0,64,W,1);
+ put('Quillmere',28,43,29,{w:700,f:'NR'});rr(520,14,420,36,9);g.strokeStyle=LINE;g.lineWidth=1.2;g.stroke();icon('glass',542,32,15,GREY,9);put('Find a message',560,37.5,15,{w:400,c:GREY});av('Priya Nolan',1560,32,17,0);
+ [['tray','All messages','23'],['user','Mine','4'],['clock','Waiting',t>7.6?'4':'5'],['tick','Done',''],['bars','Reports','']].forEach(([n,s,c],i)=>inn(t,.05+i*.09,()=>{const y=108+i*46;if(i==2){g.fillStyle='#F3E2F4';rr(14,y-23,202,40,8);g.fill()}icon(n,38,y-3,20,i==2?FUCHSIA:'#4A4157',9);put(s,60,y+3,16.5,{w:i==2?600:500,c:i==2?'#7D136D':INK});if(c)put(c,200,y+3,14,{w:500,c:i==2?'#7D136D':GREY,a:'right'})}));
+ // middle: the waiting list
+ inn(t,.2,()=>{put('Waiting',262,116,27,{w:600});put('Newest first',262,142,14.5,{w:400,c:GREY})});g.fillStyle=LINE;g.fillRect(700,65,1,H);
+ const gone=eio(lin(t,7.35,7.85));MSG.forEach(([n,s,ch,m],i)=>inn(t,.34+i*.12,()=>{const y=176+i*98-(i>0?gone*98:0);withO(i==0?1-lin(t,7.2,7.5):1,()=>{if(i==0){g.fillStyle='#F8EEF9';g.fillRect(231,y-12,469,97);g.fillStyle=FUCHSIA;g.fillRect(231,y-12,4,97)}av(n,284,y+36,20,i);put(n,320,y+28,16.5,{w:600});put(s,320,y+52,15.5,{w:400,c:'#4A4157'});put(m,676,y+28,14,{w:500,c:GREY,a:'right'});rr(676-wid(ch,12.5,500)-16,y+39,wid(ch,12.5,500)+16,20,6);g.fillStyle='#F1EDF6';g.fill();put(ch,668,y+53,12.5,{w:500,c:'#5B5168',a:'right'});g.fillStyle=LINE;g.fillRect(250,y+85,440,1)})}));
+ // right: the open message
+ const X=740,wd=lin(t,7.5,7.8);
+ withO(1-lin(t,7.2,7.45),()=>{inn(t,1.3,()=>{put('Refund for a double order',X,122,25,{w:600});put('Tobias Wren, by mail',X,148,15,{w:400,c:GREY})});
+ inn(t,1.42,()=>{const o=t>4.12,hov=t>3.3&&t<3.62,ox=1090;put('Owner',ox,103,13.5,{w:500,c:GREY});const f=o?1-lin(t,4.15,4.7):0;if(f>0){g.fillStyle=`rgba(214,120,226,${.38*f})`;rr(ox-9,105,268,58,13);g.fill()}rr(ox,114,250,40,8);g.fillStyle=hov?'#F6EFF9':'#fff';g.fill();g.strokeStyle=o?'#B46BC0':'#CFC7DA';g.lineWidth=1.3;g.stroke();if(o){av('Priya Nolan',ox+22,134,12,0);put('Priya Nolan',ox+42,139.5,16,{w:500})}else put('Nobody yet',ox+15,139.5,16,{w:400,c:GREY});icon('down',ox+228,134,15,GREY,11)});
+ g.fillStyle=LINE;g.fillRect(701,176,W,1);
+ inn(t,1.56,()=>{g.fillStyle='#F6F3F9';rr(X,206,560,132,14);g.fill();['Hi, I think I paid for the same lamp twice on','Friday. Could you send one of them back to my','card? The order number is 2207.'].forEach((s,i)=>put(s,X+24,246+i*29,17,{w:400}))});
+ inn(t,1.7,()=>{put('Two payments, one lamp. Refund looks right.',X+24,384,15,{w:500,c:'#7D136D'});icon('tick',X+9,379,15,FUCHSIA,12)});
+ inn(t,1.8,()=>{const bx=X,by=560,bw=700,bh=196;rr(bx,by,bw,bh,14);g.fillStyle='#fff';g.fill();g.strokeStyle='#CFC7DA';g.lineWidth=1.3;g.stroke();
+  const run=lin(t,4.8,6.0);if(run>0&&run<1){g.save();const L=2*(bw+bh)-28*2+Math.PI*28;g.strokeStyle='#D02BC0';g.lineWidth=3;g.shadowColor='rgba(208,43,192,.55)';g.shadowBlur=14;g.setLineDash([260,L]);g.lineDashOffset=-L*run*.92;rr(bx,by,bw,bh,14);g.stroke();g.restore()}
+  put('Reply to Tobias',bx+24,by+34,13.5,{w:500,c:GREY});const T=['You did pay twice, sorry about that.','One payment is on its way back today.'],all=T.join('').length,n=Math.floor(lin(t,4.95,6.0)*all);let k=0;T.forEach((s,i)=>{const m=clamp(n-k,0,s.length),y=by+70+i*30;k+=s.length;const a=s.slice(0,Math.max(0,m-7)),b=s.slice(Math.max(0,m-7),m);put(a,bx+24,y,18,{w:400});put(b,bx+24+wid(a,18,400),y,18,{w:400,c:n>=all?INK:'#A22BD0'})});
+  const sent=t>6.42;g.fillStyle=sent?'#1E9E6A':t>6.2?'#3A0A56':'#24063A';rr(bx+bw-136,by+bh-54,116,38,9);g.fill();put(sent?'Sent':'Send',bx+bw-(sent?70:86),by+bh-29,16,{w:600,c:'#fff',a:sent?'center':'left'});if(!sent)icon('send',bx+bw-107,by+bh-35,16,'#fff',10);else icon('tick',bx+bw-108,by+bh-35,14,'#fff',13)})});
+ if(wd>0)withO(wd,()=>{g.fillStyle='#DDF5EA';g.beginPath();g.arc(1150,390,46,0,7);g.fill();icon('tick',1150,390,40,'#1E9E6A',11);put('Answered by Priya in 4 min',1150,488,30,{w:600,a:'center'});put('4 people still waiting',1150,526,20,{w:400,c:GREY,a:'center'})});
+ // owner menu
+ const m=eout(lin(t,3.62,3.82))*(1-lin(t,4.12,4.24));withO(m,()=>{g.save();g.translate(0,(1-m)*-8);g.shadowColor='rgba(50,10,70,.2)';g.shadowBlur=60;g.shadowOffsetY=22;g.fillStyle='#fff';rr(1090,162,250,150,12);g.fill();g.shadowColor='transparent';g.strokeStyle=LINE;g.stroke();['Priya Nolan','Hugo Brandt','Lena Osei'].forEach((s,i)=>{const y=188+i*47;if(i==0&&t>3.95){g.fillStyle='#F3E2F4';rr(1097,y-20,236,42,8);g.fill()}av(s,1116,y+1,13,[0,3,4][i]);put(s,1140,y+7,16,{w:500})});g.restore()});
+ g.restore();g.setTransform(1,0,0,1,0,0)}
+const CAM=[[2.3,590,300,2.24,600,312],[1.1,800,462,1.13,800,452],[2.5,1102,270,2.45,1098,275],[2.3,1078,640,2.36,1092,650],[1.35,955,402,1.37,956,404]];   // zoom, centre -> zoom, centre
+const PTR=[[1.2,900,900],[1.5,900,860],[2.2,1120,440],[2.7,1150,330],[3.25,1270,140],[3.55,1270,140],[3.92,1290,190],[4.3,1290,190],[4.75,1300,800],[5.8,1300,800],[6.2,1396,738],[6.75,1396,738],[7.35,1430,870],[8.4,1430,870]];
+function ptr(t){let i=1;while(i<PTR.length-1&&t>PTR[i][0])i++;const a=PTR[i-1],b=PTR[i],p=eio(lin(t,a[0],b[0]));return[mix(a[1],b[1],p),mix(a[2],b[2],p)]}
+function SCENE(t){let i=0;while(i<4&&t>=CUT[i+1]-1e-6)i++;const c=CAM[i],u=eout(lin(t,CUT[i],(CUT[i+1]||DUR)))*.7+lin(t,CUT[i],CUT[i+1]||DUR)*.3,z=mix(c[0],c[3],u),cx=mix(c[1],c[4],u),cy=mix(c[2],c[5],u);
+ g.drawImage(BG,0,0);on(U.getContext('2d'),()=>ui(t));const x=960-cx*z,y=540-cy*z;g.save();g.shadowColor='rgba(90,20,120,.16)';g.shadowBlur=70;g.shadowOffsetY=26;g.fillStyle='#fff';rr(x+2,y+2,W*z-4,H*z-4,16*z);g.fill();g.restore();g.drawImage(U,x,y,W*z,H*z);
+ const e=(x0,x1,y0,y1)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,'rgba(252,249,254,1)');q.addColorStop(1,'rgba(252,249,254,0)');g.fillStyle=q;g.fillRect(0,0,1920,1080)};
+ if(i==0){e(1920,1440,0,0);e(112,185,0,0);e(0,0,1080,900)}if(i==2){e(0,0,1080,860)}if(i==3){e(0,260,0,0);e(0,0,0,170)}
+ if(t>1.45){const [px,py]=ptr(t),cl=[3.42,4.08,6.32].map(a=>(t-a)/.36).find(v=>v>=0&&v<1);pointer(x+px*z,y+py*z,i==1?1.35:i==4?1.7:2.5,cl===undefined?-1:cl)}}
+</script>

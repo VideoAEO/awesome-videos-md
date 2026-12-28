@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+const DUR=3.4;
+function SCENE(t){plum(t+2);const s=mix(1.05,1,eout(lin(t,0,1.4)));g.save();g.translate(960,470);g.scale(s,s);const w=wid('Quillmere',210,600,'NR',-.015);withO(smooth(lin(t,.05,.25)),()=>wword('Quillmere',-w/2,40,210,lin(t,.1,.75)));g.restore();
+ const T='Every message gets an answer',n=Math.floor(lin(t,.75,1.75)*T.length+1e-6),W=wid(T,46,500,'PJ'),x=960-W/2,y=716;put(T.slice(0,n),x,y,46,{w:500,f:'PJ',c:'#FFE6FC'});
+ const p=eio(lin(t,.7,1.9));g.fillStyle='#F07FE4';rr(x,y+34,Math.max(.01,W*p),4,2);if(p>0)g.fill()}
+</script>

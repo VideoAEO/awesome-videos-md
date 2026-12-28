@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+// one number counts beside a close face, then the next one rolls in under it
+window.HASFACE=true;const DUR=4.4;F0=7.0;
+function num(s,unit,x,y,o,size=226){withO(o,()=>{g.save();g.shadowColor='rgba(255,150,245,.55)';g.shadowBlur=60;const cw=wid('0',size,600,'PJ',0)*.94;let X=x;for(const ch of s){put(ch,X+cw/2,y,size,{w:600,f:'PJ',c:'#fff',a:'center',ls:0});X+=cw}g.restore();put(unit,X+26,y,52,{w:500,f:'PJ',c:'#fff'})})}
+function SCENE(t){face(1.52,mix(556,544,t/DUR),50);wall(1100);const X=1190,Y=470,r=eio(lin(t,2.05,2.5));
+ const a=eout(lin(t,.35,.75)),n=Math.round(mix(14,64,eout(lin(t,.4,1.65))));if(t>.35)num(String(n),'unread',X,Y+(1-a)*90-r*250,a*(1-smooth(lin(t,2.0,2.35))));
+ if(t>2.05){const v=Math.round(mix(48,9,eio(lin(t,2.75,3.6)))),s=String(v).padStart(2,' ');num(s.trim(),v<10?'min to reply':'min to reply',X,Y+(1-r)*250,smooth(lin(t,2.2,2.5)))}}
+</script>

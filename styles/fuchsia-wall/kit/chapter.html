@@ -1,0 +1,13 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+// chapter opening: light flash, plum falls in from the left, a stacked serif title, and one glass message card that gets its owner
+window.HASFACE=true;const CUT=.3,DUR=4.2;window.F0AT=t=>t<CUT-1e-6?8.0:.7-CUT;let GL;
+function PREP(){GL=mk(1920,1080)}
+function SCENE(t){if(t<CUT-1e-6){face(1.6,540,60);wall(1062);leak(t-CUT);return}const u=t-CUT,out=eio(lin(t,3.55,3.95)),z=mix(1.42,1.45,u/4);
+ face(z,1335,44);
+ const k=smooth(lin(u,.1,.7))*(1-out),q=g.createLinearGradient(0,0,1010,0);q.addColorStop(0,`rgba(52,6,80,${.97*k})`);q.addColorStop(.5,`rgba(72,10,100,${.86*k})`);q.addColorStop(1,'rgba(90,14,112,0)');g.fillStyle=q;g.fillRect(0,0,1010,1080);
+ [[['Give',0],['every',.13]],[['message',.28]],[['an',.44],['owner',.56]]].forEach((L,i)=>{let x=110;L.forEach(([s,d])=>{withO(1-out,()=>wword(s,x,330+i*138,136,lin(u,.12+d,.62+d)));x+=wid(s+' ',136,600,'NR',-.015)})});
+ const p=eout(lin(u,1.05,1.5)),o=p*(1-out);withO(o,()=>{g.save();g.translate(0,(1-p)*46);const X=110,Y=752,w=690,h=132;g.fillStyle='rgba(214,84,206,.34)';rr(X,Y,w,h,26);g.fill();g.strokeStyle='rgba(255,214,250,.5)';g.lineWidth=2;g.stroke();
+  put('Refund for a double order',X+34,Y+56,34,{w:600,f:'PJ',c:'#fff'});const a=lin(u,1.95,2.3);withO(1-lin(u,1.8,1.98),()=>put('Nobody yet',X+34,Y+101,28,{w:500,f:'PJ',c:'#F3BDF0'}));
+  withO(a,()=>{const s=mix(.7,1,eout(a));g.save();g.translate(X+w-76,Y+h/2);g.scale(s,s);g.fillStyle='#fff';g.beginPath();g.arc(0,0,36,0,7);g.fill();put('PN',0,10,28,{w:700,f:'PJ',c:'#92188B',a:'center'});g.restore();put('Priya has it',X+34,Y+101,28,{w:500,f:'PJ',c:'#fff'})});g.restore()});
+ leak(u)}
+</script>

@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><body><script src=fw.js></script><script>
+// the picture sinks into plum and a big dial turns the steps past the top
+window.HASFACE=true;const DUR=5.4;F0=10.2;window.FACEOUT=1.2;const S=['Arrives','Assigned','Answered','Closed'];let ST;
+function PREP(){ST=mk(1920,1080)}
+function dial(t){const cx=960,cy=1275,R=905,A=.6,pos=-1+eio(lin(t,.75,1.3))+eio(lin(t,1.95,2.45))+eio(lin(t,3.0,3.5))+eio(lin(t,4.05,4.55));plum(t);
+ let q=g.createRadialGradient(cx,cy,0,cx,cy,600);q.addColorStop(0,'#1F0232');q.addColorStop(.97,'#2A0442');q.addColorStop(1,'rgba(42,4,66,0)');g.fillStyle=q;g.beginPath();g.arc(cx,cy,600,0,7);g.fill();
+ let gl=g.createRadialGradient(0,0,0,0,0,1);gl.addColorStop(0,'rgba(236,120,226,.5)');gl.addColorStop(.5,'rgba(206,70,196,.2)');gl.addColorStop(1,'rgba(200,60,190,0)');g.save();g.translate(cx,cy-R-34);g.scale(620,250);g.fillStyle=gl;g.fillRect(-1,-1,2,2);g.restore();
+ gl=g.createLinearGradient(cx-520,0,cx+520,0);gl.addColorStop(0,'rgba(240,150,236,0)');gl.addColorStop(.5,'rgba(250,180,244,.95)');gl.addColorStop(1,'rgba(240,150,236,0)');g.save();g.shadowColor='#F07FE4';g.shadowBlur=40;g.strokeStyle=gl;g.lineWidth=4;g.beginPath();g.arc(cx,cy,600,-2.5,-.64);g.stroke();g.restore();
+ for(const [r,o,w] of [[R-128,.3,3],[R+150,.14,2]]){g.strokeStyle=`rgba(244,190,246,${o})`;g.lineWidth=w;g.beginPath();g.arc(cx,cy,r,0,7);g.stroke()}
+ for(let i=-30;i<48;i++){const a=(i/6-pos)*A-1.5708,m=i%6==0;if(Math.abs(a+1.5708)>1.3)continue;const r0=R-128,r1=r0-(m?34:16);g.strokeStyle=`rgba(250,214,250,${m?.8:.34})`;g.lineWidth=m?5:3;g.beginPath();g.moveTo(cx+Math.cos(a)*r0,cy+Math.sin(a)*r0);g.lineTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);g.stroke()}
+ S.forEach((s,i)=>{const d=i-pos,a=d*A;if(Math.abs(a)>1.1)return;const k=1-smooth(Math.abs(d)),o=mix(.36,1,k)*(1-smooth(lin(Math.abs(d),1.2,2)));withO(o,()=>{g.save();g.translate(cx,cy);g.rotate(a);const z=mix(.62,1,k);g.translate(0,-R);g.scale(z,z);put(s,0,0,124,{w:600,f:'PJ',c:'#fff',a:'center',ls:-.02});g.restore()})})}
+function SCENE(t){const p=lin(t,.42,1.0);if(p<1)face(1.32,mix(960,956,t),20);if(p<=0)return;
+ on(ST.getContext('2d'),()=>{g.save();g.globalCompositeOperation='source-over';g.globalAlpha=1;dial(t);if(p<1){g.globalCompositeOperation='destination-in';const e=mix(-.5,1,smooth(p)),q=g.createLinearGradient(0,1080,0,0);q.addColorStop(clamp(e),'#000');q.addColorStop(clamp(e+.5),e+.5>1?`rgba(0,0,0,${clamp((e)*1)})`:'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,1920,1080)}g.restore()});g.drawImage(ST,0,0)}
+</script>
