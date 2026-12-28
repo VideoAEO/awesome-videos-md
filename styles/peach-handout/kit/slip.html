@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf-8><body><script src=ph.js></script><script>
+window.HASFACE=true;const DUR=5.4;F0=3;
+const R=[["Day 1","Invite two teammates",.7],["Day 3","Load one real project",1.5],["Day 7","Share the first result",2.3]];
+function SCENE(t){full();sheet(440,130,1340,820);text("The first week",690,268,72,{w:700});
+ R.forEach(([a,b,s],i)=>show(t,s,()=>{const y=400+i*104;text([[a,NUM,600]],690,y,58);text(b,960,y,58)}));
+ const p=eio(lin(t,3.05,3.6));g.fillStyle=INK;g.fillRect(690,672,990*p,5);
+ show(t,3.6,()=>{text("First result",690,772,58);text([["25 days   ",'#8A8792'],["7 days",GREEN,700]],1680,772,58,{a:"r"})});
+ {const q=eio(lin(t,4.2,4.6));if(q>0){g.font=font(58,700);g.letterSpacing="-1.044px";const a=g.measureText("7 days").width;g.font=font(58,500);const b=g.measureText("25 days   ").width,c=g.measureText("25 days").width;g.letterSpacing="0px";g.fillStyle=RED;g.fillRect(1680-a-b,750,c*q,5)}}
+ circle(380,720,238,.52)}
+</script>

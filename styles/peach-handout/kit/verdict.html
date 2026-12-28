@@ -1,0 +1,6 @@
+<!doctype html><meta charset=utf-8><body><script src=ph.js></script><script>
+const DUR=4.8;
+function row(k,c,x,y,h,a,b){box(x,y,1230,h,c,5);tile(k,x-66,y+h/2-66,132);text([[a,c]],x+130,y+h/2-14,68,{w:700});text(b,x+130,y+h/2+66,54)}
+function SCENE(t){pale();const k=eio(lin(t,2.0,2.5));withO(1-.62*k,()=>show(t,.1,()=>row("no",RED,390,190,280,"Ten tips in one email","Opened once, then buried")));
+ show(t,2.1,()=>row("yes",GREEN,390,560,330,"One job for day one","Small, clear and done in ten minutes"))}
+</script>

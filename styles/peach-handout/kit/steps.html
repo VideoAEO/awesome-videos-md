@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><body><script src=ph.js></script><script>
+const DUR=5.2;
+function SCENE(t){pale();const B=[["Signed",190,170,380],["Set up",730,450,380],["First result",1230,730,500]],T=[.1,1.0,2.1];
+ draw([[380,310],[380,520],[718,520]],eio(lin(t,.65,1.15)));draw([[920,590],[920,800],[1218,800]],eio(lin(t,1.7,2.3)));
+ B.forEach(([s,x,y,w],i)=>show(t,T[i],()=>{box(x,y,w,140);text(s,x+w/2,y+92,64,{w:700,a:"c"})}));
+ show(t,1.25,()=>text("2 days",350,430,58,{a:"r"}));
+ show(t,2.9,()=>text([["23 days",RED,700]],890,700,58,{a:"r"}));show(t,3.3,()=>text("This is where they drift off",890,772,46,{a:"r"}))}
+</script>
