@@ -7,28 +7,28 @@
   </picture>
 </a>
 
-**Video editing styles for your AI agent.**
+**Video templates for your AI agent.**
 
-Copy a style, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
+Copy a template, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
 
-A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style. Most of the example videos were made with Claude Opus 5.6.
+A collection of `VIDEO.md` files. Each one is a prompt that tells an AI coding agent how to build a whole video in one editing style. Every video made using the templates with Opus 5.6.
 
 [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
-![Styles](https://img.shields.io/badge/styles-146-0b5cff)
+![Templates](https://img.shields.io/badge/templates-146-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
-[**Browse the styles →**](https://videoaeo.com/awesome-videos-md/) · [Request a style](../../issues/new/choose)
+[**Browse the templates →**](https://videoaeo.com/awesome-videos-md/) · [Request a template](../../issues/new/choose)
 
 </div>
 
 ## Watch an example
 
-This video was made with the [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/) style: the visuals, the on-screen words, the sound effects and the music.
+This video was made with the [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/) template: the visuals, the on-screen words, the sound effects and the music.
 
 <div align="center">
   <a href="https://videoaeo.com/awesome-videos-md/candy-gradient/"><img src="styles/candy-gradient/examples/preview.gif" width="720" alt="Candy Gradient example video"></a>
   <br>
-  <a href="https://videoaeo.com/awesome-videos-md/"><b>Browse more video styles →</b></a>
+  <a href="https://videoaeo.com/awesome-videos-md/"><b>Browse more video templates →</b></a>
 </div>
 
 ## How to use
@@ -39,23 +39,23 @@ Paste one line into Codex, Claude Code or other LLMs:
 Make a Candy Gradient video with https://github.com/VideoAEO/awesome-videos-md
 ```
 
-That is the whole prompt. The agent downloads that style's folder from this repo and follows it. Swap "Candy Gradient" for any style in the [collection](#collection) — or pick one on the [interactive gallery](https://videoaeo.com/awesome-videos-md/), where you can hover to preview, filter by video type or tools, and copy the prompt in one click.
+That is the whole prompt. The agent downloads that template's folder from this repo and follows it. Swap "Candy Gradient" for any template in the [collection](#collection) — or pick one on the [interactive gallery](https://videoaeo.com/awesome-videos-md/), where you can hover to preview, filter by video type or tools, and copy the prompt in one click.
 
-Then every style runs the same way:
+Then every template runs the same way:
 
 1. **It asks what video you want** and where it will be used, which sets the size (YouTube 16:9, Shorts, Reels and TikTok 9:16, LinkedIn or Instagram feed 4:5). Drop in a link, paste text, or just describe it. If you give a link, it reads that site's brand (colours, fonts, logo) and asks whether the video should use it.
 2. **It writes the script.** You approve it, or ask for changes.
 3. **It makes a storyboard** and tells you what the video will cost. You approve it, or ask for changes.
 4. **It builds the final video,** with voice, on-screen words, sound effects and music.
 
-Each style's `tools.md` lists what to connect first. Sound effects and music come with the style.
+Each template's `tools.md` lists what to connect first. Sound effects and music come with the template.
 
 ## Collection
 
 > [!TIP]
-> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 146 styles with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
+> **Easier way to browse:** [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/) has all 146 templates with hover-to-play HD previews, filters by video type and tools needed, and one-click prompt copy.
 
-### Featured styles
+### Featured templates
 
 <table>
   <tr>
@@ -125,7 +125,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 </table>
 
 <details>
-<summary><b>Browse all 146 styles (with GIFs & prompts)</b></summary>
+<summary><b>Browse all 146 templates (with GIFs & prompts)</b></summary>
 
 <br>
 
@@ -1596,7 +1596,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 
 <br>
 
-| Primary type | Styles |
+| Primary type | Templates |
 | --- | --- |
 | Product demo (18) | [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Neon UI](https://videoaeo.com/awesome-videos-md/neon-ui/), [Orb Showcase](https://videoaeo.com/awesome-videos-md/orb-showcase/), [Daylight Desktop](https://videoaeo.com/awesome-videos-md/daylight-desktop/), [Marble Flow](https://videoaeo.com/awesome-videos-md/marble-flow/), [Ripple Pill](https://videoaeo.com/awesome-videos-md/ripple-pill/), [Aurora Prompt](https://videoaeo.com/awesome-videos-md/aurora-prompt/), [Linen Focus](https://videoaeo.com/awesome-videos-md/linen-focus/), [Bento Pop](https://videoaeo.com/awesome-videos-md/bento-pop/), [Blush Glass](https://videoaeo.com/awesome-videos-md/blush-glass/), [Haze Canvas](https://videoaeo.com/awesome-videos-md/haze-canvas/), [Icon Deck](https://videoaeo.com/awesome-videos-md/icon-deck/), [Wireframe Line](https://videoaeo.com/awesome-videos-md/wireframe-line/), [Candy Gradient](https://videoaeo.com/awesome-videos-md/candy-gradient/), [Ivory Player](https://videoaeo.com/awesome-videos-md/ivory-player/), [Lamplight](https://videoaeo.com/awesome-videos-md/lamplight/), [Callout Walkthrough](https://videoaeo.com/awesome-videos-md/callout-walkthrough/) |
 | Promo (59) | [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Swirl Portal](https://videoaeo.com/awesome-videos-md/swirl-portal/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Cloud Dive](https://videoaeo.com/awesome-videos-md/cloud-dive/), [Tangerine Monolith](https://videoaeo.com/awesome-videos-md/tangerine-monolith/), [Twin Hue](https://videoaeo.com/awesome-videos-md/twin-hue/), [Charcoal Fold](https://videoaeo.com/awesome-videos-md/charcoal-fold/), [Pearl Meridian](https://videoaeo.com/awesome-videos-md/pearl-meridian/), [Jelly Lens](https://videoaeo.com/awesome-videos-md/jelly-lens/), [Azure Sunroom](https://videoaeo.com/awesome-videos-md/azure-sunroom/), [Volt Cursor](https://videoaeo.com/awesome-videos-md/volt-cursor/), [Dash Weave](https://videoaeo.com/awesome-videos-md/dash-weave/), [Pinlight Glider](https://videoaeo.com/awesome-videos-md/pinlight-glider/), [Halftone Hand](https://videoaeo.com/awesome-videos-md/halftone-hand/), [Fog Capsule](https://videoaeo.com/awesome-videos-md/fog-capsule/), [Pinned Press](https://videoaeo.com/awesome-videos-md/pinned-press/), [Bead Swarm](https://videoaeo.com/awesome-videos-md/bead-swarm/), [Trinket Sky](https://videoaeo.com/awesome-videos-md/trinket-sky/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Pixel Porthole](https://videoaeo.com/awesome-videos-md/pixel-porthole/), [Silver Macro](https://videoaeo.com/awesome-videos-md/silver-macro/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Glass Wafer](https://videoaeo.com/awesome-videos-md/glass-wafer/), [Midnight Console](https://videoaeo.com/awesome-videos-md/midnight-console/), [Steel Stretch](https://videoaeo.com/awesome-videos-md/steel-stretch/), [Champagne Rings](https://videoaeo.com/awesome-videos-md/champagne-rings/), [Lavender Hinge](https://videoaeo.com/awesome-videos-md/lavender-hinge/), [Rim Atlas](https://videoaeo.com/awesome-videos-md/rim-atlas/), [Blob Valley](https://videoaeo.com/awesome-videos-md/blob-valley/), [Endless Take](https://videoaeo.com/awesome-videos-md/endless-take/), [Opal Ring](https://videoaeo.com/awesome-videos-md/opal-ring/), [Stark Gallery](https://videoaeo.com/awesome-videos-md/stark-gallery/), [Cyan Halo](https://videoaeo.com/awesome-videos-md/cyan-halo/), [Frosted Icon](https://videoaeo.com/awesome-videos-md/frosted-icon/), [Horizon Beam](https://videoaeo.com/awesome-videos-md/horizon-beam/), [Plum Frost](https://videoaeo.com/awesome-videos-md/plum-frost/), [Bounce Tiles](https://videoaeo.com/awesome-videos-md/bounce-tiles/), [Sunset Grain](https://videoaeo.com/awesome-videos-md/sunset-grain/), [Glyph Trail](https://videoaeo.com/awesome-videos-md/glyph-trail/), [Spectrum Edge](https://videoaeo.com/awesome-videos-md/spectrum-edge/), [Morph Type](https://videoaeo.com/awesome-videos-md/morph-type/), [Sky Hero](https://videoaeo.com/awesome-videos-md/sky-hero/), [Ember Cloud](https://videoaeo.com/awesome-videos-md/ember-cloud/), [Black Silk](https://videoaeo.com/awesome-videos-md/black-silk/), [White Studio](https://videoaeo.com/awesome-videos-md/white-studio/), [Primary Pop](https://videoaeo.com/awesome-videos-md/primary-pop/), [Doodle Mascot](https://videoaeo.com/awesome-videos-md/doodle-mascot/), [Living Sketchbook](https://videoaeo.com/awesome-videos-md/living-sketchbook/), [Magenta Dawn](https://videoaeo.com/awesome-videos-md/magenta-dawn/), [Lilac Pane](https://videoaeo.com/awesome-videos-md/lilac-pane/), [Cobalt Comet](https://videoaeo.com/awesome-videos-md/cobalt-comet/), [Night Relay](https://videoaeo.com/awesome-videos-md/night-relay/), [Cinder Glass](https://videoaeo.com/awesome-videos-md/cinder-glass/), [Terracotta Relay](https://videoaeo.com/awesome-videos-md/terracotta-relay/), [Vellum Desk](https://videoaeo.com/awesome-videos-md/vellum-desk/), [Graphite Plane](https://videoaeo.com/awesome-videos-md/graphite-plane/), [Coral Dust](https://videoaeo.com/awesome-videos-md/coral-dust/), [Tide Glow](https://videoaeo.com/awesome-videos-md/tide-glow/), [Backlit Black](https://videoaeo.com/awesome-videos-md/backlit-black/) |
@@ -1605,7 +1605,7 @@ Each style's `tools.md` lists what to connect first. Sound effects and music com
 | Thought leadership (15) | [Cobalt Hexagon](https://videoaeo.com/awesome-videos-md/cobalt-hexagon/), [Maple Tabletop](https://videoaeo.com/awesome-videos-md/maple-tabletop/), [Moss Junction](https://videoaeo.com/awesome-videos-md/moss-junction/), [Canary Reel](https://videoaeo.com/awesome-videos-md/canary-reel/), [Onyx Flashcard](https://videoaeo.com/awesome-videos-md/onyx-flashcard/), [Mustard Placard](https://videoaeo.com/awesome-videos-md/mustard-placard/), [Powder Ledger](https://videoaeo.com/awesome-videos-md/powder-ledger/), [Felt Tip](https://videoaeo.com/awesome-videos-md/felt-tip/), [Socket Blocks](https://videoaeo.com/awesome-videos-md/socket-blocks/), [Duotone Draft](https://videoaeo.com/awesome-videos-md/duotone-draft/), [Gilt Lagoon](https://videoaeo.com/awesome-videos-md/gilt-lagoon/), [Amber Mosaic](https://videoaeo.com/awesome-videos-md/amber-mosaic/), [Petal Scope](https://videoaeo.com/awesome-videos-md/petal-scope/), [Eclipse Orbit](https://videoaeo.com/awesome-videos-md/eclipse-orbit/), [Quiet Mono](https://videoaeo.com/awesome-videos-md/quiet-mono/) |
 | Intro and Outro videos (24) | [Chip Melt](https://videoaeo.com/awesome-videos-md/chip-melt/), [Ring Reveal](https://videoaeo.com/awesome-videos-md/ring-reveal/), [Tile Chain](https://videoaeo.com/awesome-videos-md/tile-chain/), [Engraved Metal](https://videoaeo.com/awesome-videos-md/engraved-metal/), [Black Hole](https://videoaeo.com/awesome-videos-md/black-hole/), [Firefly Orbit](https://videoaeo.com/awesome-videos-md/firefly-orbit/), [Cursor Flash](https://videoaeo.com/awesome-videos-md/cursor-flash/), [Sticker Field](https://videoaeo.com/awesome-videos-md/sticker-field/), [Petal Bloom](https://videoaeo.com/awesome-videos-md/petal-bloom/), [Paper Unfold](https://videoaeo.com/awesome-videos-md/paper-unfold/), [Dot Scatter](https://videoaeo.com/awesome-videos-md/dot-scatter/), [Pixel Stretch](https://videoaeo.com/awesome-videos-md/pixel-stretch/), [Wave Wash](https://videoaeo.com/awesome-videos-md/wave-wash/), [Iris Spin](https://videoaeo.com/awesome-videos-md/iris-spin/), [Stripe Run](https://videoaeo.com/awesome-videos-md/stripe-run/), [Dot Matrix](https://videoaeo.com/awesome-videos-md/dot-matrix/), [Pen Line](https://videoaeo.com/awesome-videos-md/pen-line/), [Voice Bars](https://videoaeo.com/awesome-videos-md/voice-bars/), [Flip Card](https://videoaeo.com/awesome-videos-md/flip-card/), [Circle Swallow](https://videoaeo.com/awesome-videos-md/circle-swallow/), [Button Press](https://videoaeo.com/awesome-videos-md/button-press/), [Deep Pullback](https://videoaeo.com/awesome-videos-md/deep-pullback/), [Toy Orbit](https://videoaeo.com/awesome-videos-md/toy-orbit/), [Glow Trace](https://videoaeo.com/awesome-videos-md/glow-trace/) |
 
-Each style is listed under its primary video type (matching the filters on [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/)). Many styles can also be adapted to other types — see [`playbook.md`](playbook.md#video-types) and [`styles/index.md`](styles/index.md).
+Each template is listed under its primary video type (matching the filters on [videoaeo.com/awesome-videos-md](https://videoaeo.com/awesome-videos-md/)). Many templates can also be adapted to other types — see [`playbook.md`](playbook.md#video-types) and [`styles/index.md`](styles/index.md).
 
 </details>
 
@@ -1619,18 +1619,18 @@ Each style is listed under its primary video type (matching the filters on [vide
 | `DESIGN.md` | Design agents | How a page should look |
 | `VIDEO.md` | Video agents | How a video should look, move and sound |
 
-## What's inside each style
+## What's inside each template
 
-Every style is one folder in [`styles/`](styles/), listed in [`styles/index.md`](styles/index.md):
+Every template is one folder in [`styles/`](styles/), listed in [`styles/index.md`](styles/index.md):
 
 | Path | Purpose |
 |------|---------|
 | `VIDEO.md` | The prompt. What the agent reads and what you copy. |
-| `tools.md` | Every tool the style needs, why it was picked (from the top-level [`tools.md`](tools.md)), whether it is free, what it costs and how to set it up. |
-| `reference/` | Reference images from a real video in the style: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
-| `sounds/` | The style's sound effects and music, public domain, ready to use. No sound tool needed. |
-| `kit/` | The code that draws and renders the style. |
-| `examples/` | A real video in the style, a 3 second GIF of it, a still, 4 to 6 key frames (one per scene) and a storyboard sheet. The video is the source of truth; the key frames give the agent more to match. |
+| `tools.md` | Every tool the template needs, why it was picked (from the top-level [`tools.md`](tools.md)), whether it is free, what it costs and how to set it up. |
+| `reference/` | Reference images from a real video in the same look: raw stills, finished frames, and results to avoid. The prompt tells the agent to look at them first and to hand them to the image tool. |
+| `sounds/` | The template's sound effects and music, public domain, ready to use. No sound tool needed. |
+| `kit/` | The code that draws and renders the template. |
+| `examples/` | A real video made with the template, a 3 second GIF of it, a still, 4 to 6 key frames (one per scene) and a storyboard sheet. The video is the source of truth; the key frames give the agent more to match. |
 
 Every `VIDEO.md` has the same sections:
 
@@ -1639,25 +1639,25 @@ Every `VIDEO.md` has the same sections:
 | 1 | Start here | Get the references, then the six stages: ask what video, script, wait for a yes, storyboard, wait for a yes, build |
 | 2 | Recommended tools | The best tool for each job, and the free fallback if you don't have it |
 | 2b | At a glance | Good for, not good for, best audience, pros and cons |
-| 3 | Video type and assets | Which video types the style makes, and the assets the person must send for each (how many, what size) |
+| 3 | Video type and assets | Which video types the template makes, and the assets the person must send for each (how many, what size) |
 | 4 | Reference images | What is in `reference/` and how the agent uses it |
 | 5 | Look | Layouts, colour roles, type rules |
 | 6 | Motion and pacing | How things enter and leave, how long shots hold, when to cut |
-| 7 | Sound | Voice, music and the prompts for the style's custom sound effects |
+| 7 | Sound | Voice, music and the prompts for the template's custom sound effects |
 | 8 | Build steps | What the agent runs for the script, the storyboard and the final video |
-| 9 | Do's and don'ts | Guardrails for this style |
+| 9 | Do's and don'ts | Guardrails for this template |
 | 10 | Checks | What to verify before calling the video done |
 
 ## Tools
 
-[`tools.md`](tools.md) is the guide every style picks its tools from: for each job (3D, pictures, motion, words on screen, voice, presenter, sound, assembly), which tool gives the highest-quality result, its pros and cons, its cost, and exactly when to choose it. For example: OpenArt for illustrated or realistic 3D, Blender for model-based 3D that must stay identical from shot to shot, code for every word on screen.
+[`tools.md`](tools.md) is the guide every template picks its tools from: for each job (3D, pictures, motion, words on screen, voice, presenter, sound, assembly), which tool gives the highest-quality result, its pros and cons, its cost, and exactly when to choose it. For example: OpenArt for illustrated or realistic 3D, Blender for model-based 3D that must stay identical from shot to shot, code for every word on screen.
 
 ## For AI agents
 
 If someone asked you to make a video with this repo, do this and nothing else:
 
-1. Find the style they named in [`styles/index.md`](styles/index.md). If they named none, show them the list and ask.
-2. Download only that style's folder:
+1. Find the template they named in [`styles/index.md`](styles/index.md). If they named none, show them the list and ask.
+2. Download only that template's folder:
 
    ```
    git clone --depth 1 --filter=blob:none --sparse https://github.com/VideoAEO/awesome-videos-md
@@ -1665,7 +1665,7 @@ If someone asked you to make a video with this repo, do this and nothing else:
    git sparse-checkout set styles/<style-folder>
    ```
 
-3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here", including the style's live page on videoaeo.com that it links to. Together they are the only source of rules for the video. Do not build from this README or from memory of the style.
+3. Open `styles/<style-folder>/VIDEO.md` and follow it from "Start here", including the template's live page on videoaeo.com that it links to. Together they are the only source of rules for the video. Do not build from this README or from memory of the template.
 
 ## License
 

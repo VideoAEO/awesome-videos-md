@@ -1,7 +1,7 @@
 ---
-name: Request a style
-about: Ask for a video style to be added
-title: "Style request: "
+name: Request a template
+about: Ask for a video template to be added
+title: "Template request: "
 labels: style request
 ---
 
