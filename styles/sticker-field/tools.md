@@ -22,7 +22,7 @@ How each tool was chosen is in [`tools.md`](../../tools.md) at the top of the re
 
 ## Set up
 
-1. Install [Claude Code](https://claude.com/claude-code), [ffmpeg](https://ffmpeg.org) (`brew install ffmpeg` on a Mac) and Python 3.
+1. Install [Claude Code](https://claude.com/claude-code), [ffmpeg](https://ffmpeg.org) (`brew install ffmpeg` on a Mac) and Python 3 (3.13 for Blender).
 2. `pip install playwright pillow && playwright install chromium`. Only for new stickers: `pip install bpy` in its own Python 3.13 environment (this is Blender for Python, free).
 3. Paste the one-line prompt: `Make a Sticker Field logo intro and outro with https://github.com/VideoAEO/awesome-videos-md`
 

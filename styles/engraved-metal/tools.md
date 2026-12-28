@@ -23,7 +23,7 @@ How each tool was chosen is in [`tools.md`](../../tools.md) at the top of the re
 
 ## Set up
 
-1. Install [Claude Code](https://claude.com/claude-code), [ffmpeg](https://ffmpeg.org) (`brew install ffmpeg` on a Mac) and Python 3.
+1. Install [Claude Code](https://claude.com/claude-code), [ffmpeg](https://ffmpeg.org) (`brew install ffmpeg` on a Mac) and Python 3 (3.13 for Blender).
 2. Make two Python environments. One for Blender, with Python 3.13: `pip install bpy shapely svgelements` (bpy is Blender for Python, free). It runs `shapes.py` and `plate.py`. One for filming: `pip install playwright && playwright install chromium`. It runs `film.py`.
 3. Paste the one-line prompt: `Make an Engraved Metal logo intro and outro with https://github.com/VideoAEO/awesome-videos-md`
 

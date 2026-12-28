@@ -70,7 +70,7 @@ No image, video or voice model is needed. Setup is in `tools.md`.
 - **PNG or JPG only:** trace it to clean shapes (for example with `potrace`, which is free), put them in as filled shapes, and show me the two side by side.
 - **Logo that is only a word:** use its first letter, or the brand's app icon, for the move, and the full word as the name in the outro.
 - **Colours:** change `tile` and `mark` in `kit/brand.js`, and also `ink` (the words) and `link` (the web address, a darker shade of my colour). The kit draws the mark in one colour. If mine has more, give each line or shape its own colour where the code draws the mark. If the tile is a gradient, draw that gradient where the code fills the tile. The finished frame must match my logo exactly.
-- **Long name:** the logo and the name shrink together by themselves so they never run past 1650 px. Look at the still and check it is easy to read.
+- **Long name:** the logo and the name shrink together by themselves so they never run past 1650 px. In a 1080 px wide frame, change that limit in the kit to 930 px. Look at the still and check it is easy to read.
 
 ## Reference images
 
