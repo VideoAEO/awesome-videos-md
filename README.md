@@ -11,14 +11,14 @@
 
 Copy a template, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
 
-![Templates](https://img.shields.io/badge/templates-163-0b5cff)
+![Templates](https://img.shields.io/badge/templates-164-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 <a href="https://videoaeo.com/awesome-videos-md/"><img src="assets/reel.webp" width="880" alt="Clips from six videos made with these templates"></a>
 
 Every video made using the templates with Opus 5.6.
 
-[**Watch and copy all 163 templates →**](https://videoaeo.com/awesome-videos-md/)
+[**Watch and copy all 164 templates →**](https://videoaeo.com/awesome-videos-md/)
 
 </div>
 
@@ -279,7 +279,7 @@ Click a picture to watch the video and copy its prompt.
 </table>
 
 <details>
-<summary><b>Show 13 more</b></summary>
+<summary><b>Show 14 more</b></summary>
 <br>
 
 <table>
@@ -303,6 +303,7 @@ Click a picture to watch the video and copy its prompt.
 </tr>
 <tr>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/grid-noir/"><img src="assets/cards/grid-noir.jpg" alt="Grid Noir video template: One idea broken into steps: graph-paper and black pages, one cut-out object per shot, a script line over a bold line, one key phrase in red."></a><br><a href="https://videoaeo.com/awesome-videos-md/grid-noir/"><b>Grid Noir</b></a></td>
+<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/frost-contender/"><img src="assets/cards/frost-contender.jpg" alt="Frost Contender video template: Test three to five options and show who won."></a><br><a href="https://videoaeo.com/awesome-videos-md/frost-contender/"><b>Frost Contender</b></a></td>
 </tr>
 </table>
 

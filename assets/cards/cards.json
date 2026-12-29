@@ -152,6 +152,7 @@
   {"id": "morph-type", "name": "Morph Type", "section": "saas", "line": "Launch teasers told in words."},
   {"id": "sky-hero", "name": "Sky Hero", "section": "physical", "line": "Airy product hero films."},
   {"id": "grid-noir", "name": "Grid Noir", "section": "short", "line": "One idea broken into steps: graph-paper and black pages, one cut-out object per shot, a script line over a bold line, one key phrase in red."},
+  {"id": "frost-contender", "name": "Frost Contender", "section": "short", "line": "Test three to five options and show who won."},
   {"id": "ember-cloud", "name": "Ember Cloud", "section": "saas", "line": "Warm launch films for AI and workflow tools."},
   {"id": "blush-glass", "name": "Blush Glass", "section": "saas", "line": "Soft use-case films."},
   {"id": "haze-canvas", "name": "Haze Canvas", "section": "saas", "line": "Design-tool launch films."},
