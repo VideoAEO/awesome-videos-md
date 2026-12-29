@@ -14,7 +14,18 @@ Copy a template, bring your script, and it builds the video in that look. Works 
 ![Templates](https://img.shields.io/badge/templates-173-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
-<a href="https://videoaeo.com/awesome-videos-md/"><img src="assets/reel.webp" width="880" alt="Clips from six videos made with these templates"></a>
+<table>
+<tr>
+<td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/magenta-dawn/"><img src="assets/showcase/magenta-dawn.webp" alt="Magenta Dawn video: sailing boats at sunset, then a staff rota app"></a><br><a href="https://videoaeo.com/awesome-videos-md/magenta-dawn/"><b>Magenta Dawn</b></a></td>
+<td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/opal-ring/"><img src="assets/showcase/opal-ring.webp" alt="Opal Ring video: a glowing ring turns into letters, messages and charts"></a><br><a href="https://videoaeo.com/awesome-videos-md/opal-ring/"><b>Opal Ring</b></a></td>
+</tr>
+<tr>
+<td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><img src="assets/showcase/prism-caret.webp" alt="Prism Caret video: a typed question leads out to the night sky"></a><br><a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><b>Prism Caret</b></a></td>
+<td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/halftone-hand/"><img src="assets/showcase/halftone-hand.webp" alt="Halftone Hand video: ink hands pass a pile of work to small round helpers"></a><br><a href="https://videoaeo.com/awesome-videos-md/halftone-hand/"><b>Halftone Hand</b></a></td>
+</tr>
+</table>
+
+These are the full videos, without sound. Click one to hear it and copy its prompt.
 
 Every video made using the templates with Opus 5.6.
 
