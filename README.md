@@ -23,6 +23,10 @@ Copy a template, bring your script, and it builds the video in that look. Works 
 <td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><img src="assets/showcase/prism-caret.webp" alt="Prism Caret video: a typed question leads out to the night sky"></a><br><a href="https://videoaeo.com/awesome-videos-md/prism-caret/"><b>Prism Caret</b></a></td>
 <td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/halftone-hand/"><img src="assets/showcase/halftone-hand.webp" alt="Halftone Hand video: ink hands pass a pile of work to small round helpers"></a><br><a href="https://videoaeo.com/awesome-videos-md/halftone-hand/"><b>Halftone Hand</b></a></td>
 </tr>
+<tr>
+<td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/endless-take/"><img src="assets/showcase/endless-take.webp" alt="Endless Take video: one camera move from space down to a lake with wind turbines"></a><br><a href="https://videoaeo.com/awesome-videos-md/endless-take/"><b>Endless Take</b></a></td>
+<td width="50%" align="center"><a href="https://videoaeo.com/awesome-videos-md/dash-weave/"><img src="assets/showcase/dash-weave.webp" alt="Dash Weave video: customer messages answered after a shop has shut"></a><br><a href="https://videoaeo.com/awesome-videos-md/dash-weave/"><b>Dash Weave</b></a></td>
+</tr>
 </table>
 
 These are the full videos, without sound. Click one to hear it and copy its prompt.
