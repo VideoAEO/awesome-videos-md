@@ -11,14 +11,14 @@
 
 Copy a template, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
 
-![Templates](https://img.shields.io/badge/templates-158-0b5cff)
+![Templates](https://img.shields.io/badge/templates-159-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 <a href="https://videoaeo.com/awesome-videos-md/"><img src="assets/reel.webp" width="880" alt="Clips from six videos made with these templates"></a>
 
 Every video made using the templates with Opus 5.6.
 
-[**Watch and copy all 158 templates →**](https://videoaeo.com/awesome-videos-md/)
+[**Watch and copy all 159 templates →**](https://videoaeo.com/awesome-videos-md/)
 
 </div>
 
@@ -279,7 +279,7 @@ Click a picture to watch the video and copy its prompt.
 </table>
 
 <details>
-<summary><b>Show 8 more</b></summary>
+<summary><b>Show 9 more</b></summary>
 <br>
 
 <table>
@@ -287,12 +287,15 @@ Click a picture to watch the video and copy its prompt.
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/mono-collage/"><img src="assets/cards/mono-collage.jpg" alt="Mono Collage video template: Surreal black and white photo cut-outs on warm off-white paper, one big word at a time, one accent colour."></a><br><a href="https://videoaeo.com/awesome-videos-md/mono-collage/"><b>Mono Collage</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/lime-border/"><img src="assets/cards/lime-border.jpg" alt="Lime Border video template: Vertical shorts about one real place: a lime caption on every shot, a sunny street, quick close-ups and a flat lime map on dark grey."></a><br><a href="https://videoaeo.com/awesome-videos-md/lime-border/"><b>Lime Border</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/juniper-slab/"><img src="assets/cards/juniper-slab.jpg" alt="Juniper Slab video template: Vertical how-to shorts: thick dark green slabs open and link up on pale paper, with a coral paper octopus and a speaker."></a><br><a href="https://videoaeo.com/awesome-videos-md/juniper-slab/"><b>Juniper Slab</b></a></td>
-<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/tally-wall/"><img src="assets/cards/tally-wall.jpg" alt="Tally Wall video template: Vertical shorts built on one number: a dark glass app card shrinks into a wall of a hundred tiny cards that turn red as the count climbs."></a><br><a href="https://videoaeo.com/awesome-videos-md/tally-wall/"><b>Tally Wall</b></a></td>
+<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/countdown-duel/"><img src="assets/cards/countdown-duel.jpg" alt="Countdown Duel video template: Contest shorts: two sides race a clock, giant metal numbers behind their heads and their screens floating above."></a><br><a href="https://videoaeo.com/awesome-videos-md/countdown-duel/"><b>Countdown Duel</b></a></td>
 </tr>
 <tr>
+<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/tally-wall/"><img src="assets/cards/tally-wall.jpg" alt="Tally Wall video template: Vertical shorts built on one number: a dark glass app card shrinks into a wall of a hundred tiny cards that turn red as the count climbs."></a><br><a href="https://videoaeo.com/awesome-videos-md/tally-wall/"><b>Tally Wall</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/darkroom-chart/"><img src="assets/cards/darkroom-chart.jpg" alt="Darkroom Chart video template: Vertical data shorts: one glowing pink line on dark slate that splits into a grid of small charts, with a person asking the question."></a><br><a href="https://videoaeo.com/awesome-videos-md/darkroom-chart/"><b>Darkroom Chart</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/violet-glow/"><img src="assets/cards/violet-glow.jpg" alt="Violet Glow video template: Glowing words on a near-black violet stage, one selected key word, dark chrome icon badges, and a zoom out into a post card. No interface screens."></a><br><a href="https://videoaeo.com/awesome-videos-md/violet-glow/"><b>Violet Glow</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/kinetic-swiss/"><img src="assets/cards/kinetic-swiss.jpg" alt="Kinetic Swiss video template: Beat-cut motion reels in near-black, signal red and off-white: a huge word, geometric shapes and a counting dashboard under a technical HUD."></a><br><a href="https://videoaeo.com/awesome-videos-md/kinetic-swiss/"><b>Kinetic Swiss</b></a></td>
+</tr>
+<tr>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/grid-noir/"><img src="assets/cards/grid-noir.jpg" alt="Grid Noir video template: One idea broken into steps: graph-paper and black pages, one cut-out object per shot, a script line over a bold line, one key phrase in red."></a><br><a href="https://videoaeo.com/awesome-videos-md/grid-noir/"><b>Grid Noir</b></a></td>
 </tr>
 </table>
