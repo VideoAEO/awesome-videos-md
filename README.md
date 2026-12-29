@@ -11,14 +11,14 @@
 
 Copy a template, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
 
-![Templates](https://img.shields.io/badge/templates-164-0b5cff)
+![Templates](https://img.shields.io/badge/templates-165-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 <a href="https://videoaeo.com/awesome-videos-md/"><img src="assets/reel.webp" width="880" alt="Clips from six videos made with these templates"></a>
 
 Every video made using the templates with Opus 5.6.
 
-[**Watch and copy all 164 templates →**](https://videoaeo.com/awesome-videos-md/)
+[**Watch and copy all 165 templates →**](https://videoaeo.com/awesome-videos-md/)
 
 </div>
 
@@ -279,7 +279,7 @@ Click a picture to watch the video and copy its prompt.
 </table>
 
 <details>
-<summary><b>Show 14 more</b></summary>
+<summary><b>Show 15 more</b></summary>
 <br>
 
 <table>
@@ -296,12 +296,13 @@ Click a picture to watch the video and copy its prompt.
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/newsprint-moon/"><img src="assets/cards/newsprint-moon.jpg" alt="Newsprint Moon video template: Vertical history shorts: the speaker in a circle over huge old newspaper print, with key words marked in yellow."></a><br><a href="https://videoaeo.com/awesome-videos-md/newsprint-moon/"><b>Newsprint Moon</b></a></td>
 </tr>
 <tr>
+<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/pewter-tag/"><img src="assets/cards/pewter-tag.jpg" alt="Pewter Tag video template: Vertical money explainers: white price tags land over the speaker, then split into parts on pale grey pages, with orange as the only bright colour."></a><br><a href="https://videoaeo.com/awesome-videos-md/pewter-tag/"><b>Pewter Tag</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/tally-wall/"><img src="assets/cards/tally-wall.jpg" alt="Tally Wall video template: Vertical shorts built on one number: a dark glass app card shrinks into a wall of a hundred tiny cards that turn red as the count climbs."></a><br><a href="https://videoaeo.com/awesome-videos-md/tally-wall/"><b>Tally Wall</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/darkroom-chart/"><img src="assets/cards/darkroom-chart.jpg" alt="Darkroom Chart video template: Vertical data shorts: one glowing pink line on dark slate that splits into a grid of small charts, with a person asking the question."></a><br><a href="https://videoaeo.com/awesome-videos-md/darkroom-chart/"><b>Darkroom Chart</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/violet-glow/"><img src="assets/cards/violet-glow.jpg" alt="Violet Glow video template: Glowing words on a near-black violet stage, one selected key word, dark chrome icon badges, and a zoom out into a post card. No interface screens."></a><br><a href="https://videoaeo.com/awesome-videos-md/violet-glow/"><b>Violet Glow</b></a></td>
-<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/kinetic-swiss/"><img src="assets/cards/kinetic-swiss.jpg" alt="Kinetic Swiss video template: Beat-cut motion reels in near-black, signal red and off-white: a huge word, geometric shapes and a counting dashboard under a technical HUD."></a><br><a href="https://videoaeo.com/awesome-videos-md/kinetic-swiss/"><b>Kinetic Swiss</b></a></td>
 </tr>
 <tr>
+<td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/kinetic-swiss/"><img src="assets/cards/kinetic-swiss.jpg" alt="Kinetic Swiss video template: Beat-cut motion reels in near-black, signal red and off-white: a huge word, geometric shapes and a counting dashboard under a technical HUD."></a><br><a href="https://videoaeo.com/awesome-videos-md/kinetic-swiss/"><b>Kinetic Swiss</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/grid-noir/"><img src="assets/cards/grid-noir.jpg" alt="Grid Noir video template: One idea broken into steps: graph-paper and black pages, one cut-out object per shot, a script line over a bold line, one key phrase in red."></a><br><a href="https://videoaeo.com/awesome-videos-md/grid-noir/"><b>Grid Noir</b></a></td>
 <td width="25%" align="center"><a href="https://videoaeo.com/awesome-videos-md/frost-contender/"><img src="assets/cards/frost-contender.jpg" alt="Frost Contender video template: Test three to five options and show who won."></a><br><a href="https://videoaeo.com/awesome-videos-md/frost-contender/"><b>Frost Contender</b></a></td>
 </tr>

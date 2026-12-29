@@ -57,6 +57,7 @@
   {"id": "countdown-duel", "name": "Countdown Duel", "section": "short", "line": "Contest shorts: two sides race a clock, giant metal numbers behind their heads and their screens floating above."},
   {"id": "porcelain-list", "name": "Porcelain List", "section": "short", "line": "Calm expert shorts: a white question box, a black page that drops like a blind, and a numbered list that grows point by point."},
   {"id": "newsprint-moon", "name": "Newsprint Moon", "section": "short", "line": "Vertical history shorts: the speaker in a circle over huge old newspaper print, with key words marked in yellow."},
+  {"id": "pewter-tag", "name": "Pewter Tag", "section": "short", "line": "Vertical money explainers: white price tags land over the speaker, then split into parts on pale grey pages, with orange as the only bright colour."},
   {"id": "tally-wall", "name": "Tally Wall", "section": "short", "line": "Vertical shorts built on one number: a dark glass app card shrinks into a wall of a hundred tiny cards that turn red as the count climbs."},
   {"id": "darkroom-chart", "name": "Darkroom Chart", "section": "short", "line": "Vertical data shorts: one glowing pink line on dark slate that splits into a grid of small charts, with a person asking the question."},
   {"id": "ring-reveal", "name": "Ring Reveal", "section": "logo", "line": "You talk, a glowing ring turns your room into your brand colour, and your message builds up around you."},
