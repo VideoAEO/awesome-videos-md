@@ -11,14 +11,14 @@
 
 Copy a template, bring your script, and it builds the video in that look. Works with Claude Code, Codex and Cursor.
 
-![Templates](https://img.shields.io/badge/templates-165-0b5cff)
+![Templates](https://img.shields.io/badge/templates-166-0b5cff)
 ![License](https://img.shields.io/badge/license-MIT-2f2a28)
 
 <a href="https://videoaeo.com/awesome-videos-md/"><img src="assets/reel.webp" width="880" alt="Clips from six videos made with these templates"></a>
 
 Every video made using the templates with Opus 5.6.
 
-[**Watch and copy all 165 templates →**](https://videoaeo.com/awesome-videos-md/)
+[**Watch and copy all 166 templates →**](https://videoaeo.com/awesome-videos-md/)
 
 </div>
 
@@ -227,40 +227,43 @@ Click a picture to watch the video and copy its prompt.
 
 <table>
 <tr>
+<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/aqua-inkblock/"><img src="assets/cards/aqua-inkblock.jpg" alt="Aqua Inkblock video template: How-it-works explainers in chunky black and white blocks on pale aqua paper, with green for what works and red for what fails."></a><br><a href="https://videoaeo.com/awesome-videos-md/aqua-inkblock/"><b>Aqua Inkblock</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/countertop-cast/"><img src="assets/cards/countertop-cast.jpg" alt="Countertop Cast video template: Tiny sitcom explainers: everyday objects with big eyes, clay lips and fuzzy arms, acting on a real-looking kitchen counter."></a><br><a href="https://videoaeo.com/awesome-videos-md/countertop-cast/"><b>Countertop Cast</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/moss-junction/"><img src="assets/cards/moss-junction.jpg" alt="Moss Junction video template: Explainers told as a journey on a tiny model railway, with a white table for the hard parts."></a><br><a href="https://videoaeo.com/awesome-videos-md/moss-junction/"><b>Moss Junction</b></a></td>
-<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/mood-swatch/"><img src="assets/cards/mood-swatch.jpg" alt="Mood Swatch video template: Warm cartoon advice: an inked character acts out a feeling in soft rooms that change colour with the mood."></a><br><a href="https://videoaeo.com/awesome-videos-md/mood-swatch/"><b>Mood Swatch</b></a></td>
 </tr>
 <tr>
+<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/mood-swatch/"><img src="assets/cards/mood-swatch.jpg" alt="Mood Swatch video template: Warm cartoon advice: an inked character acts out a feeling in soft rooms that change colour with the mood."></a><br><a href="https://videoaeo.com/awesome-videos-md/mood-swatch/"><b>Mood Swatch</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/bargain-aisle/"><img src="assets/cards/bargain-aisle.jpg" alt="Bargain Aisle video template: Loud, funny cartoon explainers: one deadpan character in a bright shop, with crooked price tags and slanted headlines."></a><br><a href="https://videoaeo.com/awesome-videos-md/bargain-aisle/"><b>Bargain Aisle</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/blacklight-zoo/"><img src="assets/cards/blacklight-zoo.jpg" alt="Blacklight Zoo video template: Glowing little creatures act out big ideas on a black stage, with typed words and slow camera moves."></a><br><a href="https://videoaeo.com/awesome-videos-md/blacklight-zoo/"><b>Blacklight Zoo</b></a></td>
-<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/lantern-cut/"><img src="assets/cards/lantern-cut.jpg" alt="Lantern Cut video template: Stories and explainers told by a black paper puppet on a softly lit table, with bright painted leaves and sea."></a><br><a href="https://videoaeo.com/awesome-videos-md/lantern-cut/"><b>Lantern Cut</b></a></td>
 </tr>
 </table>
 
 <details>
-<summary><b>Show 12 more</b></summary>
+<summary><b>Show 13 more</b></summary>
 <br>
 
 <table>
 <tr>
+<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/lantern-cut/"><img src="assets/cards/lantern-cut.jpg" alt="Lantern Cut video template: Stories and explainers told by a black paper puppet on a softly lit table, with bright painted leaves and sea."></a><br><a href="https://videoaeo.com/awesome-videos-md/lantern-cut/"><b>Lantern Cut</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/glass-3d/"><img src="assets/cards/glass-3d.jpg" alt="Glass 3D video template: One glowing 3D glass object per shot on a near-black stage, one accent colour, words that glide out of a blur."></a><br><a href="https://videoaeo.com/awesome-videos-md/glass-3d/"><b>Glass 3D</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/rival-halves/"><img src="assets/cards/rival-halves.jpg" alt="Rival Halves video template: This or that explainers: two black-and-white cartoon characters argue a red side and a blue side."></a><br><a href="https://videoaeo.com/awesome-videos-md/rival-halves/"><b>Rival Halves</b></a></td>
-<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/paprika-stipple/"><img src="assets/cards/paprika-stipple.jpg" alt="Paprika Stipple video template: Warm explainers about feelings, habits and the mind: a grainy cartoon character with flying dabs of paint."></a><br><a href="https://videoaeo.com/awesome-videos-md/paprika-stipple/"><b>Paprika Stipple</b></a></td>
 </tr>
 <tr>
+<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/paprika-stipple/"><img src="assets/cards/paprika-stipple.jpg" alt="Paprika Stipple video template: Warm explainers about feelings, habits and the mind: a grainy cartoon character with flying dabs of paint."></a><br><a href="https://videoaeo.com/awesome-videos-md/paprika-stipple/"><b>Paprika Stipple</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/crimson-thread/"><img src="assets/cards/crimson-thread.jpg" alt="Crimson Thread video template: Picture-book explainers: ink characters on sand paper, with one red thread that links every scene."></a><br><a href="https://videoaeo.com/awesome-videos-md/crimson-thread/"><b>Crimson Thread</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/indigo-jumper/"><img src="assets/cards/indigo-jumper.jpg" alt="Indigo Jumper video template: Funny cartoon explainers about feelings: indigo characters in an indigo world, where only the jumpers are bright."></a><br><a href="https://videoaeo.com/awesome-videos-md/indigo-jumper/"><b>Indigo Jumper</b></a></td>
-<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/thumbprint-slab/"><img src="assets/cards/thumbprint-slab.jpg" alt="Thumbprint Slab video template: Chunky clay characters show how something works, with big faces, packed crowds and thumb dents everywhere."></a><br><a href="https://videoaeo.com/awesome-videos-md/thumbprint-slab/"><b>Thumbprint Slab</b></a></td>
 </tr>
 <tr>
+<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/thumbprint-slab/"><img src="assets/cards/thumbprint-slab.jpg" alt="Thumbprint Slab video template: Chunky clay characters show how something works, with big faces, packed crowds and thumb dents everywhere."></a><br><a href="https://videoaeo.com/awesome-videos-md/thumbprint-slab/"><b>Thumbprint Slab</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/broken-contour/"><img src="assets/cards/broken-contour.jpg" alt="Broken Contour video template: Explain feelings, habits and ideas with a hand-drawn character and one splash of colour."></a><br><a href="https://videoaeo.com/awesome-videos-md/broken-contour/"><b>Broken Contour</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/plush-leap/"><img src="assets/cards/plush-leap.jpg" alt="Plush Leap video template: App explainers where a fuzzy toy character jumps into giant phone screens and plays on them."></a><br><a href="https://videoaeo.com/awesome-videos-md/plush-leap/"><b>Plush Leap</b></a></td>
-<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/marigold-cutout/"><img src="assets/cards/marigold-cutout.jpg" alt="Marigold Cutout video template: Lively paper cut-out explainers: collage characters on bright painted colour, with black-and-white props."></a><br><a href="https://videoaeo.com/awesome-videos-md/marigold-cutout/"><b>Marigold Cutout</b></a></td>
 </tr>
 <tr>
+<td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/marigold-cutout/"><img src="assets/cards/marigold-cutout.jpg" alt="Marigold Cutout video template: Lively paper cut-out explainers: collage characters on bright painted colour, with black-and-white props."></a><br><a href="https://videoaeo.com/awesome-videos-md/marigold-cutout/"><b>Marigold Cutout</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/pumpkin-pileup/"><img src="assets/cards/pumpkin-pileup.jpg" alt="Pumpkin Pileup video template: Before-and-after stories: one small cartoon character buried in work, then a clean blue world where it all lines up."></a><br><a href="https://videoaeo.com/awesome-videos-md/pumpkin-pileup/"><b>Pumpkin Pileup</b></a></td>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/lemon-nib/"><img src="assets/cards/lemon-nib.jpg" alt="Lemon Nib video template: Dry, funny cartoon explainers: animals in a loose black pen line, one lemon yellow, and long still moments."></a><br><a href="https://videoaeo.com/awesome-videos-md/lemon-nib/"><b>Lemon Nib</b></a></td>
+</tr>
+<tr>
 <td width="33%" align="center"><a href="https://videoaeo.com/awesome-videos-md/orb-showcase/"><img src="assets/cards/orb-showcase.jpg" alt="Orb Showcase video template: For a product that replaces a pile of tools: a giant glowing orb of app icons, a dome of light over the product, screens tilting past in 3D."></a><br><a href="https://videoaeo.com/awesome-videos-md/orb-showcase/"><b>Orb Showcase</b></a></td>
 </tr>
 </table>
