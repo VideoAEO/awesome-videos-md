@@ -1,20 +1,20 @@
-# Glow Trace logo intro and outro
+# Glow Trace speaker intro and outro
 
-A glowing search bar sits in the dark. It shrinks to a dot of light, the dot draws the logo in one go, and the coloured tile lands behind it with a ring of light. In the outro, the search bar comes back and types the web address.
+The speaker talks to the camera in their own room. A small search bar beside them shrinks to a dot of light, and the dot draws the logo. A white card with their name slides out next to it. Both leave again, and the last line is plain. The outro is the full-screen version of the idea: a glowing search bar sits in the dark. It shrinks to a dot of light, the dot draws the logo in one go, and the coloured tile lands behind it with a ring of light. In the outro, the search bar comes back and types the web address.
 
-This style makes two short files: an **intro** (3.5 s, logo only) and an **outro** (5.8 s, logo, name and web address). It is not a whole video.
+This style makes two short files: an **intro** (12.2 s, the speaker) and an **outro** (5.8 s, logo, name and web address). It is not a whole video.
 
 ## At a glance
 
 | | |
 |---|---|
-| **Good for** | The start and end of YouTube videos, product demos, courses and podcasts. |
-| **Not good for** | Light, airy brands, or a video that opens on a white screen. |
+| **Good for** | YouTube videos, courses and podcasts where the viewer sees your face. |
+| **Not good for** | Channels with no face on screen. Light, airy brands, or a video that opens on a white screen. |
 | **Best audience** | Anyone who watches your videos, on YouTube, your website or social. |
-| **Pros** | Works with almost any logo, and one colour changes the whole look. No 3D, so it is quick to make. |
-| **Cons** | It is always dark. A very detailed logo has too many lines to draw in under a second. |
+| **Pros** | Calm and quick to follow: your face, your name and one small move. Works in any room. The outro: works with almost any logo, and one colour changes the whole look. No 3D, so it is quick to make. |
+| **Cons** | You need a clean clip of yourself with some space beside you. The outro: it is always dark. A very detailed logo has too many lines to draw in under a second. |
 
-You are making a logo intro and outro in this style, with my logo. Work through "Start here" first, then follow the rest of this file.
+You are making a speaker intro and a logo outro in this style, with my footage and my brand. Work through "Start here" first, then follow the rest of this file.
 
 ## Start here
 
@@ -30,13 +30,14 @@ Then watch `styles/glow-trace/examples/intro.mp4` and `outro.mp4` frame by frame
 
 **Then study the style's live page: https://videoaeo.com/awesome-videos-md/glow-trace/** It shows each move as a loop with its timing. Where the page and this file differ, follow the page. If you cannot open web pages, say so, then work from this folder.
 
-The job has five stages. Do not skip one or merge two.
+The job has six stages. Do not skip one or merge two.
 
-1. **Ask for my logo.** In one message, ask me for: my logo (an SVG if I have one), my brand name exactly as it should be written, my web address, my brand font if I have one, and where the clips will be used (YouTube or a website: 1920x1080; Shorts, Reels or TikTok: 1080x1920; LinkedIn or Instagram feed: 1080x1350). If I gave you a link, open it, take the logo, colours, font and name from the site, show me what you found and ask if it is right. Do not go on until you have a logo.
-2. **Redraw the logo.** Put it into `kit/brand.js` as "Any logo" below describes. Show me your drawing beside my original at the same size. They must match: shape, proportions, colour. How to set up and run the code is in `tools.md` and `kit/README.md`.
-3. **Show me the pictures.** Make six stills with my logo, one for each key frame below, on one sheet. Run `python3 film.py still intro 0.3,1.3` and the same with `outro` inside `kit/`, with the times from "Key frames". Say that this costs nothing extra.
-4. **Wait for my yes on the pictures.** Ask what to change. Do not film until I approve them.
-5. **Film it.** Make the intro and the outro as two files, with sound. Run `python3 film.py intro`, then `python3 film.py outro` inside `kit/`. The clips land in `kit/out/`. Check them as "Checks" describes, hand me both, and tell me what it cost.
+1. **Ask for what you need.** In one message, ask me for: a clip of me talking (see "Footage"), my name, my brand name exactly as it should be written, my logo (an SVG if I have one), my web address, a brand font if I have one, whether I want my own voice or subtitles only, and where the clips will be used (YouTube or a website: 1920x1080; Shorts, Reels or TikTok: 1080x1920). If I gave you a link, take the logo, colours, font and name from the site, show me what you found and ask if it is right.
+2. **Write the script.** Follow "Script". Show me the lines and wait for my yes.
+3. **Redraw the logo and prepare the footage.** Put the logo into `kit/brand.js` as "Any logo" below describes, and show me your drawing beside my original at the same size. They must match. Then put my name, the subtitles and the clip timings into `kit/intro/brand.js`, and run `python3 intro/film.py footage my-clip.mp4` inside `kit/`. How to set up the tools is in `tools.md` and `kit/README.md`.
+4. **Show me the pictures.** Make the six key frames below with my footage and logo, on one sheet. Inside `kit/`, run `python3 intro/film.py still 1,5.55,7.2`, then `python3 film.py still outro 0.1,1,5.2`. Say that this costs nothing extra.
+5. **Wait for my yes on the pictures.** Ask what to change. Do not film until I approve them.
+6. **Film it.** Inside `kit/`, run `python3 intro/film.py`, then `python3 film.py outro`. The clips land in `kit/out/`. Check them as "Checks" describes, hand me both, and tell me what it cost.
 
 ## Recommended tools
 
@@ -54,9 +55,37 @@ No image, video or voice model is needed. Setup is in `tools.md`.
 
 | Type | Required assets | Optional assets |
 |------|-----------------|-----------------|
-| Intro and Outro videos | One logo, the brand name, the web address | Brand font, brand colours if the logo does not show them |
+| Intro and Outro videos | A clip of the speaker, their name, one logo, the brand name, the web address | Brand font, brand colours if the logo does not show them |
 
 **Does not make:** whole videos. For those, suggest another style from `styles/index.md`. This intro and outro can go on either end of it.
+
+## Footage
+
+- One person, talking to a camera that does not move. 1920x1080 or larger, and 16:9.
+- 15 to 35 seconds. The intro uses about 14 seconds of it.
+- Head and shoulders, with some empty space beside the head for the logo and the name. Ours is on the right. If the space is on the other side, change `logoSpot` in `kit/intro/brand.js`.
+- A plain room is fine. Nothing is cut out or repainted, so no green screen is needed.
+- A clip made with an avatar tool works too, if it is an avatar of the speaker and they agreed to it.
+
+**Never cut inside the clip.** Use one unbroken stretch, from the first frame to the last. In `kit/intro/brand.js`, `clip` pairs a second in the finished file with a second in the footage. Between two pairs the speed is even.
+
+- **Subtitles only:** find the silent pauses in the footage (`ffmpeg -i my-clip.mp4 -af silencedetect=-35dB:0.2 -f null -`). Pick a stretch where the talking roughly fits the script. Run a silent pause up to about 2.5 times faster to close the gap. Leave the talking at normal speed.
+- **With my voice:** play the footage at normal speed all the way. Move the subtitles to fit my words, and set `land` and `out` in `logoSpot` so the logo is finished as I say the brand name. Then add the sound of the same stretch with ffmpeg.
+
+## Script
+
+Keep it short and plain. Our example, with its timings:
+
+| When | Words |
+|---|---|
+| 0.1 to 1.65 s | I’m going to do the intro now. |
+| 2.35 to 3.4 s | You’re the expert. |
+| 3.5 to 5.4 s | So why aren’t you on YouTube? |
+| 5.95 to 7.35 s | I’m Andy from VideoAEO. |
+| 7.65 to 9.75 s | We turn what you’ve already written |
+| 10.05 to 11.9 s | into YouTube videos, done for you. |
+
+The pattern: a plain opening line, something true about the viewer, the question it leads to, who I am, what I do for them. Write new words for my business. Do not reuse ours, and do not invent results or numbers.
 
 ## Any logo
 
@@ -69,70 +98,78 @@ No image, video or voice model is needed. Setup is in `tools.md`.
 - **Logo with no tile behind it:** use a plain rounded square or a circle in the main brand colour as the tile, and the mark in white or in the brand's own light colour. Ask me before you add one.
 - **PNG or JPG only:** trace it to clean shapes (for example with `potrace`, which is free), put them in as filled shapes, and show me the two side by side.
 - **Logo that is only a word:** use its first letter, or the brand's app icon, for the move, and the full word as the name in the outro.
-- **Colours:** change `tile` and `mark` in `kit/brand.js`. If the mark has several colours, make `mark` a list, one colour per line or shape. If the tile is a gradient, draw that gradient where the code fills the tile. The finished frame must match my logo exactly.
-- **Long name:** the logo and the name shrink together by themselves so they never run past 1650 px. In a 1080 px wide frame, change that limit in the kit to 930 px. Look at the still and check it is easy to read.
-
-## Reference images
-
-| File | What it is |
-|---|---|
-| `examples/intro.mp4`, `examples/outro.mp4` | Our own example at full quality, with the VideoAEO logo |
-| `examples/preview.mp4` | The two joined, for a quick look. The Intro and Outro label in the corner is only for this preview: never put it in my clips |
-| `examples/keyframes/` | Six frames, in order |
-| `kit/` | The code that made it |
-
-Copy the move, not the logo: the VideoAEO mark, name, tagline and address must not appear in my version.
+- **Colours:** change `tile` and `mark` in `kit/brand.js`. The intro and the outro both read them. If the mark has more than one colour, or the tile is a gradient, draw that where the code draws the mark and the tile, in `kit/intro/intro.js` too. The finished frame must match my logo exactly.
+- **Long name:** the logo and the name shrink together by themselves so they never run past the edge.
 
 ## Look
 
+**The intro**
+
+- **Room.** The speaker's own room, untouched, from the first frame to the last. No new background, no blur, no tint.
+- **The small move.** It stays in a space about 350 px wide beside the speaker and never covers them. The finished logo is 150 px.
+- **Name card.** White, rounded, with a soft shadow. The name is dark and the brand name under it is in a darker shade of my colour.
+- **Subtitles.** White words on a dark bar, near the bottom.
+
+**The outro**
+
 - **Background.** Near-black with one wide, faint glow in the brand colour behind the logo. A little film grain stops the dark parts from showing bands.
-- **Search bar.** A long pill with a dark inside, a thin bright rim and a soft glow. A small magnifier on the left, a blinking cursor, and no text in the intro.
+- **Search bar.** A long pill with a dark inside, a thin bright rim and a soft glow. A small magnifier on the left, a blinking cursor. It is empty at first, then types your address.
 - **The line.** Pure white, round ends, exactly the thickness it has in the finished logo. The glow sits under it, never on top.
 - **The dot.** The brightest thing on screen. It leads the line and is gone when the line is done.
 - **Colours.** Night `#060912`: the background. Brand blue `#0B5CFF`: the tile and every glow. Use your colour here. Bar blue `#0D1531`: inside the search bar. Pale blue `#7FB0FF`: the bright part of the bar's rim. Light `#FFFFFF`: the mark, the dot and the words.
-- **Words are set in code,** in my font. Never let an image model draw a word.
+
+**Words are set in code,** in my font. Never let an image model draw a word.
 
 ### On-screen type
 
-- **Name:** Bricolage Grotesque, weight 700, 176 px. White on dark, letters set close. It slides out from behind the logo.
+- **Speaker name:** Bricolage Grotesque, weight 700, 60 px. Dark on a white card, in the intro.
+- **Brand name, intro:** Hanken Grotesk, weight 600, 34 px. A darker shade of your colour, under your name.
+- **Subtitles:** Hanken Grotesk, weight 600, 43 px. White on a dark bar. Each word brightens as it is said.
+- **Brand name, outro:** Bricolage Grotesque, weight 700, 176 px. White on dark, letters set close. It slides out from behind the logo.
 - **Web address:** Hanken Grotesk, weight 600, 44 px. White, typed letter by letter inside the search bar.
 
 ## Key frames
 
-1. **The search bar** (intro, 0.56 s). Empty, with a blinking cursor. A light runs round its rim.
-2. **The dot** (intro, 1.05 s). The bar has closed. All that is left is one bright dot, ready to draw.
-3. **The light draws** (intro, 1.32 s). The dot runs along the logo and leaves a glowing line behind it.
-4. **The tile lands** (intro, 1.95 s). The coloured tile pops in behind the mark and sends out one ring of light.
-5. **The name** (outro, 2.3 s). The logo moves left and the name slides out from behind it.
+1. **Plain start** (intro, 1 s). You, your own room and a subtitle. Nothing else.
+2. **The small trace** (intro, 5.55 s). A small search bar beside you shrinks to a dot of light, and the dot draws your logo.
+3. **The name card** (intro, 7.2 s). Logo, your name and the brand name, beside you while you talk.
+4. **The bar** (outro, 0.1 s). In the outro the glowing search bar sits in the middle of a dark screen.
+5. **The drawing** (outro, 1 s). The dot draws the logo in light, in one go.
 6. **The address** (outro, 5.2 s). The search bar is back, with your web address typed inside it.
 
 ## Motion
 
-- 60 frames a second, each frame the average of several moments inside it. That is what makes fast moves look smooth, so keep it.
-- **The bar becomes a dot** (intro, from 0 s). Open: the bar is already growing on the first frame and reaches full width in 0.34 s, going a little too far and coming back. Close: at 0.62 s it shrinks to a dot in 0.3 s. The sides close first, then the height. Drop: the dot falls to where the drawing starts, speeding up on the way.
-- **The dot draws the logo** (intro, from 0.9 s). Outline: one stroke round the outside in 0.62 s, slow at both ends and fast in the middle. Inside: the smaller lines start before the outline is done, so it never stops. Glow: two blurs under the white line, one tight and one wide.
-- **The tile lands** (intro, from 1.7 s). Pop: the tile grows from nothing in 0.45 s, goes a little too big, then settles. Shrink: at the same time the drawing shrinks from 620 px to 330 px to sit inside it. Ring: one ring in the tile's shape spreads out and fades in 0.65 s.
+- The intro runs at 50 frames a second, because the footage runs at 25. The outro runs at 60. Each frame is the average of several moments inside it. That is what makes fast moves look smooth, so keep it.
+- **The small trace** (intro, from 4.75 s). Time: 1.3 s, and it lands on the brand name. Bar: a glowing search bar opens, then closes to a dot. Draw: the dot runs along the lines of your mark in just over half a second. Tile: the tile grows behind the finished drawing.
+- **The name card** (intro, from 5.95 s). Open: a white card slides out from behind the logo in half a second. Words: your name, with the brand name under it. Leave: at 9.55 s the card closes and the logo shrinks away.
+- **The dot draws the logo** (outro, from 0 s). Close: the bar shrinks to a dot. The sides close first, then the height. Outline: one stroke round the outside, slow at both ends and fast in the middle. Tile: the tile pops in behind it and one ring of light spreads out.
 - **Name, then address** (outro, from 1.8 s). Name: the logo moves left in 0.65 s and the name slides out from behind it. Bar: the search bar opens under the name from a dot in 0.45 s. Typing: one letter every 0.055 s, then the cursor keeps blinking.
 
 ## Sound
 
-- Use the files in `sounds/`. Times and levels are in `kit/film.json`.
-- **Soft slide** (`slide.wav`): intro at 0.6 s, outro at 0.28 s, outro at 1.98 s.
-- **Pen line** (`draw.wav`): intro at 0.98 s, outro at 0.66 s.
-- **Soft thud** (`thud.wav`): intro at 1.8 s, outro at 1.48 s.
-- If you change a move's timing, move its sound by the same amount.
-- No music, no chime, no ding. If I say I will put my own music under the clips, also give me silent versions.
+- **Intro:** none. If I want my own voice, see "Footage".
+- **Outro:** use the files in `sounds/`. Times and levels are in `kit/film.json`.
+- **Soft slide** (`slide.wav`): 0.28 s, 1.98 s in the outro.
+- **Pen line** (`draw.wav`): 0.66 s in the outro.
+- **Soft thud** (`thud.wav`): 1.48 s in the outro.
+- If you change a move's timing, move its sound by the same amount. No music, no chime, no ding.
 
 ## Do's and don'ts
 
+- Do use one unbroken stretch of footage.
+- Do leave your room as it is, from the first frame to the last.
+- Do keep the small move beside you, never over your face.
+- Do line up each subtitle with the moment the mouth is moving.
+- Do say your name and your brand within the first seven seconds.
 - Do draw the biggest line of the logo first, in one stroke.
 - Do keep everything around the light very dark.
-- Do start the move on the very first frame of the intro.
 - Do end on your logo exactly as it is in your brand files: same colour, same shape.
 - Do keep the finished outro on screen for at least a second and a half.
+- Don't change the background or fill the screen in the intro. That belongs to the outro.
+- Don't add a second move to the intro. One is enough.
+- Don't jump from one part of the footage to another. The face jumps too, and everyone sees it.
 - Don't use a second glow colour.
 - Don't fill the empty search bar with a made-up question.
-- Don't put words in the intro.
 - Don't let any word shake or drift.
 - Don't add a chime, a ding or a price.
 
@@ -140,9 +177,14 @@ Copy the move, not the logo: the VideoAEO mark, name, tagline and address must n
 
 ```yaml
 style: Glow Trace
-format: 16:9, 1920x1080, 60 fps, motion blur
-intro: { length: 3.5s, words: none }
-outro: { length: 5.8s, words: name, web address }
+format: 16:9, 1920x1080, motion blur
+intro: { length: 12.2s, fps: 50, room: unchanged, sound: none }
+small-move: { beside the speaker, logo: 150px, length: 1.3s, lands at: 6.2s }
+name-card: { white, opens: 0.5s, leaves at: 9.55s }
+subtitles: { size: 43px, bar: dark, words brighten as they are said }
+outro: { length: 5.8s, fps: 60, words: name, web address }
+
+# the outro
 colour:
   night: "#060912"
   brand: "#0B5CFF"          # swap for your brand colour, every glow is made from it
@@ -153,17 +195,27 @@ close: { sides then height: 0.3s, to: 26px dot, then drops to the start of the l
 draw: { outline: 0.62s, slow-fast-slow, inner lines: overlap by 0.12s, total: 0.9s }
 glow: { blur: 13px and 38px, colour: brand }
 tile: { pop: 0.45s, overshoot: small, ring: 0.65s }
-logo: { intro: 330px, outro: 200px }
+logo: { size: 200px }
 name: { slides out from behind the logo: 0.93s, size: 176px }
 address: { typed: 0.055s a letter, inside the bar }
-sound: { soft slide, pen line, soft thud, peaks: -24 to -19 dB, music: none }
+sound: { soft slide, pen line, soft thud, music: none }
 ```
 
 ## Checks
 
-- Put the last frame of the intro next to my logo file at the same size. Shape, colour and proportions match.
-- Something moves on the first frame of the intro, and there are no words in it.
-- Step through the join between the move and the finished logo: no jump, no flash, no change in line thickness.
-- The name and address are spelled exactly as I gave them, and nothing is cut off.
-- No VideoAEO logo, name or address is left anywhere.
-- Both files play from start to end, with sound, at the size I chose.
+- Step through the intro: the face never jumps, the room never changes, and the logo move never touches the speaker.
+- The mouth moves while a subtitle is brightening, and rests between lines.
+- Step through the join between the small move and the finished logo: no jump, no flash, no change in line thickness.
+- Put the last frame of the outro next to my logo file. Shape, colour and proportions match.
+- My name, brand name, and address are spelled exactly as I gave them, and nothing is cut off.
+- No VideoAEO logo, name, face or words are left anywhere.
+- Both files play from start to end, at the size I chose.
+
+## Reference images
+
+| File | What it is |
+|---|---|
+| `examples/intro.mp4`, `examples/outro.mp4` | Our own example |
+| `examples/preview.mp4` | The two joined, for a quick look. The Intro and Outro label in the corner is only for this preview: never put it in my clips |
+| `examples/keyframes/` | Six frames, in order |
+| `kit/` | The code that made it. `kit/intro/` is the speaker intro |
