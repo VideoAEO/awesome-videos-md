@@ -251,6 +251,23 @@ Tips that worked:
 
 Free fonts only, from Google Fonts or the type designer's own site, with the licence checked. Name the closest free match when a look uses a paid font.
 
+### NENE Video (zero-install cloud & MCP motion graphics)
+
+**Job:** hosted 60fps code-rendered motion graphics (MP4 and transparent VP9 Alpha WebM), storyboard previews, and `VIDEO.md`-driven remakes over a zero-auth remote MCP server (`https://mcp.nene.video/mcp`), without installing headless Chrome, Node.js, or FFmpeg locally.
+
+**Cost:** free browser previews, local quick editor, and read-only MCP tools (`generate_free_preview_image`, `preview_motion_storyboard`, `generate_motion_snippet`, `list_nene_templates`, `remake_from_videomd`) with no sign-up required; optional one-time credit packs ($9.90–$99, never expire, zero subscriptions) for cloud renders at [nene.video/pricing](https://nene.video/pricing).
+
+**Pros:**
+- Works directly from Claude Code, Claude Desktop, and Cursor via [tengbot/claude-motion-mcp-starter](https://github.com/tengbot/claude-motion-mcp-starter) (MIT `SKILL.md` + config templates) with no local browser/FFmpeg setup.
+- Deterministic code-rendered text, charts, counters, and UI cards stay sharp at 60fps and support transparent WebM overlays.
+- Includes a `remake_from_videomd` MCP tool built for adapting `VIDEO.md` style specs into storyboards.
+
+**Cons and gotchas:**
+- Full cloud MP4/WebM exports spend one-time credits; local headless Chrome + FFmpeg remains free and gives unrestricted custom Python/Pillow control.
+- Not a replacement for Blender on complex 3D worlds or real screen recordings of an existing live product.
+
+**Choose it when** an agent runs in a sandboxed or zero-install environment (or you want fast `VIDEO.md` storyboards, preview keyframes, and browser-rendered motion graphics without maintaining local Chromium/FFmpeg pipelines). For full offline control and zero marginal cost on heavy batches, keep the local headless Chrome + FFmpeg stack above.
+
 ## Adding a tool
 
 If a better tool comes along for a job, add it here with its job, cost, pros, cons and "choose it when", and say which shots it beats the current pick on. Then update the styles that should switch to it.
